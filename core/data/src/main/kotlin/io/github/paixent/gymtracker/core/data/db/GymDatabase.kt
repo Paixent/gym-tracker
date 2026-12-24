@@ -19,6 +19,14 @@ import kotlinx.coroutines.Dispatchers
         WorkoutEntryRow::class,
         WorkoutSetRow::class,
         HistoryRevisionRow::class,
+        SickPeriodRow::class,
+        BodyWeightRow::class,
+        SupplementRow::class,
+        IntakeLogRow::class,
+        CoinEntryRow::class,
+        GymItemRow::class,
+        GymStateRow::class,
+        WeeklyGoalRow::class,
     ],
 )
 @ColumnTypeConverters(Converters::class)
@@ -26,6 +34,12 @@ internal abstract class GymDatabase : RoomDatabase() {
     abstract fun exerciseDao(): ExerciseDao
     abstract fun planDao(): PlanDao
     abstract fun workoutDao(): WorkoutDao
+    abstract fun sickDao(): SickDao
+    abstract fun bodyWeightDao(): BodyWeightDao
+    abstract fun supplementDao(): SupplementDao
+    abstract fun coinDao(): CoinDao
+    abstract fun gymDao(): GymDao
+    abstract fun weeklyGoalDao(): WeeklyGoalDao
 
     companion object {
         const val FILE_NAME = "gym-tracker.db"
