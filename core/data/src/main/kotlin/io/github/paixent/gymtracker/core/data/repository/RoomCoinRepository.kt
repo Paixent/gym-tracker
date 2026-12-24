@@ -55,9 +55,9 @@ internal class RoomCoinRepository(
 
     /** [earned] ist alles, was laut Verlauf verdient ist, nicht nur das Neue. */
     suspend fun syncEarned(earned: Collection<CoinEntry>): List<CoinEntry> {
-        require(earned.none { it.reason in PURCHASES }) { "Käufe und Verkäufe bucht nur das GymRepository" }
+        require(earned.none { it.reason in PERMANENT }) { "Käufe und Erfolge buchen nur das Gym- und das AchievementRepository" }
         return db.withWriteTransaction {
-            val booked = dao.all().filter { it.reason !in PURCHASES }.associateBy { it.key }
+            val booked = dao.all().filter { it.reason !in PERMANENT }.associateBy { it.key }
             val valid = earned.associateBy { it.key }
             for (row in booked.values) {
                 if (row.key !in valid && row.reason != CoinReason.START) dao.delete(row.key)
@@ -71,7 +71,8 @@ internal class RoomCoinRepository(
     }
 
     private companion object {
-        val PURCHASES = setOf(CoinReason.KAUF, CoinReason.VERKAUF)
+        /** Ergeben sich nicht aus dem Verlauf und bleiben deshalb, wie sie gebucht wurden. */
+        val PERMANENT = setOf(CoinReason.KAUF, CoinReason.VERKAUF, CoinReason.RENOVIERUNG, CoinReason.ERFOLG)
     }
 }
 

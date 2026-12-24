@@ -18,7 +18,8 @@ interface CoinRepository {
 
     /**
      * Rechnet die verdienten Coins mit [entriesFor] aus dem ganzen Verlauf neu und gleicht die Buchungen ab: Fehlendes
-     * kommt dazu, und was nicht mehr gilt, verschwindet. Käufe, Verkäufe und das Startguthaben bleiben immer.
+     * kommt dazu, und was nicht mehr gilt, verschwindet. Käufe, Verkäufe, Renovierungen, Erfolge und das Startguthaben
+     * bleiben immer.
      *
      * Aufrufen nach jedem Start der App und jeder Änderung an beendeten Trainings, Krankheitstagen oder Wochenziel. Der
      * erste Aufruf bucht das Startguthaben; sein Datum bleibt der Tag der ersten Nutzung.

@@ -140,8 +140,9 @@ internal class RoomWorkoutRepository(private val db: GymDatabase) : WorkoutRepos
     }
 
     private suspend fun write(workout: Workout, old: WorkoutTree?): Workout {
-        // Der Plantag kann inzwischen gelöscht sein, während die Oberfläche noch seine Id kennt.
+        // Plantag und Gym können inzwischen gelöscht sein, während die Oberfläche noch ihre Id kennt.
         val planDayId = workout.planDayId?.takeIf { it == old?.workout?.planDayId || db.planDao().dayExists(it) }
+        val placeId = workout.placeId?.takeIf { it == old?.workout?.placeId || db.placeDao().exists(it) }
         val row = WorkoutRow(
             id = if (old == null && dao.workoutExists(workout.id)) 0 else workout.id,
             title = workout.title,
@@ -150,6 +151,7 @@ internal class RoomWorkoutRepository(private val db: GymDatabase) : WorkoutRepos
             planDayId = planDayId,
             note = workout.note,
             bodyWeightKg = workout.bodyWeightKg,
+            placeId = placeId,
             lastInputAt = if (workout.running) old?.workout?.lastInputAt ?: workout.startedAt else null,
         )
         val workoutId = if (old == null) dao.insert(row) else row.id.also { if (row != old.workout) dao.update(row) }
@@ -179,7 +181,7 @@ private fun WorkoutTree.toWorkout() =
     workout.toWorkout(entries.sortedBy { it.entry.position }.map { it.entry.toEntry(it.sets) })
 
 private fun WorkoutRow.toWorkout(entries: List<WorkoutEntry>) =
-    Workout(id, title, startedAt, endedAt, planDayId, entries, note, bodyWeightKg)
+    Workout(id, title, startedAt, endedAt, planDayId, entries, note, bodyWeightKg, placeId)
 
 private fun WorkoutEntryRow.toEntry(rows: List<WorkoutSetRow>) = toEntryWith(
     rows.sortedBy { it.position }.map { WorkoutSet(it.id, it.kind, it.weightKg, it.reps, it.seconds, it.meters, it.doneAt) },

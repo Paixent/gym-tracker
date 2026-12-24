@@ -1,8 +1,9 @@
 package io.github.paixent.gymtracker.core.data
 
+import io.github.paixent.gymtracker.core.data.repository.RoomPlaceRepository
 import io.github.paixent.gymtracker.core.data.repository.RoomPlanRepository
 import io.github.paixent.gymtracker.core.data.repository.RoomWorkoutRepository
-import io.github.paixent.gymtracker.core.model.Plan
+import io.github.paixent.gymtracker.core.model.Place
 import io.github.paixent.gymtracker.core.model.PlanDay
 import io.github.paixent.gymtracker.core.model.SetKind
 import io.github.paixent.gymtracker.core.model.Workout
@@ -244,7 +245,7 @@ class WorkoutRepositoryTest : DatabaseTest() {
     @Test
     fun `geloeschter Plantag wird aus dem Training ausgetragen`() = runTest {
         val plans = RoomPlanRepository(db)
-        val plan = plans.save(Plan(name = "P", days = listOf(PlanDay(name = "Tag A"))))
+        val plan = plans.save(plan("P", listOf(PlanDay(name = "Tag A"))))
         val started = workouts.start(workout().copy(planDayId = plan.days[0].id))
         assertEquals(plan.days[0].id, workouts.observeRunning().first()?.planDayId)
 
@@ -253,6 +254,25 @@ class WorkoutRepositoryTest : DatabaseTest() {
 
         val saved = workouts.saveRunning(started.copy(note = "geht weiter"))
         assertEquals(started.copy(note = "geht weiter", planDayId = null), saved)
+    }
+
+    @Test
+    fun `geloeschtes Gym wird ueberall ausgetragen, das Training bleibt`() = runTest {
+        val places = RoomPlaceRepository(db)
+        val gym = places.save(Place(name = "Gym am Park", lat = 52.5106, lon = 13.3625))
+        val old = finished(monday, entry("squat", done(100.0, 5))).let { workouts.saveFinished(it.copy(placeId = gym.id)) }
+        val started = workouts.start(workout().copy(placeId = gym.id))
+        val running = observe(workouts.observeRunning())
+        val statistics = observe(workouts.observeFinished())
+        assertEquals(gym.id, running.next()?.placeId)
+        assertEquals(listOf(old), statistics.next())
+
+        places.delete(gym.id)
+
+        assertEquals(started.copy(placeId = null), running.next())
+        assertEquals(listOf(old.copy(placeId = null)), statistics.next())
+        val saved = workouts.saveRunning(started.copy(note = "geht weiter"))
+        assertEquals(started.copy(note = "geht weiter", placeId = null), saved)
     }
 
     // Verlauf

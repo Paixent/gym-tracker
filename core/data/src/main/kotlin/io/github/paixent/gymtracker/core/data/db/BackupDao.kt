@@ -19,6 +19,9 @@ internal interface BackupDao {
     @Query("SELECT * FROM plan_exercises ORDER BY id")
     suspend fun planExercises(): List<PlanExerciseRow>
 
+    @Query("SELECT * FROM places ORDER BY id")
+    suspend fun places(): List<PlaceRow>
+
     @Query("SELECT * FROM workouts ORDER BY id")
     suspend fun workouts(): List<WorkoutRow>
 
@@ -56,6 +59,9 @@ internal interface BackupDao {
     @Query("SELECT * FROM gym_state")
     suspend fun gymState(): GymStateRow?
 
+    @Query("SELECT * FROM achievements ORDER BY rowid")
+    suspend fun achievements(): List<AchievementRow>
+
     @Query("SELECT * FROM weekly_goals ORDER BY fromWeek")
     suspend fun weeklyGoals(): List<WeeklyGoalRow>
 
@@ -70,6 +76,9 @@ internal interface BackupDao {
 
     @Insert
     suspend fun insertPlanExercises(rows: List<PlanExerciseRow>)
+
+    @Insert
+    suspend fun insertPlaces(rows: List<PlaceRow>)
 
     @Insert
     suspend fun insertWorkouts(rows: List<WorkoutRow>)
@@ -103,6 +112,9 @@ internal interface BackupDao {
 
     @Insert
     suspend fun insertGymState(row: GymStateRow)
+
+    @Insert
+    suspend fun insertAchievements(rows: List<AchievementRow>)
 
     @Insert
     suspend fun insertWeeklyGoals(rows: List<WeeklyGoalRow>)

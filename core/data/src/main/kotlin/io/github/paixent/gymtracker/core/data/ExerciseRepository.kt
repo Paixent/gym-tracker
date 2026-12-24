@@ -12,6 +12,9 @@ interface ExerciseRepository {
     /** Suche über [observeAll], im Hintergrund vorbereitet und bei jeder Änderung neu. */
     fun observeSearch(): Flow<ExerciseSearch>
 
+    /** Alle nach Id, auch gelöschte eigene, die noch in einem Plan oder Training stehen. Für Statistik und Anzeige alter Trainings. */
+    fun observeMap(): Flow<Map<String, Exercise>>
+
     /** Findet auch gelöschte eigene Übungen, solange sie noch in einem Plan oder Training stehen. */
     fun observe(id: String): Flow<Exercise?>
 

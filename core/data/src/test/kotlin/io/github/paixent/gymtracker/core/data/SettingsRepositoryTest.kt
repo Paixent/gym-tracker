@@ -55,6 +55,8 @@ class SettingsRepositoryTest : DatabaseTest() {
         backupFolder = "content://ordner/baum",
         updateCheckEnabled = false,
         showFrameMeter = true,
+        musicInGym = false,
+        locateGym = false,
     )
 
     @Test

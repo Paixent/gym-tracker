@@ -1,3 +1,5 @@
+@file:UseSerializers(LocalDateSerializer::class)
+
 package io.github.paixent.gymtracker.core.data.db
 
 import androidx.room3.Dao
@@ -11,8 +13,12 @@ import androidx.room3.Query
 import androidx.room3.Relation
 import androidx.room3.Transaction
 import androidx.room3.Update
+import io.github.paixent.gymtracker.core.model.MissedRule
+import io.github.paixent.gymtracker.core.model.PlanMode
 import kotlinx.coroutines.flow.Flow
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.UseSerializers
+import java.time.LocalDate
 
 @Serializable
 @Entity(tableName = "plans")
@@ -21,6 +27,13 @@ internal data class PlanRow(
     val name: String,
     val position: Int,
     val active: Boolean,
+    val mode: PlanMode,
+    val missed: MissedRule,
+    /** Ids aus plan_days, null ist Pause. */
+    val cycle: List<Long?>,
+    val week: List<Long?>,
+    val anchorDate: LocalDate,
+    val anchorIndex: Int,
 )
 
 @Serializable

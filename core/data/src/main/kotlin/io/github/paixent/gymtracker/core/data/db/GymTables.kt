@@ -46,7 +46,14 @@ internal data class GymStateRow(
     val floorId: String = "standard",
     val ownedDecor: List<String> = emptyList(),
     val savingsGoal: String? = null,
+    /** Ids aus [io.github.paixent.gymtracker.core.model.Renovation]. */
+    val renovated: List<String> = emptyList(),
 )
+
+/** Geschaffte Erfolge. [id] aus [io.github.paixent.gymtracker.core.model.Achievement]. */
+@Serializable
+@Entity(tableName = "achievements")
+internal data class AchievementRow(@PrimaryKey val id: String, val date: LocalDate)
 
 @Serializable
 @Entity(tableName = "weekly_goals")
@@ -104,6 +111,18 @@ internal interface GymDao {
 
     @Query("DELETE FROM gym_items WHERE id = :id")
     suspend fun deleteItem(id: Long)
+}
+
+@Dao
+internal interface AchievementDao {
+    @Query("SELECT * FROM achievements")
+    fun observeAll(): Flow<List<AchievementRow>>
+
+    @Query("SELECT * FROM achievements")
+    suspend fun all(): List<AchievementRow>
+
+    @Insert
+    suspend fun insert(row: AchievementRow)
 }
 
 @Dao

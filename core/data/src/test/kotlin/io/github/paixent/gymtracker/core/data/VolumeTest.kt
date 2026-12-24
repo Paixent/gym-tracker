@@ -1,7 +1,7 @@
 package io.github.paixent.gymtracker.core.data
 
-import io.github.paixent.gymtracker.core.data.repository.RoomGymRepository
 import io.github.paixent.gymtracker.core.data.repository.RoomWorkoutRepository
+import io.github.paixent.gymtracker.core.model.Achievement
 import io.github.paixent.gymtracker.core.model.GymItem
 import io.github.paixent.gymtracker.core.model.Workout
 import io.github.paixent.gymtracker.core.model.WorkoutEntry
@@ -92,8 +92,11 @@ class VolumeTest : DatabaseTest() {
         measure("Coins aus dem ganzen Verlauf berechnen, erstes Mal", 2_000.0) { coins.sync() }
         assertTrue(coins.observeBalance().first() > 10_000)
         measure("Coins neu berechnen", 500.0, times = 15) { coins.sync() }
-        val gym = RoomGymRepository(db)
+        val gym = gymRepository()
         measure("Gerät kaufen", 50.0, times = 15) { gym.buyItem(GymItem.MATTE) }
+        val achievements = achievementRepository()
+        assertTrue(Achievement.TONNEN150 in measure("Erfolge eintragen, erstes Mal", 2_000.0) { achievements.collect() })
+        measure("Erfolge prüfen", 500.0, times = 15) { achievements.collect() }
         println("MENGE  Größe der Datenbank: ${java.io.File(folder.root, "test.db").length() / 1024} KB")
     }
 

@@ -22,8 +22,11 @@ import java.time.Instant
 @Serializable
 @Entity(
     tableName = "workouts",
-    foreignKeys = [ForeignKey(PlanDayRow::class, ["id"], ["planDayId"], onDelete = ForeignKey.SET_NULL)],
-    indices = [Index("planDayId"), Index("startedAt"), Index("endedAt")],
+    foreignKeys = [
+        ForeignKey(PlanDayRow::class, ["id"], ["planDayId"], onDelete = ForeignKey.SET_NULL),
+        ForeignKey(PlaceRow::class, ["id"], ["placeId"], onDelete = ForeignKey.SET_NULL),
+    ],
+    indices = [Index("planDayId"), Index("placeId"), Index("startedAt"), Index("endedAt")],
 )
 internal data class WorkoutRow(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
@@ -34,6 +37,7 @@ internal data class WorkoutRow(
     val planDayId: Long?,
     val note: String,
     val bodyWeightKg: Double?,
+    val placeId: Long?,
     /** Nur im laufenden Training gesetzt. */
     val lastInputAt: Instant?,
 )

@@ -19,6 +19,9 @@ interface PlanRepository {
      * deren Id zu einem anderen Plan gehört, werden neu angelegt; eine Kopie ist also `plan.copy(id = 0)`.
      * Ein gelöschter Plan lässt sich mit seinen alten Ids wieder speichern.
      *
+     * Neue Tage können vorläufige negative Ids tragen, damit [Plan.cycle] und [Plan.week] schon auf sie verweisen; beide
+     * bekommen dann die echten Ids. Verweise auf Tage, die es im Plan nicht gibt, fallen weg.
+     *
      * Der erste Plan wird von selbst aktiv. Ausschalten geht nur, indem ein anderer aktiv wird.
      */
     suspend fun save(plan: Plan): Plan
