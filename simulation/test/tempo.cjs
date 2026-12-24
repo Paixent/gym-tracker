@@ -1,0 +1,16 @@
+// Misst Bildzeiten beim Scrollen, Designwechsel, Regler und Abhaken. CPU 4-fach gebremst, Handygröße.
+const {chromium}=require('playwright');const serve=require('./server.cjs');
+(async()=>{const s=await serve(0);const b=await chromium.launch({args:['--enable-gpu-rasterization','--ignore-gpu-blocklist','--use-angle=swiftshader']});const slow=+(process.argv[2]||4);
+const c=await b.newContext({viewport:{width:360,height:780},deviceScaleFactor:2,hasTouch:true,isMobile:true});const p=await c.newPage();await p.goto(`http://localhost:${s.address().port}/`);await p.waitForSelector('.screen');await p.waitForTimeout(600);
+const cdp=await c.newCDPSession(p);await cdp.send('Emulation.setCPUThrottlingRate',{rate:slow});
+const measure=async(name,f)=>{await p.evaluate(()=>{window.__t=[];window.__l=[];window.__on=true;let a=performance.now();const g=t=>{if(!window.__on)return;window.__t.push(t-a);a=t;requestAnimationFrame(g)};requestAnimationFrame(g);window.__o?.disconnect();window.__o=new PerformanceObserver(l=>{for(const e of l.getEntries())window.__l.push(Math.round(e.duration))});window.__o.observe({entryTypes:['longtask']})});await f();await p.waitForTimeout(100);const r=await p.evaluate(()=>{window.__on=false;const t=window.__t.slice(1).sort((a,b)=>a-b);return{n:t.length,med:t[t.length>>1],p95:t[Math.floor(t.length*.95)],max:t.at(-1),long:window.__l}});console.log(name.padEnd(26),`Bilder ${String(r.n).padStart(3)}  Mitte ${r.med.toFixed(1)}  95% ${r.p95.toFixed(1)}  längstes ${r.max.toFixed(0)} ms  lange Aufgaben [${r.long}]`)};
+const act=(a,v)=>p.evaluate(([a,v])=>{const e=[...document.querySelectorAll(`.screen:not([hidden]) [data-a="${a}"],#nav [data-a="${a}"]`)].find(x=>v===null||x.dataset.v===v);const t=performance.now();e.click();return performance.now()-t},[a,v??null]);
+const swipe=async()=>{await cdp.send('Input.synthesizeScrollGesture',{x:180,y:560,yDistance:-1600,speed:2600,gestureSourceType:'touch'})};
+for(const t of ['start','uebungen','statistik'])await measure('Bereich öffnen '+t,async()=>{console.log('   Klick',(await act('tab',t)).toFixed(1),'ms');await p.waitForTimeout(400)});
+await act('tab','uebungen');await p.waitForTimeout(400);await measure('Liste scrollen',swipe);
+await act('tab','statistik');await p.waitForTimeout(700);await measure('Statistik scrollen',swipe);
+await act('tab','start');await act('ichbinimgym');await p.waitForTimeout(400);for(let i=0;i<3;i++)await measure('Satz abhaken',async()=>{console.log('   Klick',(await act('abhaken',String(i))).toFixed(1),'ms');await p.waitForTimeout(450)});
+await act('tab','start');await act('einstellungen');await p.waitForTimeout(400);for(const v of ['rot','hell','gruen'])await measure('Design '+v,async()=>{console.log('   Klick',(await act('vorlage',v)).toFixed(1),'ms');await p.waitForTimeout(650)});
+await act('mischer');await p.waitForTimeout(300);await measure('Regler ziehen',()=>p.evaluate(async()=>{const e=document.querySelector('[data-f=h]');for(let i=0;i<60;i++){e.value=i*6;e.dispatchEvent(new Event('input',{bubbles:true}));await new Promise(r=>requestAnimationFrame(r))}}));
+await act('back');await act('tab','gym');await p.waitForTimeout(800);await measure('Mein Gym ansehen',()=>p.waitForTimeout(1500));
+await b.close();s.close()})();

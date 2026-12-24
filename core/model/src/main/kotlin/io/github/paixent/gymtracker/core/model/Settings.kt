@@ -55,7 +55,7 @@ data class GameRules(
     val recordCoins: Int = 20,
     val maxRecordsPerWeek: Int = 3,
     val comebackCoins: Int = 40,
-    /** Ab so vielen Tagen ohne Besuch gibt es den Comeback-Bonus auch ohne Krankheit. */
+    /** Ab so vielen Tagen ohne Besuch gibt es den Comeback-Bonus auch ohne Krankheit. Öfter gibt es ihn nie, auch nicht bei vielen einzelnen Kranktagen. */
     val comebackAfterDays: Int = 14,
     /** Pro Woche zählen höchstens Wochenziel plus so viele Besuche für Coins. */
     val extraVisitsPerWeek: Int = 1,
