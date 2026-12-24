@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="updater_no_connection">Keine Verbindung zu GitHub. Sobald du wieder Internet hast, kannst du es noch einmal versuchen.</string>
+    <string name="updater_untrusted_address">Der Download wollte auf eine fremde Seite umleiten. Die App hat ihn deshalb abgebrochen.</string>
+    <string name="updater_download_unavailable">GitHub gibt die Datei gerade nicht heraus. Versuch es später noch einmal.</string>
+    <string name="updater_download_interrupted">Der Download ist abgebrochen. Beim nächsten Versuch macht er dort weiter, wo er aufgehört hat.</string>
+    <string name="updater_storage_full">Die Datei passt nicht mehr auf dein Handy. Mach etwas Speicher frei und versuch es dann noch einmal.</string>
+    <string name="updater_wrong_checksum">Die heruntergeladene Datei ist beschädigt. Die App hat sie gelöscht, du kannst das Update neu laden.</string>
+</resources>
