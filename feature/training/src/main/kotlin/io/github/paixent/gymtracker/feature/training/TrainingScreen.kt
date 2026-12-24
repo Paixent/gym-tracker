@@ -90,6 +90,7 @@ import io.github.paixent.gymtracker.core.ui.frame
 import io.github.paixent.gymtracker.core.ui.gymViewModel
 import io.github.paixent.gymtracker.core.ui.lineAbove
 import io.github.paixent.gymtracker.core.ui.lineBelow
+import io.github.paixent.gymtracker.core.ui.outline
 import io.github.paixent.gymtracker.core.ui.name
 import io.github.paixent.gymtracker.core.ui.rememberNow
 import io.github.paixent.gymtracker.core.ui.rememberRestCountdown
@@ -210,7 +211,7 @@ private fun ExerciseStrip(workout: Workout, open: Int, exercises: Map<String, Ex
                 Box {
                     ExerciseThumb(
                         exercise, StripItem,
-                        Modifier.graphicsLayer { alpha = if (i == open) 1f else 0.7f }.frame(Color.Transparent, if (i == open) colors.accentEdge else colors.line, 6.dp, if (i == open) 2.dp else 1.dp),
+                        Modifier.graphicsLayer { alpha = if (i == open) 1f else 0.7f }.outline(if (i == open) colors.accentEdge else colors.line, 6.dp, if (i == open) 2.dp else 1.dp),
                     )
                     if (complete) Box(
                         Modifier.align(Alignment.BottomEnd).offset(2.dp, 2.dp).size(20.dp).frame(colors.accent, colors.bg, 10.dp, 2.dp),

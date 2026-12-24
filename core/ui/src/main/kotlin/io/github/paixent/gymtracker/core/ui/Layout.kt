@@ -86,9 +86,12 @@ fun ScreenTitle(text: String, modifier: Modifier = Modifier) = Text(text, modifi
 
 /** Abschnitt mit Abstand nach oben. */
 @Composable
-fun Section(title: String, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+fun Section(title: String, modifier: Modifier = Modifier, aside: String? = null, content: @Composable ColumnScope.() -> Unit) {
     Column(modifier.fillMaxWidth().padding(top = 28.dp)) {
-        SectionTitle(title, Modifier.padding(bottom = 8.dp))
+        SplitRow(Modifier.padding(bottom = 8.dp)) {
+            SectionTitle(title)
+            if (aside != null) Muted(aside)
+        }
         content()
     }
 }

@@ -14,6 +14,7 @@ work = "2.12.0"
 splashscreen = "1.2.0"
 profileinstaller = "1.4.1"
 documentfile = "1.1.0"
+maplibre = "13.8.1"
 coroutines = "1.11.0"
 serialization = "1.13.0"
 junit = "4.13.2"
@@ -53,6 +54,7 @@ datastore-preferences = { module = "androidx.datastore:datastore-preferences", v
 work-runtime = { module = "androidx.work:work-runtime", version.ref = "work" }
 work-testing = { module = "androidx.work:work-testing", version.ref = "work" }
 profileinstaller = { module = "androidx.profileinstaller:profileinstaller", version.ref = "profileinstaller" }
+maplibre = { module = "org.maplibre.gl:android-sdk-opengl", version.ref = "maplibre" }
 documentfile = { module = "androidx.documentfile:documentfile", version.ref = "documentfile" }
 coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
 coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }

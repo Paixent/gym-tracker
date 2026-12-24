@@ -1,6 +1,7 @@
 plugins {
     id("gym.android.application")
     id("gym.compose")
+    id("gym.dbtest")
 }
 
 val versionFile = providers.fileContents(rootProject.layout.projectDirectory.file("version.txt")).asText.map { it.trim() }
@@ -12,6 +13,8 @@ android {
         val (major, minor, patch) = versionFile.get().split(".").map(String::toInt)
         versionCode = major * 1_000_000 + minor * 1_000 + patch
         versionName = versionFile.get()
+        // Handys und der Emulator. Alles andere macht nur die Datei größer.
+        ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
     }
     signingConfigs {
         create("release") {

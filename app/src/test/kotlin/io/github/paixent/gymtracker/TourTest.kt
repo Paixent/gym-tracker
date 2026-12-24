@@ -1,0 +1,110 @@
+package io.github.paixent.gymtracker
+
+import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.test.core.app.ActivityScenario
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.github.takahirom.roborazzi.captureRoboImage
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import org.junit.After
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import java.time.LocalDate
+
+/** Geht mit Beispieldaten durch die echte App und legt von jedem Bildschirm ein Bild ab. */
+@RunWith(AndroidJUnit4::class)
+class TourTest {
+    @get:Rule
+    val compose = createEmptyComposeRule()
+
+    private val app = ApplicationProvider.getApplicationContext<GymApp>()
+    private lateinit var scenario: ActivityScenario<MainActivity>
+
+    private fun start(demo: Boolean) {
+        runBlocking {
+            if (demo) app.data.fillWithDemo(LocalDate.now())
+            app.data.history.filterNotNull().first()
+        }
+        scenario = ActivityScenario.launch(MainActivity::class.java)
+    }
+
+    @After
+    fun close() = scenario.close()
+
+    private fun waitFor(text: String) = compose.waitUntil(10_000) { compose.onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty() }
+
+    private fun tap(text: String) {
+        waitFor(text)
+        val node = compose.onAllNodesWithText(text)[0]
+        runCatching { node.performScrollTo() }
+        node.performClick()
+        compose.waitForIdle()
+    }
+
+    private fun picture(name: String) {
+        compose.waitForIdle()
+        Thread.sleep(400)
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("build/tour/$name.png")
+    }
+
+    @Test
+    fun `erster Start ohne Daten`() {
+        start(demo = false)
+        waitFor("Heute")
+        picture("00-heute-leer")
+        for (tab in listOf("Plan", "Verlauf")) {
+            tap(tab)
+            picture("00-$tab-leer")
+        }
+    }
+
+    @Test
+    fun `Bereiche und Einstellungen`() {
+        start(demo = true)
+        waitFor("Torso")
+        picture("01-heute")
+        tap("Plan")
+        picture("02-plan")
+        tap("Verlauf")
+        picture("03-verlauf")
+        for ((card, name) in listOf("Kraft" to "kraft", "Muskeln" to "muskeln", "Erfolge" to "erfolge", "Meine Gyms" to "gyms")) {
+            tap(card)
+            picture("03-$name")
+            compose.onNodeWithContentDescription("Zurück").performClick()
+        }
+        tap("Heute")
+        compose.onNodeWithContentDescription("Einstellungen").performClick()
+        waitFor("Wochenziel")
+        picture("04-einstellungen")
+        tap("Aussehen")
+        picture("05-aussehen")
+        tap("Eigene Farbe")
+        picture("06-farbmischer")
+        tap("Hell")
+        picture("07-hell")
+        compose.onNodeWithContentDescription("Zurück").performClick()
+        tap("Datensicherung")
+        picture("08-sicherung")
+    }
+
+    @Test
+    fun `Training`() {
+        start(demo = true)
+        tap("Ich bin im Gym")
+        waitFor("Satz")
+        picture("10-training")
+        tap("Satz 1 abhaken")
+        picture("11-pause")
+        compose.onNodeWithContentDescription("Training kleiner machen").performClick()
+        picture("12-training-klein")
+    }
+}

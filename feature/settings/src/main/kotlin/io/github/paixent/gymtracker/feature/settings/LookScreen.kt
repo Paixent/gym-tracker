@@ -138,11 +138,7 @@ fun LookScreen(viewModel: LookViewModel = gymViewModel { LookViewModel(it) }) {
                 for ((name, preset) in PRESETS) Choice(name, preset == design, { control.change(preset) }, 124) { colors -> preview(colors) }.invoke(this, preset)
             }
         }
-        Section("Farbe") {
-            SplitRow {
-                Spacer(Modifier)
-                Muted(colorName(design.color))
-            }
+        Section("Farbe", aside = colorName(design.color)) {
             Swatches(COLORS, design.color) { color ->
                 mixing = false
                 control.change(design.copy(color = color))

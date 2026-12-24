@@ -232,12 +232,12 @@ private fun RowScope.DayCell(day: CalendarDay, today: LocalDate, built: () -> Fl
                             if (isToday) mark(48.dp.toPx(), colors.steel)
                             drawPlate(plate, colors, center, 0.3f + 0.7f * Ease.transform(built()))
                         } else {
-                            val side = 36.dp.toPx()
-                            drawRoundRect(colors.accent, Offset(center.x - side / 2, center.y - side / 2), Size(side, side), CornerRadius(8.dp.toPx()))
+                            val side = 32.5.dp.toPx()
+                            drawRoundRect(colors.text, Offset(center.x - side / 2, center.y - side / 2), Size(side, side), CornerRadius(8.dp.toPx()), Stroke(1.5.dp.toPx()))
                         }
                     },
                 contentAlignment = Alignment.Center,
-            ) { if (plate == null) Text(number, style = Gym.type.item, color = colors.onAccent) }
+            ) { if (plate == null) Text(number, style = Gym.type.item) }
         }
     }
 }

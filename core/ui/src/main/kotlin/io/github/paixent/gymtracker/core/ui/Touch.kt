@@ -18,11 +18,13 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.node.CompositionLocalConsumerModifierNode
@@ -137,17 +139,22 @@ val CornerSize = 8.dp
 fun Modifier.frame(fill: Color, line: Color = Color.Unspecified, corner: Dp = CornerSize, width: Dp = 1.dp): Modifier = drawBehind {
     val radius = corner.toPx()
     if (fill.alpha > 0f) drawRoundRect(fill, cornerRadius = CornerRadius(radius))
-    if (line != Color.Unspecified) {
-        val stroke = width.toPx()
-        drawRoundRect(
-            line,
-            topLeft = Offset(stroke / 2, stroke / 2),
-            size = Size(size.width - stroke, size.height - stroke),
-            cornerRadius = CornerRadius((radius - stroke / 2).coerceAtLeast(0f)),
-            style = Stroke(stroke),
-        )
-    }
+    if (line != Color.Unspecified) drawOutline(line, radius, width.toPx())
 }
+
+/** Linie innen am Rand, die über dem Inhalt liegt. */
+fun Modifier.outline(line: Color, corner: Dp = CornerSize, width: Dp = 1.dp): Modifier = drawWithContent {
+    drawContent()
+    drawOutline(line, corner.toPx(), width.toPx())
+}
+
+private fun DrawScope.drawOutline(line: Color, radius: Float, stroke: Float) = drawRoundRect(
+    line,
+    topLeft = Offset(stroke / 2, stroke / 2),
+    size = Size(size.width - stroke, size.height - stroke),
+    cornerRadius = CornerRadius((radius - stroke / 2).coerceAtLeast(0f)),
+    style = Stroke(stroke),
+)
 
 /** Trennlinie am oberen Rand. */
 fun Modifier.lineAbove(color: Color): Modifier = drawBehind { drawRect(color, size = Size(size.width, 1.dp.toPx())) }
