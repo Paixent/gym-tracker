@@ -12,18 +12,16 @@ import io.github.paixent.gymtracker.core.model.Plan
 import io.github.paixent.gymtracker.core.model.PlanDay
 import io.github.paixent.gymtracker.core.model.PlanExercise
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.map
 
 internal class RoomPlanRepository(private val db: GymDatabase) : PlanRepository {
     private val dao = db.planDao()
 
     override fun observeAll(): Flow<List<Plan>> =
-        dao.observeAll().map { trees -> trees.map { it.toPlan() } }.distinctUntilChanged()
+        dao.observeAll().toDomain { trees -> trees.map { it.toPlan() } }
 
-    override fun observe(id: Long): Flow<Plan?> = dao.observe(id).map { it?.toPlan() }.distinctUntilChanged()
+    override fun observe(id: Long): Flow<Plan?> = dao.observe(id).toDomain { it?.toPlan() }
 
-    override fun observeActive(): Flow<Plan?> = dao.observeActive().map { it?.toPlan() }.distinctUntilChanged()
+    override fun observeActive(): Flow<Plan?> = dao.observeActive().toDomain { it?.toPlan() }
 
     override suspend fun save(plan: Plan): Plan = db.withWriteTransaction {
         val old = dao.get(plan.id)

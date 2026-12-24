@@ -14,11 +14,16 @@ import kotlinx.coroutines.Dispatchers
         PlanRow::class,
         PlanDayRow::class,
         PlanExerciseRow::class,
+        WorkoutRow::class,
+        WorkoutEntryRow::class,
+        WorkoutSetRow::class,
+        HistoryRevisionRow::class,
     ],
 )
 @ColumnTypeConverters(Converters::class)
 internal abstract class GymDatabase : RoomDatabase() {
     abstract fun planDao(): PlanDao
+    abstract fun workoutDao(): WorkoutDao
 
     companion object {
         const val FILE_NAME = "gym-tracker.db"
