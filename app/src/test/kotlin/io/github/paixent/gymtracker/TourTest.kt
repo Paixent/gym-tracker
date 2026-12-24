@@ -34,6 +34,16 @@ class TourTest {
             app.data.history.filterNotNull().first()
         }
         scenario = ActivityScenario.launch(MainActivity::class.java)
+        if (demo) skipNews()
+    }
+
+    /** Der Hinweis auf die vielen neuen Erfolge soll auf keinem Bild sein. */
+    private fun skipNews() {
+        fun news() = compose.onAllNodesWithText("Erfolg: ", substring = true).fetchSemanticsNodes()
+        repeat(3) {
+            Thread.sleep(300)
+            compose.waitUntil(10_000) { news().isEmpty() }
+        }
     }
 
     @After
@@ -44,7 +54,8 @@ class TourTest {
     private fun tap(text: String) {
         waitFor(text)
         val node = compose.onAllNodesWithText(text)[0]
-        runCatching { node.performScrollTo() }
+        val scrolled = runCatching { node.performScrollTo() }
+        if (scrolled.isFailure) compose.waitForIdle()
         node.performClick()
         compose.waitForIdle()
     }
