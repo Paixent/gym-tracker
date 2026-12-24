@@ -4,6 +4,7 @@ import android.content.Context
 import io.github.paixent.gymtracker.core.data.backup.SafBackupStore
 import io.github.paixent.gymtracker.core.data.db.GymDatabase
 import io.github.paixent.gymtracker.core.data.repository.BundledExercises
+import io.github.paixent.gymtracker.core.data.repository.BundledGymDirectory
 import io.github.paixent.gymtracker.core.data.repository.DataStoreSettingsRepository
 import io.github.paixent.gymtracker.core.data.repository.JsonBackupRepository
 import io.github.paixent.gymtracker.core.data.repository.PhotoFolder
@@ -59,6 +60,7 @@ class DataContainer(context: Context) {
     }
     val gym: GymRepository by lazy { RoomGymRepository(database) { style -> settings.update { it.copy(gymStyle = style) } } }
     val places: PlaceRepository by lazy { RoomPlaceRepository(database) }
+    val gymDirectory: GymDirectory by lazy { BundledGymDirectory(this.context.assets) }
     val achievements: AchievementRepository by lazy {
         RoomAchievementRepository(
             database, workouts, exercises, sick, goals, supplements, gym,
