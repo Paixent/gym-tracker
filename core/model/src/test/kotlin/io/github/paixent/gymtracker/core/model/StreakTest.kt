@@ -121,6 +121,19 @@ class StreakTest {
         assertEquals(0, streak(week(0, 7), emptyList(), date("2026-12-22")) { 3 }.weeks)
     }
 
+    // Längste Serie
+
+    @Test
+    fun `die laengste Serie folgt denselben Regeln und bleibt nach einem Abbruch stehen`() {
+        val sick = listOf(SickPeriod(from = date("2026-11-18"), to = date("2026-11-18")))
+        fun longest(vararg weeks: List<LocalDate>, sick: List<SickPeriod> = emptyList()) = longestStreak(weeks.toList().flatten(), sick, today) { 3 }
+        assertEquals(0, longest())
+        assertEquals(2, longest(week(6, 3), week(4, 3), week(3, 3), week(2, 2), week(1, 3)))
+        assertEquals("Kranke Wochen pausieren nur", 3, longest(week(6, 3), week(4, 3), week(3, 3), sick = sick))
+        assertEquals("die laufende Woche bricht nichts ab", 2, longest(week(2, 3), week(1, 3), week(0, 1)))
+        assertEquals(3, longest(week(2, 3), week(1, 3), week(0, 3)))
+    }
+
     // Wochenziel im Lauf der Zeit
 
     @Test

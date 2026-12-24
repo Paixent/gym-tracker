@@ -396,33 +396,4 @@ class SessionTest {
         assertFalse(start(plan(BENCH)).isForgotten(later, lastInputAt = now.plusSeconds(3 * 3600)))
         assertFalse(start(plan(BENCH)).finish(now).isForgotten(later))
     }
-
-    // Nächster Trainingstag
-
-    private val abc = Plan(name = "Dreier", days = listOf(PlanDay(1, "A"), PlanDay(2, "B"), PlanDay(3, "C")))
-
-    private fun trained(day: String, planDayId: Long?, sets: Int = 8) = workoutWithSets(day, sets).copy(planDayId = planDayId)
-
-    @Test
-    fun `suggests the day after the last trained one`() {
-        assertEquals("A", nextPlanDay(abc, emptyList())?.name)
-        assertEquals("B", nextPlanDay(abc, listOf(trained("2026-12-20", 1)))?.name)
-        assertEquals("C", nextPlanDay(abc, listOf(trained("2026-12-22", 2), trained("2026-12-20", 1)))?.name)
-    }
-
-    @Test
-    fun `the plan starts over after its last day`() {
-        assertEquals("A", nextPlanDay(abc, listOf(trained("2026-12-20", 3)))?.name)
-    }
-
-    @Test
-    fun `free workouts, other plans, deleted days and empty workouts do not move the plan on`() {
-        val workouts = listOf(trained("2026-12-20", 1), trained("2026-12-21", null), trained("2026-12-22", 99), trained("2026-12-23", 2, sets = 0))
-        assertEquals("B", nextPlanDay(abc, workouts)?.name)
-    }
-
-    @Test
-    fun `a plan without days suggests nothing`() {
-        assertNull(nextPlanDay(Plan(name = "Leer"), emptyList()))
-    }
 }

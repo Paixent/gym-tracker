@@ -43,6 +43,8 @@ data class Workout(
     val note: String = "",
     /** Körpergewicht zum Zeitpunkt des Trainings, wenn eingetragen. */
     val bodyWeightKg: Double? = null,
+    /** [Place.id] des Gyms, wenn bekannt. */
+    val placeId: Long? = null,
 ) {
     val running: Boolean get() = endedAt == null
     val doneSets: Int get() = entries.sumOf { e -> e.sets.count { it.done } }
