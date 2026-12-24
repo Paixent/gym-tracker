@@ -1,0 +1,211 @@
+0001 | Nackenspannung vorn und hinten (isometrisch) | Static Neck Flexion and Extension | KG Z p3 | TZ > | t1
+~ Nackentraining isometrisch; Nackenübung mit Handdruck; Nacken statisch; neck isometric; static neck flexion
+- Aufrecht stehen oder sitzen, Kopf in neutraler Stellung. // Beide Hände auf die Stirn legen und den Kopf dagegen drücken, ohne dass er sich nach vorn bewegt. // Mindestens 30 Sekunden halten. // Mit den Händen am Hinterkopf wiederholen.
+
+0002 | Nackenspannung seitlich (isometrisch) | Static Neck Side Flexion | KG Z p3 1s | TZ > | t1
+~ Nackentraining seitlich; seitlicher Nacken statisch; neck side flexion; neck isometric side
+- Aufrecht stehen oder sitzen, Kopf in neutraler Stellung. // Die linke Hand über dem Ohr an die linke Kopfseite legen. // Den Kopf gegen die Hand drücken, ohne ihn zu bewegen. // Mit der rechten Hand an der rechten Seite wiederholen.
+
+0003 | Schulterdrücken an der Maschine | Machine Shoulder Press | MA G p1 | SV > SS TRI | ai:0003/S,F
+~ Schulterpresse; Schulterdrückmaschine; Schultermaschine; Überkopfdrücken Maschine; shoulder press machine; seated shoulder press machine
+- Aufrecht hinsetzen, den Rücken an die Lehne legen und den Bauch anspannen. // Die Griffe fassen und gleichmäßig nach oben drücken, die Arme dabei nicht ganz durchstrecken. // Oben kurz halten und kontrolliert in die Ausgangsposition absenken.
+
+0004 | Schulterdrücken mit der Langhantel im Sitzen | Seated Barbell Shoulder Press | LH G p1 | SV > SS TRI |
+~ Military Press sitzend; Schulterdrücken Langhantel; Langhantel Schulterdrücken sitzend; Überkopfdrücken sitzend; seated military press; seated overhead press
+- Auf die Bank setzen, Füße nach vorn, Rücken gerade, Bauch angespannt. // Die Stange schulterbreit greifen, Handflächen zeigen nach vorn. // Die Stange vor dem Kopf nach oben drücken, die Arme nicht ganz durchstrecken. // Oben kurz halten und kontrolliert absenken.
+
+0005 | Shrugs mit Kurzhanteln | Dumbbell Shrugs | KH G p1 | TZ > UA |
+~ Schulterheben Kurzhantel; Kurzhantel Shrugs; Nackenheben; Schulterzucken; shoulder shrugs dumbbell; dumbbell shrug; Trapezheben
+- Schulterbreit stehen, Knie leicht gebeugt, in jeder Hand eine Kurzhantel seitlich am Körper. // Die Schultern so weit wie möglich sinken lassen. // Mit gestreckten Armen beide Schultern in Richtung Ohren ziehen. // Oben kurz halten und kontrolliert absenken.
+
+0006 | Arnold Press | Arnold Press | KH G p2 | SV > SS TRI |
+~ Arnold Drücken; Arnoldpresse; Arnold Schulterdrücken; Schulterdrücken mit Drehung; arnold dumbbell press
+- Auf eine Flachbank setzen, Füße nach vorn, Bauch angespannt. // Mit gebeugten Ellenbogen die Kurzhanteln auf Schulterhöhe halten, Handflächen zeigen zum Körper. // Die Hanteln nach oben drücken und die Unterarme dabei drehen, bis die Handflächen nach vorn zeigen. // Die Hanteln oben zusammenführen, die Ellenbogen nicht ganz durchstrecken. // Kontrolliert auf Schulterhöhe absenken.
+
+0007 | Frontheben mit der Langhantel | Barbell Front Raise | LH G p2 | SV > SS BR UA |
+~ Langhantel Frontheben; Frontheben Langhantel; front barbell raise; barbell front raises
+- Die Langhantel im Obergriff fassen. // Schulterbreit und aufrecht stehen, Knie leicht gebeugt, Bauch angespannt. // Die Stange mit gestreckten Armen kontrolliert bis auf Schulterhöhe heben. // Kurz halten und ebenso langsam absenken.
+
+0008 | Frontheben am Kabel | Cable Front Raise | KA G p2 1s | SV > SS BR UA |
+~ Kabel Frontheben; Frontheben Kabelzug; Frontheben einarmig am Kabel; front cable raise; cable front raises
+- Den Kabelzug knapp über dem Boden einstellen. // Schulterbreit stehen, Bauch angespannt, Knie leicht gebeugt, den Griff mit einer Hand im Obergriff vor der Hüfte halten. // Den gestreckten Arm bis auf Schulterhöhe heben und kurz halten. // Langsam gegen den Widerstand absenken, dann den Arm wechseln.
+
+0009 | Shrugs am Kabel | Cable Shrugs | KA G p3 | TZ > UA |
+~ Kabel Shrugs; Schulterheben am Kabel; Nackenheben Kabelzug; cable shoulder shrugs
+- Den Kabelzug ganz unten einstellen, schulterbreit stehen, Bauch angespannt, Rücken gerade. // Die Stange auf Hüfthöhe halten. // Die Schultern mit gestreckten Armen nach oben ziehen. // Kurz halten und kontrolliert zurück in die Ausgangsposition.
+
+0012 | Schulterdrücken mit Kurzhanteln | Dumbbell Shoulder Press | KH G p1 | SV > SS TRI |
+~ Kurzhantel Schulterdrücken; Schulterdrücken Kurzhantel sitzend; Überkopfdrücken Kurzhantel; seated dumbbell press; dumbbell overhead press; Schulterpresse Kurzhantel
+- Auf eine Bank setzen, Bauch anspannen, in jeder Hand eine Kurzhantel, Handflächen nach vorn. // Die Hanteln auf Schulterhöhe halten. // Nach oben über den Kopf drücken und die Arme dabei zusammenführen. // Oben kurz halten und kontrolliert absenken.
+
+0013 | Aufrechtes Rudern an der Multipresse | Smith Machine Upright Row | SM G p3 | SS > TZ BI RO |
+~ Aufrechtes Rudern Smith Machine; Multipresse aufrechtes Rudern; upright row smith machine
+- Schulterbreit stehen, Bauch angespannt, die Stange so einhängen, dass die Arme vor dem Körper gestreckt sind. // Die Stange schulterbreit fassen und kontrolliert in Richtung Kinn ziehen. // Oben kurz halten und die Schulterblätter zusammenziehen. // Die Stange absenken.
+
+0014 | Aufrechtes Rudern mit der Langhantel | Barbell Upright Row | LH G p2 | SS > TZ BI RO |
+~ Aufrechtes Rudern; Langhantel aufrechtes Rudern; Rudern aufrecht; upright row; upright barbell row
+- Schulterbreit stehen, Bauch angespannt, Rücken gerade, die Stange mit fast gestreckten Armen vor dem Körper halten. // Die schulterbreit gefasste Stange kontrolliert in Richtung Kinn ziehen. // Oben kurz halten und die Schulterblätter zusammenziehen. // Die Stange absenken.
+
+0015 | Aufrechtes Rudern am Kabel | Cable Upright Row | KA G p2 | SS > TZ BI RO |
+~ Aufrechtes Rudern Kabelzug; Kabel aufrechtes Rudern; upright cable row
+- Eine gerade Stange am unteren Kabelzug befestigen, schulterbreit stehen, Bauch angespannt, Rücken gerade. // Die Stange im Obergriff fassen und auf Hüfthöhe halten. // Die Stange bis auf Schulterhöhe ziehen. // Oben kurz halten, die Schulterblätter zusammenziehen und kontrolliert absenken.
+
+0016 | Aufrechtes Rudern mit Kurzhanteln | Dumbbell Upright Row | KH G p2 | SS > TZ BI RO |
+~ Kurzhantel aufrechtes Rudern; upright row dumbbell; upright dumbbell row
+- Schulterbreit stehen, Bauch angespannt, Rücken gerade, die Kurzhanteln im Obergriff vor den Oberschenkeln halten. // Die Hanteln durch Beugen der Ellenbogen langsam in Richtung Schultern ziehen. // Oben kurz halten und die Schulterblätter zusammenziehen. // Kontrolliert bis zu den Oberschenkeln absenken.
+
+0017 | Vorgebeugtes Seitheben am Kabel | Bent-Over Cable Lateral Raise | KA G p2 1s | SH > RO TZ |
+~ Reverse Fly am Kabel vorgebeugt; hintere Schulter Kabel; Seitheben vorgebeugt Kabelzug; bent over cable lateral raise; bent over rear delt cable raise
+- Den Griff des unteren Kabelzugs mit der rechten Hand fassen. // Aus der Hüfte vorbeugen, bis der Oberkörper fast parallel zum Boden ist, Knie leicht gebeugt, linke Hand auf dem linken Oberschenkel. // Den rechten Arm mit leicht gebeugtem Ellenbogen seitlich heben, bis er parallel zum Boden ist. // Langsam zurückführen, danach den Arm wechseln.
+
+0018 | Seitheben mit Kurzhanteln | Dumbbell Lateral Raise | KH G p1 | SS > TZ UA |
+~ Seitheben; Seitheben Kurzhantel; Seitenheben; Schulterheben seitlich; lateral raise; side raise; side lateral raise
+- Schulterbreit stehen, Bauch angespannt, Knie leicht gebeugt, die Kurzhanteln seitlich am Körper, Handflächen nach innen. // Den Oberkörper ruhig halten und die Arme mit leicht gebeugten Ellenbogen seitlich heben. // Bis auf Schulterhöhe heben, die Handflächen zeigen zum Boden. // Kurz halten und kontrolliert absenken.
+
+0020 | Reverse Flys mit Band | Band Reverse Fly | BD G p2 | SH > RO TZ |
+~ Reverse Butterfly Band; Fliegende rückwärts Band; hintere Schulter Band; back flys with exercise band; band rear delt fly
+- Das Band auf Brusthöhe um einen Pfosten oder ein Gerät legen. // Schulterbreit mit Spannung auf dem Band stehen, Arme nach vorn gestreckt, Ellenbogen leicht gebeugt. // Die Arme kontrolliert nach hinten führen, bis sie seitlich auf Schulterhöhe sind. // Langsam nach vorn zurückführen.
+
+0021 | Beinheben auf der Flachbank | Flat Bench Leg Raise | KG K p2 | BA > |
+~ Beinheben liegend; Beinheben Bank; leg raise; lying leg raise; flat bench leg raises
+- Auf eine Flachbank legen, Hände unter der Hüfte, die Beine ragen ab den Knien über die Bank hinaus. // Füße zusammen, die gestreckten Beine einige Zentimeter von der Bank abheben. // Die fast gestreckten Beine heben, bis kurz vor dem rechten Winkel zur Hüfte. // Oben kurz halten und langsam absenken.
+
+0022 | Vorgebeugtes Rudern zur Brust an der Multipresse | Smith Machine Rear Delt Row | SM G p3 | SH > RO BI | x
+~ Rudern hintere Schulter Multipresse; smith machine rear deltoid row; Rudern Smith Machine zur Brust
+- Die Stange ganz unten einstellen, schulterbreit stehen, Knie leicht gebeugt. // Aus der Hüfte vorbeugen, Rücken gerade, Brust parallel zum Boden, die Stange etwas weiter als schulterbreit im Obergriff fassen. // Die Stange zum unteren Teil der Brust ziehen, die Ellenbogen gehen dabei nach oben. // Kurz halten und absenken.
+
+0023 | Reverse Flys auf der Bank liegend | Lying Rear Lateral Raise | KH G p2 | SH > RO TZ |
+~ Seitheben liegend; Reverse Fly Bank Bauchlage; hintere Schulter liegend; lying rear delt raise; prone rear delt fly
+- Bäuchlings auf eine erhöhte Bank legen, die Zehen stützen sich am Boden ab. // Die Kurzhanteln mit leicht gebeugten Ellenbogen unter der Bank halten. // Die Arme kontrolliert bis auf Schulterhöhe heben. // Zurück in die Ausgangsposition führen.
+
+0024 | Kurzhantelrudern einarmig | One-Arm Dumbbell Row | KH G p1 1s | LAT RO > BI SH TZ |
+~ Rudern Kurzhantel; einarmiges Rudern; Kurzhantel Rudern; einarmiges Kurzhantelrudern; dumbbell row; single arm row
+- Den rechten Fuß auf den Boden stellen, linkes Knie und linke Hand auf einer Flachbank abstützen. // Den Rücken flach halten und die Kurzhantel mit der rechten Hand fassen. // Die Hantel so nah wie möglich an die Brust ziehen, der Ellenbogen geht weit nach hinten. // Oben kurz halten, kontrolliert absenken und danach die Seite wechseln.
+
+0025 | Rudern am Kabel sitzend | Seated Cable Row | KA G p1 | LAT RO > BI TZ SH |
+~ Kabelrudern; Rudern am Kabel; Kabelzugrudern; Rudern sitzend; Rudern am Kabelzug eng; seated cable rows; cable row; low row
+- An den tiefen Kabelzug setzen, Füße an die Stützen, Knie leicht gebeugt. // Mit geradem Rücken und angespanntem Bauch leicht vorbeugen und den Griff fassen. // Den Griff langsam zum Bauch ziehen, dabei aufrecht sitzen und die Ellenbogen eng am Körper führen. // Kurz halten und langsam zurück.
+
+0026 | Langhantelrudern im Untergriff | Reverse-Grip Barbell Row | LH G p2 | LAT RO > BI RU TZ | x @unten
+~ Rudern Untergriff; Yates Rudern; Yates Row; vorgebeugtes Rudern Untergriff; reverse grip bent over row; underhand barbell row
+- Mit gebeugten Knien und geradem Rücken über die Langhantel beugen. // Die Stange im Untergriff fassen und langsam zum Bauch ziehen, die Ellenbogen bleiben nah am Körper. // Oben kurz halten. // Zurück in die Ausgangsposition absenken.
+
+0028 | Langhantelrudern zur Brust mit weitem Griff | Barbell Rear Delt Row | LH G p3 | SH > RO BI TZ | x @unten
+~ Rudern hintere Schulter Langhantel; Langhantelrudern weit; rear deltoid row barbell; wide grip barbell row
+- Mit gebeugten Knien und geradem Rücken die Langhantel vom Boden mit weitem Obergriff fassen. // Den Oberkörper ruhig halten, die Arme hängen im rechten Winkel zur Brust. // Die Stange so weit wie möglich zur Brust ziehen. // Kurz halten und kontrolliert absenken.
+
+0029 | T-Bar-Rudern | T-Bar Row | MA G p1 | LAT RO > BI SH RU TZ | x
+~ T-Bar; T-Bar Row; T-Hantel Rudern; T-Stangenrudern; Rudern T-Bar; t-bar rows
+- Die Füße links und rechts der T-Bar aufstellen, Knie leicht gebeugt, Bauch angespannt. // Die Griffe eng fassen und aus der Hüfte vorbeugen, bis die Brust parallel zum Boden ist. // Die Stange langsam so hoch wie möglich zur Brust ziehen. // Oben kurz halten und absenken.
+
+0030 | Shrugs mit der Langhantel | Barbell Shrugs | LH G p1 | TZ > UA |
+~ Langhantel Shrugs; Shrugs; Schulterheben Langhantel; Nackenheben Langhantel; Trapezheben Langhantel; barbell shrug
+- Aufrecht stehen, Bauch angespannt, Rücken gerade, die Langhantel etwas weiter als schulterbreit mit gestreckten Armen halten. // Die Schultern so weit wie möglich sinken lassen. // Die Schultern so hoch wie möglich ziehen. // Oben kurz halten und kontrolliert absenken.
+
+0032 | Vorgebeugtes Seitheben mit Kopfstütze | Head-Supported Rear Delt Raise | KH G p3 | SH > RO TZ |
+~ Reverse Fly mit Stirn auf der Bank; vorgebeugtes Seitheben Kopf auf Bank; bent over rear deltoid raise with head on bench
+- Die Stirn auf eine Schrägbank legen, vorgebeugt stehen, Rücken parallel zum Boden, Bauch angespannt. // Die Kurzhanteln mit leicht gebeugten Ellenbogen halten. // Die Hanteln langsam bis auf Schulterhöhe heben. // Kurz halten und zurück in die Ausgangsposition.
+
+0033 | Frontheben mit Kurzhanteln | Dumbbell Front Raise | KH G p1 | SV > SS BR |
+~ Frontheben; Kurzhantel Frontheben; Frontheben alternierend; front raise; front dumbbell raise
+- Schulterbreit stehen, Bauch angespannt, in jeder Hand eine Kurzhantel im Obergriff. // Den linken Arm gestreckt bis knapp über Schulterhöhe heben. // Kurz halten, kontrolliert absenken und mit dem rechten Arm wiederholen.
+
+0034 | Innenrotation am Kabel | Cable Internal Rotation | KA G p3 1s | SV > BR LAT |
+~ Innenrotation Schulter; Rotatorenmanschette innen; Rotatorenmanschette Kabel; internal cable rotation; shoulder internal rotation
+- Neben den tiefen Kabelzug auf den Boden setzen. // Den Griff fassen, der Ellenbogen ist im rechten Winkel gebeugt. // Das Kabel zum Körper ziehen und den Arm nach innen drehen, bis der Unterarm vor dem Bauch liegt. // Zurück in die Ausgangsposition, danach den Arm wechseln.
+
+0035 | Vorgebeugtes Seitheben am Kabel im Sitzen | Seated Rear Lateral Cable Raise | KA G p3 | SH > RO TZ |
+~ hintere Schulter Kabel sitzend; Reverse Fly Kabel sitzend; seated cable rear delt raise
+- Auf die Kante einer Bank setzen, Füße vor dem Körper am Boden. // Die Brust auf die Oberschenkel legen, Rücken gerade, die Griffe über Kreuz fassen. // Die Oberarme bis auf Schulterhöhe heben und oben kurz halten. // Kontrolliert absenken.
+
+0037 | Einarmiges Reverse Fly auf der Bank liegend | Lying One-Arm Rear Lateral Raise | KH G p3 1s | SH > RO TZ |
+~ Seitheben einarmig liegend; hintere Schulter einarmig; lying one arm rear delt raise
+- Bäuchlings auf eine Flachbank legen, die so hoch ist, dass die Arme frei hängen. // Die Kurzhantel mit einer Hand fassen, die andere Hand stützt am Boden ab. // Den fast gestreckten Arm seitlich bis auf Schulterhöhe heben. // Langsam und kontrolliert absenken.
+
+0038 | Einarmiges Schulterdrücken mit der Kurzhantel | One-Arm Dumbbell Shoulder Press | KH G p2 1s | SV > SS TRI |
+~ Schulterdrücken einarmig; Kurzhantel Schulterdrücken einarmig stehend; single arm dumbbell press; one arm overhead press
+- Schulterbreit stehen, Rücken gerade, Bauch angespannt. // Die Kurzhantel mit gebeugtem Ellenbogen auf Schulterhöhe halten. // Die Hantel gerade nach oben drücken, bis der Arm gestreckt ist. // Kontrolliert absenken.
+
+0039 | Einarmiges aufrechtes Rudern mit der Kurzhantel | One-Arm Dumbbell Upright Row | KH G p3 1s | SS > TZ BI |
+~ aufrechtes Rudern einarmig; one arm upright row; single arm dumbbell upright row
+- Neben einem Pfosten stehen und sich mit einer Hand daran festhalten. // Die Kurzhantel im Obergriff vor dem Oberschenkel halten. // Die Hantel zur Schulter ziehen, der Ellenbogen zeigt vom Körper weg. // Absenken und wiederholen.
+
+0041 | Shrugs an der Multipresse | Smith Machine Shrugs | SM G p2 | TZ > UA |
+~ Multipresse Shrugs; Schulterheben Multipresse; Smith Machine Shrugs; shoulder shrugs smith machine
+- Die Stange auf Hüfthöhe einstellen, schulterbreit stehen, Bauch angespannt. // Die Stange mit gestreckten Armen im Obergriff fassen und die Schultern vom Gewicht nach unten ziehen lassen. // Die Schultern nach oben und hinten ziehen. // Kurz halten und zurück in die Ausgangsposition.
+
+0042 | Bankdrücken | Barbell Bench Press | LH G p1 | BR > TRI SV | x
+~ Flachbankdrücken; Langhantel Bankdrücken; Bankdrücken Langhantel; Bankdrücken flach; bench press; flat bench press; Brustdrücken; BD
+- Auf die Flachbank legen, Füße fest am Boden, Rücken auf der Bank. // Die Stange etwas weiter als schulterbreit greifen und über die Mitte der Brust heben. // Absenken, bis die Stange die Brust leicht berührt. // Nach oben drücken, bis die Arme gestreckt sind.
+
+0043 | Schrägbankdrücken mit der Langhantel | Incline Barbell Bench Press | LH G p1 | BR > SV TRI | x
+~ Schrägbankdrücken; Schrägbank Langhantel; Langhantel Schrägbankdrücken; obere Brust drücken; incline bench press; incline press
+- Auf eine Schrägbank mit 45 Grad legen, Füße schulterbreit aufstellen. // Die Stange etwas weiter als schulterbreit greifen und über die Mitte der Brust heben. // Absenken, bis die Stange die Brust leicht berührt. // Gerade nach oben drücken, bis die Arme gestreckt sind.
+
+0044 | Bankdrücken mit Band | Band Bench Press | BD G p3 | BR > TRI SV |
+~ Brustdrücken mit Band; Bankdrücken Widerstandsband; Bankdrücken Theraband; resistance band bench press; bench press bands
+- Das Band am Kopfende sicher unter dem Bein der Bank befestigen. // Auf die Bank legen, Füße flach am Boden, die Bandenden auf Brusthöhe halten. // Nach oben drücken, bis die Arme gestreckt sind. // Langsam und kontrolliert zurück.
+
+0045 | Überzüge mit der Langhantel | Bent-Arm Barbell Pullover | LH G p3 | BR LAT > TRI SV | x
+~ Langhantel Überzüge; Pullover Langhantel; Überzug Langhantel; bent arm pullover; barbell pullover
+- Auf die Bank legen, der Kopf ragt leicht über das Ende, Füße flach am Boden. // Die Langhantel eng fassen und mit gestreckten Armen über der Brust halten. // Die Stange langsam im Bogen über den Kopf in Richtung Boden senken. // Langsam und kontrolliert wieder über die Brust ziehen.
+
+0046 | Überzüge mit der Kurzhantel | Dumbbell Pullover | KH G p1 | BR LAT > TRI SV | x
+~ Überzüge; Pullover; Kurzhantel Überzüge; Überzug Kurzhantel; Pull-over; bent arm dumbbell pullover
+- Auf die Bank legen, der Kopf ragt leicht über das Ende, Füße flach am Boden. // Eine Kurzhantel mit beiden Händen über der Brust halten, die Ellenbogen bleiben innen. // Die Hantel langsam im Bogen über den Kopf in Richtung Boden senken. // Langsam und kontrolliert wieder über die Brust ziehen.
+
+0047 | Butterfly | Pec Deck | MA G p1 | BR > SV |
+~ Butterfly Maschine; Brustfliegende Maschine; Butterflymaschine; Butterfly Gerät; Fliegende an der Maschine; butterfly machine; machine fly; pec deck fly; pec fly
+- Den Sitz so einstellen, dass die Brust auf Höhe der Polster ist, und den Rücken anlehnen. // Die Unterarme an die Polster legen. // Die Polster mit den Unterarmen langsam zusammendrücken und die Brust anspannen. // Kontrolliert in die gedehnte Ausgangsposition zurückführen.
+
+0048 | Cable Crossover | Cable Crossover | KA G p1 | BR > SV |
+~ Kabelzug über Kreuz; Kabelkreuzen; Crossover; Überkreuzziehen am Kabel; Fliegende am Kabel stehend; Kabel Fliegende; cable fly; cable flyes; Butterfly am Kabel
+- Die Kabelzüge auf Schulterhöhe einstellen, beide Griffe fassen und in leichter Schrittstellung vor die Gewichte stellen. // Die Hände mit leicht gebeugten Ellenbogen schräg nach unten vor der Brust zusammenführen. // In der Mitte kurz halten. // Langsam und kontrolliert zurück.
+
+0049 | Enges Bankdrücken | Close-Grip Bench Press | LH G p1 | TRI BR > SV | x
+~ Bankdrücken eng; Bankdrücken enger Griff; Enges Bankdrücken Langhantel; Trizeps Bankdrücken; close grip barbell bench press
+- Auf die Flachbank legen, Füße flach am Boden, Rücken auf der Bank. // Die Stange eng greifen (etwa 35 cm) und über die Mitte der Brust heben. // Absenken, bis die Stange die Brust leicht berührt. // Nach oben drücken, bis die Arme gestreckt sind.
+
+0050 | Crossover mit Bändern | Band Crossover | BD G p3 | BR > SV |
+~ Fliegende mit Band; Brustfliegende Band; Butterfly mit Band; crossover with bands; band chest fly
+- Das Band an einem festen Pfosten befestigen und die Enden mit beiden Händen halten. // Mit dem Rücken zum Pfosten einen Schritt nach vorn gehen, bis Spannung auf dem Band ist, Arme seitlich auf mittlerer Brusthöhe. // Die Hände vor dem Körper zusammenführen. // Kurz halten und kontrolliert zurück.
+
+0051 | Negativ-Bankdrücken mit der Langhantel | Decline Barbell Bench Press | LH G p2 | BR > TRI SV | x
+~ Negativbankdrücken; Bankdrücken negativ; Decline Bankdrücken; untere Brust drücken; decline bench press
+- Auf die Negativbank legen, der Kopf ist tiefer als die Füße. // Die Stange 8 bis 15 cm weiter als schulterbreit greifen und über die Brust heben. // Langsam und kontrolliert zur unteren Brust absenken. // Wieder nach oben drücken.
+
+0052 | Negativ-Bankdrücken mit Kurzhanteln | Decline Dumbbell Bench Press | KH G p2 | BR > TRI SV | x
+~ Negativbankdrücken Kurzhantel; Kurzhantel Bankdrücken negativ; decline dumbbell press
+- Mit den Kurzhanteln auf die Negativbank legen, der Kopf ist tiefer als die Füße. // Die Hanteln über die Brust heben, die Ellenbogen bleiben eng. // Langsam und kontrolliert seitlich zur unteren Brust absenken. // Wieder nach oben drücken.
+
+0053 | Fliegende auf der Negativbank | Decline Dumbbell Fly | KH G p2 | BR > SV | x
+~ Fliegende negativ; Negativ Fliegende Kurzhantel; Kurzhantelfliegende negativ; decline fly; decline dumbbell flyes
+- Auf die Negativbank legen, der Kopf ist tiefer als der Körper. // Die Kurzhanteln mit gestreckten Armen über den Schultern zusammenhalten. // Die Hanteln mit leicht gebeugten Ellenbogen im Bogen nach unten führen, bis knapp über Schulterhöhe. // Langsam und kontrolliert zurück nach oben.
+
+0054 | Dips | Chest Dips | KG K p1 | BR TRI > SV | x
+~ Barrenstütz; Dips am Barren; Brust Dips; Barren Dips; Beugestütze; Dip; parallel bar dips; dips chest version
+- Zwischen die Holme stellen, die Griffe fassen und in den Stütz mit gestreckten Armen drücken. // Die Ellenbogen beugen und den Körper mit der Brust voran nach vorn unten senken, die Hüfte bleibt gestreckt. // Wieder in die Ausgangsposition nach oben drücken.
+
+0055 | Bankdrücken mit Kurzhanteln | Dumbbell Bench Press | KH G p1 | BR > TRI SV | x
+~ Kurzhantel Bankdrücken; Kurzhantelbankdrücken; Kurzhanteldrücken; Bankdrücken Kurzhantel flach; flat dumbbell press; dumbbell press
+- Mit einer Kurzhantel in jeder Hand auf die Flachbank legen, Füße fest am Boden. // Die Hanteln über die Brust drücken, bis die Arme gestreckt sind, Handflächen nach vorn. // Die Ellenbogen beugen und die Hanteln langsam seitlich der Brust absenken, so tief es angenehm ist. // Kontrolliert zurück in die Ausgangsposition drücken.
+
+0056 | Fliegende mit Kurzhanteln | Dumbbell Fly | KH G p1 | BR > SV | x t2
+~ Fliegende; Flys; Butterfly mit Kurzhanteln; Kurzhantel Fliegende; Fliegende Flachbank; Flyes; dumbbell flyes; chest fly; fly
+- Auf die Flachbank legen, in jeder Hand eine Kurzhantel, Füße fest am Boden. // Die Hanteln mit leicht gebeugten Ellenbogen über die Brust heben. // Die Hanteln im Bogen in Richtung Boden senken. // Langsam und kontrolliert über die Brust zurückführen.
+
+0057 | Fliegende am Kabel auf der Flachbank | Flat Bench Cable Fly | KA G p2 | BR > SV |
+~ Kabelfliegende liegend; Kabel Fliegende Flachbank; Fliegende Kabelzug Bank; flat bench cable flyes; lying cable fly
+- Zwischen zwei Kabeltürmen auf die Flachbank legen, Füße fest am Boden. // In jede Hand einen Griff nehmen, Handflächen nach oben. // Die Kabel mit leicht gebeugten Ellenbogen über der Mitte der Brust zusammenziehen. // Kurz halten und langsam bis auf Bankhöhe zurückführen.
+
+0058 | Frontheben mit Überzug auf der Bank | Barbell Front Raise and Pullover | LH G p3 | BR > LAT SV TRI | x
+~ Langhantel Frontheben und Überzug; Überzug gestreckte Arme Langhantel; barbell front raise pullover
+- Auf die Flachbank legen und die Langhantel mittelbreit fassen (etwa 38 cm). // Die Stange auf den Oberschenkeln halten, Arme fast gestreckt. // Die Arme im Bogen nach oben und hinter den Kopf führen, der Rücken bleibt flach auf der Bank. // Langsam zu den Oberschenkeln zurückführen.
+
+0059 | Schrägbankdrücken mit Kurzhanteln im Hammergriff | Incline Hammer-Grip Dumbbell Press | KH G p2 | BR > SV TRI |
+~ Schrägbankdrücken Hammergriff; Schrägbankdrücken neutraler Griff; incline hammer press; neutral grip incline dumbbell press
+- Mit einer Kurzhantel in jeder Hand auf eine Schrägbank mit 45 Grad legen, Füße flach am Boden, Rücken an der Bank. // Die Hanteln im Hammergriff (Handflächen zueinander) auf Schulterhöhe seitlich der Brust halten. // Nach oben drücken, bis die Arme gestreckt sind. // Langsam seitlich zur Brust absenken.
+
+0060 | Fliegende am Kabel auf der Schrägbank | Incline Cable Fly | KA G p2 | BR > SV |
+~ Kabelfliegende Schrägbank; Kabel Fliegende schräg; incline cable flyes; incline bench cable fly
+- Eine Schrägbank mit 45 Grad zwischen zwei Kabeltürme stellen. // In jede Hand einen Griff nehmen, Handflächen nach oben. // Die Kabel mit leicht gebeugten Ellenbogen im Bogen über der Mitte der Brust zusammenziehen. // Kurz halten und langsam auf demselben Bogen zurückführen.

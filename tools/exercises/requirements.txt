@@ -1,0 +1,5 @@
+Pillow==13.0.0.post1
+numpy==2.5.3
+scipy==1.18.1
+resvg-py==0.6.0
+potracer==0.0.4

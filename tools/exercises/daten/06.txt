@@ -1,0 +1,155 @@
+fed:Power_Clean | Power Clean | Power Clean | LH G p2 | BH GE BV > TZ RU SV WA | kein
+~ Umsetzen; Umsetzen Langhantel; Powerclean; Standumsetzen; power cleans
+- Etwas weiter als schulterbreit stehen, Zehen leicht nach außen, in die Hocke gehen und die Stange etwas weiter als schulterbreit im Obergriff fassen. // Rücken flach, Brust oben, Schulterblätter zurück. // Die Stange durch kräftiges Strecken von Hüfte und Knien vom Boden heben und nah am Körper nach oben beschleunigen. // Den Körper unter die Stange bringen, sie auf den vorderen Schultern auffangen und aufrichten.
+
+fed:Hang_Clean | Hang Clean | Hang Clean | LH G p3 | BV GE BH > TZ SV RU WA UA | unk:293/b,d @unten
+~ Umsetzen aus dem Hang; Hang Power Clean; hang cleans
+- Die Stange schulterbreit im Obergriff halten, sie hängt auf Höhe der Oberschenkelmitte, Rücken gerade und leicht nach vorn geneigt. // Hüfte, Knie und Sprunggelenke explosiv strecken und die Schultern in Richtung Ohren ziehen. // Mit aufrechtem Oberkörper und hohen Ellenbogen durch die Fersen drücken, bis man steht.
+
+fed:Snatch | Reißen | Barbell Snatch | LH G p3 | BV GE > BH TZ SV SS RU TRI | unk:320/a,d @unten
+~ Snatch; Reißen Langhantel; Langhantel Reißen; barbell snatch; olympic snatch
+- Schulterbreit stehen, die Langhantel über den Fußballen, die Stange weiter als schulterbreit im Obergriff fassen, Rücken flach, Hüfte tief. // Mit den Füßen in den Boden drücken und die Stange nah an den Beinen anheben. // Auf Höhe der Oberschenkelmitte den Körper explosiv ganz strecken und die Schultern hochziehen. // Unter die Stange gehen, sie mit gestreckten Armen über dem Kopf auffangen und aufrichten.
+
+fed:One-Arm_Kettlebell_Swings | Einarmiger Kettlebell Swing | One-Arm Kettlebell Swing | KB G p2 1s | GE BH > RU SV UA | unk:334 @unten
+~ Kettlebell Swing einarmig; Kugelhantel Schwingen einarmig; single arm kettlebell swing; one arm swing
+- Schulterbreit stehen, die Kettlebell knapp vor den Füßen, mit neutralem Rücken aus der Hüfte vorbeugen und den Griff mit einer Hand fassen. // Die Kettlebell zwischen den Beinen nach hinten schwingen, dann mit den Füßen drücken und die Hüfte strecken, sodass sie nach vorn schwingt. // Der Arm bleibt lang, die Kettlebell steigt etwa auf Brusthöhe, ohne mit der Schulter zu heben. // Beim Fallen aus der Hüfte beugen und wieder zwischen die Beine führen, nach dem Satz den Arm wechseln.
+
+fed:One-Arm_Kettlebell_Clean | Einarmiger Kettlebell Clean | One-Arm Kettlebell Clean | KB G p3 1s | GE BH > RU SV TZ | unk:494 @unten
+~ Kettlebell Umsetzen; Kettlebell Clean; kettlebell clean
+- Die Kettlebell zwischen die Füße stellen. // Zum Greifen die Hüfte nach hinten schieben, der Blick geht nach vorn. // Beine und Hüfte strecken und die Kettlebell zur Schulter heben, das Handgelenk dreht dabei mit. // Das Gewicht zurück in die Ausgangsposition führen.
+
+fed:One-Arm_Kettlebell_Snatch | Einarmiger Kettlebell Snatch | One-Arm Kettlebell Snatch | KB G p3 1s | GE SV > BH RU TZ TRI | unk:377/a,c @unten
+~ Kettlebell Reißen; Kettlebell Snatch; kettlebell snatch
+- Die Kettlebell zwischen die Füße stellen, die Knie beugen und die Hüfte nach hinten schieben. // Blick nach vorn, die Kettlebell zwischen den Beinen nach hinten schwingen. // Sofort die Richtung wechseln und die Kettlebell mit Hüfte und Knien nach oben beschleunigen. // Auf Schulterhöhe die Hand drehen und gerade nach oben strecken, bis das Gewicht über dem Kopf ist.
+
+fed:One-Arm_Kettlebell_Row | Einarmiges Kettlebell-Rudern | One-Arm Kettlebell Row | KB G p2 1s | LAT RO > BI SH | unk:361
+~ Kettlebell Rudern; Rudern Kettlebell; Kugelhantel Rudern; kettlebell row; single arm kettlebell row
+- Die Kettlebell vor die Füße stellen, die Knie leicht beugen und beim Vorbeugen die Hüfte weit nach hinten schieben. // Die Kettlebell fassen und zum Bauch ziehen, das Schulterblatt geht zurück. // Der Rücken bleibt gerade. // Absenken und wiederholen.
+
+fed:Alternating_Renegade_Row | Renegade Rows mit Kettlebells | Kettlebell Renegade Row | KB G p3 | RO LAT BA > BI BR TRI | unk:553 x
+~ Renegade Row; Renegade Rows; Rudern im Liegestütz; Plank Rudern; renegade rows; alternating renegade row
+- Zwei Kettlebells etwa schulterbreit auf den Boden stellen und auf ihren Griffen in die Liegestützposition gehen, der Körper ist gestreckt. // Eine Kettlebell in den Boden drücken und die andere zur Seite des Körpers ziehen, das Schulterblatt geht zurück. // Absenken und mit dem anderen Arm wiederholen.
+
+fed:Kettlebell_Thruster | Thruster mit Kettlebells | Kettlebell Thruster | KB G p3 | BV SV GE > TRI SS BH | unk:506/b,c @unten
+~ Thruster; Thrusters; Kniebeuge mit Schulterdrücken; Kettlebell Thruster; kettlebell thrusters
+- Zwei Kettlebells auf die Schultern bringen, die Handgelenke drehen dabei mit. // Hüfte und Knie beugen und so tief wie möglich in die Hocke gehen, der Oberkörper bleibt aufrecht. // Knie und Hüfte strecken und beide Kettlebells mit dem Schwung über den Kopf drücken. // Die Gewichte zurück auf die Schultern führen und wiederholen.
+
+fed:Front_Squats_With_Two_Kettlebells | Frontkniebeuge mit zwei Kettlebells | Double Kettlebell Front Squat | KB G p3 | BV GE > BH BA | unk:351 @unten
+~ Kettlebell Frontkniebeuge; Kettlebell Front Squat; front squats with two kettlebells
+- Zwei Kettlebells auf die Schultern bringen, die Handgelenke drehen dabei mit. // Blick geradeaus und so tief wie möglich in die Hocke gehen, die Knie gehen nach außen, der Oberkörper bleibt aufrecht. // Unten kurz halten. // Durch die Fersen drücken und aufrichten.
+
+fed:Kettlebell_Pistol_Squat | Pistol Squat mit Kettlebell | Kettlebell Pistol Squat | KB G p3 1s | BV GE > BH WA | unk:383 @unten
+~ Pistol Squat; Pistol Squats; Einbeinige Kniebeuge; Einbeinige Kniebeuge Kettlebell; pistol squat; single leg squat
+- Die Kettlebell mit beiden Händen an den Seiten des Griffs halten. // Ein Bein vom Boden heben und auf dem anderen in die Hocke gehen, die Hüfte geht nach hinten, die Kettlebell bleibt vor dem Körper. // Unten kurz halten. // Durch die Ferse drücken und mit erhobenem Kopf und erhobener Brust aufrichten.
+
+fed:Kettlebell_One-Legged_Deadlift | Einbeiniges Kreuzheben mit Kettlebell | Kettlebell Single-Leg Deadlift | KB G p2 1s | BH GE > RU AB | unk:555 @unten
+~ Einbeiniges Kreuzheben; Kreuzheben einbeinig; Standwaage mit Gewicht; Single Leg RDL; single leg deadlift; single leg romanian deadlift; kettlebell one legged deadlift
+- Die Kettlebell in einer Hand halten und auf dem Bein derselben Seite stehen. // Das Knie leicht gebeugt lassen und aus der Hüfte vorbeugen, das freie Bein geht zum Ausgleich nach hinten. // Die Kettlebell senken, bis der Oberkörper parallel zum Boden ist. // Zurück in den aufrechten Stand.
+
+fed:Kettlebell_Sumo_High_Pull | Sumo High Pull mit Kettlebell | Kettlebell Sumo High Pull | KB G p3 | TZ GE > SS BV BH AD | unk:420 @unten
+~ Kettlebell High Pull; Sumo High Pull; sumo deadlift high pull; kettlebell high pull
+- Die Kettlebell zwischen die Füße stellen, weit stehen und den Griff mit beiden Händen fassen. // Die Hüfte weit nach hinten schieben, Knie gebeugt, Brust und Kopf oben. // Hüfte und Knie strecken und die Kettlebell gleichzeitig auf Schulterhöhe ziehen, die Ellenbogen gehen nach oben. // Zurück in die Ausgangsposition.
+
+fed:Kettlebell_Turkish_Get-Up_Squat_style | Turkish Get-up | Turkish Get-Up | KB G p2 1s | SV BA > SS TRI GE BV SB | unk:422/a,d @unten
+~ Türkisches Aufstehen; Turkish Get Up; TGU; turkish getup; kettlebell turkish get up
+- Auf den Rücken legen und die Kettlebell mit gestrecktem Arm nach oben drücken, das Knie auf derselben Seite ist gebeugt. // Den Arm die ganze Zeit gestreckt halten, zur anderen Seite drehen und sich mit der freien Hand hochstützen. // Über den Sitz auf die Füße kommen, der Blick bleibt an der Kettlebell, und langsam aufstehen. // In umgekehrter Reihenfolge zurück in die Ausgangsposition.
+
+fed:Kettlebell_Windmill | Windmühle mit Kettlebell | Kettlebell Windmill | KB G p3 1s | SB > SV GE BH BA | unk:370 @unten
+~ Windmill; Windmühle; Kettlebell Windmühle; windmill
+- Die Kettlebell zur Schulter bringen und mit gestrecktem Arm über den Kopf drücken. // Den Arm gestreckt halten, die Hüfte zur Seite des Gewichts schieben, die Füße 45 Grad davon weg drehen. // In der Hüfte zur Seite beugen, bis die freie Hand den Boden berührt, der Blick bleibt an der Kettlebell. // Kurz halten und langsam zurück in die Ausgangsposition.
+
+fed:Mountain_Climbers | Mountain Climbers | Mountain Climber | KG Z p1 | BA > BV SV BR | kein
+~ Bergsteiger; Mountain Climber; Kletterer; mountain climbers
+- In die Liegestützposition gehen, das Gewicht auf Händen und Zehen. // Ein Bein nach vorn ziehen, bis das Knie etwa unter der Hüfte ist. // Die Beine explosiv wechseln, das gebeugte Bein strecken und das andere nach vorn ziehen. // 20 bis 30 Sekunden im Wechsel wiederholen.
+
+fed:Burpees | Burpees | Burpee | KG K p1 | BV BR > GE TRI SV BA | kein
+~ Burpee; Liegestützsprung; Liegestütz-Strecksprung; burpees
+- Aufrecht stehen, in die Hocke gehen und die Hände vor dem Körper auf den Boden setzen. // Die Füße nach hinten in die Liegestützposition springen und eine Liegestütze machen. // Die Füße wieder zu den Händen springen. // Explosiv nach oben springen, die Arme über dem Kopf, und weich landen.
+
+fed:Jumping_Jacks | Hampelmann | Jumping Jack | KG Z p1 | BV > WA SS | kein
+~ Jumping Jacks; Hampelmänner; jumping jacks
+- Aufrecht stehen, Füße zusammen, Arme seitlich am Körper. // Die Füße zur Seite springen und gleichzeitig die Arme über den Kopf heben. // Zurück springen, die Arme wieder an die Seite, und weich auf den Fußballen landen. // In gleichmäßigem Tempo wiederholen.
+
+fed:Battling_Ropes | Battle Ropes | Battle Ropes | SO Z p2 | SV SS > UA BA BR | kein
+~ Battle Rope; Battling Ropes; Schwungseile; Seilschwingen; Seile schlagen; battling ropes; battle rope
+- Vor das schwere, in der Mitte verankerte Seil stellen und in jede Hand ein Ende nehmen, die Arme seitlich am Körper. // Einen Arm so schnell wie möglich auf Schulterhöhe heben. // Beim Senken den anderen Arm heben. // Im Wechsel so schnell wie möglich weiter auf und ab schwingen.
+
+fed:Sled_Push | Schlittenschieben | Sled Push | SO S p2 | BV GE > BH WA BR TRI | kein
+~ Sled Push; Prowler; Gewichtsschlitten schieben; Schlitten; prowler push; sled push
+- Den Schlitten mit dem gewünschten Gewicht beladen. // Sich mit gestreckten Armen in den Schlitten lehnen und die Griffe fassen. // Den Schlitten so schnell wie möglich schieben und dabei Hüfte und Knie strecken.
+
+fed:Rope_Jumping | Seilspringen | Jump Rope | CA Z p1 | WA > BV BH | unk:483/-
+~ Springseil; Seilhüpfen; Rope Skipping; Seil springen; jump rope; skipping rope; rope jumping
+- In jeder Hand ein Seilende halten, das Seil liegt hinter dem Körper am Boden. // Die Arme heben und das Seil über den Kopf nach vorn schwingen. // Sobald es den Boden erreicht, darüber springen. // Ein Tempo finden, das sich halten lässt.
+
+fed:Running_Treadmill | Laufband | Treadmill Running | CA S p1 | BV > BH GE WA | ai1:treadmill
+~ Laufen auf dem Laufband; Joggen Laufband; Treadmill; treadmill; treadmill run
+- Auf das Laufband steigen und im Menü ein Programm oder den manuellen Modus wählen. // Die Steigung lässt sich anpassen, um die Belastung zu verändern. // Beim Laufen eine gute Haltung bewahren und die Griffe nur festhalten, wenn es nötig ist.
+
+fed:Walking_Treadmill | Gehen auf dem Laufband | Treadmill Walking | CA S p1 | BV > BH GE WA | ai1:walking
+~ Laufband Gehen; Walken Laufband; Incline Walk; Bergaufgehen Laufband; 12-3-30; treadmill walk; incline treadmill walk
+- Auf das Laufband steigen und im Menü ein Programm oder den manuellen Modus wählen. // Die Steigung lässt sich anpassen, um die Belastung zu verändern. // In mäßigem bis schnellem Tempo gehen, nicht schlendern.
+
+fed:Elliptical_Trainer | Crosstrainer | Elliptical Trainer | CA S p1 | BV > BH GE WA | ai1:elliptical
+~ Ellipsentrainer; Cross Trainer; Crosser; Stepper Crosstrainer; elliptical; elliptical machine; cross trainer
+- Auf den Crosstrainer steigen und im Menü ein Programm oder den manuellen Modus wählen. // Die Steigung lässt sich anpassen, um die Belastung zu verändern. // Über die Griffe lässt sich der Puls messen.
+
+fed:Rowing_Stationary | Rudergerät | Rowing Machine | CA S p1 | BV RO LAT > BH GE RU BI | ai1:rowing
+~ Rudermaschine Cardio; Ruderergometer; Concept2; Rudern Cardio; Ruder Ergometer; rowing machine; rower; indoor rowing; erg
+- Auf das Rudergerät setzen, die Fersen an die Fußstützen, die Riemen festziehen, aufrecht sitzen und aus der Hüfte vorbeugen. // Nach vorn rollen, bis die Knie gebeugt vor der Brust sind, der Oberkörper ist leicht nach vorn geneigt. // Mit den Füßen abdrücken, die Beine strecken und die Hände zum oberen Bauch ziehen, die Schultern gehen zurück. // Die Arme strecken, die Knie beugen und wieder nach vorn rollen.
+
+fed:Bicycling_Stationary | Ergometer | Stationary Bike | CA S p1 | BV > BH GE WA | ai1:stationary-bike
+~ Fahrradergometer; Heimtrainer; Fahrrad; Radfahren; Standfahrrad; Ergometer Fahrrad; stationary bike; exercise bike; upright bike; cycling
+- Auf das Rad setzen und den Sattel auf die Körpergröße einstellen. // Im Menü ein Programm oder den manuellen Modus wählen, eventuell muss man dafür schon treten. // Der Widerstand lässt sich während des Trainings ändern. // Über die Griffe lässt sich der Puls messen.
+
+fed:Recumbent_Bike | Liegeergometer | Recumbent Bike | CA S p2 | BV > BH GE WA | ai1:recumbant-bike
+~ Liegerad; Liegefahrrad; Sitzergometer; Recumbent Bike; recumbent bike; recumbent exercise bike
+- Auf das Rad setzen und den Sitz auf die Körpergröße einstellen. // Im Menü ein Programm oder den manuellen Modus wählen, eventuell muss man dafür schon treten. // Der Widerstand lässt sich während des Trainings ändern. // Über die Griffe lässt sich der Puls messen.
+
+fed:Stairmaster | Stepper | Stair Stepper | CA Z p2 | BV GE > BH WA | ai1:stair-stepper
+~ Stepper Gerät; Pedalstepper; Treppensteiger; Stairstepper; stair stepper; stepper machine
+- Auf den Stepper steigen und im Menü ein Programm oder den manuellen Modus wählen. // Die Pedale in gleichmäßigem Rhythmus nach unten drücken, aber nicht ganz bis zum Boden. // Die Griffe festhalten, um nicht zu fallen.
+
+fed:Step_Mill | Stairmaster | StairMaster StepMill | CA Z p1 | BV GE > BH WA | kein
+~ Treppenlaufen; Treppenmaschine; Stepmill; Stair Climber; Treppengerät; stairmaster; stair climber; step mill
+- Auf die Treppe steigen und im Menü ein Programm oder den manuellen Modus wählen. // Die Stufen gehen und darauf achten, nicht zu stolpern. // Die Griffe festhalten, um nicht zu fallen.
+
+fed:Fan_Bike | Assault Bike | Air Bike | CA Z p2 | BV > BH WA SV BR | kein
+~ Air Bike; Airbike; Fan Bike; Luftwiderstandsrad; assault bike; fan bike; echo bike
+- Auf das Rad setzen und den Sattel so einstellen, dass die Knie bei ganz gestrecktem Pedal leicht gebeugt sind. // Die beweglichen Griffe fest fassen. // Mit den Armen drücken und ziehen und gleichzeitig treten. // Je schneller man arbeitet, desto größer wird der Widerstand.
+
+fed:Running_Outdoor | Laufen draußen | Outdoor Running | CA S p1 | BV > BH WA GE | ai1:running
+~ Joggen; Laufen; Dauerlauf; Jogging; Rennen; running; jogging; run
+- Auf einer flachen Straße, einem Weg oder einer Bahn in einem ruhigen, durchhaltbaren Tempo beginnen. // Aufrecht laufen, die Schultern locker, die Arme schwingen seitlich mit. // Mit dem Mittelfuß unter der Hüfte aufsetzen und gleichmäßig atmen. // Das Tempo an Gelände und Wetter anpassen.
+
+own | Spinning | Indoor Cycling | CA Z p2 | BV > BH GE WA | ai1:spinning
+~ Indoor Cycling; Spinningrad; Spinning Rad; Speedbike; Spinbike; spin bike; spinning bike
+- Sattel und Lenker auf die Körpergröße einstellen und die Füße in den Pedalen sichern. // Gleichmäßig treten. // Den Widerstand am Rad verändern, um die Belastung anzupassen.
+
+own | Seitheben an der Maschine | Machine Lateral Raise | MA G p1 | SS > TZ | kein
+~ Seitheben Maschine; Seithebemaschine; Schultermaschine seitlich; lateral raise machine; side raise machine
+- Den Sitz so einstellen, dass die Schultern auf Höhe der Drehachse sind. // Die Oberarme oder Unterarme an die Polster legen. // Die Arme gegen die Polster zur Seite heben, bis sie auf Schulterhöhe sind. // Langsam zurück in die Ausgangsposition.
+
+own | Klimmzugmaschine mit Unterstützung | Assisted Pull-Up Machine | MA G p1 | LAT > BI RO | kein
+~ Klimmzüge mit Unterstützung; Klimmzugmaschine; assistierte Klimmzüge Maschine; Klimmzughilfe Maschine; assisted pull up; assisted chin up machine; gravitron
+- Das Gegengewicht einstellen: Je mehr Gewicht gewählt ist, desto mehr Unterstützung gibt die Maschine. // Die Griffe fassen und mit den Knien oder Füßen auf die Plattform gehen. // Den Körper hochziehen, bis das Kinn auf Höhe der Hände ist. // Langsam absenken, bis die Arme gestreckt sind.
+
+own | Kettlebell Swing | Kettlebell Swing | KB G p1 | GE BH > RU SV BA | kein
+~ Kettlebell Swings; Kettlebell Schwingen; Kugelhantel Schwingen; KB Swing; Swing; kettlebell swings; two hand kettlebell swing; russian swing
+- Schulterbreit stehen und die Kettlebell mit beiden Händen fassen. // Aus der Hüfte beugen und die Kettlebell zwischen den Beinen nach hinten schwingen. // Die Hüfte strecken, sodass die Kettlebell nach vorn bis etwa auf Brusthöhe schwingt. // Die Kettlebell zurückschwingen lassen und wieder aus der Hüfte beugen.
+
+own | Abduktion am Kabel | Cable Hip Abduction | KA G p2 1s | AB > GE | kein
+~ Abduktoren am Kabel; Beinabspreizen Kabel; Abduktoren Kabelzug; cable abduction; standing cable hip abduction
+- Seitlich neben den tiefen Kabelzug stellen und die Fußschlaufe am äußeren Fußgelenk befestigen. // Am Gerät festhalten und auf dem inneren Bein stehen. // Das äußere Bein gestreckt zur Seite vom Körper wegführen. // Langsam zurück in die Ausgangsposition, danach das Bein wechseln.
+
+own | Hip-Thrust-Maschine | Hip Thrust Machine | MA G p1 | GE > BH | kein
+~ Hip Thrust Maschine; Glute Drive; Glute Bridge Maschine; Hüftstoß Maschine; glute drive machine; machine hip thrust
+- In die Maschine setzen, den oberen Rücken an das Polster legen und den Gurt oder das Polster über die Hüfte legen. // Die Füße hüftbreit auf die Platte stellen. // Die Hüfte nach oben strecken, bis Oberkörper und Oberschenkel auf einer Linie sind. // Langsam absenken.
+
+own | Rumpfrotation an der Maschine | Torso Rotation Machine | MA G p2 1s | SB > BA | kein
+~ Rotationsmaschine; Rumpfdrehen Maschine; Torso Rotation; Seitliche Bauchmuskeln Maschine; rotary torso; torso rotation
+- Die Ausgangsstellung der Maschine zur Seite einstellen und die Polster fixieren. // Aufrecht sitzen oder knien und die Griffe fassen. // Den Rumpf gegen den Widerstand zur anderen Seite drehen. // Langsam zurück in die Ausgangsposition, nach dem Satz die Seite wechseln.
+
+own | Wandsitz | Wall Sit | KG Z p2 | BV > GE | kein
+~ Wandsitzen; Wall Sit; Wandhocke; Wand sitzen; wall sits
+- Mit dem Rücken an eine Wand lehnen und die Füße ein Stück vor die Wand stellen. // Nach unten rutschen, bis Oberschenkel und Unterschenkel etwa im rechten Winkel sind. // Die Position halten.

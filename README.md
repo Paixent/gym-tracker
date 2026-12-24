@@ -27,6 +27,6 @@ Benötigt JDK 21 und das Android SDK (Plattform 37.1).
 | `core/updater` | Updates aus den GitHub-Releases |
 | `feature/*` | Die einzelnen Bereiche der App |
 
-## Bildquellen
+## Lizenzen der Übungsdaten
 
-Übungszeichnungen: [Everkinetic](https://github.com/everkinetic/data), [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/), eingefärbt.
+Die Zeichnungen und ein Teil der Anleitungen in `core/data/src/main/assets/` stammen von [Everkinetic](https://github.com/everkinetic/data) (Greg Priday) und stehen, auch in der bearbeiteten Form, unter [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de). Weitere Übungsdaten: [free-exercise-db](https://github.com/yuhonas/free-exercise-db) (Unlicense). Einzelheiten und Änderungen stehen in [tools/exercises/README.md](tools/exercises/README.md).

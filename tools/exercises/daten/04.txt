@@ -1,0 +1,243 @@
+0216 | Hammercurls am Kabel mit Seil | Cable Rope Hammer Curl | KA G p1 | BI UA > |
+~ Seilcurls; Hammercurls Seil; Hammercurls Kabelzug; Bizeps Seil; rope hammer curl; hammer curls with rope
+- Ein Seil am untersten Kabelzug befestigen, schulterbreit stehen, Knie leicht gebeugt, Bauch angespannt. // Das Seil eng fassen. // Mit gestreckten Armen vor den Oberschenkeln beginnen und das Seil nur aus den Ellenbogen bis zur oberen Brust heben. // Kurz halten und zurück in die Ausgangsposition.
+
+0217 | Scott-Curls am Kabel | Cable Preacher Curl | KA G p2 | BI > UA |
+~ Scottcurls Kabel; Preacher Curls Kabel; Larry Scott Curls Kabel; preacher curl cable
+- Das Scott-Pult vor den Kabelzug stellen und eine kurze Stange am unteren Kabelzug befestigen. // Die Arme auf das Polster legen und ganz strecken. // Die Stange etwa 15 cm eng fassen, Handflächen nach oben, und in Richtung Kopf ziehen. // Kurz halten und zurück in die Ausgangsposition senken.
+
+0218 | SZ-Curls mit engem Griff | Close-Grip EZ-Bar Curl | SZ G p2 | BI > UA |
+~ SZ Curls eng; Bizepscurls SZ eng; close grip ez curl
+- Schulterbreit stehen, Knie leicht gebeugt, Bauch angespannt. // Die SZ-Stange innen im engen Untergriff (etwa 10 cm) fassen. // Die Arme vor den Oberschenkeln ganz strecken. // Die Ellenbogen ruhig halten und die Stange zur Brust heben. // Kurz halten und zurück in die Ausgangsposition.
+
+0219 | Bizepscurls mit engem Griff | Close-Grip Barbell Curl | LH G p2 | BI > UA |
+~ Langhantelcurls eng; enge Bizepscurls; close grip barbell curls; narrow grip curl
+- Schulterbreit stehen, Knie leicht gebeugt, Bauch angespannt. // Die Langhantel etwa 30 cm weit fassen, Handflächen nach oben. // Die Arme vor den Oberschenkeln ganz strecken. // Die Ellenbogen ruhig halten und die Stange heben, bis die Unterarme die Brust berühren. // Kurz halten und zurück in die Ausgangsposition.
+
+0220 | Konzentrationscurls | Concentration Curl | KH G p1 1s | BI > UA |
+~ Konzentrations Curls; Bizeps Konzentrationscurl; Konzentrationscurl Kurzhantel; concentration curls; dumbbell concentration curl
+- Auf das Ende einer Flachbank setzen, Füße flach am Boden, Beine gespreizt. // Eine Kurzhantel fassen, Handfläche nach oben. // Den Ellenbogen innen gegen den Oberschenkel drücken und die Hantel zur Brust heben. // Langsam zurück in die Ausgangsposition.
+
+0221 | Hammercurls über Kreuz | Cross-Body Hammer Curl | KH G p2 1s | BI UA > |
+~ Cross Body Curls; Hammercurls quer; Cross Body Hammercurls; crossbody hammer curl; pinwheel curl
+- Aufrecht stehen, in jeder Hand eine Kurzhantel, Handflächen nach innen. // Die Handflächen bleiben nach innen gerichtet, die Hantel zur gegenüberliegenden Schulter heben. // Die Hantel heben, bis sie die Schulter berührt. // Langsam und kontrolliert absenken.
+
+0222 | Drag Curls | Barbell Drag Curl | LH G p3 | BI > UA |
+~ Drag Curl; Langhantel Drag Curls; Schleifcurls; drag curl with barbell
+- Schulterbreit stehen, Knie leicht gebeugt, Bauch angespannt. // Die Stange schulterbreit fassen, die Arme sind vor den Oberschenkeln gestreckt. // Die Stange langsam heben, bis sie die Brust berührt.
+
+0223 | Bizepscurls im Wechsel mit Kurzhanteln | Alternating Dumbbell Curl | KH G p1 | BI > UA |
+~ Bizepscurls alternierend; Kurzhantelcurls im Wechsel; Kurzhantelcurls abwechselnd; alternating bicep curl; alternate dumbbell curl
+- Schulterbreit stehen, Knie leicht gebeugt, Bauch angespannt. // In jeder Hand eine Kurzhantel seitlich am Körper, Handflächen nach oben. // Den Ellenbogen ruhig halten und den linken Arm zur Brust heben, bis der Unterarm den Bizeps berührt. // Absenken und mit dem rechten Arm wiederholen.
+
+0224 | Bizepscurls mit Kurzhanteln | Dumbbell Biceps Curl | KH G p1 | BI > UA |
+~ Kurzhantelcurls; Bizepscurls; Bizeps Curls; Curls; Kurzhantel Curls; Bizeps Kurzhantel; dumbbell curl; bicep curls; biceps curl
+- Schulterbreit stehen, Knie leicht gebeugt, Bauch angespannt. // In jeder Hand eine Kurzhantel seitlich am Körper, Handflächen nach oben. // Die Ellenbogen ruhig halten und beide Arme heben, bis die Unterarme den Bizeps berühren. // Langsam und kontrolliert absenken.
+
+0225 | Spider Curls auf der Schrägbank mit Kurzhanteln | Prone Incline Dumbbell Curl | KH G p2 | BI > |
+~ Spider Curls Kurzhantel; Bizepscurls bäuchlings; Curls Bauchlage Schrägbank; dumbbell spider curl; prone incline curl
+- Eine Schrägbank auf 45 Grad einstellen. // Mit einer Kurzhantel in jeder Hand bäuchlings an die Bank lehnen, die Füße stützen am Boden ab. // Die Arme hängen lassen. // Die Ellenbogen ruhig halten, die Hanteln in Richtung Kopf heben und den Bizeps anspannen. // Kontrolliert absenken.
+
+0226 | SZ-Curls | EZ-Bar Curl | SZ G p1 | BI > UA |
+~ SZ Curls; Bizepscurls SZ; SZ-Stange Curls; Bizepscurls SZ-Stange; Curls mit SZ-Hantel; ez curl; ez bar biceps curl; ez-bar curls
+- Schulterbreit stehen, Knie leicht gebeugt. // Die SZ-Stange fassen, Handflächen nach oben. // Die Stange vor den Oberschenkeln halten. // Die Ellenbogen ruhig halten und die Stange zur Brust heben, bis die Unterarme den Bizeps berühren.
+
+0227 | Hammercurls | Dumbbell Hammer Curl | KH G p1 | BI UA > |
+~ Hammer Curls; Hammercurl; Kurzhantel Hammercurls; Bizepscurls Hammergriff; hammer curl; hammer curls
+- Schulterbreit stehen, Knie leicht gebeugt, Bauch angespannt. // In jeder Hand eine Kurzhantel seitlich am Körper, die Handflächen zeigen zueinander. // Die Ellenbogen ruhig halten und die Arme im Bogen zu den Schultern heben. // Gleichmäßig und kontrolliert absenken.
+
+0229 | Bizepscurls liegend am hohen Kabel | Lying High Cable Curl | KA G p3 | BI > UA |
+~ Kabelcurls liegend von oben; high cable curls; lying high pulley curl
+- Eine Flachbank an den Kabelzug stellen und eine kurze Stange am hohen Kabelzug befestigen. // Auf den Rücken legen, der Kopf zeigt zum Gerät. // Die Stange fassen, Handflächen zum Gesicht, die Arme leicht schräg über dem Kopf ganz strecken. // Die Stange zu sich ziehen und die Arme so weit wie möglich beugen. // Langsam zurück in die Ausgangsposition.
+
+0230 | Schrägbankcurls | Incline Dumbbell Curl | KH G p1 | BI > UA | svg:0228
+~ Schrägbank Curls; Bizepscurls Schrägbank; Curls auf der Schrägbank; incline curl; incline biceps curl; incline dumbbell curls
+- Eine Schrägbank auf 45 Grad einstellen. // Mit einer Kurzhantel in jeder Hand hinsetzen, den Rücken anlehnen, Füße am Boden. // Die Arme seitlich hängen lassen. // Die Ellenbogen ruhig halten, die Hanteln in Richtung Kopf heben und den Bizeps anspannen. // Kontrolliert absenken.
+
+0232 | Bizepscurls liegend am Kabel | Lying Cable Curl | KA G p3 | BI > UA |
+~ Kabelcurls liegend; Bizeps am Boden Kabelzug; lying bicep cable curl
+- Eine kurze Stange am untersten Kabelzug befestigen. // Auf eine Matte legen, die Füße berühren das Gerät. // Die Stange fassen, Handflächen nach oben. // Mit gestreckten Armen und den Ellenbogen am Körper die Stange im Bogen zur Brust ziehen. // Kurz halten, den Bizeps anspannen und zurück in die Ausgangsposition.
+
+0234 | Bizepscurls bäuchlings auf der hohen Bank | Lying High Bench Barbell Curl | LH G p3 | BI > |
+~ Curls bäuchlings Langhantel; lying high bench biceps curl; seal curl
+- Bäuchlings auf eine hohe Bank legen, die Zehen stützen am Boden ab. // Die Langhantel etwa 30 cm weit fassen, Handflächen nach oben. // Die Arme zum Boden strecken und dann im leichten Bogen in Richtung Kopf beugen, bis Ober- und Unterarm sich berühren. // Langsam zurück in die Ausgangsposition.
+
+0235 | Bizepscurls rücklings auf der Flachbank | Lying Supine Dumbbell Curl | KH G p3 | BI > |
+~ Bizepscurls liegend Kurzhantel; Curls liegend Flachbank; supine dumbbell curl; lying supine biceps curl
+- Auf die Flachbank legen, Füße fest am Boden. // In jeder Hand eine Kurzhantel, Handflächen nach innen, die Arme hängen seitlich von der Bank. // Die Arme langsam bis auf Brusthöhe heben. // Die Hanteln beugen und die Handflächen dabei drehen, bis die Unterarme den Bizeps berühren. // Langsam zurück in die Ausgangsposition.
+
+0236 | Scott-Curl-Maschine | Machine Preacher Curl | MA G p1 | BI > UA |
+~ Scott Curls Maschine; Scottcurls Maschine; Preacher Curl Maschine; preacher curl machine; machine preacher curls
+- Den Sitz so einstellen, dass die Arme auf Höhe der Oberkante des Polsters sind. // Die Arme auf das Polster legen und ganz strecken. // Die Griffe im Untergriff fassen und in Richtung Kopf ziehen. // Kurz halten und zurück in die Ausgangsposition senken.
+
+0237 | Scott-Curls einarmig mit der Kurzhantel | One-Arm Dumbbell Preacher Curl | KH G p1 1s | BI > UA |
+~ Scottcurls einarmig; Preacher Curls einarmig; einarmige Scott Curls; single arm preacher curl; one arm preacher curl
+- Den Sitz so einstellen, dass der Arm auf Höhe der Oberkante des Polsters ist. // Die Kurzhantel fassen, Handfläche nach oben, den Arm auf das Polster legen und ganz strecken. // Der Arm bleibt auf dem Polster, die Hantel in Richtung Kopf heben. // Kurz halten, absenken und danach den Arm wechseln.
+
+0238 | Überkopfcurls am Kabel | Overhead Cable Curl | KA G p2 | BI > |
+~ Bizepscurls am hohen Kabel stehend; Kabelcurls über Kopf; Doppelbizeps Kabel; overhead cable curls; high pulley curl; crucifix curl
+- An beiden hohen Kabelzügen einen Einhandgriff befestigen. // Die Griffe fassen, Handflächen nach oben, schulterbreit dazwischen stehen. // Die Arme zu beiden Seiten ganz strecken. // Die Ellenbogen ruhig halten und die Hände zu den Seiten des Kopfes ziehen. // Den Bizeps anspannen, kurz halten und zurück in die Ausgangsposition.
+
+0239 | Scott-Curls mit der Langhantel | Barbell Preacher Curl | LH G p1 | BI > UA |
+~ Scott Curls; Scottcurls; Preacher Curls; Larry Scott Curls; Scott Curls SZ; Bizepscurls Scottbank; preacher curl; preacher curls; ez bar preacher curl
+- Den Sitz so einstellen, dass die Arme auf Höhe der Oberkante des Polsters sind. // Die Stange schulterbreit fassen, Handflächen nach oben, die Arme auf das Polster legen und ganz strecken. // Die Arme bleiben auf dem Polster, die Stange in Richtung Kopf heben. // Kurz halten und zurück in die Ausgangsposition senken.
+
+0240 | Hammercurls am Scott-Pult | Hammer-Grip Dumbbell Preacher Curl | KH G p3 | BI UA > |
+~ Scott Curls Hammergriff; Hammercurls Scottbank; preacher hammer curl
+- Den Sitz so einstellen, dass die Arme auf Höhe der Oberkante des Polsters sind. // In jeder Hand eine Kurzhantel, Handflächen zueinander, schulterbreit, die Arme auf dem Polster ganz strecken. // Arme und Ellenbogen bleiben auf dem Polster, die Hanteln in Richtung Kopf heben. // Kurz halten und zurück in die Ausgangsposition senken.
+
+0241 | Reverse Curls mit Hantelscheibe | Plate Reverse Curl | SO G p3 | UA BI > |
+~ Scheibencurls; Bizepscurls mit Scheibe; reverse plate curls; weight plate curl
+- Schulterbreit stehen, Knie leicht gebeugt, Bauch angespannt. // Eine Hantelscheibe oben links und rechts fassen (auf 11 und 1 Uhr), Handflächen nach unten. // Ellenbogen und Oberarme am Körper halten und die Scheibe langsam in Richtung Kopf heben. // Langsam zurück in die Ausgangsposition.
+
+0242 | Konzentrationscurls mit der Langhantel | Seated Close-Grip Barbell Concentration Curl | LH G p3 | BI > |
+~ Konzentrationscurl Langhantel; barbell concentration curl; seated close grip concentration curls
+- Auf das Ende einer Flachbank setzen, Füße flach am Boden, Beine gespreizt. // Mit geradem Rücken aus der Hüfte vorbeugen. // Die Langhantel etwa 15 cm eng fassen, Handflächen nach oben. // Die Ellenbogen innen gegen die Oberschenkel drücken und die Stange zur Brust heben. // Die Stange langsam bis kurz vor den Boden senken.
+
+0243 | Bizepscurls sitzend mit Kurzhanteln | Seated Dumbbell Curl | KH G p1 | BI > UA |
+~ Bizepscurls sitzend; Kurzhantelcurls sitzend; Curls im Sitzen; seated bicep curl; seated dumbbell curls
+- Mit geradem Rücken auf eine Bank setzen, Füße fest am Boden. // In jeder Hand eine Kurzhantel, Handflächen zueinander. // Mit hängenden Armen beginnen und die Hanteln langsam heben, bis die Handflächen nach oben zeigen. // Oben den Bizeps anspannen und langsam absenken.
+
+0245 | Spider Curls | Barbell Spider Curl | LH G p2 | BI > |
+~ Spidercurls; Spider Curl; Curls an der Rückseite der Scottbank; spider curls barbell
+- Ein Scott-Pult umdrehen, sodass man sich an die schräge Seite lehnt. // Die Langhantel etwa 15 cm eng fassen, Handflächen nach oben. // An das Pult lehnen und die Arme an der geraden Seite ganz strecken. // Die Arme beugen, bis die Unterarme den Bizeps berühren. // Langsam zurück in die Ausgangsposition.
+
+0246 | Bizepscurls nach außen mit Kurzhanteln | Standing Inner Biceps Curl | KH G p3 | BI > UA |
+~ Curls nach außen; Bizepscurls innerer Bizeps; inner biceps curl; standing inner curl
+- Schulterbreit stehen, Knie leicht gebeugt, Bauch angespannt. // In jeder Hand eine Kurzhantel, Handflächen zueinander, die Arme hängen seitlich. // Die Arme nach oben und außen beugen, die Handflächen drehen sich dabei nach oben und außen. // Langsam zurück in die Ausgangsposition.
+
+0247 | Einarmige Bizepscurls am Kabel | One-Arm Cable Curl | KA G p2 1s | BI > UA |
+~ Kabelcurls einarmig; Bizeps Kabel einarmig; single arm cable curl; standing one arm cable curl
+- Einen Einhandgriff am tiefen Kabelzug befestigen. // Seitlich zum Gerät schulterbreit stehen, Knie leicht gebeugt, Bauch angespannt. // Den Griff mit einer Hand fassen, Handfläche nach oben, und vor dem Oberschenkel halten. // Den Ellenbogen ruhig halten und den Griff zur Brust ziehen. // Langsam zurück in die Ausgangsposition.
+
+0248 | Einarmige Curls über die Schrägbank | Standing One-Arm Curl Over Incline Bench | KH G p3 1s | BI > UA |
+~ Scott Curls an der Schrägbank; Curls über Schrägbank; incline bench preacher curl
+- Hinter eine Schrägbank stellen und den Arm auf der Oberkante der Lehne ablegen. // Die Kurzhantel fassen, Handfläche nach oben, und den Arm an der Lehne ganz strecken. // Der Arm bleibt auf der Lehne, die Hantel in Richtung Kopf heben. // Kurz halten, absenken und danach den Arm wechseln.
+
+0249 | Scott-Curls mit Kurzhanteln | Dumbbell Preacher Curl | KH G p2 | BI > UA |
+~ Scottcurls Kurzhantel; Preacher Curls Kurzhanteln; preacher curl dumbbell two arm
+- Den Sitz so einstellen, dass die Arme auf Höhe der Oberkante des Polsters sind. // In jeder Hand eine Kurzhantel, Handflächen nach oben, die Arme auf das Polster legen und ganz strecken. // Die Arme bleiben auf dem Polster, die Hanteln in Richtung Kopf heben. // Kurz halten und zurück in die Ausgangsposition senken.
+
+0250 | Bizepscurls mit weitem Griff | Wide-Grip Barbell Curl | LH G p2 | BI > UA |
+~ Langhantelcurls weit; breite Bizepscurls; wide grip curl; wide grip barbell curls
+- Schulterbreit stehen, Knie leicht gebeugt, Bauch angespannt. // Die Langhantel so weit fassen, wie es angenehm ist, Handflächen nach oben. // Die Arme vor den Oberschenkeln ganz strecken. // Die Ellenbogen ruhig halten und die Stange heben, bis die Unterarme die Brust berühren. // Kurz halten und zurück in die Ausgangsposition.
+
+0251 | Zottman-Curls | Zottman Curl | KH G p2 | BI UA > |
+~ Zottmann Curls; Zottman Curls Kurzhantel; Zottmancurls; zottman curls
+- Schulterbreit stehen, Knie leicht gebeugt, Bauch angespannt. // In jeder Hand eine Kurzhantel seitlich am Körper, Handflächen zueinander. // Die Arme beugen und die Handgelenke drehen, bis die Handflächen auf Brusthöhe nach unten zeigen. // Kurz halten und zurück in die Ausgangsposition.
+
+0252 | Zottman-Curls am Scott-Pult | Zottman Preacher Curl | KH G p3 1s | BI UA > |
+~ Scott Curls Zottman; Zottman Curl Scottbank; preacher curl zottman
+- An das Scott-Pult setzen und eine Kurzhantel fassen, Handfläche nach oben. // Den Arm auf dem Polster ganz strecken. // Den Arm beugen und das Handgelenk drehen, bis die Handfläche auf Brusthöhe nach unten zeigt. // Kurz halten, zurück in die Ausgangsposition und den Arm wechseln.
+
+0253 | Bizepsmaschine | Machine Biceps Curl | MA G p1 | BI > UA |
+~ Bizepscurls an der Maschine; Bizeps Maschine; Armbeuger; Curl Maschine; biceps curl machine; bicep machine
+- Den Sitz so einstellen, dass die Ellenbogen auf Höhe der Drehachse sind. // Die Arme an die Polster drücken und während der Übung dort lassen. // Die Unterarme beugen, bis die Arme ganz gebeugt sind. // Langsam zurück in die Ausgangsposition.
+
+0254 | Einarmige Bizepscurls mit der Langhantel | One-Arm Barbell Curl | LH G p3 1s | BI UA > |
+~ Langhantelcurl einarmig; one arm olympic bar curl
+- Schulterbreit stehen, Knie leicht gebeugt. // Eine leere Langhantelstange mit einer Hand genau in der Mitte fassen, sodass sie im Gleichgewicht ist. // Die Stange heben, bis der Unterarm den Bizeps berührt. // Langsam absenken und den Arm wechseln.
+
+0257 | Reverse Curls mit Kurzhanteln | Dumbbell Reverse Curl | KH G p2 | UA BI > |
+~ Curls im Obergriff Kurzhantel; Reverse Curls; Bizepscurls Obergriff; reverse dumbbell curl; reverse curls
+- Schulterbreit stehen, Knie leicht gebeugt, Bauch angespannt. // In jeder Hand eine Kurzhantel, Handflächen nach unten. // Die Arme am Körper und die Ellenbogen ruhig halten und die Hanteln zu den Schultern heben. // Kurz halten und zurück in die Ausgangsposition.
+
+0261 | Bizepscurls im Wechsel mit Band | Alternating Band Curl | BD G p2 | BI > UA |
+~ Bizepscurls Band; Bizeps Theraband; Bizepscurls Widerstandsband; resistance band curl; band curls
+- Auf das Band stellen und die Griffe halten, Handflächen nach vorn. // Schulterbreit stehen, Knie leicht gebeugt, Bauch angespannt. // Die Arme im Wechsel beugen und strecken, der Körper bleibt aufrecht. // Mit zunehmender Sicherheit das Tempo steigern.
+
+0272 | Wadenheben sitzend mit der Langhantel | Seated Barbell Calf Raise | LH G p3 | WA > |
+~ Wadenheben sitzend Langhantel; seated calf raise barbell
+- Einen Block etwa 30 cm vor eine Bank legen. // Auf die Bank setzen, die Langhantel auf den Oberschenkeln, die Fußballen auf dem Block. // Die Fersen langsam so weit wie möglich heben und senken, die Füße bleiben auf dem Block.
+
+0273 | Wadendrücken an der Beinpresse | Leg Press Calf Raise | MA G p1 | WA > |
+~ Wadenheben Beinpresse; Waden an der Beinpresse; Wadenpresse; calf press on leg press; calf press
+- In die Beinpresse setzen und die Platte wie beim Beinpressen wegdrücken. // Die Füße nach unten schieben, bis nur noch die Fußballen an der Platte sind und die Fersen frei hängen. // Die Sicherung bleibt eingerastet, die Platte mit den Fußballen wegdrücken und die Zehen langsam wieder zum Körper führen.
+
+0274 | Wadenheben mit Band | Band Calf Raise | BD G p3 | WA > |
+~ Wadenheben Widerstandsband; Wadenheben Theraband; resistance band calf raise; calf raises with band
+- Mit den Zehen auf das Band stellen und die Griffe bis zu den Schultern heben. // Auf die Zehenspitzen gehen, die Hände bleiben an den Schultern. // Kurz halten und die Fersen zum Boden senken.
+
+0275 | Eselwadenheben | Donkey Calf Raise | KG G p3 | WA > |
+~ Donkey Calf Raises; Wadenheben vorgebeugt; Eselsheben; donkey calf raises
+- Aus der Hüfte vorbeugen und die Arme auf einem hüfthohen Gestell oder einer Bank abstützen. // Ein Partner setzt sich auf den unteren Rücken. // Auf die Zehenspitzen gehen und dabei leicht nach vorn lehnen. // Oben kurz halten und die Fersen zum Boden senken.
+
+0276 | Einbeiniges Wadenheben sitzend mit der Kurzhantel | Seated One-Leg Dumbbell Calf Raise | KH G p3 1s | WA > |
+~ Wadenheben einbeinig sitzend; seated single leg calf raise dumbbell
+- Einen Block etwa 30 cm vor eine Bank legen. // Auf die Bank setzen, eine Kurzhantel auf dem Oberschenkel, den Fußballen eines Fußes auf dem Block. // Die Ferse langsam so weit wie möglich heben und senken, der Fuß bleibt auf dem Block. // Danach das Bein wechseln.
+
+0279 | Wadenheben sitzend an der Maschine | Seated Calf Raise Machine | MA G p1 | WA > |
+~ Wadenheben sitzend; Wadenmaschine sitzend; Waden sitzend; seated calf raise; seated calf raises
+- An die Wadenmaschine setzen, die Fußballen auf die Fußstütze. // Die Oberschenkel knapp über den Knien unter das Polster legen. // Die Sicherung lösen und die Fersen langsam so weit wie möglich heben. // Kurz halten und zurück in die Ausgangsposition.
+
+0281 | Wadenheben stehend mit der Langhantel | Standing Barbell Calf Raise | LH G p2 | WA > |
+~ Wadenheben Langhantel; Wadenheben stehend frei; barbell calf raise; standing calf raise barbell
+- Einen Block oder zwei Hantelscheiben auf den Boden legen. // Die Langhantel auf den Rücken legen und mit den Fußballen auf den Block steigen. // Die Fersen langsam heben und dann zum Boden senken, sodass die Waden möglichst weit gedehnt werden. // Zurück in die Ausgangsposition.
+
+0282 | Wadenheben stehend an der Maschine | Standing Calf Raise Machine | MA G p1 | WA > |
+~ Wadenheben; Wadenheben stehend; Wadenmaschine; Wadenmaschine stehend; standing calf raise; calf raise; calf raises
+- Mit den Zehen auf die Fußstütze stellen, die Schultern unter die oberen Polster. // Auf die Fußballen hochgehen und die Fersen anheben. // Kurz halten und zurück in die Ausgangsposition.
+
+0283 | Wadenheben stehend mit Kurzhanteln | Standing Dumbbell Calf Raise | KH G p2 | WA > | kein
+~ Wadenheben Kurzhantel; dumbbell calf raise; standing calf raise with dumbbell
+- Einen Block oder zwei Hantelscheiben auf den Boden legen. // Mit einer Kurzhantel in jeder Hand mit den Fußballen auf den Block steigen. // Die Fersen langsam heben. // Die Fersen in Richtung Boden senken, sodass die Waden möglichst weit gedehnt werden.
+
+0284 | Fahrrad-Crunches | Bicycle Crunch | KG K p1 | BA SB > |
+~ Bicycle Crunches; Radfahren im Liegen; Fahrradcrunches; Air Bike; Fahrrad fahren Bauch; bicycle crunches; air bike
+- Rücklings auf eine Matte legen, die Hände seitlich an den Kopf. // Die Beine mit gebeugten Knien anheben, die Unterschenkel parallel zum Boden. // Den linken Ellenbogen zum rechten Knie führen, wie beim Radfahren. // Die Seiten im Wechsel fortsetzen.
+
+0285 | Ab-Rollout mit der Langhantel im Stand | Standing Barbell Rollout | LH K p3 | BA > LAT SV RU |
+~ Bauchroller stehend; Ab Rollout Langhantel; ab rollout with barbell; standing rollout
+- Die Langhantel vor den Füßen auf den Boden legen. // Aus der Hüfte beugen und die Stange schulterbreit im Obergriff fassen. // Die Stange langsam nach vorn rollen, bis der Rücken gerade ist, die Arme bleiben gestreckt. // Zurückrollen und dabei Hüfte und Gesäß wieder anheben.
+
+0286 | Ab-Rollout mit der Langhantel auf Knien | Kneeling Barbell Rollout | LH K p2 | BA > LAT SV RU |
+~ Bauchroller Langhantel; Ab Rollout auf Knien; ab rollout on knees with barbell; barbell rollout
+- Die Langhantel vor sich auf den Boden legen und davor knien. // Die Stange schulterbreit im Obergriff fassen. // Die Stange langsam nach vorn rollen, bis der Rücken gerade ist, die Arme bleiben gestreckt. // Zurückrollen, bis die Stange wieder unter den Schultern ist.
+
+0287 | Reverse Crunches | Reverse Crunch | KG K p1 | BA > |
+~ Reverse Crunch; Beckenheben Bauch; umgekehrte Crunches; Hüftheben mit gebeugten Knien; bent knee hip raise; reverse crunches
+- Auf den Rücken legen, die Arme seitlich ausgestreckt. // Die Knie etwa 60 Grad beugen und die Füße knapp über dem Boden halten. // Rücken und Arme unten lassen und die Hüfte vom Boden abheben, bis die Knie über der Brust sind. // Den Bauch kurz anspannen und zurück in die Ausgangsposition.
+
+0288 | Crunches am Kabel sitzend | Seated Cable Crunch | KA G p2 | BA > |
+~ Kabelcrunches sitzend; Bauch Kabelzug sitzend; seated ab crunch with cable; seated cable crunches
+- Ein Seil am hohen Kabelzug befestigen und eine Bank davor stellen. // Mit dem Rücken zum Gerät hinsetzen und das Seil über den Schultern halten. // Füße fest am Boden, die Hüfte bleibt ruhig, den Oberkörper beugen und die Ellenbogen in Richtung Knie führen. // Zurück in die Ausgangsposition.
+
+0289 | Crunches über Kreuz | Cross-Body Crunch | KG K p2 | BA SB > |
+~ Schräge Crunches; Seitliche Crunches; Crunches diagonal; oblique crunch; cross body crunches
+- Auf den Rücken legen, die Knie etwa 60 Grad gebeugt, Füße flach am Boden. // Die Hände seitlich an den Kopf legen. // Den rechten Ellenbogen und das linke Knie anheben, bis sie sich über der Brust berühren. // Zurück in die Ausgangsposition und mit der anderen Seite wiederholen.
+
+0290 | Crunches mit den Beinen auf dem Gymnastikball | Crunch with Legs on Stability Ball | SO K p3 | BA > |
+~ Crunches Beine auf Ball; Crunches Pezziball Beine; crunches with legs on stability ball
+- Auf den Rücken legen und die Füße auf den Gymnastikball legen. // Die Hände vor der Brust oder seitlich an den Kopf legen. // Der untere Rücken bleibt am Boden, Kopf, Schultern und Brust abheben. // Kurz halten, den Bauch anspannen und zurück in die Ausgangsposition.
+
+0291 | Crunches | Crunch | KG K p1 | BA > |
+~ Crunch; Bauchpressen; Bauchcrunch; Bauchmuskelcrunch; ab crunch; crunches
+- Auf den Rücken legen, die Füße auf einer Bank, die Knie im rechten Winkel. // Die Hände vor der Brust oder seitlich an den Kopf legen. // Kopf, Schultern und Brust vom Boden in Richtung Knie heben und den Bauch anspannen. // Kurz halten und zurück in die Ausgangsposition senken.
+
+0292 | Crunches auf der Negativbank | Decline Crunch | KG K p2 | BA > |
+~ Negativ Crunches; Crunches Negativbank; Bauch Negativbank; decline crunches; decline sit up
+- Rücklings auf die Negativbank legen, die Füße unter den Polstern sichern. // Die Hände vor der Brust oder seitlich an den Kopf legen. // Ganz zurücklegen und dann langsam aufrollen, den Bauch dabei anspannen. // Kurz halten und zurück in die Ausgangsposition.
+
+0293 | Schräge Crunches auf der Negativbank | Decline Oblique Crunch | KG K p3 | SB BA > |
+~ Negativ Crunches schräg; seitliche Crunches Negativbank; decline oblique crunches
+- Rücklings auf die Negativbank legen, die Füße unter den Polstern sichern. // Die Hände vor der Brust oder seitlich an den Kopf legen. // Schultern und Brust heben und den linken Ellenbogen zum rechten Knie führen, den Bauch dabei anspannen. // Kurz halten, ganz zurücklegen und mit dem rechten Ellenbogen zum linken Knie wiederholen.
+
+0294 | Seitbeugen mit der Kurzhantel | Dumbbell Side Bend | KH G p1 1s | SB > RU | x
+~ Seitbeugen; Seitliches Beugen; Seitneigen; Kurzhantel Seitbeugen; side bend; side bends; dumbbell side bends
+- Schulterbreit stehen, Knie leicht gebeugt, Bauch angespannt. // Eine Kurzhantel in einer Hand halten und den Oberkörper so weit wie möglich zu einer Seite neigen. // Langsam wieder aufrichten. // Die Hantel in die andere Hand nehmen und wiederholen.
+
+0295 | Crunches auf dem Gymnastikball | Stability Ball Crunch | SO K p2 | BA > |
+~ Crunches Gymnastikball; Crunches Pezziball; Ballcrunches; stability ball abdominal crunch; swiss ball crunch
+- Auf den Gymnastikball setzen, Füße fest am Boden. // Nach vorn rutschen, bis der untere Rücken mitten auf dem Ball liegt. // Zurücklegen, die Hände vor der Brust oder seitlich an den Kopf. // Kopf, Brust und Schultern heben und den Bauch anspannen. // Kurz halten und zurück in die Ausgangsposition senken.
+
+0296 | Knieanziehen mit dem Gymnastikball | Stability Ball Pull-In | SO K p3 | BA > SV |
+~ Jackknife Gymnastikball; Ball Pull In; Knie anziehen Ball; exercise ball pull in; stability ball knee tuck
+- In die Liegestützposition gehen, Füße und Schienbeine auf dem Gymnastikball. // Der Rücken bleibt gerade, das Gewicht auf den Händen, die Knie zur Brust ziehen, der Ball rollt unter den Knöcheln nach vorn. // Den Bauch anspannen, den Ball zurückrollen und die Beine strecken.
+
+0298 | Langhantelrudern | Barbell Row | LH G p1 | LAT RO > BI SH RU TZ | unk:809 @unten
+~ Langhantel Rudern; Vorgebeugtes Rudern; Rudern vorgebeugt; Rudern Langhantel; LH Rudern; bent over row; barbell rows; bent over barbell row; pendlay row
+- Schulterbreit stehen und über die Stange beugen, bis der Rücken flach und parallel zum Boden ist. // Die Stange im Obergriff etwas weiter als schulterbreit fassen, die Arme sind gestreckt. // Die Stange langsam zum unteren Teil der Brust ziehen. // Kurz halten und zurück in die Ausgangsposition.
+
+0300 | Cuban Press | Dumbbell Cuban Press | KH G p3 | SS SH > SV TZ RO | ai:0036/S new,F
+~ Kubanisches Drücken; Cuban Press Kurzhantel; cuban dumbbell press
+- Schulterbreit stehen, Knie leicht gebeugt, Bauch angespannt, die Kurzhanteln im Obergriff vor dem Körper. // Die Arme langsam heben, bis die Ellenbogen gebeugt und die Oberarme parallel zum Boden sind, die Schultern dabei zusammenziehen. // Die Unterarme nach oben drehen, bis die Hanteln über den Schultern auf einer Linie mit den Ellenbogen sind. // Kontrolliert zurück in die Ausgangsposition senken.
