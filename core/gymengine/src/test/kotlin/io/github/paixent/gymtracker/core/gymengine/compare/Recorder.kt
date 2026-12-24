@@ -11,6 +11,19 @@ internal class Recorder : Pen {
     /** [kind] wie in den Vergleichsdateien, dann alle Zahlen der Zeile. */
     class Op(val kind: Char, val color: Int, val numbers: DoubleArray)
 
+    /** Farbstufen eines Verlaufs: Stelle, Rot, Grün, Blau, Deckkraft. */
+    private fun stops(glow: Glow): DoubleArray = DoubleArray(glow.offsets.size * 5) {
+        val i = it / 5
+        val c = glow.colors[i]
+        when (it % 5) {
+            0 -> glow.offsets[i].toDouble()
+            1 -> (c shr 16).toDouble()
+            2 -> (c shr 8 and 255).toDouble()
+            3 -> (c and 255).toDouble()
+            else -> glow.alphas[i].toDouble()
+        }
+    }
+
     val ops = ArrayList<Op>()
 
     override fun fill(path: Contours, color: Int, alpha: Float) {
@@ -22,7 +35,10 @@ internal class Recorder : Pen {
     }
 
     override fun glow(glow: Glow) {
-        ops += Op('g', 0, doubleArrayOf(glow.centerX.toDouble(), glow.centerY.toDouble(), glow.radiusX.toDouble(), glow.radiusY.toDouble()))
+        glow.inside?.let(::beginClip)
+        val at = doubleArrayOf(glow.centerX.toDouble(), glow.centerY.toDouble(), glow.radiusX.toDouble(), glow.radiusY.toDouble())
+        ops += Op('g', 0, at + stops(glow))
+        if (glow.inside != null) endClip()
     }
 
     override fun image(image: Image, left: Float, top: Float, width: Float, height: Float, alpha: Float) {

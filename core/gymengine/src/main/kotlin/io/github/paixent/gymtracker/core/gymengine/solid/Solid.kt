@@ -57,7 +57,9 @@ internal class Solid(
 
     /** Teile mit derselben Marke verschwinden zusammen aus dem Regal. */
     var tag: Tag? = null
-    var brightness = 1.0
+
+    /** Helligkeit nur für dieses Teil, null richtet sich nach dem Abstand zur Lampe. */
+    var brightness: Double? = null
 
     fun paint(points: List<Vec3>, normal: Vec3, paint: Paint, alpha: Double = 1.0) {
         decals += Decal(points, normal, paint, alpha)

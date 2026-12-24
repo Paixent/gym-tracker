@@ -17,6 +17,7 @@ internal class Reference private constructor(val cases: Map<String, List<String>
         private set
 
     private val problems = ArrayList<String>()
+    private val checked = HashSet<String>()
 
     /** Vergleicht ein aufgezeichnetes Bild mit dem Fall [title]. */
     fun check(title: String, recorder: Recorder) {
@@ -26,7 +27,19 @@ internal class Reference private constructor(val cases: Map<String, List<String>
             return
         }
         compared++
+        checked += title
         if (expected.size == 1 && expected[0].startsWith("d ")) checkDigest(title, expected[0], recorder.digest()) else checkOps(title, expected, recorder.ops)
+    }
+
+    /** Vergleicht Zahlen und Wörter mit dem einzeiligen Fall [title]. */
+    fun checkValues(title: String, actual: List<Any>, tolerance: Double = 0.002) {
+        val expected = cases[title]?.singleOrNull()?.split(' ')
+        compared++
+        checked += title
+        val isSame = expected != null && expected.size == actual.size && expected.zip(actual).all { (e, a) ->
+            if (a is Double) e.toDoubleOrNull()?.let { abs(it - a) <= tolerance } == true else e == a.toString()
+        }
+        if (!isSame) problems += "$title: $actual statt $expected"
     }
 
     private fun checkDigest(title: String, line: String, actual: DoubleArray) {
@@ -60,7 +73,8 @@ internal class Reference private constructor(val cases: Map<String, List<String>
         if (op.kind == 'f' || op.kind == 's') {
             if (words[at++].toInt(16) != op.color) return "andere Farbe"
         }
-        val values = words.drop(at).filter { '/' !in it }.map { it.toDouble() }
+        val values = words.drop(at).flatMap(::numbers)
+        if (values.size > op.numbers.size) return "${op.numbers.size} Werte statt ${values.size}"
         // Kreise haben in jeder Fassung andere Ecken, die Vergleichsdatei nennt dort 0 Punkte
         val pointsAt = if (op.kind == 'f') 2 else if (op.kind == 's') 3 else if (op.kind == 'c') 1 else -1
         val isCircle = pointsAt >= 0 && values[pointsAt] == 0.0
@@ -80,9 +94,14 @@ internal class Reference private constructor(val cases: Map<String, List<String>
         return null
     }
 
+    /** Eine Zahl oder eine Farbstufe wie 0.4/rgba(220,222,140,.17). */
+    private fun numbers(word: String): List<Double> =
+        if ('/' in word) word.replace("/rgba(", ",").removeSuffix(")").split(',').map { it.toDouble() } else listOf(word.toDouble())
+
     private fun describe(op: Recorder.Op) = "${op.kind} ${op.color.toString(16).padStart(6, '0')} ${op.numbers.joinToString(" ") { "%.3f".format(it) }}"
 
     fun finish(name: String) {
+        (cases.keys - checked).forEach { problems += "$it: nicht verglichen" }
         println("$name: $compared Vergleiche, größte Abweichung ${"%.4f".format(worst)}, ${problems.size} Fehler")
         if (problems.isNotEmpty()) fail("${problems.size} von $compared Bildern anders:\n" + problems.take(12).joinToString("\n"))
     }

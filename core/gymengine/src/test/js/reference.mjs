@@ -37,5 +37,5 @@ class File {
 }
 export { sim, File, all };
 
-const parts = ['items'];
+const parts = ['items', 'room'];
 for (const p of parts) if (!only || only === p) await (await import('./' + p + '.mjs')).default({ sim, File, all });
