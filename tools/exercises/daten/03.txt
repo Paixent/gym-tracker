@@ -1,0 +1,299 @@
+0131 | Seitliche Kniebeuge mit der Langhantel | Barbell Side Squat | LH G p3 1s | BV GE > AD AB BH |
+~ Seitliche Ausfallschritte Langhantel; Side Lunge; side squats barbell; barbell side lunge; Cossack Squat Langhantel
+- Die Langhantel auf die Schultern legen und weit fassen. // Die Füße weit auseinander stellen, der Fuß der arbeitenden Seite zeigt nach außen. // Den Körper über Hüfte und Knie zu diesem Fuß absenken, das andere Bein bleibt fast gestreckt. // Zurück in die Ausgangsposition und die Seite wechseln.
+
+0132 | Einbeinige Kniebeuge mit überkreuztem Bein | Crossed-Leg Single-Leg Barbell Squat | LH G p3 1s | BV GE > BH WA | x
+~ Einbeinige Kniebeuge Langhantel überkreuzt; single leg squat with barbell; figure four squat
+- Die Langhantel weit gefasst auf den oberen Rücken legen. // Den Unterschenkel des freien Beins über dem Knie des Standbeins ablegen. // So tief wie möglich in die Knie gehen. // Hüfte und Knie strecken und langsam aufrichten, danach das Bein wechseln.
+
+0133 | Kniebeuge zur Bank mit der Langhantel | Barbell Box Squat | LH G p2 | BV GE > BH WA RU | x
+~ Box Squats; Box Squat; Kniebeuge auf Bank; Boxkniebeuge; squat to bench; barbell squat to bench
+- Eine Bank hinter sich stellen und die Langhantel aus der Ablage auf die Schultern nehmen. // Die Füße etwas weiter als schulterbreit stellen, Knie und Zehen leicht nach außen. // Bauch anspannen und langsam in Knie und Hüfte beugen. // So tief gehen, wie es kontrolliert möglich ist, ohne sich auf die Bank zu setzen. // Unten kurz halten und langsam aufrichten.
+
+0134 | Step-ups mit der Langhantel | Barbell Step-Up | LH G p3 1s | BV GE > BH WA |
+~ Stepups Langhantel; Aufsteiger Langhantel; Treppensteigen auf Bank Langhantel; step ups barbell
+- Eine Bank oder Box vor sich stellen. // Die Langhantel weit fassen und auf die Schultern legen. // Mit dem linken Bein auf die Bank steigen und das rechte nachziehen. // Mit dem linken Bein wieder hinuntersteigen, dann mit dem rechten.
+
+0135 | Adduktoren am Kabel | Cable Hip Adduction | KA G p2 1s | AD > |
+~ Adduktion am Kabelzug; Beine heranziehen Kabel; Innenschenkel Kabel; Adduktoren Kabelzug; cable adduction
+- Seitlich neben den Kabelzug stellen und die Fußschlaufe am Fußgelenk befestigen. // Einen Schritt vom Gerät weggehen und sich daran festhalten. // Fest auf dem freien Fuß stehen und das Bein mit der Schlaufe langsam vor das Standbein ziehen.
+
+0136 | Kniebeuge zur Bank mit Kurzhanteln | Dumbbell Box Squat | KH G p2 | BV GE > BH WA | x
+~ Box Squat Kurzhantel; Kniebeuge auf Bank Kurzhantel; dumbbell squat to bench
+- Eine Bank hinter sich stellen und in jede Hand eine Kurzhantel nehmen. // Die Füße etwas weiter als schulterbreit stellen, Knie und Zehen leicht nach außen. // Bauch anspannen und langsam in Knie und Hüfte beugen. // So tief gehen, wie es kontrolliert möglich ist, ohne sich auf die Bank zu setzen. // Unten kurz halten und langsam aufrichten.
+
+0137 | Step-ups mit Kurzhanteln | Dumbbell Step-Up | KH G p2 1s | BV GE > BH WA |
+~ Step Ups; Stepups Kurzhantel; Aufsteiger; Aufsteigen auf die Bank; step up; dumbbell step ups
+- Eine Bank oder Box vor sich stellen und in jede Hand eine Kurzhantel nehmen. // Mit dem linken Bein auf die Bank steigen und das rechte nachziehen. // Mit dem linken Bein wieder hinuntersteigen, dann mit dem rechten.
+
+0138 | Frontkniebeuge | Barbell Front Squat | LH G p1 | BV > GE BH RU BA | x
+~ Front Squat; Frontkniebeugen; Kniebeuge vorne; Front Squats; Frontkniebeuge Langhantel; barbell front squats
+- Die Langhantel auf der oberen Brust und den vorderen Schultern ablegen und mit gekreuzten Armen halten. // Kopf und Rücken gerade halten, Bauch angespannt, Zehen leicht nach außen. // Langsam in die Knie gehen, bis die Oberschenkel parallel zum Boden sind. // Langsam zurück in die Ausgangsposition.
+
+0139 | Frontkniebeuge zur Bank | Barbell Front Box Squat | LH G p3 | BV > GE BH RU BA | x
+~ Front Box Squat; Frontkniebeuge auf Bank; front squat to bench
+- Eine Bank hinter sich stellen. // Die Langhantel auf der oberen Brust und den vorderen Schultern ablegen und mit gekreuzten Armen halten. // Kopf und Rücken gerade halten, Bauch angespannt, Zehen leicht nach außen. // Langsam in die Knie gehen, bis die Oberschenkel parallel zum Boden sind. // Langsam zurück in die Ausgangsposition.
+
+0140 | Iron Cross mit Kurzhanteln | Dumbbell Iron Cross | KH G p3 | BV SS > GE SV TZ |
+~ Kniebeuge mit Seitheben; Eisernes Kreuz Kurzhantel; iron cross dumbbell
+- Mit einer Kurzhantel in jeder Hand schulterbreit in der tiefen Hocke stehen, die Arme nach vorn, Handflächen zueinander. // Aufrichten und die Arme dabei zur Seite führen, bis der Körper ein T bildet.
+
+0141 | Jefferson-Kniebeuge | Jefferson Squat | LH G p3 | BV GE > BH RU UA | t1
+~ Jefferson Squat; Jefferson Deadlift; Jefferson Kreuzheben; jefferson squats barbell
+- Die Langhantel zwischen den Beinen auf den Boden legen, quer zu den Füßen. // Die Stange im Obergriff fassen, eine Hand vor dem Körper, eine dahinter. // Aus der Hocke, Oberschenkel parallel zum Boden, langsam aufstehen und das Gewicht zwischen den Beinen anheben. // Langsam bis knapp über den Boden absenken.
+
+0142 | Beinstrecker | Leg Extension | MA G p1 | BV > | x
+~ Beinstrecker Maschine; Leg Extensions; Beinstrecken; Beinstreckmaschine; Quadrizeps Maschine; leg extensions; quad extension
+- Den Sitz so einstellen, dass sich die Knie frei bewegen können und das Fußpolster knapp über den Knöcheln liegt. // An den Griffen festhalten, Hüfte und Rücken bleiben am Polster. // Die Beine langsam strecken, die Knie nicht ganz durchdrücken. // Kurz halten und kontrolliert zurück in die Ausgangsposition.
+
+0143 | Beinpresse mit engem Stand | Narrow-Stance Leg Press | MA G p2 | BV > GE BH WA | x
+~ Beinpresse eng; enge Beinpresse; Beinpresse enger Stand; close stance leg press
+- Die Füße mit etwa 15 cm Abstand auf die Platte setzen, Zehen leicht nach außen. // Die Griffe fassen und die Sicherung lösen. // Bauch anspannen, die Knie beugen und das Gewicht so weit wie möglich zur Brust führen. // Kurz halten und langsam zurück in die Ausgangsposition.
+
+0144 | Kniebeuge liegend an der Maschine | Lying Machine Squat | MA G p3 | BV GE > BH WA |
+~ Beinpresse mit Schulterpolstern; liegende Kniebeuge; lying squat; sled squat
+- Die Schulterpolster so einstellen, dass die Füße mit leicht gebeugten Knien bequem auf die Platte reichen. // Mit den Füßen drücken und die Sicherung lösen. // Das Gewicht langsam absenken, bis die Knie im rechten Winkel sind, Bauch angespannt, die Knie zeigen in Richtung der Füße. // Wieder hochdrücken, die Knie nicht ganz durchdrücken und das Gewicht nicht federn lassen.
+
+0145 | Hackenschmidt-Kniebeuge mit engem Stand | Narrow-Stance Hack Squat | MA G p2 | BV > GE BH WA | x
+~ Hack Squat eng; Hackenschmidt eng; narrow stance hack squats
+- Rücklings in die Maschine legen, die Schultern an den Polstern. // Die Füße mit etwa 15 cm Abstand aufstellen, Zehen leicht nach außen, die Sicherung lösen und die Griffe fassen. // Bauch anspannen und den Körper aufrichten. // In die Hocke absenken, als würde man sich hinsetzen. // Zurück in die Ausgangsposition drücken.
+
+0146 | Kniebeuge mit engem Stand | Narrow-Stance Barbell Squat | LH G p3 | BV > GE BH RU | x
+~ enge Kniebeuge; Kniebeuge eng; narrow stance squat; close stance squat
+- Die Langhantel aus der Ablage auf die Schultern nehmen. // Die Füße mit etwa 15 cm Abstand aufstellen, Knie und Zehen leicht nach außen. // Bauch anspannen und langsam in Knie und Hüfte beugen, als würde man sich hinsetzen. // So tief gehen, wie es kontrolliert möglich ist. // Unten kurz halten und langsam aufrichten.
+
+0147 | Bulgarische Kniebeuge mit der Langhantel | Barbell Bulgarian Split Squat | LH G p2 1s | BV GE > BH AD WA | x
+~ Bulgarian Split Squat Langhantel; Bulgarische Split Squats Langhantel; einbeinige Kniebeuge Langhantel; one leg squat with barbell; rear foot elevated split squat
+- Eine Bank oder Box von 30 bis 45 cm Höhe hinter sich stellen und die Langhantel aus der Ablage auf die Schultern nehmen. // Einen Fuß auf die Bank legen, der andere steht 60 bis 90 cm davor fest am Boden. // Bauch anspannen und das vordere Knie und die Hüfte langsam beugen. // Unten kurz halten und langsam aufrichten, danach das Bein wechseln.
+
+0148 | Einarmiges Reißen mit der Langhantel | One-Arm Barbell Snatch | LH G p3 1s | BV GE SV > BH RU TZ |
+~ Reißen einarmig Langhantel; one arm snatch barbell
+- Schulterbreit stehen, die Knie leicht gebeugt, und die Stange mit einer Hand fassen. // Die Langhantel knapp über den Knien halten. // Das Gewicht über den Kopf heben. // Auf Schulterhöhe zurückführen und dann in die Ausgangsposition nahe den Knien absenken.
+
+0150 | Einarmiges Kreuzheben seitlich mit der Langhantel | One-Arm Barbell Suitcase Deadlift | LH G p3 1s | BV GE SB > BH RU UA | t1
+~ Kofferheben; Suitcase Deadlift; Kreuzheben einarmig; one arm side deadlift
+- Neben die Langhantel am Boden stellen. // Die Stange in der Mitte im Obergriff fassen. // In die Hocke gehen, bis die Oberschenkel parallel zum Boden sind. // Die Beine langsam strecken und den Körper aufrichten, Bauch dabei anspannen.
+
+0151 | Überkopfkniebeuge | Overhead Squat | LH G p3 | BV GE > SV SS RU BH BA | x
+~ Overhead Squat; Kniebeuge über Kopf; Überkopf Kniebeuge; Reißkniebeuge; barbell overhead squat
+- Etwas weiter als schulterbreit stehen, Zehen leicht nach außen. // Die Langhantel weit fassen und mit gestreckten Armen über dem Kopf halten. // Die Knie beugen und den Körper absenken, bis die Oberschenkel parallel zum Boden sind. // Zurück in die Ausgangsposition.
+
+0152 | Sumo-Kniebeuge mit der Kurzhantel | Dumbbell Plie Squat | KH G p2 | BV GE AD > BH | x
+~ Sumo Squat; Plie Squat; Plié Kniebeuge; Sumo Kniebeugen Kurzhantel; dumbbell sumo squat; plie squat with dumbbell
+- Die Füße 5 bis 10 cm weiter als schulterbreit stellen, Zehen 45 Grad nach außen. // Eine Kurzhantel mit beiden Händen vor der Körpermitte halten, Knie leicht gebeugt, Rücken gerade. // Absenken, als würde man sich auf einen Stuhl setzen, bis die Oberschenkel parallel zum Boden sind. // Kontrolliert zurück in die Ausgangsposition.
+
+0155 | Kniebeuge mit Band | Band Squat | BD G p2 | BV GE > BH WA | x
+~ Kniebeugen Widerstandsband; Kniebeugen Theraband; Squats mit Band; resistance band squat; squats exercise bands
+- Schulterbreit auf das Band stellen. // Die Griffe bis zu den Schultern ziehen. // Bauch anspannen und in die Hocke gehen, bis die Oberschenkel parallel zum Boden sind. // Langsam zurück in die Ausgangsposition.
+
+0156 | Abduktorenmaschine | Hip Abduction Machine | MA G p1 | AB > GE |
+~ Abduktoren; Abduktoren Maschine; Abduktion sitzend; Beine auseinander Maschine; Außenschenkel Maschine; thigh abductor; seated hip abduction
+- In die Maschine setzen und die Knie an die Polster legen. // Bauch anspannen und die Oberschenkel gegen die Polster nach außen drücken. // Langsam zurück in die Ausgangsposition.
+
+0157 | Adduktorenmaschine | Hip Adduction Machine | MA G p1 | AD > |
+~ Adduktoren; Adduktoren Maschine; Adduktion sitzend; Beine zusammen Maschine; Innenschenkel Maschine; thigh adductor; seated hip adduction
+- In die Maschine setzen und die Knie an die Polster legen. // Bauch anspannen und die Oberschenkel zusammendrücken. // Langsam zurück in die Ausgangsposition.
+
+0158 | Sissy Squat mit Hantelscheibe | Weighted Sissy Squat | SO G p3 | BV > | x
+~ Sissy Squats; Sissy Kniebeuge; sissy squat; weighted sissy squats
+- Sich mit einer Hand an einem Gestell festhalten und mit der anderen eine Hantelscheibe vor der Brust halten. // Bauch anspannen und den Körper absenken, bis die Knie fast vollständig gebeugt sind. // Zurück in die Ausgangsposition.
+
+0160 | Kniebeuge mit weitem Stand | Wide-Stance Barbell Squat | LH G p2 | BV GE AD > BH RU | x
+~ Sumo Kniebeuge Langhantel; breite Kniebeuge; Kniebeuge breit; wide stance squat; barbell sumo squat
+- Die Langhantel aus der Ablage auf die Schultern nehmen. // Die Füße deutlich weiter als schulterbreit stellen (etwa 75 cm), Zehen nach außen. // Bauch anspannen und langsam in Knie und Hüfte beugen, als würde man sich hinsetzen. // So tief gehen, wie es kontrolliert möglich ist. // Unten kurz halten und langsam aufrichten.
+
+0162 | Bank-Dips | Bench Dips | KG K p1 | TRI > BR SV | x
+~ Dips an der Bank; Trizeps Dips Bank; Bankdips; Dips rückwärts; Trizepsdips Bank; bench dip
+- Zwei Bänke parallel mit 90 bis 120 cm Abstand aufstellen. // Auf eine Bank setzen und die Füße auf die Kante der anderen legen, sodass die Beine dazwischen frei sind, Füße kreuzen. // Mit den Händen an der Bank abstützen und den Körper langsam durch Beugen der Ellenbogen absenken. // Kurz halten und zurück in die Ausgangsposition.
+
+0163 | Überzüge am Kabel auf der Schrägbank | Incline Cable Straight-Arm Pushdown | KA G p3 | LAT > TRI |
+~ Kabel Pullover Schrägbank; Straight Arm Pulldown Schrägbank; incline pushdown with cable; cable incline pushdown
+- Eine Schrägbank mit dem Rücken zum Kabelzug aufstellen und eine kurze gerade Stange befestigen, sodass die Arme ganz gestreckt werden können. // Auf den Rücken legen und die Stange eng im Obergriff fassen. // Die Stange mit gestreckten Armen langsam in Richtung Füße drücken. // Unten kurz halten und zurück in die Ausgangsposition.
+
+0164 | Trizepsstrecken am Kabel auf der Schrägbank | Incline Cable Triceps Extension | KA G p3 | TRI > |
+~ Trizeps Kabel Schrägbank; French Press Kabel Schrägbank; triceps extension cable incline
+- Eine Schrägbank mit dem Rücken zum Kabelzug aufstellen und eine kurze gerade Stange befestigen. // Auf den Rücken legen und die Stange eng im Obergriff fassen. // Mit gebeugten Ellenbogen über dem Kopf beginnen und die Stange langsam in Richtung Füße führen. // Unten kurz halten und zurück in die Ausgangsposition.
+
+0165 | French Press am Kabel liegend | Lying Cable Triceps Extension | KA G p2 | TRI > | x
+~ Trizepsstrecken liegend am Kabel; Kabel French Press; Skull Crusher Kabel; lying tricep extension with cable; cable skull crusher
+- Eine Flachbank mit dem Kopfende zum Kabelzug stellen und eine kurze gerade Stange am untersten Kabelzug befestigen. // Auf den Rücken legen und die Stange eng im Obergriff fassen. // Mit gestreckten Armen beginnen und die Stange durch Beugen der Ellenbogen in Richtung Gerät senken. // Die Arme langsam wieder nach oben strecken.
+
+0166 | Einarmiges Trizepsdrücken am Kabel im Untergriff | One-Arm Underhand Cable Pushdown | KA G p2 1s | TRI > |
+~ Trizepsdrücken einarmig; Trizepsdrücken einarmig Kabel; einarmiges Trizepsdrücken; one arm tricep extension with cable; single arm triceps pushdown
+- Den Kabelzug ganz oben einstellen und einen Einhandgriff befestigen. // Zum Gerät gewandt stehen und den Griff im Untergriff fassen, Rücken gerade, Bauch angespannt, Knie leicht gebeugt. // Den Arm nach unten drücken, bis er gestreckt ist. // Langsam zurück in die Ausgangsposition.
+
+0168 | Enges Bankdrücken mit French Press kombiniert | Close-Grip Bench Press to Skull Crusher | LH G p3 | TRI > BR SV | x
+~ Bankdrücken eng und Skull Crusher; close grip bench to skull crusher; decline close grip bench to skull crusher
+- Auf den Rücken auf die Bank legen und die Stange 20 bis 30 cm eng fassen. // Mit eng anliegenden Armen zur Brust absenken und langsam wieder nach oben drücken. // Oben die Arme beugen und die Stange in Richtung Kopf senken. // Die Stange wieder über die Brust heben.
+
+0169 | Trizepsstrecken auf der Negativbank mit Kurzhanteln | Decline Dumbbell Triceps Extension | KH G p3 | TRI > | x
+~ French Press Negativbank Kurzhantel; decline dumbbell skull crusher; triceps extension dumbbell decline
+- Rücklings auf die Negativbank legen, in jeder Hand eine Kurzhantel. // Die Arme senkrecht über der Brust strecken. // Die Ellenbogen an ihrer Stelle halten und die Hanteln neben den Kopf senken. // Langsam zurück in die Ausgangsposition.
+
+0170 | French Press auf der Negativbank | Decline EZ-Bar Triceps Extension | SZ G p3 | TRI > | x
+~ French Press negativ; Trizepsstrecken Negativbank SZ; decline skull crusher; triceps extension ez bar decline
+- Rücklings auf die Negativbank legen und die SZ-Stange fassen. // Die Arme senkrecht über der Brust strecken. // Die Ellenbogen an ihrer Stelle halten und die Stange in Richtung Kopf senken. // Langsam zurück in die Ausgangsposition.
+
+0171 | Dip-Maschine | Machine Dips | MA G p1 | TRI > BR SV |
+~ Dipmaschine; Dips an der Maschine; Trizepspresse; Dips Maschine; triceps dips machine; seated dip machine; dip machine
+- Den Sitz so einstellen, dass die Griffe auf Höhe der Ellenbogen sind. // Die Griffe fassen und gleichmäßig nach unten drücken, bis die Arme gestreckt sind. // Kurz halten und zurück in die Ausgangsposition.
+
+0172 | Trizeps-Dips am Barren | Triceps Dips | KG K p1 | TRI > BR SV | x
+~ Trizeps Dips; Dips Trizeps; Barrenstütz Trizeps; Dips eng; triceps dip; tricep dips body weight
+- Die Holme fassen und in den Stütz hochdrücken. // Die Ellenbogen nah am Körper halten und absenken, bis die Oberarme parallel zum Boden sind. // Langsam wieder in die Ausgangsposition drücken.
+
+0173 | Einarmiges Trizepsstrecken über Kopf sitzend | Seated One-Arm Dumbbell Triceps Extension | KH G p2 1s | TRI > |
+~ Trizepsstrecken einarmig sitzend; Trizepsstrecken Kurzhantel einarmig; one arm triceps extension; seated single arm triceps extension
+- Mit geradem Rücken und angespanntem Bauch auf eine Bank setzen. // Die Kurzhantel mit gebeugtem Ellenbogen hinter dem Nacken halten. // Den Arm langsam gerade über den Kopf strecken und langsam zurückführen.
+
+0174 | French Press auf der Schrägbank | Incline Barbell Triceps Extension | LH G p3 | TRI > | x
+~ Trizepsstrecken Schrägbank Langhantel; Schrägbank French Press; incline skull crusher; triceps extension barbell incline
+- Die Langhantel eng fassen (10 bis 15 cm). // Auf eine Schrägbank legen und die Stange über dem Kopf halten. // Die Arme in einem leichten Bogen beugen, bis die Unterarme die Oberarme berühren. // Langsam zurück in die Ausgangsposition.
+
+0175 | JM Press | JM Press | LH G p3 | TRI > BR SV | x
+~ JM-Press; J.M. Press; jm press barbell
+- Auf die Flachbank legen, der Kopf liegt am Ende der Bank. // Die Stange mittelweit im Obergriff über der Mitte der Brust halten, die Ellenbogen nah am Körper. // Die Stange gleichmäßig in Richtung Brustbein senken und kurz halten. // Kontrolliert, aber zügig zurück in die Ausgangsposition drücken.
+
+0176 | Trizeps-Konzentrationsstrecken am Kabel kniend | Kneeling Cable Concentration Triceps Extension | KA G p3 1s | TRI > |
+~ Trizepsstrecken kniend einarmig Kabel; kneeling triceps concentration extension
+- Einen Einhandgriff am hohen Kabelzug befestigen. // Auf das linke Knie gehen, die linke Körperseite zum Gerät, der rechte Oberschenkel ist parallel zum Boden. // Den rechten Oberarm innen am Oberschenkel knapp über dem Knie abstützen und das Kabel im leichten Bogen nach unten ziehen. // Langsam zurück in die Ausgangsposition.
+
+0177 | Trizepsstrecken über Kopf am Kabel kniend | Kneeling Cable Triceps Extension | KA G p3 | TRI > |
+~ Trizepsstrecken Kabel kniend; kneeling overhead cable triceps extension; triceps extension cable kneeling
+- Eine Bank quer vor den hohen Kabelzug stellen und eine gerade Stange im Obergriff fassen. // Vor der Bank knien, Rücken gerade, Kopf nach unten. // Ellenbogen und Unterarme sind über dem Kopf. Die Stange im Bogen nach unten drücken, bis die Unterarme die Bank berühren.
+
+0178 | Trizepsstrecken liegend am Kabel mit Seil | Lying Rope Triceps Extension | KA G p3 | TRI > |
+~ French Press Kabel Seil; Trizepsstrecken Seil liegend; lying rope extension; triceps extension cable low
+- Ein Seil am tiefen Kabelzug der Ruderstation befestigen. // Auf den Rücken legen, der Kopf zeigt zum Gerät. // Das Seil fassen, Handflächen zueinander, die Arme über der Brust, die Unterarme im rechten Winkel parallel zum Boden. // Die Arme langsam nach oben strecken und den Trizeps anspannen. // Zurück in die Ausgangsposition.
+
+0179 | French Press hinter den Kopf | Close-Grip Behind-the-Head Triceps Extension | LH G p3 | TRI > | x
+~ Trizepsstrecken hinter den Kopf Langhantel; French Press eng hinter Kopf; lying triceps extension behind the head
+- Auf den Rücken auf die Flachbank legen. // Die Stange etwa 20 cm eng fassen und hinter den Kopf führen. // Die Stange parallel zum Boden halten und die Arme im Bogen beugen, bis die Stange unter Kopfhöhe ist. // Langsam zurück in die Ausgangsposition.
+
+0180 | French Press zum Kinn | Close-Grip Triceps Press to Chin | LH G p3 | TRI > | x
+~ Trizepsdrücken zum Kinn; Skull Crusher zum Kinn; lying close grip triceps press to chin
+- Auf den Rücken auf die Flachbank legen, der Kopf liegt am Ende der Bank. // Die Stange etwa 15 cm eng fassen und gerade über die Schultern heben, die Ellenbogen bleiben eng. // Die Stange langsam im Bogen in Richtung Kinn senken. // Zurück in die Ausgangsposition.
+
+0181 | Trizepsstrecken liegend mit einer Kurzhantel | Lying Two-Handed Dumbbell Triceps Extension | KH G p3 | TRI > | x
+~ Trizepsstrecken beidhändig liegend; lying dumbbell triceps extension two hands
+- Auf die Flachbank legen, Füße fest am Boden. // Eine Kurzhantel mit beiden Händen fassen, Handflächen nach oben, und mit gestreckten Armen über den Körper heben. // Oberarme und Ellenbogen ruhig halten und die Hantel im Bogen hinter den Kopf senken. // Langsam zurück in die Ausgangsposition.
+
+0182 | Trizepsstrecken liegend über das Gesicht | Cross-Face Dumbbell Triceps Extension | KH G p3 1s | TRI > | x
+~ Trizepsstrecken über Kreuz; cross body triceps extension; triceps extension lying across face
+- Auf die Flachbank legen, Füße fest am Boden, in jeder Hand eine Kurzhantel. // Die Hanteln mit gestreckten Armen über den Körper heben. // Oberarme ruhig halten und eine Hantel langsam über das Gesicht senken, nur der Ellenbogen beugt sich. // Langsam zurück in die Ausgangsposition und den Arm wechseln.
+
+0183 | French Press | Skull Crusher | SZ G p1 | TRI > | x
+~ Trizepsstrecken liegend; Skullcrusher; Stirndrücken; French Press SZ; French Press liegend; Trizeps French Press; Trizepsstrecken SZ Stange; lying triceps extension; skull crushers; ez bar skull crusher; nose breaker
+- Auf die Flachbank legen, der Kopf liegt am Ende der Bank. // Die SZ-Stange im Obergriff fassen und gerade über die Schultern heben, die Ellenbogen bleiben eng. // Die Stange langsam im Bogen über den Kopf senken. // Zurück in die Ausgangsposition.
+
+0184 | French Press mit Kurzhanteln | Lying Dumbbell Triceps Extension | KH G p2 | TRI > | x
+~ Trizepsstrecken liegend Kurzhanteln; Kurzhantel French Press; Kurzhantel Skull Crusher; dumbbell skull crusher; lying dumbbell extension
+- Auf den Rücken auf die Flachbank legen, in jeder Hand eine Kurzhantel. // Die Hanteln mit gestreckten Armen über die Schultern heben. // Die Ellenbogen beugen und die Hanteln im Bogen senken, bis die Unterarme die Oberarme berühren. // Langsam zurück in die Ausgangsposition.
+
+0185 | Trizepsstrecken liegend im Untergriff | Reverse-Grip Lying Triceps Extension | LH G p3 | TRI > | x
+~ French Press Untergriff; old school reverse extensions; reverse grip skull crusher
+- Auf den Rücken auf die Bank legen und die Langhantel im Untergriff fassen. // Die Arme gestreckt nach hinten über den Kopf hinaus führen. // Nur die Ellenbogen beugen und die Stange langsam senken und heben.
+
+0186 | Einarmiges Trizepsstrecken liegend im Obergriff | Lying One-Arm Pronated Triceps Extension | KH G p3 1s | TRI > | x
+~ Trizepsstrecken einarmig liegend; one arm pronated dumbbell triceps extension
+- Auf die Flachbank legen, Füße fest am Boden. // Eine Kurzhantel über die Brust heben, die Handfläche zeigt zu den Füßen. // Die freie Hand stützt den arbeitenden Arm unter der Schulter. // Das Gewicht langsam zur Brust und wieder nach oben führen, nur Unterarm und Ellenbogen bewegen sich.
+
+0187 | Einarmiges Trizepsstrecken liegend im Untergriff | Lying One-Arm Supinated Triceps Extension | KH G p3 1s | TRI > | x
+~ Trizepsstrecken einarmig Untergriff liegend; one arm supinated dumbbell triceps extension
+- Auf die Flachbank legen, Füße fest am Boden, und eine Kurzhantel über die Brust heben. // Die freie Hand stützt den arbeitenden Arm unter der Schulter. // Den Ellenbogen langsam über dem Kopf beugen, nur Unterarm und Ellenbogen bewegen sich. // Zurück in die Ausgangsposition, danach den Arm wechseln.
+
+0188 | Enge Liegestütze | Close-Grip Push-Up | KG K p1 | TRI > BR SV BA | x
+~ Diamant Liegestütze; Diamond Push Ups; Trizeps Liegestütze; Liegestütze eng; Diamantliegestütze; close triceps pushup; diamond push up; narrow push up
+- Auf den Boden knien, die Hände mit den Daumen aneinander aufsetzen und auf die Zehen hochgehen. // Bauch anspannen, Rücken und Nacken bilden eine gerade Linie. // Den Körper langsam durch Beugen der Arme senken, bis er fast am Boden ist. // Kontrolliert zurück in die Ausgangsposition drücken.
+
+0189 | Trizepsdrücken am Kabel im Untergriff | Reverse-Grip Triceps Pushdown | KA G p2 | TRI > |
+~ Trizepsdrücken Untergriff; Trizepsdrücken Kabel Untergriff; reverse grip pushdown; underhand triceps pushdown
+- Vor dem Kabelzug stehen und eine Stange am hohen Kabelzug befestigen. // Die Stange fassen, Handflächen nach oben. // Die Ellenbogen am Körper halten und die Stange zu den Oberschenkeln ziehen. // Kurz halten und zurück in die Ausgangsposition.
+
+0190 | Bankdrücken im Untergriff | Reverse-Grip Bench Press | LH G p3 | TRI BR > SV |
+~ Bankdrücken Untergriff; reverse grip barbell bench press; bench press reverse triceps
+- Auf die Flachbank legen, Füße fest am Boden. // Die Stange etwa 40 cm weit fassen, die Handflächen zeigen zum Kopf. // Die Stange über die Brust führen. // Die Arme ganz strecken und die Stange wieder in die Ausgangsposition senken.
+
+0192 | Trizeps-Kickbacks sitzend mit Kurzhanteln | Seated Dumbbell Triceps Kickback | KH G p3 | TRI > |
+~ Kickbacks sitzend; Trizepsstrecken sitzend nach hinten; seated triceps kickback; seated bent over triceps extension
+- Auf die Kante einer Bank setzen, Füße flach am Boden, in jeder Hand eine Kurzhantel. // Die Oberarme an die Seite heben, bis die Hanteln fast auf Brusthöhe sind, die Unterarme hängen senkrecht. // Den Unterarm im Bogen nach hinten strecken. // Zurück in die Ausgangsposition und den Arm wechseln.
+
+0193 | French Press sitzend | Seated Overhead Barbell Triceps Extension | SZ G p2 | TRI > | x
+~ Trizepsstrecken über Kopf sitzend; French Press über Kopf; Überkopf Trizepsstrecken SZ; seated french press; seated overhead triceps extension
+- Mit geradem Rücken auf eine kurze Bank mit Lehne setzen, Füße fest am Boden. // Die SZ-Stange oder Langhantel etwa 15 cm eng fassen. // Die Stange mit gestreckten Armen über den Kopf heben und dann im Bogen hinter den Kopf senken. // Zurück in die Ausgangsposition.
+
+0194 | Trizepsstrecken über Kopf sitzend mit der Kurzhantel | Seated Two-Handed Dumbbell Triceps Extension | KH G p1 | TRI > | x
+~ Überkopf Trizepsstrecken Kurzhantel; Trizepsstrecken beidhändig sitzend; seated triceps press; seated dumbbell overhead extension; overhead triceps extension
+- Auf eine kurze Bank mit Lehne setzen, Füße fest am Boden, Bauch angespannt. // Eine Kurzhantel mit beiden Händen fassen, Handflächen nach oben, und über den Kopf heben. // Die Hantel im Bogen hinter den Rücken senken. // Langsam zurück in die Ausgangsposition.
+
+0195 | Enges Bankdrücken an der Multipresse | Smith Machine Close-Grip Bench Press | SM G p2 | TRI > BR SV | x
+~ Bankdrücken eng Multipresse; enges Bankdrücken Smith Machine; smith close grip bench press
+- Eine Flachbank in die Mitte der Multipresse stellen. // Die Stange eng fassen (etwa 15 cm), ausklinken und in Richtung Brust senken. // Kurz vor der Brust halten und die Arme wieder strecken.
+
+0197 | Trizeps-Kickbacks vorgebeugt mit Kurzhanteln | Bent-Over Two-Dumbbell Triceps Kickback | KH G p2 | TRI > SH |
+~ Kickbacks beidarmig; Trizeps Kickbacks stehend; bent over triceps extension; two arm triceps kickback
+- Schulterbreit stehen, Bauch angespannt, mit geradem Rücken vorbeugen, bis der Oberkörper parallel zum Boden ist. // In jeder Hand eine Kurzhantel halten. // Den Oberarm an die Seite heben, der Unterarm hängt senkrecht, dann den Unterarm im Bogen nach hinten strecken. // Zurück in die Ausgangsposition und den Arm wechseln.
+
+0198 | Trizepsstrecken über Kopf stehend mit der Kurzhantel | Standing Two-Handed Dumbbell Triceps Extension | KH G p2 | TRI > | x
+~ Überkopf Trizepsstrecken stehend; Trizepsstrecken beidhändig stehend; standing dumbbell triceps extension; standing overhead triceps extension
+- Schulterbreit stehen, Rücken gerade, Bauch angespannt. // Eine Kurzhantel mit beiden Händen halten, Handflächen nach oben, und über den Kopf heben. // Die Hantel langsam im Bogen hinter den Kopf senken. // Langsam zurück in die Ausgangsposition.
+
+0199 | Einarmiges Trizepsstrecken über Kopf am Kabel | One-Arm Low-Pulley Triceps Extension | KA G p2 1s | TRI > |
+~ Trizepsstrecken Kabel einarmig über Kopf; one arm overhead cable extension; low pulley triceps extension
+- Einen Griff am tiefen Kabelzug befestigen und mit dem Rücken zum Gerät schulterbreit stehen. // Mit der linken Hand hinter den Körper greifen und den Griff fassen, die rechte Hand stützt den linken Ellenbogen. // Den linken Arm gerade nach oben strecken und wieder in die Ausgangsposition senken.
+
+0200 | Einarmiges Trizepsstrecken über Kopf stehend | Standing One-Arm Dumbbell Triceps Extension | KH G p2 1s | TRI > | alt:f201/s,f x
+~ Trizepsstrecken einarmig stehend; Trizepsstrecken einarmig über Kopf; standing single arm triceps extension
+- Schulterbreit stehen, Rücken gerade, Bauch angespannt. // Eine Kurzhantel in der rechten Hand halten und über den Kopf heben. // Die Hantel langsam im Bogen hinter den Kopf senken, bis sie auf Höhe der Wirbelsäule ist. // Langsam zurück in die Ausgangsposition, danach den Arm wechseln.
+
+0201 | French Press stehend | Standing Overhead Barbell Triceps Extension | SZ G p2 | TRI > | x
+~ Trizepsstrecken über Kopf stehend; Überkopf French Press; standing french press; standing barbell triceps extension
+- Schulterbreit stehen, Rücken gerade, Bauch angespannt. // Die SZ-Stange oder Langhantel 15 bis 20 cm eng fassen, Handflächen nach oben. // Die Stange über den Kopf heben und langsam im Bogen hinter den Kopf in Richtung Rücken senken. // Langsam zurück in die Ausgangsposition.
+
+0203 | Tate Press | Tate Press | KH G p3 | TRI > |
+~ Tatepress; Trizepsdrücken Ellenbogen außen; dumbbell tate press
+- Auf die Flachbank legen, Füße fest am Boden, in jeder Hand eine Kurzhantel, die Handflächen zeigen zu den Füßen. // Bauch anspannen, den Rücken auf der Bank lassen und die Hanteln über die Mitte der Brust führen. // Ohne die Ellenbogen zu bewegen, die Unterarme langsam nach oben und außen strecken und den Trizeps anspannen.
+
+0204 | Trizeps-Kickbacks einarmig mit der Kurzhantel | One-Arm Dumbbell Triceps Kickback | KH G p1 1s | TRI > |
+~ Trizeps Kickbacks; Kickbacks; Kick Backs Trizeps; Kurzhantel Kickback; triceps kickback; tricep kickbacks; dumbbell kickback
+- Neben einer Flachbank stehen, linkes Knie und linke Hand auf der Bank abstützen, der Rücken ist etwa 45 Grad geneigt. // Eine Kurzhantel in der rechten Hand halten, der rechte Fuß steht am Boden. // Den rechten Arm beugen und den Oberarm anheben, dann den Unterarm kontrolliert nach hinten strecken, bis der Arm gerade ist. // Den Arm wechseln.
+
+0205 | Trizepsdrücken am Kabel | Cable Triceps Pushdown | KA G p1 | TRI > |
+~ Trizepsdrücken; Trizepsdrücken Stange; Trizeps Kabelzug; Pushdowns; Trizeps Pushdown; Trizepsdrücken gerade Stange; triceps pushdown; tricep pushdown; cable pushdown
+- Vor dem Kabelzug stehen und eine kurze Stange am hohen Kabelzug befestigen. // Die Stange fassen, Handflächen nach unten, Bauch angespannt, Rücken gerade. // Die Ellenbogen am Körper halten und die Stange zu den Oberschenkeln drücken. // Kurz halten und zurück in die Ausgangsposition.
+
+0206 | Trizepsdrücken am Kabel mit Seil | Rope Triceps Pushdown | KA G p1 | TRI > |
+~ Trizepsdrücken Seil; Trizeps Seil; Seildrücken; Trizeps am Seil; rope pushdown; tricep rope pushdown
+- Vor dem Kabelzug stehen und ein Seil am hohen Kabelzug befestigen. // Das Seil fassen, Bauch angespannt, Rücken gerade. // Die Ellenbogen am Körper halten und das Seil zu den Oberschenkeln drücken, unten wenn möglich auseinanderziehen. // Kurz halten und zurück in die Ausgangsposition.
+
+0207 | Trizepsdrücken am Kabel mit V-Griff | V-Bar Triceps Pushdown | KA G p2 | TRI > |
+~ Trizepsdrücken V-Griff; Trizepsdrücken V-Stange; v bar pushdown; v-bar tricep pushdown
+- Vor dem Kabelzug stehen und einen V-Griff am hohen Kabelzug befestigen. // Den Griff fassen, Handflächen nach unten, Bauch angespannt, Rücken gerade. // Die Ellenbogen am Körper halten und den Griff zu den Oberschenkeln drücken. // Kurz halten und zurück in die Ausgangsposition.
+
+0209 | Trizepsstrecken auf der Schrägbank mit Kurzhanteln | Incline Dumbbell Triceps Extension | KH G p3 | TRI > | x
+~ Schrägbank Trizepsstrecken Kurzhantel; incline dumbbell skull crusher; triceps extension dumbbell incline
+- Mit einer Kurzhantel in jeder Hand rücklings auf eine Schrägbank legen, Füße fest am Boden. // Die Arme über den Schultern strecken, Handflächen zueinander. // Die Hanteln durch Beugen der Ellenbogen langsam hinter den Kopf senken. // Kontrolliert zurück in die Ausgangsposition.
+
+0210 | Trizepsmaschine | Machine Triceps Extension | MA G p1 | TRI > |
+~ Trizepsstrecken an der Maschine; Trizepsstrecker; Trizeps Maschine; triceps extension machine; triceps machine
+- Den Sitz so einstellen, dass Oberarme und Ellenbogen flach auf dem Polster liegen. // Aufrecht sitzen, Bauch angespannt, Rücken gerade. // Die Griffe fassen und gegen den Widerstand bewegen. // Kurz halten und langsam zurück in die Ausgangsposition.
+
+0211 | Bizepscurls mit der Langhantel | Barbell Biceps Curl | LH G p1 | BI > UA |
+~ Langhantelcurls; Bizeps Langhantel; Langhantel Curls; Bizepscurls; Curls Langhantel; Bizepsbeugen; barbell curl; bicep curl barbell
+- Schulterbreit stehen, Knie leicht gebeugt, Bauch angespannt. // Die Langhantel etwa schulterbreit fassen, Handflächen nach oben. // Mit gestreckten Armen vor den Oberschenkeln beginnen und die Stange nur aus den Ellenbogen bis zur oberen Brust heben. // Kurz halten und zurück in die Ausgangsposition.
+
+0212 | Bizepscurls am Kabel | Cable Biceps Curl | KA G p1 | BI > UA |
+~ Kabelcurls; Bizeps Kabel; Kabel Curls; Bizepscurls Kabelzug; Curls am Kabel; cable curl; standing cable curl
+- Eine kurze Stange am untersten Kabelzug befestigen, schulterbreit stehen, Knie leicht gebeugt, Bauch angespannt. // Die Stange recht eng fassen, Handflächen nach oben. // Mit gestreckten Armen vor den Oberschenkeln beginnen und die Stange nur aus den Ellenbogen bis zur oberen Brust heben. // Kurz halten und zurück in die Ausgangsposition.
+
+0213 | Hammercurls im Wechsel | Alternating Hammer Curl | KH G p1 | BI UA > |
+~ Hammercurls alternierend; Hammer Curls abwechselnd; alternating dumbbell hammer curl
+- Schulterbreit stehen, Knie leicht gebeugt, Bauch angespannt. // In jeder Hand eine Kurzhantel seitlich am Körper, die Handflächen zeigen zueinander. // Die Ellenbogen ruhig halten und den linken Arm im Bogen zur linken Schulter heben. // Absenken und mit dem rechten Arm wiederholen.
+
+0214 | Schrägbankcurls im Wechsel | Alternating Incline Dumbbell Curl | KH G p2 | BI > UA |
+~ Schrägbank Curls alternierend; Bizepscurls Schrägbank abwechselnd; alternating incline curl
+- Eine Schrägbank auf 45 Grad einstellen, mit einer Kurzhantel in jeder Hand zurücklehnen, Füße fest am Boden. // Die Arme seitlich hängen lassen. // Den Ellenbogen ruhig halten und die rechte Hantel in Richtung Kopf heben. // Kontrolliert absenken und mit dem linken Arm wiederholen.
+
+0215 | Spider Curls auf der Schrägbank mit der Langhantel | Prone Incline Barbell Curl | LH G p3 | BI > |
+~ Bizepscurls Bauchlage Schrägbank; Spider Curls Schrägbank Langhantel; lying incline curl; chest supported barbell curl
+- Eine Schrägbank auf 45 Grad einstellen. // Die Langhantel schulterbreit fassen und bäuchlings an die Bank lehnen, die Füße stützen am Boden ab. // Die Arme hängen lassen. // Die Ellenbogen ruhig halten, die Stange in Richtung Kopf heben und den Bizeps anspannen. // Kontrolliert absenken.

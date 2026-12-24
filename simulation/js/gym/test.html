@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="de">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" /><title>Gym-Test</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+    }
+    html,
+    body {
+      height: 100%;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      background: #0a0d09;
+      color: #dcdccb;
+      font:
+        14px/1.3 system-ui,
+        sans-serif;
+    }
+    body.clean {
+      background: #e9ece8;
+      color: #1c201c;
+    }
+    #g {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: block;
+    }
+    #p {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px;
+      max-height: 38%;
+      overflow: auto;
+      border-top: 1px solid #364f29;
+    }
+    button,
+    select {
+      min-height: 34px;
+      padding: 0 10px;
+      border: 1px solid #718c4e;
+      border-radius: 6px;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+    }
+    select {
+      max-width: 170px;
+      background: #1a1e19;
+      color: #dcdccb;
+    }
+    button[aria-pressed='true'] {
+      background: #364f29;
+      color: #dcdccb;
+    }
+    #o {
+      width: 100%;
+      font:
+        12px ui-monospace,
+        monospace;
+      opacity: 0.8;
+      min-height: 1.4em;
+    }
+    #f {
+      width: 90px;
+      height: 120px;
+    }
+  </style>
+  <canvas id="g"></canvas>
+  <div id="p"></div>
+  <script type="module">
+    import * as G from './index.js';
+    const cv = document.getElementById('g'),
+      P = document.getElementById('p'),
+      q = new URLSearchParams(location.search),
+      out = Object.assign(document.createElement('div'), { id: 'o' });
+    let nid = 1;
+    const all = G.GYM_ITEMS.map(i => i.id),
+      mk = (items, lv, level) =>
+        G.placeAll({
+          items: items.map((item, i) => ({ id: nid++, item, level: level || 1 + (i % 3), cell: null, rotation: 0 })),
+          floorLevel: lv,
+          wallId: q.get('wall') || 'standard',
+          floorId: q.get('floor') || 'standard'
+        });
+    const SETS = {
+      klein: () => mk(['kurzhanteln', 'flachbank', 'matte', 'pflanze'], 0, 1),
+      mittel: () => mk(['power_rack', 'brustpresse', 'hantelregal', 'laufband', 'flachbank', 'wasserspender', 'pflanze', 'matte'], 3),
+      voll: () => mk(all, 5),
+      leer: () => mk([], +(q.get('lv') || 0))
+    };
+    let gym = SETS[q.get('set') || 'mittel'](),
+      look = { body: q.get('body') || 'MANN', shirtColor: '#56733C', trousers: 'LANG', trousersColor: '#15181A' },
+      style = (q.get('style') || 'KELLER').toUpperCase(),
+      sel = null;
+    const v = G.createGymView(cv, {
+      onEvent(e) {
+        out.textContent = JSON.stringify(e);
+        (window.events = window.events || []).push(e);
+        if (e.type === 'select') sel = e.id;
+        if (e.type === 'move') {
+          const o = gym.items.find(i => i.id === e.id);
+          o.cell = e.cell;
+          o.rotation = e.rotation;
+          v.setState(gym);
+        }
+      }
+    });
+    v.setStyle(style);
+    v.setLook(look);
+    if (q.get('accent')) v.setAccent(q.get('accent'));
+    v.setState(gym);
+    document.body.className = style === 'CLEAN' ? 'clean' : '';
+    const btn = (t, f) => {
+        const b = document.createElement('button');
+        b.textContent = t;
+        b.onclick = () => f(b);
+        P.append(b);
+        return b;
+      },
+      pick = (t, l, f, n = x => x) => {
+        const s = document.createElement('select');
+        s.setAttribute('aria-label', t);
+        s.append(new Option(t, ''));
+        for (const i of l) s.append(new Option(n(i), typeof i === 'object' ? i.id : i));
+        s.onchange = () => s.value && f(s.value);
+        P.append(s);
+        return s;
+      };
+    btn('Training', () => v.setTraining({ exerciseId: 'dumbbell-curl', equipment: 'KURZHANTEL' }));
+    btn('Ende', () => v.setTraining(null));
+    pick(
+      'Übung',
+      G.ANIMATIONS,
+      id => {
+        v.view.actor.force = id;
+        v.view.actor.last = '';
+        v.setTraining({ exerciseId: 'x' + id + Date.now() });
+      },
+      i => i.nameDe
+    );
+    let mode = 'view';
+    btn('Umstellen', b => {
+      mode = mode === 'view' ? 'build' : 'view';
+      b.setAttribute('aria-pressed', mode === 'build');
+      v.setMode(mode);
+    });
+    btn('Drehen', () => v.rotateSelected());
+    btn('Stil', () => {
+      style = style === 'KELLER' ? 'CLEAN' : 'KELLER';
+      document.body.className = style === 'CLEAN' ? 'clean' : '';
+      v.setStyle(style);
+    });
+    pick('Raum', Object.keys(SETS), k => {
+      gym = SETS[k]();
+      v.setState(gym);
+    });
+    pick(
+      'Wand',
+      G.WALLS,
+      id => {
+        gym.wallId = id;
+        v.setState(gym);
+      },
+      i => i.nameDe
+    );
+    pick(
+      'Boden',
+      G.FLOORINGS,
+      id => {
+        gym.floorId = id;
+        v.setState(gym);
+      },
+      i => i.nameDe
+    );
+    pick('Farbe', ['#56733C', '#8A3A2E', '#3F5C73', '#8A6A2E', '#5A4A73'], c => v.setAccent(c));
+    btn('Stufe', () => {
+      const o = gym.items.find(i => i.id === sel);
+      for (const i of o ? [o] : gym.items) i.level = (i.level % 3) + 1;
+      v.setState(gym);
+    });
+    btn('Mann/Frau', () => {
+      look = { ...look, body: look.body === 'MANN' ? 'FRAU' : 'MANN' };
+      v.setLook(look);
+      fp.setLook(look);
+    });
+    btn('Hose', () => {
+      look = { ...look, trousers: look.trousers === 'LANG' ? 'KURZ' : 'LANG' };
+      v.setLook(look);
+      fp.setLook(look);
+    });
+    pick('Shirt', ['#56733C', '#7A3F36', '#3F5C73', '#8C8C7C', '#2A2E2B'], c => {
+      look = { ...look, shirtColor: c };
+      v.setLook(look);
+      fp.setLook(look);
+    });
+    btn('Pause', b => {
+      const on = b.getAttribute('aria-pressed') === 'true';
+      b.setAttribute('aria-pressed', !on);
+      on ? v.resume() : v.pause();
+    });
+    const f = Object.assign(document.createElement('canvas'), { id: 'f' });
+    P.append(f);
+    const fp = G.drawFigurePreview(f, look, { exercise: 'bizepscurl' });
+    P.append(out);
+    setInterval(() => {
+      const s = v.view.stat;
+      if (s.n > 30) {
+        const l = [...s.list].sort((a, b) => a - b);
+        out.title = `${(s.sum / s.n).toFixed(2)} ms`;
+        window.ms = {
+          avg: s.sum / s.n,
+          med: l[l.length >> 1],
+          p95: l[Math.floor(l.length * 0.95)],
+          max: s.max,
+          n: s.n,
+          polys: v.view.polys,
+          live: v.view.liveN
+        };
+      }
+    }, 500);
+    window.v = v;
+    window.G = G;
+    window.getGym = () => gym;
+    window.done = true;
+  </script>
+</html>

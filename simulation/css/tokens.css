@@ -1,0 +1,14 @@
+/* Startwerte: Moosgrün auf Dunkel. js/theme.js rechnet für jede andere Farbe dieselben Namen neu aus und setzt sie auf #app.
+   --accent       dunkle Fläche unter Schrift (Haupttaste, Häkchen, Auswahl), dazu --on-accent und --accent-edge
+   --accent-line  für Graph, Balken und Symbole
+   --accent-text  für kleine Schrift in Akzentfarbe
+   --level1 bis 3 Farbstufen im Kalender: leicht, mittel, schwer */
+#app {
+  --bg: #0D100C; --surface: #141713; --surface-high: #1D211C; --line: #2B3029; --line-strong: #41473F;
+  --steel: #646B61; --muted: #949B91; --text: #E7EBE5;
+  --accent: #364F29; --on-accent: #F3F6F2; --accent-edge: #49633C; --accent-line: #557744; --accent-text: #6E905C; --accent-dim: #1E2919;
+  --level1: #203117; --level2: #364F29; --level3: #557744;
+  --danger: #E3655A;
+  --bar: var(--level2); --sick: var(--muted); --hub: var(--muted);
+  --r: 8px; --zahl: 'Barlow Condensed', sans-serif;
+}

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Gym-Tracker Simulation</title>
+<meta name="claude:search" content="Klickbare Simulation einer deutschen Android-App für Krafttraining, bevor die echte App gebaut wird. Man hakt Sätze ab, sieht Statistik und Trainingskalender aus Hantelscheiben, plant Übungen und Supplements und baut mit verdienten Coins ein eigenes kleines Gym mit trainierendem Männchen. Schlichtes dunkles Design in Moosgrün mit frei wählbarer Farbe. Alle Daten sind erfunden und bleiben im Browser.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/views.css">
+<link rel="stylesheet" href="css/shell.css">
+</head>
+<body>
+<div id="app" class="phone" data-ground="dunkel">
+  <button class="strip" id="strip" aria-expanded="false" aria-controls="panel"><span id="strip-text">Simulation</span></button>
+  <main id="stage" class="stage" tabindex="-1"></main>
+  <nav id="nav" class="nav" aria-label="Bereiche"></nav>
+  <div id="sheets"></div>
+  <div id="banner" aria-live="polite"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+</div>
+<aside id="panel" class="panel" aria-label="Simulation steuern"></aside>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
