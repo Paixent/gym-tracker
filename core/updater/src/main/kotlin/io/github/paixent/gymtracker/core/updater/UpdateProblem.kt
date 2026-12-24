@@ -10,4 +10,9 @@ enum class UpdateProblem(@StringRes val text: Int) {
     DOWNLOAD_INTERRUPTED(R.string.updater_download_interrupted),
     STORAGE_FULL(R.string.updater_storage_full),
     WRONG_CHECKSUM(R.string.updater_wrong_checksum),
+    UNREADABLE_APK(R.string.updater_unreadable_apk),
+    WRONG_PACKAGE(R.string.updater_wrong_package),
+    NOT_NEWER(R.string.updater_not_newer),
+    WRONG_VERSION(R.string.updater_wrong_version),
+    WRONG_SIGNATURE(R.string.updater_wrong_signature),
 }

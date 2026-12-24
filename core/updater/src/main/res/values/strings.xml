@@ -6,4 +6,9 @@
     <string name="updater_download_interrupted">Der Download ist abgebrochen. Beim nächsten Versuch macht er dort weiter, wo er aufgehört hat.</string>
     <string name="updater_storage_full">Die Datei passt nicht mehr auf dein Handy. Mach etwas Speicher frei und versuch es dann noch einmal.</string>
     <string name="updater_wrong_checksum">Die heruntergeladene Datei ist beschädigt. Die App hat sie gelöscht, du kannst das Update neu laden.</string>
+    <string name="updater_unreadable_apk">Die heruntergeladene Datei lässt sich nicht lesen. Die App hat sie gelöscht, du kannst das Update neu laden.</string>
+    <string name="updater_wrong_package">Die heruntergeladene Datei gehört zu einer anderen App. Die App hat sie gelöscht und nichts installiert.</string>
+    <string name="updater_not_newer">Die heruntergeladene Datei ist nicht neuer als deine Version. Die App hat sie gelöscht und nichts installiert.</string>
+    <string name="updater_wrong_version">In der heruntergeladenen Datei steckt eine andere Version als angekündigt. Die App hat sie gelöscht und nichts installiert.</string>
+    <string name="updater_wrong_signature">Die heruntergeladene Datei ist nicht mit unserem Schlüssel unterschrieben. Die App hat sie gelöscht und nichts installiert.</string>
 </resources>
