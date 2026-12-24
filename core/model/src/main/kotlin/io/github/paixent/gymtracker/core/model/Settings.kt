@@ -38,6 +38,10 @@ data class AppSettings(
     val setupDone: Boolean = false,
     val restTimerSound: Boolean = true,
     val restTimerVibration: Boolean = true,
+    /** Läuft auf dem Handy Musik, spielt die Anlage im eigenen Gym mit. */
+    val musicInGym: Boolean = true,
+    /** Beim Tippen auf „Ich bin im Gym“ nachsehen, in welchem. */
+    val locateGym: Boolean = true,
     /** Ordner für die Sicherung, als Text einer content-URI. */
     val backupFolder: String? = null,
     val updateCheckEnabled: Boolean = true,

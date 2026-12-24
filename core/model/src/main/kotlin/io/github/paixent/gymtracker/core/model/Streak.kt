@@ -40,6 +40,25 @@ fun streak(
     return Streak(weeks, visits, goal, pausedThisWeek = visits < goal && sickPeriods.touchWeek(thisWeek))
 }
 
+/** Die längste Serie bis heute, nach denselben Regeln wie [streak]. */
+fun longestStreak(
+    visitDays: Collection<LocalDate>,
+    sickPeriods: List<SickPeriod>,
+    today: LocalDate,
+    goalFor: (weekStart: LocalDate) -> Int,
+): Int {
+    val perWeek = visitsPerWeek(visitDays.filter { it <= today })
+    var weeks = 0
+    var longest = 0
+    var week = perWeek.keys.minOrNull() ?: return 0
+    while (week <= today) {
+        if ((perWeek[week] ?: 0) >= goalFor(week).coerceAtLeast(1)) longest = maxOf(longest, ++weeks)
+        else if (week < today.weekStart() && !sickPeriods.touchWeek(week)) weeks = 0
+        week = week.plusWeeks(1)
+    }
+    return longest
+}
+
 private fun List<SickPeriod>.touchWeek(monday: LocalDate): Boolean {
     val sunday = monday.plusDays(6)
     return any { maxOf(it.from, monday) <= minOf(it.to, sunday) }

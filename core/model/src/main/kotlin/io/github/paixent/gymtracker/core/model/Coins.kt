@@ -76,7 +76,7 @@ private fun isComeback(lastVisit: LocalDate, day: LocalDate, sickPeriods: List<S
 
 /** Preis der nächsten Ausbaustufe, null am Ende. */
 val OwnedItem.nextUpgradePrice: Int?
-    get() = if (item.upgradable && level < GymItem.MAX_LEVEL) item.upgradePrice(level + 1) else null
+    get() = if (level < item.maxLevel) item.upgradePrice(level + 1) else null
 
 /**
  * Kontobuch mit verdienten und ausgegebenen Coins. Käufe und Verkäufe liefern den Eintrag, der gespeichert werden
@@ -118,6 +118,12 @@ class CoinLedger(val entries: List<CoinEntry>) {
         if (paidFor(decor(decorId)) > 0) null else pay(decor(decorId), price, date)
 
     fun sellDecor(decorId: String, date: LocalDate): CoinEntry? = refund(decor(decorId), date)
+
+    /** Jede Arbeit gibt es einmal, verkaufen lässt sie sich nicht. */
+    fun renovate(renovation: Renovation, date: LocalDate): CoinEntry? {
+        val key = "reno:${renovation.id}"
+        return if (canAfford(renovation.price) && entries.none { it.key == key }) CoinEntry(key, -renovation.price, CoinReason.RENOVIERUNG, date) else null
+    }
 
     private val OwnedItem.thing: String get() = "geraet:$id".also { require(id > 0) { "Gerät ohne Id" } }
 

@@ -124,6 +124,26 @@ private fun Supplement.stateOf(day: LocalDate, taken: Int, today: LocalDate, tra
     }
 }
 
+/**
+ * Tage in Folge bis heute, an denen alles Fällige genommen wurde. Heute unterbricht nichts, solange noch Zeit ist. Tage,
+ * an denen nichts fällig war, zählen nicht und unterbrechen auch nichts. Wie in [supplementOverview] zählt die Anzahl der
+ * Häkchen und nicht ihre Uhrzeit.
+ */
+fun daysWithAllTaken(supplements: List<Supplement>, logs: Collection<IntakeLog>, trainingDays: Set<LocalDate>, today: LocalDate): Int {
+    val taken = takenKeys(logs).groupingBy { it.supplementId to it.date }.eachCount()
+    val first = supplements.minOfOrNull { it.startDate } ?: return 0
+    var count = 0
+    var day = today
+    while (day >= first) {
+        val due = supplements.filter { it.dueKeys(day, trainingDays).isNotEmpty() }
+        val all = due.all { (taken[it.id to day] ?: 0) >= it.dueKeys(day, trainingDays).size }
+        if (!all && day < today) break
+        if (all && due.isNotEmpty()) count++
+        day = day.minusDays(1)
+    }
+    return count
+}
+
 private val SNOOZE: Duration = Duration.ofMinutes(30)
 
 fun snoozedUntil(now: Instant): Instant = now + SNOOZE

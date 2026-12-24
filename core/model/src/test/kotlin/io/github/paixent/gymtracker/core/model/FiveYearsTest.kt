@@ -86,7 +86,6 @@ class FiveYearsTest {
         measured("Rekorde im letzten Training") { brokenRecords(workouts.last(), workouts, exercises) }
 
         assertEquals(60, measured("Letztes Mal") { lastSets(workouts) }.size)
-        assertEquals("B", measured("Nächster Tag") { nextPlanDay(Plan(name = "P", days = listOf(PlanDay(1, "A"), PlanDay(2, "B"), PlanDay(3, "C"))), workouts.take(799)) }?.name)
 
         val supplements = List(5) { Supplement(it + 1L, "S$it", "1", listOf(LocalTime.of(8, 0), LocalTime.of(20, 0)), startDate = firstDay) }
         val logs = days.flatMap { day -> supplements.flatMap { s -> s.times.map { IntakeLog(IntakeKey(s.id, day, it), true, TICKED) } } }
@@ -94,6 +93,12 @@ class FiveYearsTest {
         measured("Supplement-Übersicht") { supplementOverview(supplements[0], YearMonth.of(2026, 12), logs, training, now, BERLIN) }
         assertEquals(800, measured("Supplement, alle Tage") { supplementOverview(supplements[0], firstDay, today, logs, training, now, BERLIN) }.takenDays)
         assertTrue(measured("Nächste Erinnerung") { nextReminder(supplements, logs, emptyMap(), training, now, BERLIN) } != null)
+
+        val places = List(12) { Place(it + 1L, "Gym $it", 52.0, 13.0) }
+        val placed = workouts.map { it.copy(placeId = it.id % 12 + 1) }
+        assertEquals(12, measured("Besuchte Gyms") { visitedPlaces(placed, places, BERLIN) }.size)
+        val input = AchievementInput(placed, sick, exercises, goals, supplements, logs, GymState(), today, BERLIN)
+        assertEquals(800.0, measured("Erfolge") { achievementProgress(input) }.getValue(Achievement.BESUCHE250), 0.0)
 
         assertTrue("Zu langsam: $slow", slow.isEmpty())
     }

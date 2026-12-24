@@ -205,7 +205,7 @@ private fun List<WorkoutEntry>.withCleanSupersets(): List<WorkoutEntry> {
     return result
 }
 
-// ---------------------------------------------------------------- Pausenuhr, Ende, nächster Tag
+// ---------------------------------------------------------------- Pausenuhr und Ende
 
 /**
  * Ende der Pause nach dem zuletzt abgehakten Satz, auch wenn es schon vorbei ist. Null, wenn keine Pause vorgesehen ist:
@@ -266,13 +266,6 @@ fun Workout.finish(now: Instant): Workout {
     if (!running) return this
     val done = entries.map { entry -> entry.copy(sets = entry.sets.filter { it.done }) }.filter { it.sets.isNotEmpty() }
     return copy(endedAt = maxOf(now, lastTickAt), entries = done.withCleanSupersets())
-}
-
-/** Der Tag nach dem zuletzt trainierten, nach dem letzten wieder der erste. Null nur bei einem Plan ohne Tage. */
-fun nextPlanDay(plan: Plan, workouts: List<Workout>): PlanDay? {
-    val dayIds = plan.days.map { it.id }
-    val last = workouts.filter { it.planDayId in dayIds && it.doneSets > 0 }.maxByOrNull { it.startedAt }
-    return if (last == null) plan.days.firstOrNull() else plan.days[(dayIds.indexOf(last.planDayId) + 1) % dayIds.size]
 }
 
 // ---------------------------------------------------------------- Helfer
