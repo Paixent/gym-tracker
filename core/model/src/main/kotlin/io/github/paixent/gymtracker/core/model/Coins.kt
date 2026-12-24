@@ -29,6 +29,7 @@ fun entriesFor(history: CoinHistory, rules: GameRules = GameRules()): List<CoinE
     var visitsInWeek = 0
     var recordsInWeek = 0
     var lastVisit: LocalDate? = null
+    var lastComeback: LocalDate? = null
 
     for (workout in history.workouts.sortedBy { it.startedAt }) {
         if (workout.isVisit(rules)) {
@@ -44,7 +45,9 @@ fun entriesFor(history: CoinHistory, rules: GameRules = GameRules()): List<CoinE
                 if (visitsInWeek <= goal + rules.extraVisitsPerWeek) {
                     entries += CoinEntry("besuch:$day", rules.visitCoins, CoinReason.BESUCH, day)
                 }
-                if (lastVisit != null && isComeback(lastVisit, day, history.sickPeriods, rules)) {
+                val rewarded = lastComeback?.let { ChronoUnit.DAYS.between(it, day) < rules.comebackAfterDays } ?: false
+                if (lastVisit != null && !rewarded && isComeback(lastVisit, day, history.sickPeriods, rules)) {
+                    lastComeback = day
                     entries += CoinEntry("comeback:$day", rules.comebackCoins, CoinReason.COMEBACK, day)
                 }
                 if (visitsInWeek == goal) entries += CoinEntry("ziel:$week", rules.weeklyGoalCoins, CoinReason.WOCHENZIEL, day)

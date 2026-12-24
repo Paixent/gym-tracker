@@ -183,6 +183,16 @@ class CoinsTest {
     }
 
     @Test
+    fun `single sick days give at most one comeback in two weeks`() {
+        val sick = listOf("2026-12-02", "2026-12-05", "2026-12-15").map { SickPeriod(from = date(it), to = date(it)) }
+        val visits = visits("2026-12-01", "2026-12-03", "2026-12-06", "2026-12-16", "2026-12-17")
+        assertEquals(listOf("2026-12-03"), earned(visits, COMEBACK, sick).days())
+
+        val later = visits("2026-12-01", "2026-12-03", "2026-12-06", "2026-12-14", "2026-12-17")
+        assertEquals(listOf("2026-12-03", "2026-12-17"), earned(later, COMEBACK, sick).days())
+    }
+
+    @Test
     fun `short workouts do not end a break`() {
         val workouts = visits("2026-12-01", "2026-12-16") + workoutWithSets("2026-12-10", 3)
         assertEquals(listOf("2026-12-16"), earned(workouts, COMEBACK).days())
