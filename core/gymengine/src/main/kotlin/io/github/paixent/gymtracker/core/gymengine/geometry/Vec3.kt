@@ -1,34 +1,11 @@
 package io.github.paixent.gymtracker.core.gymengine.geometry
 
-import kotlin.math.abs
-import kotlin.math.sqrt
-
 /**
  * Unveränderlicher Punkt oder Vektor in Feldern: x läuft auf dem Bildschirm nach rechts unten, y nach links unten, z nach oben.
  * Nur zum einmaligen Bauen von Körpern und Räumen. In der Bildschleife rechnet [Point3], damit nichts angelegt wird.
  */
 internal class Vec3(@JvmField val x: Double, @JvmField val y: Double, @JvmField val z: Double) {
-    /**
-     * Gerundet wie im Browser. An Fasen mit genau 45 Grad entscheidet die letzte Stelle über den Ton,
-     * nur so bleibt das Bild dasselbe wie in der Simulation.
-     */
-    val length: Double
-        get() {
-            val largest = maxOf(abs(x), abs(y), abs(z))
-            if (largest == 0.0) return 0.0
-            var sum = 0.0
-            var lost = 0.0
-            fun add(v: Double) {
-                val part = v / largest * (v / largest) - lost
-                val next = sum + part
-                lost = next - sum - part
-                sum = next
-            }
-            add(x)
-            add(y)
-            add(z)
-            return sqrt(sum) * largest
-        }
+    val length: Double get() = browserLength(x, y, z)
 
     operator fun plus(o: Vec3) = Vec3(x + o.x, y + o.y, z + o.z)
     operator fun minus(o: Vec3) = Vec3(x - o.x, y - o.y, z - o.z)
