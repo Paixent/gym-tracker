@@ -1,0 +1,62 @@
+name: Update im Emulator
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+        with:
+          packages: platform-tools platforms;android-37.1 build-tools;37.0.0
+          log-accepted-android-sdk-licenses: false
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          cache-provider: basic
+      - name: Alte und neue Version mit einem Wegwerfschlüssel bauen
+        run: |
+          export GYM_KEYSTORE="$RUNNER_TEMP/test.keystore" GYM_KEY_ALIAS=test
+          GYM_KEYSTORE_PASSWORD=$(openssl rand -hex 16)
+          export GYM_KEYSTORE_PASSWORD GYM_KEY_PASSWORD="$GYM_KEYSTORE_PASSWORD"
+          keytool -genkeypair -keystore "$GYM_KEYSTORE" -storepass:env GYM_KEYSTORE_PASSWORD -alias test \
+            -keyalg RSA -keysize 2048 -validity 2 -dname "CN=Test"
+          mkdir apks
+          for version in 0.0.1 0.0.2; do
+            echo "$version" > version.txt
+            ./gradlew :app:assembleRelease --console=plain
+            cp app/build/outputs/apk/release/app-release.apk "apks/$version.apk"
+          done
+      - name: KVM freigeben
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Update auf Android 16 ausprobieren
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 36
+          # Ohne Play Store, damit das Skript als root in die Daten der App schauen darf.
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: .github/scripts/emulator-update.sh apks/0.0.1.apk apks/0.0.2.apk emulator-ergebnis
+      - name: Bilder und Protokoll aufheben
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: emulator-ergebnis
+          path: emulator-ergebnis/
+          retention-days: 14
