@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="updater_idle">Du kannst jederzeit nach einem Update suchen.</string>
+    <string name="updater_checking">Die App sucht nach einem Update.</string>
+    <string name="updater_up_to_date">Alles aktuell, zuletzt gesucht am %1$s um %2$s Uhr.</string>
+    <string name="updater_available">Version %1$s ist da.</string>
+    <string name="updater_permission_needed">Android braucht einmal deine Erlaubnis, damit die App sich selbst aktualisieren darf. Schalte sie auf der nächsten Seite ein und komm dann zurück.</string>
+    <string name="updater_downloading">Version %1$s wird geladen, %2$d %%.</string>
+    <string name="updater_preparing">Die App prüft Version %1$s und sichert deine Trainingsdaten.</string>
+    <string name="updater_waiting_for_workout">Version %1$s ist geladen. Installieren kannst du sie nach deinem Training.</string>
+    <string name="updater_installing">Version %1$s wird installiert. Die App schließt sich dabei, danach kannst du sie wieder öffnen.</string>
+    <string name="updater_confirmation_needed">Android möchte, dass du Version %1$s noch bestätigst.</string>
+    <string name="updater_updated">Aktualisiert von %1$s auf %2$s.</string>
+
+    <string name="updater_rate_limited">GitHub nimmt gerade keine Anfragen mehr an. Ab %1$s Uhr klappt es wieder.</string>
+    <string name="updater_no_release">Bei GitHub liegt noch keine fertige Version.</string>
+    <string name="updater_broken_answer">Die Antwort von GitHub war unvollständig. Versuch es später noch einmal.</string>
+    <string name="updater_backup_failed">Die Sicherung deiner Trainingsdaten hat nicht geklappt. Deshalb hat die App das Update nicht installiert.</string>
+    <string name="updater_no_connection">Keine Verbindung zu GitHub. Sobald du wieder Internet hast, kannst du es noch einmal versuchen.</string>
+    <string name="updater_untrusted_address">Der Download wollte auf eine fremde Seite umleiten. Die App hat ihn deshalb abgebrochen.</string>
+    <string name="updater_download_unavailable">GitHub gibt die Datei gerade nicht heraus. Versuch es später noch einmal.</string>
+    <string name="updater_download_interrupted">Der Download ist abgebrochen. Beim nächsten Versuch macht er dort weiter, wo er aufgehört hat.</string>
+    <string name="updater_storage_full">Die Datei passt nicht mehr auf dein Handy. Mach etwas Speicher frei und versuch es dann noch einmal.</string>
+    <string name="updater_wrong_checksum">Die heruntergeladene Datei ist beschädigt. Die App hat sie gelöscht, du kannst das Update neu laden.</string>
+    <string name="updater_unreadable_apk">Die heruntergeladene Datei lässt sich nicht lesen. Die App hat sie gelöscht, du kannst das Update neu laden.</string>
+    <string name="updater_wrong_package">Die heruntergeladene Datei gehört zu einer anderen App. Die App hat sie gelöscht und nichts installiert.</string>
+    <string name="updater_not_newer">Die heruntergeladene Datei ist nicht neuer als deine Version. Die App hat sie gelöscht und nichts installiert.</string>
+    <string name="updater_wrong_version">In der heruntergeladenen Datei steckt eine andere Version als angekündigt. Die App hat sie gelöscht und nichts installiert.</string>
+    <string name="updater_wrong_signature">Die heruntergeladene Datei ist nicht mit unserem Schlüssel unterschrieben. Die App hat sie gelöscht und nichts installiert.</string>
+    <string name="updater_install_cancelled">Die Installation wurde abgebrochen. Hast du selbst gar nichts abgebrochen? Dann schau nach, ob der Auto Blocker an ist: Einstellungen, Sicherheit und Datenschutz, Auto Blocker.</string>
+    <string name="updater_install_blocked">Dein Handy hat die Installation blockiert. Meistens steckt der Auto Blocker von Samsung dahinter (Einstellungen, Sicherheit und Datenschutz, Auto Blocker) oder Google Play Protect.</string>
+    <string name="updater_developer_not_verified">Google hat den Entwickler dieser App nicht bestätigt, deshalb installiert dein Handy das Update nicht.</string>
+    <string name="updater_verification_offline">Android wollte das Update online prüfen und hatte keine Verbindung. Versuch es mit Internet noch einmal.</string>
+    <string name="updater_install_signature">Android lehnt das Update ab, weil es anders unterschrieben ist als deine App. Deine Daten sind noch da, installiert wurde nichts.</string>
+    <string name="updater_install_invalid">Android kann mit der Datei nichts anfangen. Du kannst das Update neu laden.</string>
+    <string name="updater_install_incompatible">Diese Version läuft nicht auf deinem Handy, zum Beispiel weil sie ein neueres Android braucht.</string>
+    <string name="updater_install_timeout">Die Installation hat zu lange gedauert. Versuch es noch einmal.</string>
+    <string name="updater_install_failed">Android konnte das Update nicht installieren. Starte dein Handy neu und versuch es dann noch einmal.</string>
+</resources>

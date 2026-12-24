@@ -1,0 +1,92 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+
+jobs:
+  testen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+        with:
+          packages: platform-tools platforms;android-37.1 build-tools;37.0.0
+          log-accepted-android-sdk-licenses: false
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          # Ein Release soll nichts aus dem Zwischenspeicher anderer Läufe übernehmen.
+          cache-disabled: true
+      - name: Tests
+        run: ./gradlew test --console=plain
+
+  veroeffentlichen:
+    needs: testen
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+        with:
+          packages: platform-tools platforms;android-37.1 build-tools;37.0.0
+          log-accepted-android-sdk-licenses: false
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          cache-disabled: true
+      - name: Tag, Version, Neuigkeiten und Geheimnisse prüfen
+        id: pruefung
+        env:
+          GYM_KEYSTORE_BASE64: ${{ secrets.GYM_KEYSTORE_BASE64 }}
+          GYM_KEYSTORE_PASSWORD: ${{ secrets.GYM_KEYSTORE_PASSWORD }}
+          GYM_KEY_ALIAS: ${{ secrets.GYM_KEY_ALIAS }}
+          GYM_KEY_PASSWORD: ${{ secrets.GYM_KEY_PASSWORD }}
+        run: .github/scripts/release-pruefen.sh "$GITHUB_REF_NAME" "$RUNNER_TEMP/neuigkeiten.md"
+      - name: Unterschriebene App bauen
+        env:
+          GYM_KEYSTORE_BASE64: ${{ secrets.GYM_KEYSTORE_BASE64 }}
+          GYM_KEYSTORE_PASSWORD: ${{ secrets.GYM_KEYSTORE_PASSWORD }}
+          GYM_KEY_ALIAS: ${{ secrets.GYM_KEY_ALIAS }}
+          GYM_KEY_PASSWORD: ${{ secrets.GYM_KEY_PASSWORD }}
+        run: |
+          export GYM_KEYSTORE="$RUNNER_TEMP/gym.keystore"
+          trap 'rm -f "$GYM_KEYSTORE"' EXIT
+          (umask 077 && base64 --decode <<< "$GYM_KEYSTORE_BASE64" > "$GYM_KEYSTORE") ||
+            { echo "::error::GYM_KEYSTORE_BASE64 ist kein gültiges Base64."; exit 1; }
+          # Der Konfigurationscache würde die Passwörter auf der Platte ablegen.
+          ./gradlew :app:assembleRelease --no-configuration-cache --console=plain
+      - name: Unterschrift und Paket prüfen
+        env:
+          GYM_CERT_SHA256: ${{ vars.GYM_CERT_SHA256 }}
+          VERSION: ${{ steps.pruefung.outputs.version }}
+        run: |
+          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/gym-tracker-$VERSION.apk"
+          .github/scripts/apk-pruefen.sh "$RUNNER_TEMP/gym-tracker-$VERSION.apk" "$VERSION"
+      - name: Release anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.pruefung.outputs.version }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "$RUNNER_TEMP/gym-tracker-$VERSION.apk" \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --latest \
+            --title "Gym-Tracker $VERSION" --notes-file "$RUNNER_TEMP/neuigkeiten.md"
