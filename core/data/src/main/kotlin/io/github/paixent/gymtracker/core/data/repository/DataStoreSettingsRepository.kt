@@ -1,0 +1,89 @@
+package io.github.paixent.gymtracker.core.data.repository
+
+import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.emptyPreferences
+import androidx.datastore.preferences.core.stringPreferencesKey
+import io.github.paixent.gymtracker.core.data.SettingsRepository
+import io.github.paixent.gymtracker.core.data.decodeSettings
+import io.github.paixent.gymtracker.core.data.encodeSettings
+import io.github.paixent.gymtracker.core.model.AppBackground
+import io.github.paixent.gymtracker.core.model.AppDesign
+import io.github.paixent.gymtracker.core.model.AppSettings
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
+import java.io.File
+import java.io.IOException
+import java.time.LocalDate
+
+internal class DataStoreSettingsRepository(
+    directory: File,
+    private val goals: RoomWeeklyGoalRepository,
+    scope: CoroutineScope,
+    private val today: () -> LocalDate = LocalDate::now,
+) : SettingsRepository {
+    private val store = PreferenceDataStoreFactory.create(
+        corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
+        scope = scope,
+        produceFile = { File(directory, "settings.preferences_pb") },
+    )
+
+    /** Kopie des Aussehens als eine Zeile Text, etwa „364F29 DUNKEL“. */
+    private val startDesignFile = File(directory, "start-design")
+
+    override val settings: Flow<AppSettings> = store.data
+        .catch { if (it is IOException) emit(emptyPreferences()) else throw it }
+        .map(::read)
+        .distinctUntilChanged()
+        // Holt die Kopie nach, falls die App zwischen beiden Schreibvorgängen beendet wurde.
+        .onEach { copyDesign(it.design) }
+        .flowOn(Dispatchers.IO)
+
+    override suspend fun update(change: (AppSettings) -> AppSettings): AppSettings = read(
+        store.edit { preferences ->
+            val before = read(preferences)
+            val after = change(before)
+            if (after.weeklyGoal != before.weeklyGoal) goals.change(before.weeklyGoal, after.weeklyGoal, today())
+            preferences[KEY] = encodeSettings(after).toString()
+            copyDesign(after.design)
+        },
+    )
+
+    override fun startDesign(): AppDesign = try {
+        val (color, background) = startDesignFile.readText().split(' ')
+        AppDesign(color.toInt(16), AppBackground.valueOf(background))
+    } catch (_: IOException) {
+        AppDesign()
+    } catch (_: IllegalArgumentException) {
+        AppDesign()
+    } catch (_: IndexOutOfBoundsException) {
+        AppDesign()
+    }
+
+    private fun read(preferences: Preferences): AppSettings = preferences[KEY]?.let(::decodeSettings) ?: AppSettings()
+
+    @Synchronized
+    private fun copyDesign(design: AppDesign) {
+        val text = "%06X %s".format(design.color, design.background)
+        try {
+            if (startDesignFile.exists() && startDesignFile.readText() == text) return
+            val temporary = File(startDesignFile.path + ".tmp")
+            temporary.writeText(text)
+            temporary.renameTo(startDesignFile)
+        } catch (_: IOException) {
+            // Etwa bei vollem Speicher. Schlimmstenfalls hat das erste Bild die alten Farben.
+        }
+    }
+
+    private companion object {
+        val KEY = stringPreferencesKey("settings")
+    }
+}
