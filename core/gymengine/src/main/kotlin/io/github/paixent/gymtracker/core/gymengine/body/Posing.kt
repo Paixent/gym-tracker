@@ -125,4 +125,18 @@ internal class Posing(val shape: BodyShape) {
         out.elbow.along(down, point, -(down dot point))
         if (out.elbow.length < 0.03) out.elbow.setTurned(yaw, -1.0, 0.0, 0.0) else out.elbow.normalize()
     }
+
+    /** Beide Hände halten etwas vor dem Körper, eine Kettlebell hängt dabei tiefer. */
+    fun holdInFront(pose: WorldPose, isKettlebell: Boolean) {
+        torso.set(pose, shape)
+        for (side in -1..1 step 2) {
+            val limb = pose.limb(side)
+            if (isKettlebell) torso.point(0.2, 0.035 * side, -0.64, shape.size, limb.hand) else torso.point(0.3, 0.085 * side, -0.4, shape.size, limb.hand)
+            limb.elbow.set(torso.upperForward).scale(-0.8)
+            limb.elbow.along(limb.elbow, torso.chestSide, 0.5 * side)
+            limb.elbow.along(limb.elbow, torso.upperUp, -0.5)
+            limb.grip.set(if (isKettlebell) torso.chestSide else torso.upperUp)
+            limb.hasGrip = true
+        }
+    }
 }

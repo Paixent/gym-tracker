@@ -106,6 +106,9 @@ sealed interface SceneEvent {
     /** Im Umbau auf einen gültigen Platz gestellt oder gedreht. */
     data class Moved(val id: Long, val cell: Cell, val rotation: Int) : SceneEvent
 
+    /** Beim Ziehen auf einem ungültigen Platz losgelassen, das Gerät geht zurück. */
+    data class Refused(val reason: PlaceCheck) : SceneEvent
+
     /** Das Männchen trainiert an einer neuen Station. Beim Aufwärmen ohne Gerät ist [itemId] null. */
     data class StationChanged(val itemId: Long?, val stationName: String, val exerciseId: String, val exerciseName: String) : SceneEvent
 }
