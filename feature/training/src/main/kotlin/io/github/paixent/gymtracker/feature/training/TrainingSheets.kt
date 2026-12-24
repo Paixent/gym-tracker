@@ -70,7 +70,7 @@ internal fun TrainingSheets(workout: Workout, index: Int, info: TrainingInfo, vi
             }
         }, close)
         TrainingSheet.ChoosePlace -> ChoosePlaceSheet(workout, info, viewModel, close)
-        TrainingSheet.NewPlace -> NewPlaceSheet(viewModel::savePlace, close)
+        TrainingSheet.NewPlace -> NewPlaceSheet(viewModel, close)
         TrainingSheet.Order -> OrderSheet(workout, index, info, viewModel, onAdd, close)
         TrainingSheet.Note -> if (entry != null) NoteSheet(entry, info.exercises[entry.exerciseId].name, viewModel::setNote, close)
         TrainingSheet.More -> if (entry != null) MoreSheet(entry, index, info, viewModel, close)
@@ -170,20 +170,26 @@ private fun ChoosePlaceSheet(workout: Workout, info: TrainingInfo, viewModel: Tr
 }
 
 @Composable
-private fun NewPlaceSheet(onSave: (String) -> Unit, onClose: () -> Unit) {
+private fun NewPlaceSheet(viewModel: TrainingViewModel, onClose: () -> Unit) {
     val navigator = LocalNavigator.current
     var name by rememberSaveable { mutableStateOf("") }
-    GymSheet(onClose, "Neues Gym", "Dieses Gym kennt die App noch nicht. Gib ihm einmal einen Namen, danach erkennt sie es.", foot = {
+    val nearby = viewModel.nearby
+    val about = if (nearby.isEmpty()) "Dieses Gym kennt die App noch nicht. Gib ihm einmal einen Namen, danach erkennt sie es."
+    else "Hier in der Nähe gibt es mehrere. Wähl deins, danach erkennt die App es."
+    GymSheet(onClose, if (nearby.isEmpty()) "Neues Gym" else "Welches Gym ist es?", about, foot = {
         ButtonPair {
             GymButton("Später", onClose, Modifier.weight(1f), size = ButtonSize.SMALL)
             GymButton("Speichern", {
                 if (name.isBlank()) navigator.toast("Gib dem Gym einen Namen") else {
-                    onSave(name)
+                    viewModel.savePlace(name)
                     onClose()
                 }
             }, Modifier.weight(1f), accent = true, size = ButtonSize.SMALL)
         }
-    }) { GymField(name, { name = it }, "Name", placeholder = "zum Beispiel Gym im Urlaub", maxLength = 40, onSheet = true) }
+    }) {
+        RowList { for (gym in nearby) ListRow(gym.name, onTap = { viewModel.savePlace(gym); onClose() }) }
+        GymField(name, { name = it }, if (nearby.isEmpty()) "Name" else "Ein anderes", placeholder = "zum Beispiel Gym im Urlaub", maxLength = 40, onSheet = true)
+    }
 }
 
 // ---------------------------------------------------------------- Zahlenfeld

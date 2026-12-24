@@ -7,13 +7,16 @@ import io.github.paixent.gymtracker.core.model.WorkoutSet
 import io.github.paixent.gymtracker.core.model.addExercise
 import io.github.paixent.gymtracker.core.model.advance
 import io.github.paixent.gymtracker.core.model.emptyWorkout
+import io.github.paixent.gymtracker.core.model.isForgotten
 import io.github.paixent.gymtracker.core.model.lastTickAt
 import io.github.paixent.gymtracker.core.model.replaceExercise
 import io.github.paixent.gymtracker.core.model.restEndsAt
 import io.github.paixent.gymtracker.core.model.startWorkout
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -60,6 +63,11 @@ class TrainingSession internal constructor(
 
     /** Stelle der Übung, die gerade offen ist. */
     val entry: StateFlow<Int> = _entry
+
+    private val _completed = MutableSharedFlow<Workout>(extraBufferCapacity = 4)
+
+    /** Jedes Training, sobald es beendet und gespeichert ist. */
+    val completed: SharedFlow<Workout> = _completed
 
     private class RestChange(val tick: Instant, val endsAt: Instant)
 
@@ -154,7 +162,21 @@ class TrainingSession internal constructor(
         _workout.value = null
         restChange.value = null
         finished?.planDayId?.let { dayId -> advancePlan(dayId, finished.date(zone())) }
-        finished
+        finished?.also { _completed.tryEmit(it) }
+    }
+
+    /**
+     * Beendet ein vergessenes Training mit der Zeit der letzten Eingabe.
+     *
+     * @return false, wenn keines vergessen ist
+     */
+    suspend fun finishForgotten(): Boolean {
+        loaded.first { it }
+        val running = _workout.value ?: return false
+        val lastInput = workouts.lastInputAt() ?: running.lastTickAt
+        if (!running.isForgotten(clock(), lastInput)) return false
+        finish(lastInput)
+        return true
     }
 
     /** Liest nach dem Einspielen einer Sicherung neu, ob ein Training läuft. */

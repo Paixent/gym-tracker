@@ -8,6 +8,7 @@ import androidx.lifecycle.viewModelScope
 import io.github.paixent.gymtracker.core.data.Rest
 import io.github.paixent.gymtracker.core.model.Exercise
 import io.github.paixent.gymtracker.core.model.GameRules
+import io.github.paixent.gymtracker.core.model.KnownGym
 import io.github.paixent.gymtracker.core.model.Place
 import io.github.paixent.gymtracker.core.model.Plan
 import io.github.paixent.gymtracker.core.model.PlanDay
@@ -215,11 +216,18 @@ class TrainingViewModel(private val services: AppServices) : ViewModel() {
     fun setPlace(id: Long?) = session.edit { it.copy(placeId = id) }
 
     /** Der Standort von eben, damit ein neues Gym beim nächsten Mal erkannt wird. */
-    private var here: Pair<Double, Double>? = null
+    private var here: FoundPlace.Unknown? = null
 
-    fun savePlace(name: String) {
+    /** Gyms aus der Liste, die am jetzigen Standort in Frage kommen. */
+    val nearby: List<KnownGym> get() = here?.nearby.orEmpty()
+
+    fun savePlace(name: String) = savePlace(Place(name = name.trim(), lat = here?.lat, lon = here?.lon))
+
+    fun savePlace(gym: KnownGym) = savePlace(Place(name = gym.name, lat = gym.lat, lon = gym.lon, directoryId = gym.directoryId))
+
+    private fun savePlace(new: Place) {
         viewModelScope.launch {
-            val place = data.places.save(Place(name = name.trim(), lat = here?.first, lon = here?.second))
+            val place = data.places.save(new)
             setPlace(place.id)
             _messages.send("${place.name} gemerkt")
         }
@@ -235,7 +243,7 @@ class TrainingViewModel(private val services: AppServices) : ViewModel() {
             when (val found = services.findPlace()) {
                 is FoundPlace.Known -> if (workout.value?.placeId == null) setPlace(found.place.id)
                 is FoundPlace.Unknown -> {
-                    here = found.lat to found.lon
+                    here = found
                     if (workout.value != null && workout.value?.placeId == null && sheet == null) sheet = TrainingSheet.NewPlace
                 }
                 null -> Unit

@@ -5,6 +5,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.paixent.gymtracker.core.data.DataContainer
+import io.github.paixent.gymtracker.core.model.KnownGym
 import io.github.paixent.gymtracker.core.model.Place
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
@@ -27,8 +28,8 @@ class AppServices(
 sealed interface FoundPlace {
     data class Known(val place: Place) : FoundPlace
 
-    /** Hier ist kein bekanntes Gym. */
-    data class Unknown(val lat: Double, val lon: Double) : FoundPlace
+    /** Kein eigenes Gym hier. In [nearby] stehen die aus der mitgelieferten Liste, wenn mehrere in Frage kommen. */
+    data class Unknown(val lat: Double, val lon: Double, val nearby: List<KnownGym> = emptyList()) : FoundPlace
 }
 
 val LocalServices = staticCompositionLocalOf<AppServices> { error("Keine AppServices") }

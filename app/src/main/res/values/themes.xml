@@ -1,7 +1,12 @@
 <resources>
     <style name="Theme.GymTracker" parent="android:Theme.Material.NoActionBar">
-        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:windowBackground">@color/start</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+    <style name="Theme.GymTracker.Start" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/start</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_start_vorn</item>
+        <item name="postSplashScreenTheme">@style/Theme.GymTracker</item>
     </style>
 </resources>
