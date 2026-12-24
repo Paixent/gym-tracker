@@ -3,9 +3,9 @@
 Two code bases, same drawing idea:
 
 - `look-gym/*.js`: the first version, renders the GIF and the stills with a slow, exact renderer.
-- `sim/js/gym/*.js`: the module that runs live in the browser. **Port this one.** It is newer, faster, and has all 18 items, levels, rotations, walking, planning and build mode.
+- `sim/js/gym/*.js`: the module that runs live in the browser. **Port this one.** It is newer, faster, and has all 19 items, levels, rotations, walking, planning, build mode, renovation (12) and music (13).
 
-File order for reading: `live.js` (meshes and renderer), `figure.js` + `parts.js` (body), `play.js` (exercise data to pose), `machines.js` + `rig.js` (moving machine parts), `walk.js`, `actor.js`, `room.js`, `view.js`.
+File order for reading: `live.js` (meshes and renderer), `figure.js` + `parts.js` (body), `play.js` (exercise data to pose), `machines.js` + `rig.js` (moving machine parts), `walk.js`, `actor.js`, `dirt.js` + `room.js` + `reno.js`, `music.js`, `view.js`.
 
 ## 1. Coordinates and light
 
@@ -248,6 +248,44 @@ Checks that ran: random rooms, levels, bodies, trainings and changes in the midd
 
 ## 11. Module interface (web)
 
-`createGymView(canvas, { onEvent })` returns `setState, setStyle, setAccent, setLook, setTraining, setMode, select, rotateSelected, resize, pause, resume, destroy, resetCamera`. Also exported: `drawFigurePreview, GYM_ITEMS, FLOORS, WALLS, FLOORINGS, ANIMATIONS, findPlace, placeAll, checkPlace, footprint`.
+`createGymView(canvas, { onEvent })` returns `setState, setStyle, setAccent, setLook, setTraining, setMusic, setMode, select, rotateSelected, resize, pause, resume, destroy, resetCamera`. Also exported: `drawFigurePreview, GYM_ITEMS, FLOORS, WALLS, FLOORINGS, RENOVATIONS, ANIMATIONS, findPlace, placeAll, checkPlace, footprint`.
+
+Nothing is built before the first `setState`; `setStyle`, `setAccent` and `setLook` may come earlier. The door sits near the end of the left wall, so it moves when the floor grows: check the items with `checkPlace` after an upgrade.
 
 Events: `tapItem { id }`, `select { id }`, `move { id, cell, rotation }` (build mode, only for valid places), and `stationChanged { itemId, nameDe, exerciseId, exerciseDe }`; at a warm-up without an item `itemId` is null and `nameDe` is "Aufwärmen". `WALLS` and `FLOORINGS` carry `colors` (Keller) and `colorsClean` for the shop swatches. `test.html` shows everything alone.
+
+## 12. Renovation (`reno.js`, `dirt.js`)
+
+`gym.renovated: string[]` in the state lists the finished jobs. Field missing = everything finished = the old Keller, pixel for pixel. `RENOVATIONS` is the shop table (order, German texts, prices). `clean` only unlocks the style in the shop; the Clean style never shows open jobs.
+
+`openJobs(gym)` goes into `buildRoom(..., open)`. Each open job replaces or covers exactly one part:
+
+| job | where it is drawn |
+|---|---|
+| waende | `ruinWall`: bricks only inside the holes, then plaster as one path with holes (holes run the other way round, non zero winding, holes must not overlap), scribbles. Crumbs on the floor |
+| boden | `ruinFloor`, `ruinEdge` |
+| schimmel | `wallMould`, `floorMould`, on top of wall and floor |
+| rohr | rusty material for the pipe, `rustRuns`; bucket and puddle are decor; the drop is live |
+| fenster | `boardedWindow` instead of pane and bars |
+| tuer | `oldDoor` + `DOOR_TILT` in `drawDoor`, rusty frame |
+| muell | decor along the two back walls, `webs` |
+| licht | weaker, warmer gradients, `lamp.f = .86` in `dimOf`, `bareBulb` instead of the lamp |
+
+- The painter of the chosen wall or floor still runs, into an empty function, when it is covered. That way the random numbers stay in step and the rest of the dirt does not jump when the job is done. Everything new has its own seeds.
+- Decor = polygon lists with a box on the floor. They are painted into the room bitmap in `finish()` (base, decor, shadows, late), and a piece is left out when an item stands in its box. So decor never blocks a cell or a way. The bucket stands under the first free leak (y = 2.1, 4.3, ...); if none is free there is no drop.
+- Flicker: `flicker(t)` gives the brightness, two soft dips in 1.1 s, then 1.5 to 9 s of rest. One flat dark layer over the room (at most 16 %) plus the alpha of the glow.
+- Change while the view is open: the old room bitmaps fade for .5 s, dust circles rise for .62 s, door and lamp swap under the dust. Never at the first `setState`. A view that is created again after the purchase shows no transition, so keep the view alive and call `setState`.
+- "Reduce motion": no flicker, no drop, no dust, only the fade.
+
+## 13. Music (`music.js`, `SOUND` in `objects.js`)
+
+Item `musikanlage`, 2 x 1, front = +y, four levels on the same tiles. No `ACCESS` entry, so nobody trains there and it is never a target. `setMusic({ playing, bpm })`: bpm is optional (112), limited to 50 to 200, and may change while playing without a jump.
+
+- `SOUND[level]` is the single table for membranes, lamps and the places where notes rise. `musikanlage()` draws them at rest into the item bitmap, `soundOf()` projects the visible ones once per placement, `drawCones()` paints only these over the bitmap, right after the item in the item order. So things in front cover them.
+- Seen from behind there are no membranes, only notes.
+- `drawLight` (level 4): one glow bitmap drawn twice on the floor, clipped to the floor, under the items.
+- "Reduce motion": lamps on, two or three still notes, no frames.
+
+### Frames without anybody in the room
+
+`kick()` = full picture, `kick(true)` = only small things moved. `ambient()` returns the areas that move (speakers, drop) or the time until something happens. Then `drawPart()` clips to these areas and runs the normal `draw()`, items outside are skipped (`sees()`), about 30 pictures per second. Between two drops or flickers there is a timer and no frame at all. In Compose: put these parts on their own layer (`graphicsLayer`) with their own clock instead of clipping.

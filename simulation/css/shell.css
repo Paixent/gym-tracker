@@ -5,7 +5,6 @@
 .panel .tag { margin-top: 20px; color: #E3E6E1; font: 600 16px/22px Barlow, sans-serif; }
 .panel ul { margin-top: 12px; display: grid; gap: 8px; }
 .panel .btn { --fill: #1D201C; --hi: #383D36; color: #E3E6E1; min-height: 48px; border-radius: 8px; }
-.panel .btn.weg { color: #E3756B; }
 .strip { flex: none; position: relative; z-index: 5; width: 100%; height: calc(48px + env(safe-area-inset-top)); margin-bottom: -16px; padding: env(safe-area-inset-top) 20px 14px; display: flex; align-items: center; justify-content: space-between; font-weight: 500; font-size: 13px; line-height: 18px; color: var(--muted); }
 .strip::after { content: ''; width: 8px; height: 8px; border: solid var(--muted); border-width: 0 1.75px 1.75px 0; rotate: 45deg; translate: 0 -3px; }
 .strip[aria-expanded=true]::after { rotate: 225deg; translate: 0 2px; }

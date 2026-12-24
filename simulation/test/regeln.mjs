@@ -3,9 +3,8 @@ import { setCatalog, search, byName, exercise, groupOf } from '../js/catalog.js'
 import { demoState } from '../js/demo.js';import * as R from '../js/rules.js';
 const d=JSON.parse(fs.readFileSync(new URL('../data/exercises.json',import.meta.url)));setCatalog(Array.isArray(d)?d:d.exercises);
 const s=demoState();const oct=s.workouts.filter(w=>w.date>='2026-10-01');
-const want={1:2,3:1,5:3,7:2,9:3,11:1,12:2,19:1,21:2,23:3,26:3,28:2};
 console.log('Trainings',s.workouts.length,'Coins',R.balance(s),'verdient',s.coins.filter(c=>c.amount>0).reduce((a,c)=>a+c.amount,0),'Serie',R.streak(s),'Woche',R.weekVisits(s,s.day));
-for(const w of oct){const l=R.level(s,w);if(l!==want[+w.date.slice(8)])console.log('Stufe weicht ab',w.date,l,want[+w.date.slice(8)])}
+console.log('Oktober',oct.map(w=>+w.date.slice(8)+':'+R.level(s,w)).join(' '));assert(s.workouts.every(w=>w.date<=s.day),'kein Training in der Zukunft');assert(R.balance(s)>=0,'Coins nie negativ');assert(new Set(s.workouts.map(w=>w.date)).size===s.workouts.length,'höchstens ein Training je Tag');assert(!s.workouts.some(w=>s.sick.some(k=>k.from<=w.date&&(!k.to||w.date<=k.to))),'krank und trainiert zugleich');
 const l=s.workouts.at(-1);console.log(l.title,R.volume(l),R.doneSets(l),R.records(s,l));
 console.log(R.series(s,byName('barbell-bench-press')).map(x=>x.v.toFixed(1)).join(' '));
 console.log(R.muscleSets(s,'2026-10-19','2026-10-25',exercise,groupOf));

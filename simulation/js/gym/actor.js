@@ -26,7 +26,8 @@ export const ITEM_DE = {
   beinpresse: 'Beinpresse',
   power_rack: 'Power Rack',
   kabelzug: 'Kabelzug',
-  boxring: 'Boxring'
+  boxring: 'Boxring',
+  musikanlage: 'Musikanlage'
 };
 const TS = 0.43,
   feetOf = W => ({ 1: { p: [...W.sd[1].foot], yaw: W.sd[1].fyaw }, [-1]: { p: [...W.sd[-1].foot], yaw: W.sd[-1].fyaw } }),
@@ -46,6 +47,7 @@ export class Actor {
     this.b = BODIES.mann;
     this.seed = 7;
     this.force = null;
+    this.bob = 0; // 0 to 1 in time with the music, 0 = no music
   }
   rnd() {
     this.seed = (this.seed * 16807) % 2147483647;
@@ -189,7 +191,7 @@ export class Actor {
       const V = clone(W),
         s = Math.sin(t * 2.4);
       V.lean += 0.7 * s;
-      V.pel[2] -= 0.004 * (1 + s);
+      V.pel[2] -= 0.004 * (1 + s) + 0.016 * this.bob;
       return { W: V, hold: this.hold };
     });
   }
@@ -523,7 +525,7 @@ export class Actor {
             const V = clone(W0),
               k = Math.sin(Math.PI * Math.min(1, t / n));
             V.lean += 1.3 * Math.sin(t * 4.2) * k;
-            V.pel[2] -= 0.01 * k * (1 + Math.sin(t * 4.2));
+            V.pel[2] -= 0.01 * k * (1 + Math.sin(t * 4.2)) + 0.016 * k * this.bob;
             return { ...work(0, P0.L), W: V, z };
           },
           { pause: true }

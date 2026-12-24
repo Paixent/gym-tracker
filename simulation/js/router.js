@@ -11,20 +11,22 @@ export const views = {};
 /** name -> { title(arg), html(arg), foot?(arg), after?(el, arg), closed?() } */
 export const sheets = {};
 
-const TABS = [['start', 'Start'], ['training', 'Training'], ['uebungen', 'Übungen'], ['statistik', 'Statistik'], ['gym', 'Mein Gym']];
+const TABS = [['heute', 'Heute'], ['plan', 'Plan'], ['verlauf', 'Verlauf'], ['gym', 'Mein Gym']];
 const $ = id => document.getElementById(id);
 const screens = new Map(); // name -> { name, el, top }
 const tops = new Map(); // Scrollstand verlassener Bildschirme
-let stack = [{ name: 'start' }], openSheets = [], active = null;
-let isRunning = () => false;
-export const watchRun = f => { isRunning = f; };
+let stack = [{ name: 'heute' }], openSheets = [], active = null;
+let runBar = () => '';
+/** f liefert die Leiste über den Bereichen, solange ein Training läuft, sonst ''. */
+export const watchRun = f => { runBar = f; };
 
 export const here = () => stack.at(-1).name;
 export const tab = () => stack[0].name;
 
 // ---------------------------------------------------------------- Bildschirme
 export function go(name) { closeAll(true); const same = stack.length === 1 && here() === name; stack = [{ name }]; render(same ? null : 'tab'); if (same) active.el.querySelector('.scroll')?.scrollTo({ top: 0, behavior: 'smooth' }); }
-export function push(name, arg) { closeAll(true); stack.push({ name, arg }); render('push'); }
+/** how = 'hoch' schiebt den Bildschirm von unten herein, zum Beispiel das Training. */
+export function push(name, arg, how = 'push') { closeAll(true); stack.push({ name, arg }); render(how); }
 export function pop() { if (openSheets.length) return closeSheet(); if (stack.length > 1) { stack.pop(); render('pop'); } }
 export function replace(name, arg) { closeAll(true); stack[stack.length - 1] = { name, arg }; render('push'); }
 
@@ -38,7 +40,7 @@ export function render(how) {
     $('stage').append(s.el);
     screens.set(name, s);
   }
-  const changed = active !== s || how === 'push';
+  const changed = active !== s || how === 'push' || how === 'hoch';
   if (changed && active && active !== s) leave(active);
   active = s;
   s.el.hidden = false;
@@ -49,6 +51,7 @@ export function render(how) {
     if (box) box.scrollTop = how === 'pop' || how === 'tab' ? s.top : 0;
     view.show?.(s.el, arg);
     if (how === 'push') move(s.el, [{ transform: 'translateX(28px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 200);
+    if (how === 'hoch') move(s.el, [{ transform: 'translateY(56px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 240);
     if (how === 'pop') move(s.el, [{ transform: 'translateX(-28px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 180);
     if (how === 'tab') move(s.el, [{ opacity: 0 }, { opacity: 1 }], 120);
   }
@@ -70,7 +73,7 @@ export function changed() { save(); render(); }
 function paintNav() {
   const box = $('nav');
   box.hidden = stack.length > 1;
-  morph(box, TABS.map(([k, l]) => `<button data-a="tab" data-v="${k}" ${k === stack[0].name ? 'aria-current="page"' : ''} class="${k === 'training' && isRunning() ? 'laeuft' : ''}">${icon(k)}${l}</button>`).join(''));
+  morph(box, runBar() + TABS.map(([k, l]) => `<button data-a="tab" data-v="${k}" ${k === stack[0].name ? 'aria-current="page"' : ''}>${icon(k)}${l}</button>`).join(''));
 }
 
 // ---------------------------------------------------------------- Blätter von unten

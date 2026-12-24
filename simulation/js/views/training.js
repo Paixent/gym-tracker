@@ -1,72 +1,79 @@
-// Training: Sätze abhaken, Pausenuhr, Übungen wechseln und beenden.
+// Training im Vollbild: Übungsleiste, Satztabelle, unten Gewicht, Wiederholungen und ein großer Knopf.
 import { S, save, ui } from '../store.js';
-import { actions, changed, closeAll, closeSheet, go, inputs, here, openSheet, render, replace, sheets, views } from '../router.js';
+import { actions, changed, closeAll, closeSheet, go, inputs, here, openSheet, pop, push, render, replace, sheets, views } from '../router.js';
 import { timeNow } from '../dates.js';
 import { balance, best, doneSets, e1rm, isVisit, lastEntry, records, reward, RULES, SET_KINDS, SET_MARK, streak, volume, weekVisits } from '../rules.js';
-import { exercise } from '../catalog.js';
-import { act, btn, clock, esc, icon, iconBtn, kg, move, n0, plural, slam, toast } from '../ui.js';
+import { active, advance, nextTraining } from '../plans.js';
+import { collect, LIST } from '../achievements.js';
+import { exercise, thumb } from '../catalog.js';
+import { act, btn, clock, esc, icon, iconBtn, kg, move, n0, plural, row, slam, stepper, toast } from '../ui.js';
 import { colsOf, EMPTY, setText } from '../figures.js';
-import { goalBar, levelOf } from './start.js';
-import { plate, plateSmall } from '../plates.js';
+import { goalBar, when } from './heute.js';
+import { levelOf } from './tag.js';
+import { recognise, placeLabel } from './orte.js';
+import { plateSmall } from '../plates.js';
 
 const DEFAULT = { sets: 3, repsMin: 8, repsMax: 12, rest: 90 };
-export const nextDay = () => (S.next === 'frei' ? null : S.plan.days.find(d => d.id === S.next) || S.plan.days[0]);
-
 function newEntry(p) {
   const ex = exercise(p.ex), last = lastEntry(S, p.ex), base = EMPTY[ex.tracking] || EMPTY.GEWICHT_WDH;
   const lastSets = (last?.sets || []).filter(s => s.k !== 'AUFWAERMEN');
-  return { ex: p.ex, note: '', rest: p.rest, last: lastSets, sets: Array.from({ length: p.sets }, (_, i) => ({ k: 'NORMAL', ...base, ...(ex.tracking.endsWith('WDH') ? { r: p.repsMax } : {}), ...(lastSets[i] || lastSets.at(-1) || {}), done: false })) };
+  return { ex: p.ex, note: p.note || '', rest: p.rest, goal: p.repsMin ? [p.repsMin, p.repsMax] : null, last: lastSets, sets: Array.from({ length: p.sets }, (_, i) => ({ k: 'NORMAL', ...base, ...(ex.tracking.endsWith('WDH') ? { r: p.repsMax } : {}), ...(lastSets[i] || lastSets.at(-1) || {}), done: false })) };
 }
-export function startRun() {
-  const day = nextDay();
-  S.run = { id: 'w' + Date.now(), date: S.day, start: timeNow(), at: Date.now(), title: day?.name || 'Freies Training', dayId: day?.id || null, i: 0, sel: null, note: '', entries: (day?.exercises || []).map(newEntry), rest: null };
+/** Startet ein Training. day = Tag aus dem Plan oder null für ein freies Training. */
+export function startRun(day) {
+  S.run = { id: 'w' + Date.now(), date: S.day, start: timeNow(), at: Date.now(), title: day?.name || 'Freies Training', dayId: day?.id || null, place: null, i: 0, sel: null, entries: (day?.exercises || []).map(newEntry), rest: null };
   changed();
+  recognise();
 }
 const entry = () => S.run.entries[S.run.i];
-/** Der Satz, der gerade groß dasteht: angetippt oder der erste offene. */
+/** Der Satz, der unten eingestellt wird: angetippt oder der erste offene. */
 const current = e => (S.run.sel !== null && e.sets[S.run.sel] ? S.run.sel : e.sets.findIndex(s => !s.done));
-export const addToRun = ex => { S.run.entries.push(newEntry({ ex, ...DEFAULT })); S.run.i = S.run.entries.length - 1; S.run.sel = null; };
+export const addToRun = ex => { S.run.entries.push(newEntry({ ex, ...DEFAULT, repsMin: 0 })); S.run.i = S.run.entries.length - 1; S.run.sel = null; };
 
 // ---------------------------------------------------------------- Anzeige
 const em = t => [...t].reduce((n, c) => n + (c === ',' ? 0.23 : c === '-' ? 0.36 : c === '+' ? 0.5 : 0.545), 0).toFixed(2);
 const show = (s, c) => kg(s[c.f] || 0);
+const minutesText = () => `${Math.max(0, Math.floor((Date.now() - +S.run.id.slice(1)) / 60000))} Min`;
+const allSets = run => run.entries.reduce((n, e) => n + e.sets.length, 0);
 function setRow(e, ex, i, cols, now) {
-  const s = e.sets[i], last = e.last[i], mark = SET_MARK[s.k], one = cols.length === 1;
-  const num = `<button class="c ${mark ? 'akz' : ''}" ${act('satzart', i)} aria-label="Satz ${i + 1}, ${SET_KINDS[s.k]}, ändern">${mark || i + 1}</button>`;
-  const old = s.rec ? '<span class="l akz">Rekord</span>' : `<span class="l">${last ? setText(last, ex) : 'neu'}</span>`;
-  if (i === now) return `<div class="tb act ${one ? 'eins' : ''}" data-key="s${i}">${num}${old}${cols.map((c, k) => `<div class="st"><button class="p cut" data-hold="1" ${act('wert', { k, d: 1 })} aria-label="${c.name} erhöhen">${icon('plus', 28)}</button><button class="w" ${act('tippen', { i, k })} aria-label="${c.name}: ${show(s, c)}, direkt eingeben" style="--em:${em(show(s, c))}">${show(s, c)}</button><button class="p cut" data-hold="1" ${act('wert', { k, d: -1 })} aria-label="${c.name} verringern">${icon('minus', 28)}</button></div>`).join('')}<button class="done cut acc" ${act('abhaken', i)} aria-label="Satz ${i + 1} abhaken">${icon('check', 40)}</button></div>`;
-  return `<div class="tb rw ${s.done ? '' : 'offen'} ${one ? 'eins' : ''}" data-key="s${i}">${num}${old}${cols.map(c => `<button class="n" ${act('waehlen', i)} aria-label="Satz ${i + 1} ändern">${show(s, c)}</button>`).join('')}<button class="chk cut ${s.done ? 'acc' : 'leer'}" role="checkbox" aria-checked="${s.done}" aria-label="Satz ${i + 1} geschafft" ${act('abhaken', i)}>${icon('check', 28)}</button></div>`;
+  const s = e.sets[i], last = e.last[i], mark = SET_MARK[s.k];
+  return `<div class="tb ${s.done ? 'fertig' : 'offen'} ${i === now ? 'jetzt' : ''} ${cols.length === 1 ? 'eins' : ''}" data-key="s${i}"><button class="c ${mark ? 'akz' : ''}" ${act('satzart', i)} aria-label="Satz ${i + 1}, ${SET_KINDS[s.k]}, ändern">${mark || i + 1}</button>${s.rec ? '<span class="l akz">Rekord</span>' : `<span class="l">${last ? setText(last, ex) : '–'}</span>`}${cols.map(c => `<button class="n" ${act('waehlen', i)} aria-label="Satz ${i + 1}, ${c.name} ${show(s, c)}, ändern">${show(s, c)}</button>`).join('')}<button class="chk cut ${s.done ? 'acc' : 'leer'}" role="checkbox" aria-checked="${s.done}" aria-label="Satz ${i + 1} geschafft" ${act('abhaken', i)}>${icon('check', 28)}</button></div>`;
 }
-const long = t => (t.length > 14 ? 'lang' : '');
-function idle() {
-  const days = S.plan.days, sel = nextDay()?.id || 'frei';
-  const item = (id, name, sub, edit) => `<div class="pt cut ${sel === id ? 'sel' : ''}"><button class="f" ${act('planwahl', id)} aria-pressed="${sel === id}"><span class="z" style="display:block">${name}</span><span class="m s" style="display:block">${sub}</span></button>${edit ? iconBtn('pen', `${name} bearbeiten`, 'plantag', id, 'ib', 24) : ''}</div>`;
-  return `<div class="scroll"><h1 class="t">Training</h1><p class="m" style="margin:6px 0 18px">Such aus, was als Nächstes dran ist. Los geht es auf der Startseite mit „Ich bin im Gym“.</p>
-<div class="ptl">${days.map(d => item(d.id, esc(d.name), `${plural(d.exercises.length, 'Übung', 'Übungen')}, ${plural(d.exercises.reduce((n, x) => n + x.sets, 0), 'Satz', 'Sätze')}${sel === d.id ? ', als Nächstes dran' : ''}`, true)).join('')}${item('frei', 'Freies Training', 'Ohne Plan, Übungen unterwegs wählen')}</div>
-${S.workouts.length ? `<div class="g"><h2 class="ab">Zuletzt</h2><div class="liste">${S.workouts.slice(-4).reverse().map(w => `<button class="li" ${act('tag', w.date)}><span class="mini">${plate(levelOf(w), +w.date.slice(8))}</span><span class="f"><span class="z" style="display:block">${esc(w.title)}</span><span class="m s" style="display:block">${+w.date.slice(8)}.${+w.date.slice(5, 7)}., ${plural(doneSets(w), 'Satz', 'Sätze')}, ${n0(volume(w))} kg</span></span></button>`).join('')}</div></div>` : ''}</div>
-<div class="foot"><div class="btns">${btn('Plan ändern', 'planoeffnen')}${btn('Zum Start', 'tab', 'start')}</div></div>`;
+const setter = (s, i, cols) => `<div class="stell ${cols.length === 1 ? 'eins' : ''}">${cols.map((c, k) => `<div><span class="m s">${c.label}</span><div class="st"><button class="p cut" data-hold="1" ${act('wert', { k, d: -1 })} aria-label="${c.name} verringern">${icon('minus', 24)}</button><button class="w" ${act('tippen', { i, k })} aria-label="${c.name}: ${show(s, c)}, direkt eingeben" style="--em:${em(show(s, c))}">${show(s, c)}</button><button class="p cut" data-hold="1" ${act('wert', { k, d: 1 })} aria-label="${c.name} erhöhen">${icon('plus', 24)}</button></div></div>`).join('')}</div>`;
+function restHtml() {
+  const r = S.run.rest;
+  if (!r || r.until <= Date.now()) return '';
+  return `<div class="rest" data-key="pause"><div class="r"><span class="m s">Pause</span><b id="uhr">${clock((r.until - Date.now()) / 1000)}</b><button class="klar" ${act('pause', -15)} aria-label="15 Sekunden kürzer">−15</button><button class="klar" ${act('pause', 15)} aria-label="15 Sekunden länger">+15</button><button class="klar" ${act('pauseweg')}>Weiter</button></div><div class="bar"><i id="balken" data-keep="1"></i></div></div>`;
 }
-function restHtml(e) {
-  const r = S.run.rest, on = r && r.until > Date.now(), sec = on ? (r.until - Date.now()) / 1000 : e ? e.rest : 90;
-  return `<div class="rest ${on ? 'an' : ''}"><div class="r"><div class="f"><p class="m s" id="pausentext">${on ? 'Pause' : 'Pause nach dem Satz'}</p><div class="big" id="uhr">${clock(sec)}</div></div><div class="k">${on ? btn('+15 s', 'pause', 15, 'klein') + btn('Überspringen', 'pauseweg', undefined, 'klein') : btn('+15 s', 'pauseplan', 15, 'klein', 'data-hold="1"') + btn('−15 s', 'pauseplan', -15, 'klein', 'data-hold="1"')}</div></div><div class="bar"><i id="balken" data-keep="1"></i></div></div>`;
-}
+const strip = run => `<div class="leiste">${run.entries.map((e, i) => { const ex = exercise(e.ex), d = e.sets.filter(s => s.done).length, full = d === e.sets.length; return `<button data-key="l${i}${e.ex}" class="${i === run.i ? 'jetzt' : ''} ${full ? 'voll' : ''}" ${act('uebung', i)} aria-label="${esc(ex.nameDe)}, ${d} von ${e.sets.length} Sätzen" ${i === run.i ? 'aria-current="true"' : ''}><span class="ek">${thumb(ex) || icon('training', 26)}${full ? `<u>${icon('check', 14)}</u>` : ''}</span><i><s style="transform:scaleX(${d / e.sets.length})"></s></i></button>`; }).join('')}<button class="neu" ${act('uebungwahl', 'neu')} aria-label="Übung hinzufügen"><span class="ek">${icon('plus', 24)}</span></button></div>`;
 views.training = {
   html() {
-    if (!S.run) return idle();
-    const run = S.run, e = entry();
-    if (!e) return `<div class="scroll"><p class="m s">${esc(run.title)}</p><h1 class="t">Bereit</h1><p class="m" style="margin:10px 0 18px">Wähl deine erste Übung.</p>${btn(icon('plus', 24) + 'Übung hinzufügen', 'uebungwahl', 'neu', 'acc')}</div><div class="foot">${btn('Training beenden', 'beenden')}</div>`;
-    const ex = exercise(e.ex), cols = colsOf(ex), now = current(e), all = run.entries.every(x => x.sets.every(s => s.done));
-    const next = run.entries.findIndex((x, i) => i !== run.i && x.sets.some(s => !s.done)), ready = now < 0;
-    return `<div class="scroll"><div class="ukopf"><button class="s m" ${act('uebersicht')}>${esc(run.title)}, Übung ${run.i + 1} von ${run.entries.length}${icon('down', 18)}</button><button class="ib" ${act('uebung', run.i - 1)} aria-label="Vorige Übung" ${run.i ? '' : 'disabled'}>${icon('left', 24)}</button><button class="ib" ${act('uebung', run.i + 1)} aria-label="Nächste Übung" ${run.i < run.entries.length - 1 ? '' : 'disabled'}>${icon('right', 24)}</button></div>
-<h1 class="t ${long(ex.nameDe)}"><button ${act('detail', e.ex)} aria-label="${esc(ex.nameDe)}, Anleitung zeigen">${esc(ex.nameDe)}</button></h1>
+    const run = S.run;
+    if (!run) return '<div class="scroll"></div>';
+    const e = entry(), top = `<div class="tkopf">${iconBtn('down', 'Training kleiner machen', 'back', undefined, 'ib', 26)}<button class="f" ${act('ortwahl')}><span class="ab">${esc(run.title)}</span><span class="m s"><span id="dauer">${minutesText()}</span>${placeLabel() ? `, ${esc(placeLabel())}` : ''}</span></button><button class="klar ab" ${act('beenden')}>Beenden</button></div>`;
+    if (!e) return `${top}<div class="scroll"><h1 class="t">Bereit</h1><p class="m" style="margin:6px 0 18px">Wähl deine erste Übung.</p>${btn(icon('plus', 24) + 'Übung hinzufügen', 'uebungwahl', 'neu', 'acc')}</div>`;
+    const ex = exercise(e.ex), cols = colsOf(ex), now = current(e), s = e.sets[now], next = run.entries.findIndex((x, i) => i !== run.i && x.sets.some(y => !y.done));
+    const main = s ? (s.done ? btn('Fertig geändert', 'waehlen', now, 'pri acc') : btn(`Satz ${now + 1} abhaken`, 'abhaken', now, 'pri acc')) : next >= 0 ? btn(`Weiter: ${esc(exercise(run.entries[next].ex).nameDe)}`, 'uebung', next, 'pri acc') : btn('Training beenden', 'beenden', undefined, 'pri acc');
+    return `${top}${strip(run)}<div class="scroll"><div class="uname"><h1 class="t">${esc(ex.nameDe)}</h1>${iconBtn('more', 'Mehr zu dieser Übung', 'uebungmehr', undefined, 'ib', 24)}</div>
+<p class="m s">${e.goal ? `Ziel ${e.goal[0] === e.goal[1] ? e.goal[0] : `${e.goal[0]} bis ${e.goal[1]}`} Wdh, ` : ''}Pause ${clock(e.rest)}</p>${e.note ? `<p class="s notiz">${esc(e.note)}</p>` : ''}
 <div class="satz" data-key="u${run.i}:${e.ex}"><div class="tb hd ${cols.length === 1 ? 'eins' : ''}"><span>Satz</span><span>Zuletzt</span>${cols.map(c => `<span>${c.label}</span>`).join('')}<span></span></div>
-${e.sets.map((s, i) => setRow(e, ex, i, cols, now)).join('')}</div>
-<div class="tools"><button ${act('satzdazu')}>${icon('plus', 22)}Satz</button><button ${act('uebungwahl', 'tausch')}>${icon('swap', 22)}Tauschen</button><button ${act('notiz')} class="${e.note ? 'akz' : ''}">${icon('pen', 22)}Notiz</button></div>
-${e.note ? `<p class="s" style="margin-top:4px">${esc(e.note)}</p>` : ''}</div>
-<div class="foot">${restHtml(e)}<div class="btns ${ready && next >= 0 ? '' : 'eine'}">${ready && next >= 0 ? btn('Nächste Übung', 'uebung', next, 'acc') + btn('Beenden', 'beenden') : btn('Training beenden', 'beenden', undefined, all && ready ? 'acc' : '')}</div></div>`;
+${e.sets.map((_, i) => setRow(e, ex, i, cols, now)).join('')}</div>
+<button class="satzneu" ${act('satzdazu')}>${icon('plus', 20)}Satz</button></div>
+<div class="foot">${restHtml()}${s ? setter(s, now, cols) : ''}${main}</div>`;
   },
-  after() { runBar(); tick(); },
+  after(el) {
+    runBar(); tick();
+    const on = el.querySelector('.leiste .jetzt'), box = on?.parentElement;
+    if (box && box.dataset.i !== String(S.run.i)) { box.dataset.i = S.run.i; box.scrollLeft = on.offsetLeft - box.clientWidth / 2 + on.offsetWidth / 2; }
+  },
 };
+/** Leiste über den Bereichen, solange das Training im Hintergrund läuft. */
+export function miniBar() {
+  const run = S.run;
+  if (!run) return '';
+  const e = entry(), rest = run.rest && run.rest.until > Date.now();
+  return `<button class="lauf" data-key="lauf" ${act('ichbinimgym')}><span class="f"><b>${esc(run.title)}</b><span class="m s">${e ? esc(exercise(e.ex).nameDe) : 'Noch keine Übung'}</span></span><span class="uhr ${rest ? 'akz' : ''}" id="minizeit">${rest ? clock((run.rest.until - Date.now()) / 1000) : `${doneSets(run)} von ${allSets(run)}`}</span>${icon('up', 22)}</button>`;
+}
 
 // ---------------------------------------------------------------- Pausenuhr
 let barAnim = null, barFor = null;
@@ -80,20 +87,22 @@ function runBar() {
   el.style.transform = 'scaleX(0)';
   if (left) barAnim = el.animate([{ transform: `scaleX(${Math.min(1, left / r.total)})` }, { transform: 'scaleX(0)' }], { duration: left, easing: 'linear' });
 }
+const put = (id, text) => { const el = document.getElementById(id); if (el && el.textContent !== text) el.textContent = text; };
 function tick() {
-  const r = S?.run?.rest;
+  if (!S?.run) return;
+  put('dauer', minutesText());
+  const r = S.run.rest;
   if (!r) return;
   const left = (r.until - Date.now()) / 1000;
-  if (left <= 0) { S.run.rest = null; const was = left > -3; changed(); if (was) { try { navigator.vibrate?.([80, 60, 80]); } catch { /* egal */ } if (here() === 'training') move(document.getElementById('uhr'), [{ transform: 'scale(1.1)' }, { transform: 'none' }], 260); else toast('Pause vorbei, nächster Satz'); } return; }
-  const el = document.getElementById('uhr'), text = clock(left);
-  if (el && el.textContent !== text) el.textContent = text;
+  if (left > 0) { put('uhr', clock(left)); put('minizeit', clock(left)); return; }
+  S.run.rest = null; changed();
+  if (left > -3) { try { navigator.vibrate?.([80, 60, 80]); } catch { /* egal */ } toast('Pause vorbei, nächster Satz'); }
 }
 setInterval(tick, 200);
 
 // ---------------------------------------------------------------- Aktionen
 const touch = () => { S.run.at = Date.now(); };
 Object.assign(actions, {
-  planwahl(id) { S.next = id; changed(); },
   abhaken(i, el) {
     const e = entry(), s = e.sets[i], ex = exercise(e.ex);
     touch();
@@ -114,7 +123,6 @@ Object.assign(actions, {
     const a = move(flash, [{ opacity: 0.75 }, { opacity: 0 }], 380, { easing: 'ease-out', fill: 'both' });
     if (a) a.finished.then(() => flash.remove(), () => flash.remove()); else flash.remove();
     move(rowEl.parentElement, [{ transform: 'translateY(4px)' }, { transform: 'translateY(-1px)', offset: 0.5 }, { transform: 'none' }], 170);
-    move(rowEl.parentElement.querySelector('.act'), [{ opacity: 0.35 }, { opacity: 1 }], 200);
     if (s.rec) toast(`Neuer Rekord: ${setText(s, ex)}`);
   },
   wert({ k, d }, el) {
@@ -123,7 +131,9 @@ Object.assign(actions, {
     touch(); setValue(e, i, c, Math.round(((s[c.f] || 0) + d * c.step) * 100) / 100); changed();
     move(el.parentElement.querySelector('.w'), [{ transform: `translateY(${d * -7}px)` }, { transform: 'none' }], 110);
   },
-  waehlen(i) { S.run.sel = S.run.sel === i ? null : i; render(); },
+  waehlen(i) { S.run.sel = S.run.sel === i ? null : i; changed(); },
+  uebungmehr: () => openSheet('uebungmehr'),
+  mehr(what) { closeSheet(true); if (what === 'detail') openSheet('detail', entry().ex); if (what === 'tausch') actions.uebungwahl('tausch'); if (what === 'notiz') actions.notiz(); if (what === 'liste') openSheet('uebersicht'); if (what === 'weg') actions.uebungweg(S.run.i); },
   tippen(v) { ui.tipp = ''; openSheet('zahl', v); },
   ziffer(z) { let t = ui.tipp || ''; if (z === 'weg') t = t.slice(0, -1); else if (z === 'komma') { if (!t.includes(',')) t = (t || '0') + ','; } else if (z === 'minus') t = t.startsWith('-') ? t.slice(1) : '-' + t; else if (t.replace('-', '').length < 6) t += z; ui.tipp = t; render(); },
   zahlfertig({ i, k }) { const e = entry(), v = parseFloat((ui.tipp || '').replace(',', '.')); closeSheet(); if (!Number.isNaN(v)) { touch(); setValue(e, i, colsOf(exercise(e.ex))[k], v); } changed(); },
@@ -137,13 +147,13 @@ Object.assign(actions, {
   uebungweg(i) { const l = S.run.entries, me = entry(); l.splice(i, 1); S.run.i = Math.max(0, l.indexOf(me)); S.run.sel = null; changed(); },
   notiz() { ui.notiz = entry().note; openSheet('notiz'); },
   notizsichern() { entry().note = ui.notiz.trim(); closeSheet(); changed(); },
-  pause(d) { const r = S.run.rest; if (r) { r.until += d * 1000; r.total = Math.max(r.total, r.until - Date.now()); changed(); } },
+  pause(d) { const r = S.run.rest; if (r) { r.until = Math.max(Date.now() + 1000, r.until + d * 1000); r.total = Math.max(r.total, r.until - Date.now()); changed(); } },
   pauseweg() { S.run.rest = null; changed(); },
-  pauseplan(d) { const e = entry(); e.rest = Math.max(15, Math.min(600, e.rest + d)); changed(); },
+  pauseplan(d) { const e = entry(); e.rest = Math.max(15, Math.min(600, e.rest + d * 15)); changed(); },
   beenden() { const open = S.run.entries.reduce((n, e) => n + e.sets.filter(s => !s.done).length, 0), done = doneSets(S.run); if (open || done < RULES.minSetsForVisit) openSheet('beenden'); else finish(); },
   wirklichbeenden: () => finish(),
-  verwerfen() { closeAll(true); S.run = null; changed(); toast('Training verworfen'); },
-  fertig: () => go('start'),
+  verwerfen() { closeAll(true); S.run = null; if (here() === 'training') pop(); changed(); toast('Training verworfen'); },
+  fertig: () => go('heute'),
   zumgym: () => go('gym'),
 });
 inputs.notiz = v => { ui.notiz = v; };
@@ -157,13 +167,15 @@ function setValue(e, i, c, v) {
 export function finish(auto) {
   const run = S.run;
   closeAll(true); // Blätter lesen das laufende Training, also erst schließen
-  const w = { id: run.id, date: run.date, start: run.start, min: Math.max(1, Math.round((Date.now() - +run.id.slice(1)) / 60000)), title: run.title, dayId: run.dayId, note: '', entries: run.entries.map(({ ex, note, sets }) => ({ ex, note, sets: sets.filter(s => s.done).map(({ done, rec, at, ...s }) => s) })).filter(e => e.sets.length) };
+  const w = { id: run.id, date: run.date, start: run.start, min: Math.max(1, Math.round((Date.now() - +run.id.slice(1)) / 60000)), title: run.title, dayId: run.dayId, place: run.place, entries: run.entries.map(({ ex, note, sets }) => ({ ex, note, sets: sets.filter(s => s.done).map(({ done, rec, at, ...s }) => s) })).filter(e => e.sets.length) };
   S.run = null;
-  if (!w.entries.length) { changed(); if (!auto) { toast('Nichts abgehakt, nichts gespeichert'); } return null; }
+  if (!w.entries.length) { if (here() === 'training') pop(); changed(); if (!auto) { toast('Nichts abgehakt, nichts gespeichert'); } return null; }
+  w.rec = records(S, w).length;
   S.workouts.push(w);
   const coins = reward(S, w); // zählt das neue Training schon mit
   S.coins.push(...coins);
-  if (run.dayId) { const d = S.plan.days, i = d.findIndex(x => x.id === run.dayId); S.next = d[(i + 1) % d.length]?.id; }
+  collect(S);
+  if (run.dayId) advance(active(S), run.dayId, run.date);
   if (auto) return w;
   save();
   replace('fertig', w.id);
@@ -172,14 +184,16 @@ export function finish(auto) {
 views.fertig = {
   html(id) {
     const w = S.workouts.find(x => x.id === id), coins = S.coins.filter(c => c.date === w.date && c.amount > 0 && c.reason !== 'VERKAUF' && c.reason !== 'START');
+    const fresh = LIST.filter(a => S.earned[a.id] === w.date), next = nextTraining(active(S), S.day, S.day);
     const rec = records(S, w), sum = coins.reduce((n, c) => n + c.amount, 0), week = weekVisits(S, S.day), ok = isVisit(w);
-    const grouped = Object.values(coins.reduce((m, c) => { (m[c.reason] ||= { ...c, amount: 0, n: 0 }).amount += c.amount; m[c.reason].n++; return m; }, {}));
+    const grouped = Object.values(coins.reduce((m, c) => { (m[c.reason === 'ERFOLG' ? c.key : c.reason] ||= { ...c, amount: 0, n: 0 }).amount += c.amount; m[c.reason === 'ERFOLG' ? c.key : c.reason].n++; return m; }, {}));
     return `<div class="scroll"><p class="m s">${esc(w.title)}</p><h1 class="t">Geschafft</h1>
 <div class="fk">${plateSmall(levelOf(w), 3)}</div>
 <div class="drei gross"><p><b>${doneSets(w)}</b>Sätze</p><p><b data-zahl="${Math.round(volume(w))}">${n0(volume(w))}</b>kg bewegt</p><p><b>${w.min}</b>${w.min === 1 ? 'Minute' : 'Minuten'}</p></div>
 ${rec.length ? `<div class="g"><h2 class="ab">Neue Rekorde</h2><div class="liste">${rec.map(r => { const ex = exercise(r.ex); return `<div class="li"><span class="f"><span class="z" style="display:block">${esc(ex.nameDe)}</span><span class="m s" style="display:block">${r.kind}</span></span><span class="n">${r.kind.startsWith('Bestes') ? kg(Math.round(r.max * 10) / 10) + ' kg' : setText({ w: r.w, r: r.r }, ex).replace(' ×', ' kg ×')}</span></div>`; }).join('')}</div></div>` : ''}
+${fresh.length ? `<div class="g"><h2 class="ab">Neue Erfolge</h2><div class="liste">${fresh.map(a => `<button class="li" ${act('erfolg', a.id)}><span class="orden an">${icon('medal', 26)}</span><span class="f"><span class="z" style="display:block">${a.name}</span><span class="m s" style="display:block">${a.text}</span></span></button>`).join('')}</div></div>` : ''}
 <div class="g"><h2 class="ab">Coins</h2>${ok ? `<div class="liste">${grouped.map(c => `<div class="li" style="min-height:52px"><span class="f z">${c.text}${c.n > 1 ? ` × ${c.n}` : ''}</span><span class="n">+${c.amount}</span></div>`).join('')}</div>${sum ? '' : '<p class="m">Heute gab es schon Coins oder die Woche ist voll.</p>'}<p class="zw" style="margin-top:10px"><span class="m">Dein Stand</span><span class="n akz" data-zahl="${balance(S)}" data-von="${balance(S) - sum}">${n0(balance(S))}</span></p>` : `<p class="m">Ab ${RULES.minSetsForVisit} Sätzen zählt ein Training als Besuch und bringt Coins. Deine Sätze sind trotzdem gespeichert.</p>`}</div>
-<div class="g"><div class="zw"><span class="m">Ziel diese Woche</span><span class="n">${week} von ${S.goal}</span></div>${goalBar(week)}<p class="m s" style="margin-top:8px">${plural(streak(S), 'Woche', 'Wochen')} in Folge geschafft</p></div></div>
+<div class="g"><div class="zw"><span class="m">Ziel diese Woche</span><span class="n">${week} von ${S.goal}</span></div>${goalBar(week)}<p class="m s" style="margin-top:8px">${plural(streak(S), 'Woche', 'Wochen')} in Folge geschafft</p></div>${next ? `<p class="dann" style="margin-top:20px">${when(next.date)}: ${esc(next.day.name)}</p>` : ''}</div>
 <div class="foot"><div class="btns">${btn('Mein Gym', 'zumgym')}${btn('Fertig', 'fertig', undefined, 'acc')}</div></div>`;
   },
   mount(el) {
@@ -210,6 +224,10 @@ sheets.zahl = {
 sheets.satzart = {
   title: i => `Satz ${i + 1}`,
   html: i => `<div class="liste">${Object.entries(SET_KINDS).map(([k, l]) => `<button class="li" ${act('artsetzen', { i, k })} aria-pressed="${entry().sets[i]?.k === k}"><span class="mark n ${SET_MARK[k] ? 'akz' : ''}">${SET_MARK[k] || i + 1}</span><span class="f z">${l}</span>${entry().sets[i]?.k === k ? `<span class="akz">${icon('check', 26)}</span>` : ''}</button>`).join('')}</div>${btn('Satz löschen', 'satzweg', i, 'klein', 'style="margin-top:16px"')}`,
+};
+sheets.uebungmehr = {
+  title: () => esc(exercise(entry().ex).nameDe),
+  html: () => `<div class="liste">${row('Anleitung und Verlauf', '', '', 'mehr', 'detail')}<div class="li"><span class="f z">Pause nach dem Satz</span>${stepper(clock(entry().rest), 'pauseplan', 'Pause', 'mittel')}</div>${row(entry().note ? 'Notiz ändern' : 'Notiz schreiben', '', '', 'mehr', 'notiz')}${row('Gegen eine andere tauschen', '', '', 'mehr', 'tausch')}${row('Reihenfolge ändern', '', '', 'mehr', 'liste')}${entry().sets.some(s => s.done) ? '' : row('Aus dem Training nehmen', '', '', 'mehr', 'weg')}</div>`,
 };
 sheets.notiz = {
   title: () => 'Notiz', sub: () => esc(exercise(entry().ex).nameDe),

@@ -1,11 +1,10 @@
-// Einstellungen: Farbe und Hintergrund frei wählbar, Gym-Stil, Männchen, Ziel, Erinnerungen und Beispielseiten.
+// Einstellungen: eine kurze Liste, dazu die Seiten Aussehen und Männchen.
 import { S, save, ui } from '../store.js';
 import { actions, changed, inputs, openSheet, render, sheets, views } from '../router.js';
 import { applyLook, COLORS, derive, GROUNDS, PRESETS, spreadLook, styleOf, toHex, toLch } from '../theme.js';
-import { act, back, btn, esc, icon, row, segment, stepper, toggle } from '../ui.js';
+import { act, back, btn, esc, icon, plural, row, segment, stepper, toast, toggle } from '../ui.js';
 import { plateSmall } from '../plates.js';
 import { gymView } from '../gymview.js';
-
 
 export const SHIRTS = [['Schwarz', '#17191A'], ['Grau', '#7E8583'], ['Weiß', '#E4E6E0'], ['Moos', '#4C6A3A'], ['Blau', '#3A5F8F'], ['Rot', '#93352B'], ['Orange', '#B8662C']];
 export const TROUSERS = [['Schwarz', '#15181A'], ['Anthrazit', '#41474A'], ['Grau', '#8E9491'], ['Dunkelblau', '#22345E'], ['Oliv', '#525C33'], ['Beige', '#B7A27A'], ['Weiß', '#E4E6E0']];
@@ -35,23 +34,36 @@ const ROOM = {
 };
 function rack(c, p, h) { return `<path d="M96 22v50M132 22v50M90 72h12M126 72h12" stroke="${c}" stroke-width="4"/><path d="M78 36h72" stroke="${h}" stroke-width="2.500"/><path d="M84 24h5v24h-5zM139 24h5v24h-5zM79 28h4v16h-4zM145 28h4v16h-4z" fill="${p}"/>`; }
 
+const sw = (name, sub, on, a, v) => `<div class="li"><span class="f"><span class="z" style="display:block">${name}</span><span class="m s" style="display:block">${sub}</span></span>${toggle(on, name, a, v)}</div>`;
+const custom = () => !colorList.some(([, h]) => same(h, S.look.hex));
 views.einstellungen = {
   html() {
-    const { hex, ground } = S.look, f = S.figure, custom = !colorList.some(([, h]) => same(h, hex)), open = ui.mischen ?? custom;
-    const supp = S.supps.flatMap(s => s.times.map(t => `${esc(s.name)} ${t}`)).join(', ');
+    const supp = S.supps.flatMap(s => s.times.map(t => `${esc(s.name)} ${t}`)).join(', '), f = S.figure;
     return `<div class="scroll">${back('Einstellungen')}
-<section class="g" style="margin-top:12px"><h2 class="ab">Design</h2><div class="vor">${PRESETS.map(p => { const on = same(p.hex, hex) && p.ground === ground; return `<button ${act('vorlage', p.id)} aria-pressed="${on}"><span class="cut ${on ? 'sel' : ''}">${mini(p.hex, p.ground)}</span><small>${p.name}</small></button>`; }).join('')}</div></section>
-<section class="g"><div class="zw"><h2 class="ab">Farbe</h2><span class="m s">${custom ? 'Eigene Farbe' : nameOf(colorList, hex)}</span></div><div class="farben">${colorList.map(([n, h]) => `<button class="fa cut ${same(h, hex) ? 'sel' : ''}" ${act('farbe', h)} aria-pressed="${same(h, hex)}" aria-label="${n}"><i class="cut" style="--f:${h}"></i></button>`).join('')}</div><button class="btn klein cut mix ${custom ? 'sel' : ''}" ${act('mischer')} aria-expanded="${open}"><i class="bunt"></i>Eigene Farbe${icon(open ? 'up' : 'down', 22)}</button>${open ? mixer() : ''}</section>
+<div class="liste" style="margin-top:8px">${row('Aussehen', `${custom() ? 'Eigene Farbe' : nameOf(colorList, S.look.hex)}, ${GROUNDS.find(g => g.id === S.look.ground).name}`, `<i class="punkt" style="--f:${S.look.hex}"></i>`, 'oeffne', 'aussehen')}${row('Dein Männchen', `${f.body === 'FRAU' ? 'Frau' : 'Mann'}, ${f.trousers === 'LANG' ? 'lange' : 'kurze'} Hose`, '', 'oeffne', 'maennchen')}
+<div class="li"><span class="f"><span class="z" style="display:block">Wochenziel</span><span class="m s" style="display:block">Coins gibt es für höchstens ${plural(S.goal + 1, 'Besuch', 'Besuche')}</span></span>${stepper(S.goal, 'ziel', 'Besuche pro Woche')}</div></div>
+<section class="g"><h2 class="ab">Erinnerungen</h2><div class="liste">${sw('Supplements', supp || 'Noch keine eingetragen', S.reminders.supplements, 'erinnern', 'supplements')}${sw('Pausenuhr', 'Auch bei gesperrtem Handy', S.reminders.rest, 'erinnern', 'rest')}</div></section>
+<section class="g"><h2 class="ab">Im Gym</h2><div class="liste">${sw('Gym erkennen', 'Schaut nur beim Tippen auf „Ich bin im Gym“, wo du bist. Der Ort bleibt auf deinem Handy.', S.locate, 'schalter', 'locate')}${sw('Musik mitspielen', 'Hörst du Musik, spielt die Anlage in deinem Gym sichtbar mit.', S.music, 'schalter', 'music')}</div></section>
+<section class="g"><h2 class="ab">App</h2><div class="liste">${row('Datensicherung', 'Letzte Sicherung: Mittwoch, 18:38', '', 'oeffne', 'sicherung')}<div class="li"><span class="f"><span class="z" style="display:block">Version 0.4</span><span class="m s" style="display:block">${ui.update || 'Heute gesucht, alles aktuell'}</span></span>${btn('Suchen', 'updatesuchen', undefined, 'klein', 'style="width:auto"')}</div>${row('Quellen', 'Zeichnungen, Karte und Schrift', '', 'info', 'bilder')}${sw('Bilder pro Sekunde zeigen', 'Zum Prüfen, ob alles flüssig läuft', S.fps, 'fps')}</div></section></div>`;
+  },
+};
+views.sicherung = { html: () => `<div class="scroll">${back('Datensicherung')}<p class="m" style="margin:4px 0 14px">Nach jedem Training legt die App eine Kopie deiner Daten in einen Ordner auf deinem Handy.</p><div class="liste">${row('Ordner', 'Dokumente/Gym-Tracker', '', 'info', 'ordner')}${row('Daten wiederherstellen', 'Zwei Sicherungen vorhanden', '', 'info', 'zurueck')}</div></div>` };
+views.aussehen = {
+  html() {
+    const { hex, ground } = S.look, own = custom(), open = ui.mischen ?? own, clean = S.gym.renovated.includes('clean');
+    return `<div class="scroll">${back('Aussehen')}
+<section class="g" style="margin-top:12px"><h2 class="ab">Fertige Designs</h2><div class="vor">${PRESETS.map(p => { const on = same(p.hex, hex) && p.ground === ground; return `<button ${act('vorlage', p.id)} aria-pressed="${on}"><span class="cut ${on ? 'sel' : ''}">${mini(p.hex, p.ground)}</span><small>${p.name}</small></button>`; }).join('')}</div></section>
+<section class="g"><div class="zw"><h2 class="ab">Farbe</h2><span class="m s">${own ? 'Eigene Farbe' : nameOf(colorList, hex)}</span></div><div class="farben">${colorList.map(([n, h]) => `<button class="fa cut ${same(h, hex) ? 'sel' : ''}" ${act('farbe', h)} aria-pressed="${same(h, hex)}" aria-label="${n}"><i class="cut" style="--f:${h}"></i></button>`).join('')}</div><button class="btn klein cut mix ${own ? 'sel' : ''}" ${act('mischer')} aria-expanded="${open}"><i class="bunt"></i>Eigene Farbe${icon(open ? 'up' : 'down', 22)}</button>${open ? mixer() : ''}</section>
 <section class="g"><h2 class="ab">Hintergrund</h2><div class="paar p3">${GROUNDS.map(g => `<button ${act('grund', g.id)} aria-pressed="${g.id === ground}"><span class="cut ${g.id === ground ? 'sel' : ''}"><span class="mv" data-ground="${g.id}" style="${styleOf(derive(hex, g.id))}"><u style="width:55%;height:8px;background:var(--text)"></u><u style="width:80%;height:4px;margin-top:9px;background:var(--accent-line)"></u><u style="width:64%;height:3px;margin-top:6px;background:var(--steel)"></u></span></span><small>${g.name}</small></button>`).join('')}</div></section>
-<section class="g"><h2 class="ab">Gym-Stil</h2><div class="paar p2">${[['KELLER', 'Keller'], ['CLEAN', 'Clean']].map(([k, n]) => `<button ${act('gymstil', k)} aria-pressed="${S.gymStyle === k}"><span class="cut ${S.gymStyle === k ? 'sel' : ''}"><svg viewBox="0 0 171 86" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ROOM[k]()}</svg></span><small>${n}</small></button>`).join('')}</div></section>
-<section class="g"><h2 class="ab">Dein Männchen</h2><div class="figur"><canvas id="figur" data-keep="1" role="img" aria-label="Vorschau deines Männchens"></canvas><div>${segment([['MANN', 'Mann'], ['FRAU', 'Frau']], f.body, 'koerper')}<span class="z">Hose</span>${segment([['LANG', 'Lang'], ['KURZ', 'Kurz']], f.trousers, 'hose')}</div></div>
-<div class="zw" style="margin-top:14px"><span class="z">T-Shirt</span><span class="m s">${nameOf(SHIRTS, f.shirtColor, '')}</span></div>${swatches(SHIRTS, f.shirtColor, 'shirt')}
-<div class="zw" style="margin-top:8px"><span class="z">Hosenfarbe</span><span class="m s">${nameOf(TROUSERS, f.trousersColor, '')}</span></div>${swatches(TROUSERS, f.trousersColor, 'hosenfarbe')}</section>
-<section class="g"><h2 class="ab">Wochenziel</h2><div class="liste"><div class="li"><span class="f"><span class="z" style="display:block">Besuche pro Woche</span><span class="m s" style="display:block">Coins gibt es für höchstens ${S.goal + 1}</span></span>${stepper(S.goal, 'ziel', 'Besuche pro Woche')}</div></div></section>
-<section class="g"><h2 class="ab">Erinnerungen</h2><div class="liste"><div class="li"><span class="f"><span class="z" style="display:block">Supplements</span><span class="m s" style="display:block">${supp || 'Noch keine eingetragen'}</span></span>${toggle(S.reminders.supplements, 'Supplements', 'erinnern', 'supplements')}</div><div class="li"><span class="f"><span class="z" style="display:block">Pausenuhr</span><span class="m s" style="display:block">Auch bei gesperrtem Handy</span></span>${toggle(S.reminders.rest, 'Pausenuhr', 'erinnern', 'rest')}</div></div></section>
-<section class="g"><h2 class="ab">Datensicherung</h2><div class="liste">${row('Ordner', 'Dokumente/Gym-Tracker', '', 'info', 'ordner')}${row('Daten wiederherstellen', 'Letzte Sicherung: Mittwoch, 18:38', '', 'info', 'zurueck')}</div></section>
-<section class="g"><h2 class="ab">Updates</h2><div class="liste"><div class="li"><span class="f"><span class="z" style="display:block">Version 0.4</span><span class="m s" style="display:block">${ui.update || 'Heute gesucht, alles aktuell'}</span></span>${btn('Suchen', 'updatesuchen', undefined, 'klein', 'style="width:auto"')}</div></div></section>
-<section class="g"><h2 class="ab">Mehr</h2><div class="liste">${row('Bildquellen', 'Übungszeichnungen von Everkinetic', '', 'info', 'bilder')}<div class="li"><span class="f"><span class="z" style="display:block">Bilder pro Sekunde zeigen</span><span class="m s" style="display:block">Zum Prüfen, ob alles flüssig läuft</span></span>${toggle(S.fps, 'Bilder pro Sekunde zeigen', 'fps')}</div></div></section></div>`;
+<section class="g"><h2 class="ab">Gym-Stil</h2><div class="paar p2">${[['KELLER', 'Keller'], ['CLEAN', 'Modern']].map(([k, n]) => `<button ${act('gymstil', k)} aria-pressed="${S.gymStyle === k}"><span class="cut ${S.gymStyle === k ? 'sel' : ''}"><svg viewBox="0 0 171 86" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ROOM[k]()}</svg></span><small>${n}</small></button>`).join('')}</div>${clean ? '' : '<p class="m s" style="margin-top:8px">Modern schaltest du im Laden mit „Modern umbauen“ frei.</p>'}</section></div>`;
+  },
+};
+views.maennchen = {
+  html() {
+    const f = S.figure;
+    return `<div class="scroll">${back('Dein Männchen')}<div class="figur" style="margin-top:14px"><canvas id="figur" data-keep="1" role="img" aria-label="Vorschau deines Männchens"></canvas><div>${segment([['MANN', 'Mann'], ['FRAU', 'Frau']], f.body, 'koerper')}<span class="z">Hose</span>${segment([['LANG', 'Lang'], ['KURZ', 'Kurz']], f.trousers, 'hose')}</div></div>
+<div class="zw" style="margin-top:20px"><span class="z">T-Shirt</span><span class="m s">${nameOf(SHIRTS, f.shirtColor, '')}</span></div>${swatches(SHIRTS, f.shirtColor, 'shirt')}
+<div class="zw" style="margin-top:12px"><span class="z">Hosenfarbe</span><span class="m s">${nameOf(TROUSERS, f.trousersColor, '')}</span></div>${swatches(TROUSERS, f.trousersColor, 'hosenfarbe')}</div>`;
   },
   mount(el) { try { figure = gymView.drawFigurePreview(el.querySelector('#figur'), S.figure, { exercise: null }); } catch (e) { console.warn('Vorschau:', e); figure = null; } },
   hide() { try { figure?.destroy(); } catch { /* egal */ } figure = null; },
@@ -65,7 +77,8 @@ Object.assign(actions, {
   farbe(h, el, e) { ui.mischen = false; spread({ ...S.look, hex: h }, el, e); },
   mischer() { ui.mischen = !document.getElementById('mischer'); render(); },
   grund(g, el, e) { spread({ ...S.look, ground: g }, el, e); },
-  gymstil(k) { S.gymStyle = k; changed(); },
+  gymstil(k) { if (k === 'CLEAN' && !S.gym.renovated.includes('clean')) { toast('Erst im Laden „Modern umbauen“ kaufen'); return; } S.gymStyle = k; changed(); },
+  schalter(k) { S[k] = !S[k]; changed(); },
   koerper: v => dress({ body: v }), hose: v => dress({ trousers: v }), shirt: v => dress({ shirtColor: v }), hosenfarbe: v => dress({ trousersColor: v }),
   ziel(d) { S.goal = Math.max(1, Math.min(7, S.goal + d)); changed(); },
   erinnern(k) { S.reminders[k] = !S.reminders[k]; changed(); },
@@ -98,6 +111,6 @@ document.addEventListener('change', e => { if (['mischen', 'farbcode'].includes(
 const INFO = {
   ordner: ['Ordner', '<p>Nach jedem Training legt die App eine Kopie deiner Daten in diesem Ordner ab. So bleibt alles da, auch wenn du die App löschst oder das Handy wechselst.</p><p class="m" style="margin-top:10px">In der Simulation gibt es keinen echten Ordner. Deine Eingaben bleiben nur in diesem Browser.</p>'],
   zurueck: ['Wiederherstellen', '<div class="liste"><div class="li"><span class="f"><span class="z" style="display:block">Mittwoch, 28. Oktober, 18:38</span><span class="m s" style="display:block">Beispiel</span></span></div><div class="li"><span class="f"><span class="z" style="display:block">Montag, 26. Oktober, 18:51</span><span class="m s" style="display:block">Beispiel</span></span></div></div><p class="m" style="margin-top:12px">Die echte App fragt vor dem Wiederherstellen nach und sichert den jetzigen Stand mit.</p>'],
-  bilder: ['Bildquellen', '<p>Die Übungszeichnungen stammen von Everkinetic und stehen unter der Lizenz CC BY-SA. Sie wurden eingefärbt und zugeschnitten.</p><p style="margin-top:10px">Geräte, Räume und Männchen sind eigens für diese App gezeichnet.</p><p style="margin-top:10px">Schrift: Barlow und Barlow Condensed, SIL Open Font License.</p>'],
+  bilder: ['Quellen', '<p>Die Übungszeichnungen stammen von Everkinetic und stehen unter der Lizenz CC BY-SA. Sie wurden eingefärbt und zugeschnitten.</p><p style="margin-top:10px">Geräte, Räume und Männchen sind eigens für diese App gezeichnet.</p><p style="margin-top:10px">Karte: © OpenStreetMap-Mitwirkende, Overture Maps Foundation, Lizenz ODbL. Straßen und Parks in der Beispielkarte sind echt, die Gyms darauf erfunden.</p><p style="margin-top:10px">Schrift: Barlow und Barlow Condensed, SIL Open Font License.</p>'],
 };
 sheets.info = { title: k => INFO[k][0], html: k => INFO[k][1], foot: () => btn('Schließen', 'schliessen', undefined, 'klein') };

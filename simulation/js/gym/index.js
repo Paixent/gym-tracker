@@ -7,6 +7,7 @@ import { Rig } from './rig.js';
 import { EX } from './exercises.js';
 import { poseW } from './play.js';
 export { FLOORS, WALLS, FLOORINGS } from './room.js';
+export { RENOVATIONS } from './reno.js';
 export { findPlace, placeAll, checkPlace, footprint } from './gym.js';
 export const GYM_ITEMS = Object.entries(FOOT).map(([id, footprint]) => ({ id, footprint }));
 /** all animations: id, German name, item they need */
@@ -19,6 +20,7 @@ export function createGymView(canvas, options = {}) {
     setAccent: h => v.setAccent(h),
     setLook: l => v.setLook(l),
     setTraining: t => v.setTraining(t),
+    setMusic: m => v.setMusic(m),
     setMode: m => v.setMode(m),
     select: id => v.select(id),
     rotateSelected: () => v.rotateSelected(),

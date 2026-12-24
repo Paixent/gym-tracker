@@ -13,9 +13,27 @@ export const ITEMS = [
   ['hantelregal', 'Hantelregal', 350, true], ['spinning_rad', 'Spinning-Rad', 400, true], ['laufband', 'Laufband', 450, true], ['rudergeraet', 'Rudergerät', 450, true],
   ['brustpresse', 'Brustpresse', 500, true], ['latzug', 'Latzug', 550, true], ['beinpresse', 'Beinpresse', 650, true], ['power_rack', 'Power Rack', 750, true],
   ['kabelzug', 'Kabelzug', 900, true], ['boxring', 'Boxring', 2500, true],
-].map(([id, nameDe, price, upgradable]) => ({ id, nameDe, price, upgradable }));
+  ['musikanlage', 'Musikanlage', 150, true, [300, 600, 1200], ['Bluetooth-Box', 'Partybox', 'Standboxen mit Bass', 'Ganze Anlage']],
+].map(([id, nameDe, price, upgradable, steps, stages]) => ({ id, nameDe, price, upgradable, steps, stages, max: steps ? steps.length + 1 : upgradable ? 3 : 1 }));
 export const itemById = id => ITEMS.find(i => i.id === id);
-export const upgradePrice = (item, toLevel) => Math.round(item.price * (toLevel === 2 ? 0.5 : 0.8) / 5) * 5;
+/** Name eines Geräts in seiner Stufe. Nur die Musikanlage heißt in jeder Stufe anders. */
+export const itemName = (id, level) => { const i = itemById(id); return i.stages?.[(level || 1) - 1] || i.nameDe; };
+/** Renovieren: Der Raum fängt als räudiger Keller an, jede Arbeit macht ein Stück davon ordentlich. */
+export const RENOVATIONS = [
+  ['muell', 'Müll raus', 'Kartons, Müllsäcke, der alte Reifen und die Spinnweben kommen weg', 100],
+  ['schimmel', 'Schimmel weg', 'Keine Schimmel- und Wasserflecken mehr an Wänden und Boden', 150],
+  ['licht', 'Neues Licht', 'Eine helle Lampe statt der flackernden Glühbirne', 250],
+  ['rohr', 'Rohr abdichten', 'Kein Tropfen mehr, Eimer und Pfütze sind weg', 300],
+  ['fenster', 'Fenster tauschen', 'Die Bretter kommen ab, das Glas ist sauber', 400],
+  ['tuer', 'Neue Tür', 'Die verrostete, schiefe Tür kommt raus', 500],
+  ['waende', 'Wände verputzen', 'Kein bröckelnder Putz mehr, danach kannst du die Wand aussuchen', 700],
+  ['boden', 'Boden neu', 'Keine Löcher und Risse mehr, danach kannst du den Boden aussuchen', 900],
+  ['clean', 'Modern umbauen', 'Helles, modernes Gym. Zurück zum Keller geht jederzeit', 1500],
+].map(([id, nameDe, text, price]) => ({ id, nameDe, text, price }));
+export const renovation = id => RENOVATIONS.find(r => r.id === id);
+/** Ohne den modernen Umbau, der ist ein Extra. */
+export const BASIC = RENOVATIONS.filter(r => r.id !== 'clean');
+export const upgradePrice = (item, toLevel) => item.steps ? item.steps[toLevel - 2] : Math.round(item.price * (toLevel === 2 ? 0.5 : 0.8) / 5) * 5;
 /** Verkaufen bringt den vollen Preis zurück, auch den der Ausbaustufen. */
 export const resale = owned => { const i = itemById(owned.item); let sum = i.price; for (let l = 2; l <= owned.level; l++) sum += upgradePrice(i, l); return sum; };
 
@@ -138,8 +156,9 @@ export function reward(state, workout) {
   if (paid < state.goal + RULES.extraVisitsPerWeek) add('besuch:' + workout.date, RULES.visitCoins, 'BESUCH', 'Gym-Besuch');
   const previous = state.workouts.filter(w => w.date < workout.date && isVisit(w)).at(-1);
   if (previous) {
-    const sick = state.sick.some(p => p.from > previous.date && p.to < workout.date);
-    if (sick || daysBetween(previous.date, workout.date) >= RULES.comebackAfterDays) add('comeback:' + workout.date, RULES.comebackCoins, 'COMEBACK', sick ? 'Zurück nach Krankheit' : 'Zurück nach der Pause');
+    const sick = state.sick.some(p => p.to >= previous.date && p.to < workout.date);
+    const lately = state.coins.some(c => c.reason === 'COMEBACK' && daysBetween(c.date, workout.date) < RULES.comebackAfterDays);
+    if (!lately && (sick || daysBetween(previous.date, workout.date) >= RULES.comebackAfterDays)) add('comeback:' + workout.date, RULES.comebackCoins, 'COMEBACK', sick ? 'Zurück nach Krankheit' : 'Zurück nach der Pause');
   }
   if (visitsBetween(state, monday, sunday) >= state.goal) add('ziel:' + monday, RULES.weeklyGoalCoins, 'WOCHENZIEL', 'Wochenziel erreicht');
   let left = RULES.maxRecordsPerWeek - state.coins.filter(c => c.reason === 'REKORD' && c.date >= monday && c.date <= sunday).length;

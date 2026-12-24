@@ -38,3 +38,11 @@ export function placeAll(gym) {
   const area = o => { const [a, b] = footprint(o.item); return a * b; };
   for (const o of gym.items.filter(i => !i.cell).sort((a, b) => area(b) - area(a))) Object.assign(o, findPlace(gym, o.item) || {});
 }
+/** Größere Fläche: die Tür wandert mit. Nur Geräte, die jetzt im Weg stehen, bekommen einen neuen Platz. */
+export function growRoom(gym, level) {
+  gym.floorLevel = level;
+  for (const deep of [false, true]) for (const o of gym.items) {
+    if (!o.cell || (gymView.checkPlace ? gymView.checkPlace(gym, o.item, o.cell, o.rotation, o.id, deep) === 'ok' : isFree(gym, o.item, o.cell, o.rotation, o.id))) continue;
+    o.cell = null; Object.assign(o, findPlace(gym, o.item) || {});
+  }
+}

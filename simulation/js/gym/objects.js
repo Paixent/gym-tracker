@@ -1,4 +1,4 @@
-// The 18 things of the shop as convex solids. Item space in tiles: x along the first footprint side, y along the second, z up.
+// The 19 things of the shop as convex solids. Item space in tiles: x along the first footprint side, y along the second, z up.
 // Every builder returns solids; s.live = name of a moving group (see machines.js), everything else never moves.
 import { Builder, add, mul, norm, cross, seed } from './engine.js';
 import { dumbbell } from './figure.js';
@@ -7,7 +7,7 @@ const X = [1, 0, 0],
   Z = [0, 0, 1];
 
 // ---- surface: chips and rust on boxes. Better levels are better kept
-const AGE = [1, 0.5, 0.16];
+const AGE = [1, 0.5, 0.16, 0.1];
 function wear(o, S, sd = 1, amount = 1, mats = ['post', 'cover', 'frame', 'accent', 'wood', 'iron']) {
   if (S.style !== 'keller') return o.s;
   amount *= AGE[S.level - 1];
@@ -224,7 +224,7 @@ function stack(o, x0, y0, x1, y1, z, n, rest, live, S, side) {
   return z + n * 0.088;
 }
 
-// ---- 18 items ------------------------------------------------------------------------------------------------------------
+// ---- 19 items ------------------------------------------------------------------------------------------------------------
 export const RACK = { B: 0.4, F: 1.5, y: [0.44, 2.56], h: 0.052, hook: 1.53 };
 function power_rack(o, S) {
   // 2 x 3, open side +x
@@ -1044,6 +1044,217 @@ function boxring(o, S) {
   o.box(b + 0.02, G[0] + 0.05, 0, b + 0.37, G[1] - 0.05, 0.17, 'wood');
   wear(o, S, 41, 0.8);
 }
+/** loudspeakers, four levels on the same 2 x 1 tiles, front = +y. cones = membranes [centre, normal, radius], leds = lamps, tops = where
+ *  notes rise. The same table draws the item (here) and moves it (music.js) */
+export const SOUND = (() => {
+  const cone = (x, y, z, r, hi = false, n = Y) => ({ c: [x, y, z], n, r, hi }),
+    led = (x, y, z, w, h, i, o = {}) => ({ c: [x, y, z], n: Y, w, h, i, ...o }),
+    seq = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+  return {
+    1: {
+      cones: [cone(1.345, 0.52, 0.58, 0.125, false, X), cone(0.655, 0.52, 0.58, 0.125, false, mul(X, -1))],
+      leds: seq(4, i => led(0.86 + i * 0.09, 0.684, 0.58, 0.022, 0.022, i)),
+      tops: [[1, 0.5, 0.75]],
+      rate: 0.5,
+      size: 0.3
+    },
+    2: {
+      cones: [cone(0.86, 0.742, 0.36, 0.2), cone(0.86, 0.742, 0.82, 0.2), cone(0.86, 0.742, 1.1, 0.055, true)],
+      leds: [
+        ...seq(5, i => led(0.68 + i * 0.09, 0.743, 1.205, 0.028, 0.018, i)),
+        ...seq(2, i => led(0.6 + i * 0.52, 0.743, 0.59, 0.014, 0.42, i * 2))
+      ],
+      tops: [
+        [0.7, 0.5, 1.35],
+        [1.05, 0.5, 1.35]
+      ],
+      rate: 0.75,
+      size: 0.32
+    },
+    3: {
+      cones: [
+        ...[0.28, 1.72].flatMap(x => [
+          cone(x, 0.622, 0.3, 0.14),
+          cone(x, 0.622, 0.66, 0.14),
+          cone(x, 0.622, 0.99, 0.095, true),
+          cone(x, 0.622, 1.22, 0.045, true)
+        ]),
+        cone(1, 0.742, 0.35, 0.235)
+      ],
+      leds: [
+        ...seq(6, i => led(0.83 + i * 0.05, 0.642, 0.79, 0.018, 0.03, i, { vu: 0.25 + i * 0.13, m: i > 4 ? 'red' : 'screen' })),
+        led(1.27, 0.743, 0.6, 0.018, 0.018, 0)
+      ],
+      tops: [
+        [0.28, 0.4, 1.5],
+        [1.72, 0.4, 1.5]
+      ],
+      rate: 1,
+      size: 0.34
+    },
+    4: {
+      cones: [0.32, 1.68].flatMap(x => [
+        cone(x, 0.782, 0.36, 0.25),
+        cone(x, 0.642, 0.9, 0.15, true),
+        cone(x, 0.642, 1.29, 0.15, true),
+        cone(x, 0.642, 1.68, 0.15, true)
+      ]),
+      leds: [
+        ...seq(3, j =>
+          seq(7, i =>
+            led(0.79 + i * 0.07, 0.722, 0.24 + j * 0.24, 0.025, 0.04, j * 2 + i, {
+              vu: 0.15 + i * 0.12,
+              m: i > 5 ? 'red' : i > 4 ? 'yellow' : 'screen'
+            })
+          )
+        ).flat(),
+        ...seq(3, i => led(0.66 + i * 0.34, 0.592, 1.98, 0.075, 0.06, i)),
+        ...[0.32, 1.68].flatMap(x => seq(2, i => led(x - 0.24 + i * 0.48, 0.783, 0.62, 0.022, 0.022, i)))
+      ],
+      tops: [
+        [0.32, 0.4, 2.05],
+        [1.68, 0.4, 2.05],
+        [1, 0.45, 1.3]
+      ],
+      rate: 1.5,
+      size: 0.36,
+      light: true
+    }
+  };
+})();
+function musikanlage(o, S) {
+  // 2 x 1, front = +y
+  const L = Math.min(4, S.level),
+    T = SOUND[L],
+    K = S.style === 'keller',
+    black = K ? 'post' : 'frame',
+    /** cabinet with a black front, foam edge and a plate with sockets at the back */
+    cab = (x0, y0, z0, x1, y1, z1, m) => {
+      const s = o.box(x0, y0, z0, x1, y1, z1, m),
+        f = (a, b, c, d, y, n, k) =>
+          o.decal(
+            s,
+            [
+              [a, y, c],
+              [b, y, c],
+              [b, y, d],
+              [a, y, d]
+            ],
+            n,
+            k
+          );
+      f(x0 + 0.025, x1 - 0.025, z0 + 0.025, z1 - 0.025, y1 + 0.001, Y, 'rubber:2');
+      const cx = (x0 + x1) / 2,
+        cz = z0 + (z1 - z0) * 0.55;
+      f(cx - 0.12, cx + 0.12, cz - 0.1, cz + 0.1, y0 - 0.001, mul(Y, -1), 'stack:2');
+      for (const i of [-0.06, 0.05]) f(cx + i - 0.02, cx + i + 0.02, cz - 0.03, cz + 0.02, y0 - 0.002, mul(Y, -1), 'rubber:2');
+      return s;
+    },
+    crate = (x0, y0, x1, y1, h) => {
+      const s = o.box(x0, y0, 0, x1, y1, h, 'wood');
+      for (const z of [0.33, 0.66])
+        for (const [n, p] of [
+          [Y, a => [x0 + a * (x1 - x0), y1 + 0.001, 0]],
+          [X, a => [x1 + 0.001, y0 + a * (y1 - y0), 0]],
+          [mul(Y, -1), a => [x0 + a * (x1 - x0), y0 - 0.001, 0]],
+          [mul(X, -1), a => [x0 - 0.001, y0 + a * (y1 - y0), 0]]
+        ])
+          o.decal(
+            s,
+            [
+              add(p(0), [0, 0, h * z - 0.012]),
+              add(p(1), [0, 0, h * z - 0.012]),
+              add(p(1), [0, 0, h * z + 0.012]),
+              add(p(0), [0, 0, h * z + 0.012])
+            ],
+            n,
+            'wood:2'
+          );
+      for (const i of [0.33, 0.66]) {
+        const y = y0 + (y1 - y0) * i;
+        o.decal(
+          s,
+          [
+            [x0, y - 0.01, h + 0.001],
+            [x1, y - 0.01, h + 0.001],
+            [x1, y + 0.01, h + 0.001],
+            [x0, y + 0.01, h + 0.001]
+          ],
+          Z,
+          'wood:2'
+        );
+      }
+    };
+  let front = null;
+  if (L === 1) {
+    crate(0.52, 0.2, 1.48, 0.84, 0.42);
+    const s = (front = o.rod([0.66, 0.52, 0.58], [1.34, 0.52, 0.58], 0.16, 'accent', 0.16, 22));
+    o.caps(s, [
+      [0.155, 'rubber:1'],
+      [0.135, 'rubber:2']
+    ]);
+    o.box(0.94, 0.5, 0.735, 1.06, 0.55, 0.755, 'rubber');
+  } else if (L === 2) {
+    front = cab(0.54, 0.22, 0.05, 1.18, 0.74, 1.26, black);
+    for (const x of [0.62, 1.1]) o.box(x - 0.05, 0.28, 0, x + 0.05, 0.68, 0.05, 'rubber');
+    o.box(0.66, 0.42, 1.26, 0.7, 0.54, 1.34, 'steel');
+    o.box(1.02, 0.42, 1.26, 1.06, 0.54, 1.34, 'steel');
+    o.box(0.66, 0.44, 1.34, 1.06, 0.52, 1.38, 'steel');
+    crate(1.36, 0.3, 1.84, 0.72, 0.4);
+    o.box(1.46, 0.42, 0.4, 1.58, 0.6, 0.415, 'rubber');
+  } else if (L === 3) {
+    for (const x of [0.28, 1.72]) {
+      o.box(x - 0.22, 0.14, 0, x + 0.22, 0.66, 0.04, black);
+      cab(x - 0.185, 0.18, 0.04, x + 0.185, 0.62, 1.4, 'wood');
+    }
+    for (const x of [0.72, 1.28]) o.box(x - 0.04, 0.2, 0, x + 0.04, 0.7, 0.04, 'rubber');
+    cab(0.66, 0.16, 0.04, 1.34, 0.74, 0.68, black);
+    front = o.box(0.74, 0.22, 0.68, 1.26, 0.64, 0.88, 'stack');
+    rect(o, front, [0.95, 0.641, 0.79], [0.16, 0, 0], [0, 0, 0.055], Y, 'rubber:2');
+    rect(o, front, [1.18, 0.641, 0.78], [0.035, 0, 0], [0, 0, 0.035], Y, 'steel:0');
+  } else {
+    for (const x of [0.32, 1.68]) {
+      cab(x - 0.29, 0.12, 0.03, x + 0.29, 0.78, 0.7, black);
+      for (let i = 0; i < 3; i++) cab(x - 0.23, 0.18, 0.72 + i * 0.39, x + 0.23, 0.64, 1.09 + i * 0.39, black);
+      o.rod([x, 0.4, 1.87], [x, 0.4, 2.12], 0.025, 'steel', 0.025, 8);
+    }
+    front = cab(0.7, 0.2, 0.02, 1.3, 0.72, 0.9, 'stack');
+    o.box(0.66, 0.16, 0.9, 1.34, 0.76, 0.98, black);
+    const mx = o.box(0.92, 0.24, 0.98, 1.08, 0.7, 1.01, 'stack');
+    for (const y of [0.34, 0.46, 0.58]) rect(o, mx, [1, y, 1.011], [0.045, 0, 0], [0, 0.02, 0], Z, 'screen');
+    for (const x of [0.79, 1.21])
+      o.caps(o.rod([x, 0.46, 0.98], [x, 0.46, 1.01], 0.115, 'rubber', 0.115, 18), [
+        [0.1, 'rubber:2'],
+        [0.035, 'accent']
+      ]);
+    o.rod([0.14, 0.4, 2.14], [1.86, 0.4, 2.14], 0.032, 'steel', 0.032, 10);
+    for (const x of [0.66, 1, 1.34]) {
+      o.rod([x, 0.4, 2.0], [x, 0.4, 2.11], 0.02, black, 0.02, 6);
+      o.box(x - 0.095, 0.36, 1.9, x + 0.095, 0.59, 2.06, black);
+    }
+  }
+  const near = c =>
+    o.s.reduce(
+      (b, s) =>
+        s.bx && c.n[1] && Math.abs(s.bx[4] - c.c[1]) < 0.006 && c.c[0] > s.bx[0] && c.c[0] < s.bx[3] && c.c[2] > s.bx[2] && c.c[2] < s.bx[5]
+          ? s
+          : b,
+      front
+    );
+  for (const c of T.cones) {
+    const s = near(c);
+    for (const [r, m] of [
+      ...(L === 2 && c.r > 0.1 ? [[1.13, 'accent']] : [[1.1, 'stack:2']]),
+      [1, 'rubber:2'],
+      [0.8, 'stack:2'],
+      [0.62, 'stack:1'],
+      [0.27, 'stack:0']
+    ])
+      o.decal(s, o.ring(c.c, c.n, c.r * r, 20), c.n, m);
+  }
+  for (const l of T.leds) rect(o, near(l), l.c, [l.w, 0, 0], [0, 0, l.h], Y, 'accent:2');
+  wear(o, S, 47, 0.7, K ? ['wood', 'post'] : []);
+}
 
 const MAKE = {
   matte,
@@ -1063,7 +1274,8 @@ const MAKE = {
   beinpresse,
   power_rack,
   kabelzug,
-  boxring
+  boxring,
+  musikanlage
 };
 export const FOOT = {
   matte: [2, 1],
@@ -1083,9 +1295,10 @@ export const FOOT = {
   beinpresse: [3, 2],
   power_rack: [2, 3],
   kabelzug: [3, 2],
-  boxring: [4, 4]
+  boxring: [4, 4],
+  musikanlage: [2, 1]
 };
-/** solids of an item. style 'keller' | 'clean', level 1-3, bar = bench gets uprights and a bar */
+/** solids of an item. style 'keller' | 'clean', level 1-3 (musikanlage 1-4), bar = bench gets uprights and a bar */
 export function makeItem(id, S) {
   const o = new Builder();
   o.live = '';

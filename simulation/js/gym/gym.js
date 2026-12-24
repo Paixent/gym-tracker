@@ -48,7 +48,8 @@ const SOLID = {
     [0.06, 0.06, 0.56, 0.92],
     [2.44, 0.06, 2.94, 0.92]
   ],
-  boxring: [[0.05, 0.05, 3.95, 3.95]]
+  boxring: [[0.05, 0.05, 3.95, 3.95]],
+  musikanlage: [[0.04, 0.1, 1.96, 0.86]]
 };
 export class Gym {
   constructor(state) {
@@ -284,7 +285,17 @@ export function findPlace(state, item) {
   const [X, Y] = floorSize(state.floorLevel);
   let best = null,
     bs = 1e9;
-  const PREF = { hantelregal: 0, kabelzug: 0, wasserspender: 0, kurzhanteln: 0, kettlebells: 0, brustpresse: 0, latzug: 0, pflanze: 0 };
+  const PREF = {
+    hantelregal: 0,
+    kabelzug: 0,
+    wasserspender: 0,
+    kurzhanteln: 0,
+    kettlebells: 0,
+    brustpresse: 0,
+    latzug: 0,
+    pflanze: 0,
+    musikanlage: 0
+  };
   for (const rotation of [0, 3, 1, 2]) {
     const [w, d] = footprint(item, rotation);
     for (let y = 0; y + d <= Y; y++)

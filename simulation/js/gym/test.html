@@ -177,10 +177,33 @@
       },
       i => i.nameDe
     );
+    const JOBS = G.RENOVATIONS.map(j => j.id),
+      reno = l => {
+        gym.renovated = l;
+        v.setState(gym);
+      };
+    if (q.has('reno')) reno(q.get('reno').split(',').filter(Boolean)); // ?reno= nothing done, ?reno=muell,licht these are done
+    btn('Alles alt', () => reno([]));
+    btn('Alles fertig', () => reno(JOBS));
+    pick(
+      'Arbeit',
+      G.RENOVATIONS,
+      id => {
+        const l = gym.renovated || JOBS;
+        reno(l.includes(id) ? l.filter(j => j !== id) : [...l, id]);
+      },
+      i => `${i.nameDe} (${i.price})`
+    );
+    let music = false;
+    btn('Musik', b => {
+      music = !music;
+      b.setAttribute('aria-pressed', music);
+      v.setMusic({ playing: music, bpm: 118 });
+    });
     pick('Farbe', ['#56733C', '#8A3A2E', '#3F5C73', '#8A6A2E', '#5A4A73'], c => v.setAccent(c));
     btn('Stufe', () => {
       const o = gym.items.find(i => i.id === sel);
-      for (const i of o ? [o] : gym.items) i.level = (i.level % 3) + 1;
+      for (const i of o ? [o] : gym.items) i.level = (i.level % (i.item === 'musikanlage' ? 4 : 3)) + 1;
       v.setState(gym);
     });
     btn('Mann/Frau', () => {

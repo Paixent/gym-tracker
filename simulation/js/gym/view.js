@@ -7,6 +7,8 @@ import { LiveRenderer, Part, toMesh } from './live.js';
 import { Rig } from './rig.js';
 import { Actor } from './actor.js';
 import { Gym, checkPlace, footprint, cellsOf } from './gym.js';
+import { openJobs, dustOf, flicker, DROP, DOOR_TILT } from './reno.js';
+import { soundOf, drawCones, drawLight, drawNotes, lit } from './music.js';
 const C30 = Math.sqrt(3) / 2,
   clamp = (v, a, b) => (v < a ? a : v > b ? b : v),
   now = () => performance.now();
@@ -54,6 +56,8 @@ function screenBox(m) {
   return [x0 - 0.05, y0 - 0.05, x1 + 0.05, y1 + 0.05];
 }
 const covers = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+const FX = 0.62, // seconds of a renovation: the old room fades, dust rises
+  SOFT = 28; // milliseconds between two pictures when only music, drop or bulb move
 const FREE = 0,
   MIXED = 1,
   FRONT = 2,
@@ -85,6 +89,14 @@ export class GymView {
     this.m = new Map();
     this.sprites = new Map();
     this.mark = {};
+    this.decor = [];
+    this.drip = null; // [x, y] under the leaking pipe
+    this.sound = []; // loudspeakers in the room
+    this.music = null; // { bpm, t0 }
+    this.fx = null; // renovation that is running
+    this.full = true; // false = the next picture only needs the small moving parts
+    this.last = [];
+    this.timer = 0;
     this.frame = this.frame.bind(this);
     this.on = [];
     const L = (e, f, o) => {
@@ -111,6 +123,16 @@ export class GymView {
     };
     document.addEventListener('visibilitychange', vis);
     this.on.push(() => document.removeEventListener('visibilitychange', vis));
+    const mq = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+    this.calm = !!(mq && mq.matches);
+    if (mq && mq.addEventListener) {
+      const f = () => {
+        this.calm = mq.matches;
+        this.kick();
+      };
+      mq.addEventListener('change', f);
+      this.on.push(() => mq.removeEventListener('change', f));
+    }
     this.makeMats();
     this.makeRig();
     this.resize();
@@ -121,7 +143,8 @@ export class GymView {
         ...gym,
         items: gym.items.map(i => ({ ...i, rotation: (((i.rotation || 0) % 4) + 4) % 4, cell: i.cell ? { ...i.cell } : null }))
       },
-      size = JSON.stringify([s.floorLevel, s.wallId, s.floorId]),
+      jobs = openJobs(s),
+      size = JSON.stringify([s.floorLevel, s.wallId, s.floorId, jobs]),
       old = this.roomKey,
       sig = JSON.stringify(s.items.map(i => [i.id, i.item, i.level, i.cell, i.rotation]));
     this.gymState = s;
@@ -129,6 +152,9 @@ export class GymView {
     if (this.sel != null && !s.items.some(i => i.id === this.sel && i.cell)) this.sel = null;
     if (size !== old) {
       const lv = this.level;
+      this.fx = null;
+      if (lv === s.floorLevel) this.renovate(jobs);
+      this.jobsOpen = jobs;
       this.roomKey = size;
       this.level = s.floorLevel;
       this.room = null;
@@ -139,15 +165,41 @@ export class GymView {
     this.layout();
     this.kick();
   }
+  /** the picture before a job was done stays for a moment and fades. Not at the first state, there is nothing to compare with */
+  renovate(jobs) {
+    const done = (this.jobsOpen || []).filter(id => !jobs.includes(id));
+    if (!done.length || !this.small || !this.room || this.style !== 'keller') return;
+    const { size, door, lamp } = this.room;
+    this.fx = {
+      u: -1,
+      small: this.small,
+      big: this.big,
+      leaf: this.leaf,
+      lamp: this.lampSp,
+      old: this.room,
+      light: done.includes('licht'),
+      dust: this.calm ? [] : done.flatMap(id => dustOf(id, size, door, lamp, this.decor)).slice(0, 160)
+    };
+  }
+  /** music that plays somewhere else, for example on the phone: { playing, bpm } */
+  setMusic(m) {
+    const bpm = clamp(+(m && m.bpm) || 112, 50, 200),
+      o = this.music,
+      on = !!(m && m.playing);
+    if (!on && !o) return;
+    this.music = on ? { bpm, t0: o ? this.time() - (this.beat() * 60) / bpm : this.time() } : null;
+    this.kick();
+  }
   setStyle(s) {
     const v = String(s).toUpperCase() === 'CLEAN' ? 'clean' : 'keller';
     if (v === this.style) return;
     this.style = v;
+    this.fx = null;
     this.room = null;
     this.m.clear();
     this.makeMats();
     this.makeRig();
-    this.layout(true);
+    if (this.roomKey) this.layout(true); // before the first setState there is no room to build
     this.kick();
   }
   setAccent(hex) {
@@ -155,7 +207,7 @@ export class GymView {
     this.accent = hex;
     this.room = null;
     this.makeMats();
-    this.layout(true);
+    if (this.roomKey) this.layout(true); // before the first setState there is no room to build
     this.kick();
   }
   setLook(l) {
@@ -233,6 +285,7 @@ export class GymView {
   }
   pause() {
     this.running = false;
+    clearTimeout(this.timer);
     if (this.raf) cancelAnimationFrame(this.raf);
     this.raf = 0;
   }
@@ -248,7 +301,7 @@ export class GymView {
     this.sprites.clear();
     this.m.clear();
     this.room = null;
-    this.small = this.big = null;
+    this.small = this.big = this.fx = null;
   }
   // ---- models
   item(id) {
@@ -279,11 +332,11 @@ export class GymView {
     if (this.room) return;
     const g = this.gymState,
       G = new Gym(g);
-    this.room = buildRoom(G.size, this.lk, g.wallId || 'standard', g.floorId || 'standard');
+    this.room = buildRoom(G.size, this.lk, g.wallId || 'standard', g.floorId || 'standard', openJobs(g));
     this.R.lamp = this.B.lamp = this.style === 'keller' ? this.room.lamp.p : null;
     this.small = this.big = null;
     this.lampSp = null;
-    this.leaf = doorSolids(this.style, G.size).map(s => new Part(toMesh(s), { id: 'door' }));
+    this.leaf = doorSolids(this.style, this.room.jobs.has('tuer')).map(s => new Part(toMesh(s), { id: 'door' }));
     const d = this.room.door,
       v = this.style === 'keller' ? dimOf(this.room.lamp, 0.3, d.y) * 0.6 + 0.4 : 1;
     for (const p of this.leaf) p.dim = v;
@@ -296,7 +349,17 @@ export class GymView {
       bar = g.has('langhantel') || g.has('power_rack');
     if (all) this.sprites.clear();
     for (const o of g.items) {
-      const key = [o.item, o.level, o.rotation, o.cell.x, o.cell.y, this.style, bar && o.item === 'flachbank', g.size].join(),
+      const key = [
+          o.item,
+          o.level,
+          o.rotation,
+          o.cell.x,
+          o.cell.y,
+          this.style,
+          bar && o.item === 'flachbank',
+          g.size,
+          this.room.lamp.f
+        ].join(),
         old = this.m.get(o.id);
       if (old && old.key === key) {
         keep.set(o.id, old);
@@ -308,11 +371,21 @@ export class GymView {
       m.key = key;
       m.look = [o.item, o.level, o.rotation, m.bar, dim.toFixed(2)].join();
       m.area = screenBox(m);
+      if (o.item === 'musikanlage') m.snd = soundOf(m);
       keep.set(o.id, m);
     }
     this.m = keep;
     for (const id of [...this.sprites.keys()]) if (!keep.has(id)) this.sprites.delete(id);
     this.order = this.sortItems([...keep.values()]);
+    this.sound = this.order.filter(m => m.snd);
+    // things that lie around make room for an item, the bucket stands under the first leak that is free
+    const cells = g.items.map(cellsOf);
+    this.drip = null;
+    this.decor = this.room.decor.filter(({ box: b, drop }) => {
+      if ((drop && this.drip) || cells.some(c => b[0] < c[2] && c[0] < b[2] && b[1] < c[3] && c[1] < b[3])) return false;
+      if (drop) this.drip = drop;
+      return true;
+    });
     this.actor.setGym(g, keep);
     if (this.small) this.small.fresh = false;
     if (this.big) this.big.fresh = false;
@@ -423,6 +496,7 @@ export class GymView {
     this.goal = null;
   }
   resetCamera() {
+    if (!this.gym) return;
     const c = this.cam;
     this.goal = { from: { ...c }, to: this.fit(), t: 0 };
     this.vel = [0, 0];
@@ -473,6 +547,12 @@ export class GymView {
       R = this.B;
     c.clearRect(0, 0, o.S.width, o.S.height);
     c.drawImage(o.A, 0, 0);
+    if (this.decor.length) {
+      const s = o.k / K0;
+      c.setTransform(s, 0, 0, s, -o.x, -o.y);
+      for (const d of this.decor) drawOps(c, d.ops);
+      c.setTransform(1, 0, 0, 1, 0, 0);
+    }
     R.prepare(o.k, -o.x, -o.y, this.dpr);
     const parts = [];
     for (const m of this.order) {
@@ -547,14 +627,85 @@ export class GymView {
       X = (x - y) * C30 * this.kd + this.ox + s.dx * f,
       Y = ((x + y) / 2) * this.kd + this.oy + s.dy * f,
       c = this.ctx;
+    if (!at && !this.sees(X, Y, X + s.w * f, Y + s.h * f)) return;
     if (alpha < 1) c.globalAlpha = alpha;
     if (f === 1) c.drawImage(s.c, Math.round(X), Math.round(Y));
     else c.drawImage(s.c, X, Y, s.w * f, s.h * f);
     if (alpha < 1) c.globalAlpha = 1;
+    if (m.snd && this.music && !at)
+      drawCones(c, this.R, m.snd, m.fixed[0].dim, this.kd, this.ox, this.oy, this.calm ? -1 : this.beat(), lit(this.accent));
   }
   // ---- one frame
-  kick() {
+  /** soft = only music, the drop or the bulb moved, everything else can stay */
+  kick(soft = false) {
+    if (!soft) this.full = true;
     if (!this.raf && this.running && !this.dead) this.raf = requestAnimationFrame(this.frame);
+  }
+  time() {
+    return now() / 1000;
+  }
+  beat() {
+    return this.music ? ((this.time() - this.music.t0) * this.music.bpm) / 60 : 0;
+  }
+  /** what moves without anybody in the room: areas on the screen in device pixels, or how long nothing will happen */
+  ambient() {
+    const a = this.amb || (this.amb = {}),
+      t = this.time(),
+      add = (x0, y0, x1, y1) => {
+        const k = this.kd,
+          x = Math.max(0, Math.floor(x0 * k + this.ox)),
+          y = Math.max(0, Math.floor(y0 * k + this.oy)),
+          u = Math.min(this.cv.width, Math.ceil(x1 * k + this.ox)),
+          v = Math.min(this.cv.height, Math.ceil(y1 * k + this.oy));
+        if (u > x && v > y) a.areas.push([x, y, u, v]);
+      };
+    a.on = a.all = false;
+    a.wait = Infinity;
+    a.areas = [];
+    this.bulb = 1;
+    if (this.calm) return a;
+    if (this.music && this.sound.length) {
+      a.on = true;
+      for (const m of this.sound) add(...m.snd.box);
+    }
+    if (!this.room) return a;
+    if (this.drip) {
+      const u = t % DROP.every,
+        [x, y] = this.drip,
+        X = (x - y) * C30,
+        Y = (x + y) / 2;
+      if (u < DROP.grow + DROP.fall + DROP.ring) {
+        a.on = true;
+        add(X - 0.3, Y - 2.85, X + 0.3, Y + 0.05);
+      } else a.wait = DROP.every - u;
+    }
+    if (this.room.glowOps) {
+      const f = flicker(t);
+      this.bulb = f.v;
+      if (f.wait) a.wait = Math.min(a.wait, f.wait);
+      else a.on = a.all = true;
+    }
+    return a;
+  }
+  /** false when a part of the picture lies outside of what is painted now */
+  sees(x0, y0, x1, y1) {
+    return !this.part || this.part.some(a => x0 < a[2] && a[0] < x1 && y0 < a[3] && a[1] < y1);
+  }
+  /** paints only the given areas again, in the usual order */
+  drawPart(areas) {
+    const c = this.ctx;
+    this.part = areas;
+    c.save();
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.beginPath();
+    for (const [x, y, u, v] of areas) c.rect(x, y, u - x, v - y);
+    c.clip();
+    try {
+      this.draw(0);
+    } finally {
+      c.restore();
+      this.part = null;
+    }
   }
   /** an error in one frame must never stop the picture: the figure starts again from a free place */
   frame(ts) {
@@ -570,13 +721,23 @@ export class GymView {
   }
   tick(ts) {
     if (!this.running || this.dead || !this.W || !this.gym) return;
+    if (!this.full && ts - this.t < SOFT) return this.kick(true);
+    const soft = !this.full;
+    this.full = false;
     const dt = this.t ? Math.min(0.1, (ts - this.t) / 1000) : 0;
     this.t = ts;
     const t0 = now(),
       busy = this.camera(dt),
-      live = this.actor.present;
+      live = this.actor.present,
+      a = this.ambient(),
+      areas = [...a.areas, ...this.last];
+    this.actor.bob = this.music && this.sound.length && !this.calm ? 0.5 + 0.5 * Math.cos(this.beat() * 6.2832) : 0;
     if (live || this.actor.training) this.actor.update(this.step ?? dt);
-    this.draw(dt);
+    // the areas of the picture before are painted once more, so nothing of a drop or a note stays behind
+    if (soft && !busy && !live && !a.all && !this.lastAll) this.drawPart(areas);
+    else this.draw(dt);
+    this.last = a.areas;
+    this.lastAll = a.all;
     const t1 = now(),
       s = this.stat;
     s.n++;
@@ -585,8 +746,14 @@ export class GymView {
     s.list.push(t1 - t0);
     if (s.list.length > 1200) s.list.shift();
     while (this.jobs.length && now() - t1 < 5 && !this.moving) this.jobs.shift()();
-    if (busy || this.actor.present || this.actor.training || this.drag || this.jobs.length || this.flash || this.doorA > 0.001) this.kick();
-    else this.t = 0;
+    clearTimeout(this.timer);
+    if (busy || this.actor.present || this.actor.training || this.drag || this.jobs.length || this.flash || this.fx || this.doorA > 0.001)
+      this.kick();
+    else if (a.on) this.kick(true);
+    else {
+      this.t = 0;
+      if (a.wait < Infinity) this.timer = setTimeout(() => this.kick(true), a.wait * 1000 + 20);
+    }
   }
   camera(dt) {
     const c = this.cam;
@@ -681,9 +848,19 @@ export class GymView {
     c.clearRect(0, 0, cv.width, cv.height);
     if (!(this.big && Math.abs(this.big.k - this.kd) < 1e-3 && this.big.fresh && this.covers(this.big))) this.layer(this.small);
     if (this.big && this.big.fresh) this.layer(this.big);
+    const fx = this.fx;
+    if (fx) {
+      fx.u = fx.u < 0 ? 0 : fx.u + dt / FX;
+      const u = Math.min(1, fx.u * 1.2);
+      c.globalAlpha = 1 - u * u * (3 - 2 * u);
+      this.layer(fx.big && fx.big.fresh && this.covers(fx.big) ? fx.big : fx.small);
+      c.globalAlpha = 1;
+    }
     R.prepare(this.kd, this.ox, this.oy, this.dpr);
     this.drawDoor(st, dt);
+    if (this.drip) this.drawDrop();
     if (this.mode === 'build') this.drawGrid();
+    else if (this.music) this.floorLight();
     const cam = this.kd.toFixed(3) + '|' + this.ox.toFixed(1) + '|' + this.oy.toFixed(1),
       dg = this.drag && this.drag.moving ? this.drag : null,
       hid = st && st.hold && st.hold.src ? st.hold.src : null,
@@ -692,7 +869,7 @@ export class GymView {
     if (!st || st.hidden) {
       for (const m of this.order) if (!dg || m.id !== dg.id) this.item1(m);
       if (dg) this.drawDrag(dg);
-      this.lampDraw();
+      this.over();
       return;
     }
     // figure and everything that touches it
@@ -782,7 +959,7 @@ export class GymView {
     R.clip = null;
     for (const m of front) this.item1(m);
     if (dg) this.drawDrag(dg);
-    this.lampDraw();
+    this.over();
   }
   /** Where does every item belong while the figure is in the room?
    *  MIXED = touched by the figure, its parts are sorted together with the body · FRONT = painted after the body · BACK / FREE = before.
@@ -815,7 +992,9 @@ export class GymView {
       const m = O[i];
       if (m === used || (fb.x < m.x + m.w && m.x < fb.x + fb.w && fb.y < m.y + m.d && m.y < fb.y + fb.d)) kind[i] = MIXED;
       else if (!covers(m.area, A)) kind[i] = FREE;
-      else kind[i] = (boxCmp(m, core) || boxCmp(m, fb) || (m.x + m.w / 2 + m.y + m.d / 2 > core.x + core.y + 0.32 ? 1 : -1)) > 0 ? FRONT : BACK;
+      else
+        kind[i] =
+          (boxCmp(m, core) || boxCmp(m, fb) || (m.x + m.w / 2 + m.y + m.d / 2 > core.x + core.y + 0.32 ? 1 : -1)) > 0 ? FRONT : BACK;
       if (kind[i] === FREE) {
         for (let j = 0; j < i; j++)
           if (kind[j] === FRONT && covers(O[j].area, m.area)) {
@@ -825,6 +1004,144 @@ export class GymView {
       } else if (kind[i] !== FRONT) pull(i);
     }
     return kind;
+  }
+  /** everything above the things: lamp, notes, dust */
+  over() {
+    const c = this.ctx,
+      fx = this.fx,
+      dark = (1 - (this.bulb ?? 1)) * 0.2 + (fx && fx.light ? 0.3 * Math.max(0, 1 - fx.u * 1.6) : 0);
+    if (dark > 0.004) {
+      const [X, Y] = this.gym.size;
+      c.beginPath();
+      [
+        [0, 0, WALL_H],
+        [X, 0, WALL_H],
+        [X, 0, 0],
+        [X, Y, 0],
+        [0, Y, 0],
+        [0, Y, WALL_H]
+      ].forEach(([x, y, z], i) => c[i ? 'lineTo' : 'moveTo']((x - y) * C30 * this.kd + this.ox, ((x + y) / 2 - z) * this.kd + this.oy));
+      c.fillStyle = '#050803';
+      c.globalAlpha = dark;
+      c.fill();
+      c.globalAlpha = 1;
+    }
+    this.lampDraw();
+    if (this.music && this.mode !== 'build')
+      for (const m of this.sound)
+        drawNotes(c, m.snd, this.kd, this.ox, this.oy, this.calm ? -1 : this.beat(), 60 / this.music.bpm, [
+          this.lk.mats.bone[0],
+          this.lk.mats.accent[2]
+        ]);
+    if (fx) {
+      this.drawDust(fx);
+      if (fx.u >= 1) this.fx = null;
+    }
+  }
+  drawDust({ dust, u }) {
+    const c = this.ctx,
+      k = this.kd;
+    dust.forEach(([x, y, z, s], i) => {
+      const t = clamp(u * 1.25 - (i % 5) * 0.05, 0, 1);
+      if (t <= 0 || t >= 1) return;
+      const e = 1 - (1 - t) ** 2,
+        X = (x - y) * C30 * k + this.ox,
+        Y = ((x + y) / 2 - z - 0.35 * e) * k + this.oy,
+        r = s * (0.35 + 0.8 * e) * k;
+      c.globalAlpha = 0.5 * Math.min(1, t * 6) * (1 - t);
+      for (const [q, d, f] of [
+        ['#6E6A58', 0, 1],
+        ['#ACA78F', -0.16, 0.78]
+      ]) {
+        c.fillStyle = q;
+        c.beginPath();
+        c.arc(X + d * r, Y + d * r, r * f, 0, 7);
+        c.fill();
+      }
+    });
+    c.globalAlpha = 1;
+  }
+  /** drop under the leaking pipe and rings in the bucket */
+  drawDrop() {
+    const c = this.ctx,
+      k = this.kd,
+      [x, y] = this.drip,
+      X = (x - y) * C30 * k + this.ox,
+      F = ((x + y) / 2) * k + this.oy,
+      u = this.calm ? 0.5 * DROP.grow : this.time() % DROP.every,
+      { grow, fall, ring } = DROP,
+      top = 2.71,
+      low = 0.24;
+    if (!this.sees(X - 0.3 * k, F - 2.9 * k, X + 0.3 * k, F)) return;
+    const drop = (z, s) => {
+      const Y = F - z * k,
+        r = 0.044 * s * k;
+      for (const [q, g] of [
+        ['#16211F', 0.35 * this.dpr],
+        ['#A9C6C2', 0]
+      ]) {
+        c.fillStyle = q;
+        c.beginPath();
+        c.arc(X, Y, r + g, -0.5, Math.PI + 0.5);
+        c.lineTo(X, Y - 2.6 * r - g);
+        c.closePath();
+        c.fill();
+      }
+    };
+    drop(top - 0.02, u < grow ? 0.35 + 0.65 * (u / grow) : 0.35);
+    if (u >= grow && u < grow + fall) drop(top - (top - low) * ((u - grow) / fall) ** 2, 1);
+    const w = (u - grow - fall) / ring;
+    if (w > 0 && w < 1) {
+      c.strokeStyle = '#A9C6C2';
+      c.lineWidth = 0.02 * k;
+      c.globalAlpha = 0.8 * (1 - w);
+      const r = (0.03 + 0.09 * w) * k,
+        o = 0.08 * k;
+      c.beginPath();
+      c.ellipse(X + o * C30, F - (low - 0.04) * k, r * 1.2247, r * 0.7071, 0, 0, 7);
+      c.stroke();
+      c.fillStyle = '#A9C6C2';
+      for (const g of [-1, 1]) {
+        c.beginPath();
+        c.arc(X + o * C30 + g * (0.05 + 0.16 * w) * k, F - (low + 0.5 * w - 0.62 * w * w) * k, 0.018 * k, 0, 7);
+        c.fill();
+      }
+      c.globalAlpha = 1;
+    }
+  }
+  /** light of the big system on the floor */
+  floorLight() {
+    for (const m of this.sound) {
+      if (!m.snd.light) continue;
+      const g = this.glowPic();
+      drawLight(this.ctx, m.snd, this.kd, this.ox, this.oy, this.calm ? -1 : this.beat(), g, c => {
+        const [X, Y] = this.gym.size;
+        c.beginPath();
+        [
+          [0, 0],
+          [X, 0],
+          [X, Y],
+          [0, Y]
+        ].forEach(([x, y], i) => c[i ? 'lineTo' : 'moveTo']((x - y) * C30 * this.kd + this.ox, ((x + y) / 2) * this.kd + this.oy));
+        c.closePath();
+      });
+    }
+  }
+  /** one round glow in the accent colour, painted once */
+  glowPic() {
+    const col = lit(this.accent);
+    if (!this.glow || this.glow.col !== col) {
+      const c = mk(96, 96),
+        g = c.getContext('2d'),
+        s = g.createRadialGradient(48, 48, 0, 48, 48, 48);
+      s.addColorStop(0, col);
+      s.addColorStop(0.45, col + '88');
+      s.addColorStop(1, col + '00');
+      g.fillStyle = s;
+      g.fillRect(0, 0, 96, 96);
+      this.glow = { c, col };
+    }
+    return this.glow.c;
   }
   covers(b) {
     const e = 1;
@@ -929,36 +1246,53 @@ export class GymView {
     const u = this.doorA,
       t = (u * u * (3 - 2 * u) * 100 * Math.PI) / 180,
       c = Math.cos(t),
-      s = Math.sin(t);
-    for (const p of this.leaf) {
-      p.set([c, -s, 0], [s, c, 0], [0, 0, 1], [0.052, d.y0, 0]);
+      s = Math.sin(t),
+      old = this.fx && this.fx.u < 0.45 ? this.fx : null,
+      leaf = old ? old.leaf : this.leaf,
+      a1 = (old ? old.old : this.room).jobs.has('tuer') ? DOOR_TILT : 0,
+      e = Math.cos(a1),
+      f = Math.sin(a1),
+      X = -d.y0 * C30 * this.kd + this.ox,
+      Y = (d.y0 / 2) * this.kd + this.oy;
+    if (!this.sees(X - 1.2 * this.kd, Y - 2.4 * this.kd, X + this.kd, Y + this.kd)) return;
+    for (const p of leaf) {
+      if (a1) p.set([c, -s, 0], [s * e, c * e, -f], [s * f, c * f, e], [0.052, d.y0, 0]);
+      else p.set([c, -s, 0], [s, c, 0], [0, 0, 1], [0.052, d.y0, 0]);
       this.R.update(p);
     }
-    this.R.draw(this.ctx, this.leaf);
+    this.R.draw(this.ctx, leaf);
   }
   lampDraw() {
     if (!this.room.lampOps.length) return;
+    const L = this.room.lamp,
+      bake = ops => {
+        const k = this.kd,
+          s = k / K0,
+          X = (L.c[0] - L.c[1]) * C30 * k,
+          Y = ((L.c[0] + L.c[1]) / 2 - L.p[2] + 0.5) * k,
+          r = 1.4 * k,
+          up = 1.6 * k,
+          c = mk(2 * r, r + up),
+          g = c.getContext('2d');
+        g.setTransform(s, 0, 0, s, r - X, up - Y);
+        drawOps(g, ops);
+        return { c, k, r, up };
+      };
     if (!this.lampSp || (Math.abs(this.lampSp.k - this.kd) > 0.5 && !this.moving)) {
-      const k = this.kd,
-        s = k / K0,
-        L = this.room.lamp,
-        X = (L.c[0] - L.c[1]) * C30 * k,
-        Y = ((L.c[0] + L.c[1]) / 2 - L.p[2] + 0.5) * k,
-        r = 1.4 * k,
-        up = 1.6 * k,
-        c = mk(2 * r, r + up),
-        g = c.getContext('2d');
-      g.setTransform(s, 0, 0, s, r - X, up - Y);
-      drawOps(g, this.room.lampOps);
-      this.lampSp = { c, k, r, up };
+      this.lampSp = bake(this.room.lampOps);
+      this.lampSp.glow = this.room.glowOps ? bake(this.room.glowOps) : null;
     }
-    const S = this.lampSp,
+    const S = this.fx && this.fx.u < 0.35 && this.fx.lamp ? this.fx.lamp : this.lampSp,
       f = this.kd / S.k,
-      L = this.room.lamp,
-      X = (L.c[0] - L.c[1]) * C30 * this.kd + this.ox,
-      Y = ((L.c[0] + L.c[1]) / 2 - L.p[2] + 0.5) * this.kd + this.oy;
-    if (this.mode === 'build') this.ctx.globalAlpha = 0.35;
-    this.ctx.drawImage(S.c, Math.round(X - S.r * f), Math.round(Y - S.up * f), S.c.width * f, S.c.height * f);
+      X = Math.round((L.c[0] - L.c[1]) * C30 * this.kd + this.ox - S.r * f),
+      Y = Math.round(((L.c[0] + L.c[1]) / 2 - L.p[2] + 0.5) * this.kd + this.oy - S.up * f),
+      a = this.mode === 'build' ? 0.35 : 1;
+    this.ctx.globalAlpha = a;
+    this.ctx.drawImage(S.c, X, Y, S.c.width * f, S.c.height * f);
+    if (S.glow) {
+      this.ctx.globalAlpha = a * (this.bulb ?? 1);
+      this.ctx.drawImage(S.glow.c, X, Y, S.c.width * f, S.c.height * f);
+    }
     this.ctx.globalAlpha = 1;
   }
   // ---- build mode

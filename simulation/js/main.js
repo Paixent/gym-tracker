@@ -6,11 +6,16 @@ import { loadGymView } from './gymview.js';
 import { actions, closeAll, go, here, listen, render, startAt, views, watchRun } from './router.js';
 import { addDays, fmtLong } from './dates.js';
 import { intakeKey, intakeStatus } from './rules.js';
+import { KNOWN, placeById } from './places.js';
 import { esc, icon, move, toast } from './ui.js';
-import './views/start.js';
-import { finish } from './views/training.js';
+import './views/heute.js';
+import './views/tag.js';
+import { finish, miniBar } from './views/training.js';
 import './views/exercises.js';
+import './views/verlauf.js';
 import './views/stats.js';
+import { celebrate } from './views/erfolge.js';
+import './views/orte.js';
 import { settleGym } from './views/gym.js';
 import './views/settings.js';
 import './views/plan.js';
@@ -19,27 +24,36 @@ import './views/supplements.js';
 const $ = id => document.getElementById(id);
 
 // ---------------------------------------------------------------- Simulationsfeld
+const place = () => (S.sim.place === 'neu' ? 'Unbekanntes Gym' : placeById(S, S.sim.place)?.name || 'Mein Stammgym');
+const BUTTONS = [['weiter', () => 'Tag weiter'], ['musik', () => (S.sim.playing ? 'Musik auf dem Handy: an' : 'Musik auf dem Handy: aus')], ['ort', () => `Du bist hier: ${place()}`], ['banner', () => 'Benachrichtigung zeigen'], ['schenken', () => '500 Coins schenken'], ['leer', () => 'Ganz neu anfangen'], ['vonvorn', () => 'Beispieldaten zurückholen']];
 function paintPanel() {
-  $('panel').innerHTML = `<h1>Simulation</h1><p>Hier probierst du die App aus, bevor sie gebaut wird. Alle Daten sind erfunden, deine Eingaben bleiben in diesem Browser.</p><p class="tag" id="tag"></p><ul>${[['weiter', 'Tag weiter', ''], ['banner', 'Benachrichtigung zeigen', ''], ['schenken', '500 Coins schenken', ''], ['vonvorn', 'Alles zurücksetzen', 'weg']].map(([a, l, c]) => `<li><button class="btn cut ${c}" data-a="${a}" id="p-${a}">${l}</button></li>`).join('')}<li class="zu"><button class="btn cut" data-a="panelzu">Schließen</button></li></ul>`;
+  $('panel').innerHTML = `<h1>Simulation</h1><p>Hier probierst du die App aus, bevor sie gebaut wird. Alle Daten sind erfunden, deine Eingaben bleiben in diesem Browser.</p><p class="tag" id="tag">${fmtLong(S.day)}</p><ul>${BUTTONS.map(([a, l]) => `<li><button class="btn cut" data-a="${a}" id="p-${a}">${esc(l())}</button></li>`).join('')}<li class="zu"><button class="btn cut" data-a="panelzu">Schließen</button></li></ul>`;
 }
-function paintDay() { $('tag').textContent = fmtLong(S.day); $('strip-text').textContent = `Simulation, ${fmtLong(S.day)}`; }
+function paintDay() { paintPanel(); $('strip-text').textContent = `Simulation, ${fmtLong(S.day)}`; }
 const panel = open => { $('panel').classList.toggle('auf', open); $('strip').setAttribute('aria-expanded', open); };
 $('strip').addEventListener('click', () => panel(!$('panel').classList.contains('auf')));
 $('app').addEventListener('pointerdown', e => { if (!e.target.closest('#strip')) panel(false); });
-let armed = 0;
+let armed = {};
+/** Zweimal tippen, statt eine Rückfrage zu öffnen. */
+function sure(id, el, f) {
+  const label = el.textContent;
+  if (Date.now() - (armed[id] || 0) > 3000) { armed[id] = Date.now(); el.textContent = 'Sicher? Nochmal tippen'; setTimeout(() => { if (el.isConnected) el.textContent = label; }, 3000); return; }
+  armed = {}; f();
+}
+function restart(blank, text) { clearBanner(); resetState(blank); settleGym(); applyLook(S.look); paintDay(); go('heute'); panel(false); toast(text); }
 Object.assign(actions, {
   panelzu: () => panel(false),
   weiter() {
     if (S.run) { const w = finish(true); toast(w ? 'Training von selbst beendet, deine Sätze sind gespeichert' : 'Training ohne Sätze beendet'); }
     S.day = addDays(S.day, 1); delete ui.month; delete ui.taken; delete ui.supp; clearBanner();
-    save(); paintDay(); closeAll(true); if (here() === 'fertig') go('start'); else render(); panel(false);
+    save(); paintDay(); closeAll(true); if (['fertig', 'training'].includes(here())) go('heute'); else render(); panel(false); celebrate();
   },
   banner() { panel(false); const x = nextReminder(); showBanner(x); },
   schenken() { S.coins.push({ key: `test:${Date.now()}`, amount: 500, reason: 'VERKAUF', text: 'Geschenkt zum Testen', date: S.day }); save(); render(); panel(false); toast('500 Coins sind da'); },
-  vonvorn(v, el) { // zweimal tippen, statt eine Rückfrage zu öffnen
-    if (Date.now() - armed > 3000) { armed = Date.now(); el.textContent = 'Wirklich alles? Nochmal tippen'; setTimeout(() => { el.textContent = 'Alles zurücksetzen'; }, 3000); return; }
-    armed = 0; el.textContent = 'Alles zurücksetzen'; clearBanner(); resetState(); settleGym(); applyLook(S.look); for (const n of Object.keys(views)) views[n].reset?.(); paintDay(); go('start'); panel(false); toast('Alles wieder auf Anfang');
-  },
+  musik() { S.sim.playing = !S.sim.playing; save(); paintPanel(); render(); },
+  ort() { const l = [...KNOWN.map(p => p.id), 'neu']; S.sim.place = l[(l.indexOf(S.sim.place) + 1) % l.length]; save(); paintPanel(); },
+  leer: (v, el) => sure('leer', el, () => restart(true, 'So sieht die App ganz am Anfang aus')),
+  vonvorn: (v, el) => sure('vonvorn', el, () => restart(false, 'Die Beispieldaten sind zurück')),
 });
 
 // ---------------------------------------------------------------- Erinnerung wie auf Android
@@ -65,17 +79,16 @@ function fps() {
 
 // ---------------------------------------------------------------- Start
 async function boot() {
-  paintPanel();
   try { await loadCatalog(); } catch (e) { $('stage').innerHTML = `<div class="screen"><div class="scroll"><p class="ab">Die Übungsliste fehlt</p><p class="m">Lade die Seite neu.</p></div></div>`; throw e; }
   loadState();
   for (const ex of S.custom) addExercise(ex);
   applyLook(S.look);
   await loadGymView();
   settleGym();
-  watchRun(() => !!S.run);
+  watchRun(miniBar);
   listen();
   const base = views.einstellungen.after; views.einstellungen.after = (...a) => { base?.(...a); fps(); };
   paintDay(); fps();
-  startAt({ '#training': 'training', '#uebungen': 'uebungen', '#statistik': 'statistik', '#mein-gym': 'gym' }[location.hash] || 'start');
+  startAt(location.hash.slice(1) || 'heute');
 }
 boot();

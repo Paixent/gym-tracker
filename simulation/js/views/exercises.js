@@ -3,8 +3,9 @@ import { S, ui } from '../store.js';
 import { actions, changed, closeAll, closeSheet, inputs, openSheet, render, sheets, views } from '../router.js';
 import { addExercise, EQUIPMENT, exercise, groupOf, GROUPS, muscleName, picture, search, subtitle, thumb } from '../catalog.js';
 import { best, lastEntry, series } from '../rules.js';
+import { active, planDay } from '../plans.js';
 import { fmtDay } from '../dates.js';
-import { act, btn, chips, esc, icon, iconBtn, morph, n1, plural, toast } from '../ui.js';
+import { act, back, btn, chips, esc, icon, iconBtn, morph, n1, plural, toast } from '../ui.js';
 import { setTextLong } from '../figures.js';
 import { chart } from '../chart.js';
 import { addToRun } from './training.js';
@@ -18,7 +19,8 @@ function often() {
   if (countedFor !== key) { countedFor = key; counted = new Map(); for (const w of S.workouts) for (const e of w.entries) counted.set(e.ex, (counted.get(e.ex) || 0) + 1); }
   return id => counted.get(id) || 0;
 }
-const inPlan = id => S.plan.days.some(d => d.exercises.some(x => x.ex === id));
+const days = () => active(S)?.days || [];
+const inPlan = id => days().some(d => d.exercises.some(x => x.ex === id));
 const pic = ex => `<span class="ek">${thumb(ex) || `<span class="m">${icon('training', 40)}</span>`}</span>`;
 
 function results(pick) {
@@ -36,7 +38,7 @@ function watch(el) { // lädt weitere Zeilen nach, bevor man unten ankommt
   seen.observe(end);
 }
 views.uebungen = {
-  html: () => `<div class="scroll"><h1 class="t">Übungen</h1>${field()}<div id="treffer">${results()}</div></div>`,
+  html: () => `<div class="scroll">${back('Übungen')}${field()}<div id="treffer">${results()}</div></div>`,
   after: watch,
   hide: () => seen?.disconnect(),
 };
@@ -64,7 +66,7 @@ Object.assign(actions, {
   detail: id => openSheet('detail', id),
   inplan: id => openSheet('inplan', id),
   planlegen({ ex, day }) {
-    const d = S.plan.days.find(x => x.id === day), i = d.exercises.findIndex(x => x.ex === ex);
+    const d = planDay(active(S), day), i = d.exercises.findIndex(x => x.ex === ex);
     if (i >= 0) d.exercises.splice(i, 1); else d.exercises.push({ ex, sets: 3, repsMin: 8, repsMax: 12, rest: 90, note: '' });
     changed();
   },
@@ -77,7 +79,7 @@ Object.assign(actions, {
   uebunggewaehlt(id) {
     const m = ui.wahl; closeAll();
     if (m === 'neu') addToRun(id);
-    else if (m === 'tausch') { const at = S.run.i, old = S.run.entries[at]; addToRun(id); const n = S.run.entries.pop(); S.run.i = at; if (old.sets.some(s => s.done)) { old.sets = old.sets.filter(s => s.done); S.run.entries.splice(at + 1, 0, n); S.run.i = at + 1; } else S.run.entries[at] = n; } else if (m?.day) S.plan.days.find(d => d.id === m.day).exercises.push({ ex: id, sets: 3, repsMin: 8, repsMax: 12, rest: 90, note: '' });
+    else if (m === 'tausch') { const at = S.run.i, old = S.run.entries[at]; addToRun(id); const n = S.run.entries.pop(); S.run.i = at; if (old.sets.some(s => s.done)) { old.sets = old.sets.filter(s => s.done); S.run.entries.splice(at + 1, 0, n); S.run.i = at + 1; } else S.run.entries[at] = n; } else if (m?.day) planDay(active(S), m.day).exercises.push({ ex: id, sets: 3, repsMin: 8, repsMax: 12, rest: 90, note: '' });
     else if (m === 'statistik') { ui.stat.ex = id; }
     changed();
   },
@@ -100,7 +102,7 @@ sheets.eigene = {
 };
 sheets.inplan = {
   title: () => 'In den Plan', sub: id => esc(exercise(id).nameDe),
-  html: id => `<div class="liste">${S.run ? `<button class="li" ${act('jetztmachen', id)}><span class="f"><span class="z" style="display:block">Jetzt gleich</span><span class="m s" style="display:block">Zum laufenden Training</span></span><span class="pf">${icon('plus', 24)}</span></button>` : ''}${S.plan.days.map(d => { const on = d.exercises.some(x => x.ex === id); return `<button class="li" role="checkbox" aria-checked="${on}" ${act('planlegen', { ex: id, day: d.id })}><span class="f"><span class="z" style="display:block">${esc(d.name)}</span><span class="m s" style="display:block">${plural(d.exercises.length, 'Übung', 'Übungen')}</span></span><span class="chk cut ${on ? 'acc' : 'leer'}">${icon('check', 28)}</span></button>`; }).join('')}</div>`,
+  html: id => `<div class="liste">${S.run ? `<button class="li" ${act('jetztmachen', id)}><span class="f"><span class="z" style="display:block">Jetzt gleich</span><span class="m s" style="display:block">Zum laufenden Training</span></span><span class="pf">${icon('plus', 24)}</span></button>` : ''}${!days().length ? '<p class="m" style="padding:8px 0 16px">Leg erst einen Plan an, dann kannst du Übungen hineinlegen.</p>' : ''}${days().map(d => { const on = d.exercises.some(x => x.ex === id); return `<button class="li" role="checkbox" aria-checked="${on}" ${act('planlegen', { ex: id, day: d.id })}><span class="f"><span class="z" style="display:block">${esc(d.name)}</span><span class="m s" style="display:block">${plural(d.exercises.length, 'Übung', 'Übungen')}</span></span><span class="chk cut ${on ? 'acc' : 'leer'}">${icon('check', 28)}</span></button>`; }).join('')}</div>`,
   foot: () => btn('Fertig', 'schliessen', undefined, 'klein acc'),
 };
 sheets.detail = {

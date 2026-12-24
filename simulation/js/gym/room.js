@@ -2,8 +2,24 @@
 // computed once per room and only drawn again (scaled) when the picture is baked. Layers: base -> shadows -> late.
 import { add, mul, norm, Builder, Scene, hull2, clipBox, seed, mix, area } from './engine.js';
 import { accentLine, accentFill } from './look.js';
-export const H = 3.1,
-  K0 = 33.2;
+import { H, B4, MOULD, blob, crack, inside, mould } from './dirt.js';
+import {
+  RENO_MATS,
+  ruinWall,
+  plasterCrumbs,
+  ruinFloor,
+  ruinEdge,
+  wallMould,
+  floorMould,
+  rustRuns,
+  boardedWindow,
+  bareBulb,
+  oldDoor,
+  decorOf,
+  webs
+} from './reno.js';
+export { H };
+export const K0 = 33.2;
 const T = 0.2;
 export const FLOORS = [
   [5, 5],
@@ -45,74 +61,12 @@ export const lampOf = ([NX, NY]) => {
 };
 export const dimOf = (L, x, y) => {
   const t = Math.max(0, Math.min(1, (Math.hypot(x - L.c[0], y - L.c[1]) - L.r0) / (L.r1 - L.r0)));
-  return 1 - (1 - L.min) * t * t * (3 - 2 * t);
+  return (L.f || 1) * (1 - (1 - L.min) * t * t * (3 - 2 * t));
 };
 
 const FL = (x, y) => [x, y, 0],
   WX = (y, z) => [0, y, z],
   WY = (x, z) => [x, 0, z];
-const blob = (r, cx, cy, rx, ry, n = 9, j = 0.35) =>
-  Array.from({ length: n }, (_, i) => {
-    const t = (i / n) * 6.2832,
-      k = 1 - j + r() * j * 1.6;
-    return [cx + Math.cos(t) * rx * k, cy + Math.sin(t) * ry * k];
-  });
-function crack(r, x, y, a, l, w, out, depth = 0) {
-  let px = x,
-    py = y;
-  const n = Math.max(3, Math.round(l / 0.13)),
-    L = [],
-    R = [];
-  for (let i = 0; i <= n; i++) {
-    const t = w * (1 - i / n) * 0.5 + 0.0015,
-      nx = -Math.sin(a),
-      ny = Math.cos(a);
-    L.push([px + nx * t, py + ny * t]);
-    R.unshift([px - nx * t, py - ny * t]);
-    a += (r() - 0.5) * 1.3;
-    const s = (l / n) * (0.7 + r() * 0.6);
-    if (depth < 1 && i > 1 && r() < 0.22) crack(r, px, py, a + (r() < 0.5 ? 1 : -1) * (0.6 + r() * 0.5), l * 0.4, w * 0.7, out, depth + 1);
-    px += Math.cos(a) * s;
-    py += Math.sin(a) * s;
-  }
-  out.push([...L, ...R]);
-}
-const inside = (p, x0, x1, y0, y1) => {
-  const q = clipBox(p, x0, x1, y0, y1);
-  return q.length > 2 ? q : null;
-};
-const MOULD = ['#2B3B1D', '#3A4E26', '#1C2915', '#4E6636', '#334623'];
-function mould(put, r, line, { n = 60, w = 0.3, a = 0.55, s = 0.045, base = 0.3, flat = 1 } = {}) {
-  if (base)
-    for (let i = 0; i < Math.ceil(n / 14); i++) {
-      const [x, y] = line(r());
-      put(
-        blob(r, x + (r() - 0.5) * w * 0.6, y + (r() - 0.5) * w * 0.6 * flat, w * (0.5 + r() * 0.5), w * (0.4 + r() * 0.4) * flat, 11, 0.4),
-        MOULD[2],
-        base * 0.55
-      );
-    }
-  for (let i = 0; i < n; i++) {
-    const [x, y] = line(r()),
-      g = (r() + r() + r() - 1.5) / 1.5,
-      h = (r() + r() + r() - 1.5) / 1.5,
-      d = Math.hypot(g, h),
-      k = s * (1.25 - d) * (0.5 + r() * 0.9);
-    if (k < 0.008) continue;
-    put(
-      blob(r, x + g * w, y + h * w * flat, k, k * (0.7 + r() * 0.4), k > 0.03 ? 7 : 5, 0.4),
-      MOULD[Math.floor(r() * 5)],
-      a * (1.1 - d * 0.5) * (0.6 + r() * 0.5)
-    );
-  }
-}
-const B4 = (x0, z0, x1, z1) => [
-  [x0, z0],
-  [x1, z0],
-  [x1, z1],
-  [x0, z1]
-];
-
 // ---- walls: every painter covers one wall of length n. q(pts, colour, alpha) clips to the wall. c = { r, clean, ac, right }
 const WALL = {
   beton(q, n, c) {
@@ -781,17 +735,19 @@ function marksAt(n) {
   ]);
   return S;
 }
-/** polygon lists of an empty room at scale K0. look = makeLook(style, accent) */
-export function buildRoom([X, Y], look, wallId = 'standard', floorId = 'standard') {
+/** polygon lists of an empty room at scale K0. look = makeLook(style, accent), open = renovation jobs that are not done (cellar only) */
+export function buildRoom([X, Y], look, wallId = 'standard', floorId = 'standard', open = []) {
   const K = look.style === 'keller',
+    jobs = new Set(K ? open : []),
     ac = look.accent,
     r = seed(4711),
     base = [],
     late = [],
-    lamp = lampOf([X, Y]),
+    lamp = { ...lampOf([X, Y]), ...(jobs.has('licht') ? { f: 0.86 } : {}) },
     door = doorOf([X, Y]),
     m = {
       ...look.mats,
+      ...(jobs.size ? RENO_MATS : {}),
       slab: K ? ['#4B4D47', '#2B2D28', '#1B1D19'] : ['#4E5752', '#39423D', '#262D29'],
       wallC: K ? ['#3E4139', '#6E7164', '#6E7164'] : ['#7C8681', '#4A544F', '#3B443F'],
       wallB: K ? ['#36342C', '#38302A', '#231E1A'] : ['#8B958F', '#6C7670', '#4A544F']
@@ -845,11 +801,29 @@ export function buildRoom([X, Y], look, wallId = 'standard', floorId = 'standard
     },
     qx = on(WX, Y),
     qy = on(WY, X),
-    clean = !K;
+    clean = !K,
+    raw = jobs.has('waende'), // the chosen wall is painted into nothing, so that the dirt that follows keeps its place
+    wx = raw ? () => {} : qx,
+    wy = raw ? () => {} : qy;
+  if (raw)
+    for (const [F, n, right] of [
+      [WX, Y, false],
+      [WY, X, true]
+    ])
+      ruinWall(
+        on(F, n),
+        (l, c, a) => {
+          const pp = l.map(p => inside(p, 0, n, 0, H)).filter(Boolean);
+          base.push({ pp: pp.map(p => p.map(q => sc.p(F(...q)))), c, a });
+        },
+        n,
+        right,
+        door
+      );
   if (wallId === 'standard') {
     if (K) {
-      WALL.beton(qx, Y, { r });
-      WALL.ziegel(qy, X, { r, ac, right: true, marks: marksAt(X) });
+      WALL.beton(wx, Y, { r });
+      WALL.ziegel(wy, X, { r, ac, right: true, marks: marksAt(X) });
     } else {
       qx(B4(0, 0, Y, H), '#59645E');
       qy(B4(0, 0, X, H), ac);
@@ -857,14 +831,14 @@ export function buildRoom([X, Y], look, wallId = 'standard', floorId = 'standard
     }
   } else {
     const W = WALL[wallId] || WALL.beton;
-    W(qx, Y, { r, clean, ac });
-    W(qy, X, { r, clean, ac, right: true, marks: K && wallId === 'ziegel' ? marksAt(X) : null });
-    if (K && ['beton', 'wellblech'].includes(wallId)) for (const s of marksAt(X)) if (s.big) qy(s.p, accentLine(ac), 0.8);
+    W(wx, Y, { r, clean, ac });
+    W(wy, X, { r, clean, ac, right: true, marks: K && wallId === 'ziegel' ? marksAt(X) : null });
+    if (K && ['beton', 'wellblech'].includes(wallId)) for (const s of marksAt(X)) if (s.big) wy(s.p, accentLine(ac), 0.8);
   }
   if (clean && wallId !== 'standard') qx(B4(0, 0, Y, H), '#10181A', 0.13);
   if (K) {
     // drips, damp, mould
-    if (['standard', 'ziegel'].includes(wallId))
+    if (!raw && ['standard', 'ziegel'].includes(wallId))
       for (const [t, z, l] of [
         [0.43, 1.3, 0.34],
         [0.61, 1.3, 0.2],
@@ -935,6 +909,10 @@ export function buildRoom([X, Y], look, wallId = 'standard', floorId = 'standard
     mould(qy, r, t => [X - 0.3, 0.3 + t * 2.4], { n: 110, w: 0.55, a: 0.6, base: 0.5 });
     mould(qy, r, t => [X * 0.33 + t * 0.5, 2.95 - t * 0.5], { n: 45, w: 0.3, a: 0.5 });
     mould(qy, r, t => [X * 0.79, 3.0 - t * 0.5], { n: 36, w: 0.3, a: 0.5 });
+    if (jobs.has('schimmel')) {
+      wallMould(qx, Y, false, door);
+      wallMould(qy, X, true, door);
+    }
   }
   // floor
   const rf = seed(99),
@@ -948,7 +926,12 @@ export function buildRoom([X, Y], look, wallId = 'standard', floorId = 'standard
       const q = inside(p, 0, X, 0, Y);
       if (q) pf(q, c, a);
     };
-  (FLOOR[floorId] || FLOOR.standard)(cf, X, Y, { r: rf, clean, ac });
+  const old = jobs.has('boden');
+  (FLOOR[floorId] || FLOOR.standard)(old ? () => {} : cf, X, Y, { r: rf, clean, ac });
+  if (old) {
+    ruinFloor(cf, X, Y, door);
+    ruinEdge(PB, X, Y);
+  }
   if (K) {
     const q8 = [X / 8, Y / 8];
     for (const [x, y, rx, ry] of [
@@ -1003,7 +986,7 @@ export function buildRoom([X, Y], look, wallId = 'standard', floorId = 'standard
     mould(cf, rf, t => [0.05, t * Y], { n: Y * 24, w: 0.28, a: 0.55, base: 0.35 });
     mould(cf, rf, t => [t * X, 0.05], { n: X * 21, w: 0.26, a: 0.55, base: 0.35 });
     mould(cf, rf, () => [0.25, 0.25], { n: 110, w: 0.9, a: 0.6, base: 0.5 });
-    if (floorId === 'standard')
+    if (floorId === 'standard' && !old)
       for (let i = 0; i < X * Y * 0.7; i++) {
         const v = rf() < 0.5,
           x = Math.round(rf() * (v ? X : Y)),
@@ -1012,13 +995,16 @@ export function buildRoom([X, Y], look, wallId = 'standard', floorId = 'standard
         mould(cf, rf, t => (v ? [x, y + t * 0.5] : [y + t * 0.5, x]), { n: 7, w: 0.05, a: 0.55, s: 0.03, base: 0 });
       }
     mould(cf, rf, t => [dx + Math.cos(t * 6.28) * 0.24, dy + Math.sin(t * 6.28) * 0.24], { n: 46, w: 0.13, a: 0.5, s: 0.034, base: 0.2 });
+    if (raw) plasterCrumbs(cf, X, Y, door);
+    if (jobs.has('schimmel')) floorMould(cf, X, Y, door);
   } else {
     const k = new Builder();
     k.box(0, 0, 0, 0.05, Y, 0.16, 'white');
     k.box(0.05, 0, 0, X, 0.05, 0.16, 'white');
     k.s.forEach(st);
   }
-  fixtures(sc, look, late, X, Y, door, r, lamp);
+  fixtures(sc, look, late, X, Y, door, jobs, lamp);
+  if (jobs.has('muell')) webs(sc, late, X, Y);
   // light: pool, then dark corners
   if (K) {
     const f = B4(0, 0, X, Y).map(p => sc.p(FL(...p))),
@@ -1041,40 +1027,52 @@ export function buildRoom([X, Y], look, wallId = 'standard', floorId = 'standard
         const [x, y] = sc.p(q);
         late.push({ g: { x, y, rx: R * Math.sqrt(1.5) * K0, ry: R * Math.SQRT1_2 * K0, stops }, clip });
       };
+    const dull = jobs.has('licht'),
+      shade = dull ? [0.2, 0.25, 0.42, 0.76] : [0, 0.04, 0.3, 0.72];
     rad(
       [c[0], c[1], 0],
-      3.5 * s,
-      [
-        [0, 'rgba(226,224,140,.30)'],
-        [0.4, 'rgba(220,222,140,.17)'],
-        [1, 'rgba(200,210,130,0)']
-      ],
+      (dull ? 2.4 : 3.5) * s,
+      dull
+        ? [
+            [0, 'rgba(224,170,84,.24)'],
+            [0.4, 'rgba(206,158,84,.12)'],
+            [1, 'rgba(190,150,84,0)']
+          ]
+        : [
+            [0, 'rgba(226,224,140,.30)'],
+            [0.4, 'rgba(220,222,140,.17)'],
+            [1, 'rgba(200,210,130,0)']
+          ],
       [f]
     );
     rad(
       [c[0] - 1.3 * s, c[1] - 1.3 * s, 0],
       6.6 * s,
       [
-        [0, 'rgba(5,8,3,0)'],
-        [0.34, 'rgba(5,8,3,.04)'],
-        [0.62, `rgba(5,8,3,${(0.3 - 0.12 * big).toFixed(2)})`],
-        [1, `rgba(5,8,3,${(0.72 - 0.24 * big).toFixed(2)})`]
+        [0, `rgba(5,8,3,${shade[0]})`],
+        [0.34, `rgba(5,8,3,${shade[1]})`],
+        [0.62, `rgba(5,8,3,${(shade[2] - 0.12 * big).toFixed(2)})`],
+        [1, `rgba(5,8,3,${(shade[3] - 0.24 * big).toFixed(2)})`]
       ],
       [f, wl, wr]
     );
   }
+  const bulb = jobs.has('licht') ? bareBulb(sc, lamp) : null;
   return {
     size: [X, Y],
     base,
     late,
     lamp,
     door,
-    lampOps: K ? hangingLamp(sc, lamp) : [],
+    lampOps: bulb ? bulb.ops : K ? hangingLamp(sc, lamp) : [],
+    glowOps: bulb ? bulb.glow : null,
+    decor: jobs.size ? decorOf(sc, X, Y, door, jobs) : [],
+    jobs,
     opening: B4(door.y0, 0, door.y1, door.h).map(p => sc.p(WX(...p))),
     slab: [sc.p([0, 0, H]), sc.p([X, Y, 0]), sc.p([0, Y, 0]), sc.p([X, 0, 0])]
   };
 }
-function fixtures(sc, look, o, X, Y, door, r, lamp) {
+function fixtures(sc, look, o, X, Y, door, jobs, lamp) {
   const K = look.style === 'keller',
     w = new Builder(),
     P = (pts, c, a) => o.push(sc.poly(pts, c, a)),
@@ -1130,9 +1128,12 @@ function fixtures(sc, look, o, X, Y, door, r, lamp) {
     K ? '#34372B' : '#6C7670',
     0.7
   );
-  w.box(0, y0 - 0.09, 0, 0.05, y0, h + 0.09, K ? 'frame' : 'white');
-  w.box(0, y1, 0, 0.05, y1 + 0.09, h + 0.09, K ? 'frame' : 'white');
-  w.box(0, y0, h, 0.05, y1, h + 0.09, K ? 'frame' : 'white');
+  const jamb = jobs.has('tuer') ? 'rust' : K ? 'frame' : 'white',
+    pipe = jobs.has('rohr') ? 'rustpipe' : 'pipe';
+  w.box(0, y0 - 0.09, 0, 0.05, y0, h + 0.09, jamb);
+  w.box(0, y1, 0, 0.05, y1 + 0.09, h + 0.09, jamb);
+  w.box(0, y0, h, 0.05, y1, h + 0.09, jamb);
+  if (jobs.has('rohr')) rustRuns(P, Y, door);
   if (K) {
     const v0 = 0.72,
       v1 = 1.62,
@@ -1145,26 +1146,29 @@ function fixtures(sc, look, o, X, Y, door, r, lamp) {
           al
         );
     W(v0 - 0.09, z0 - 0.09, v1 + 0.09, z1 + 0.07, '#2B2D26');
-    W(v0, z0, v1, z1, '#0F1412');
-    W(v0 + 0.04, z0 + 0.05, v1 - 0.04, z1, '#2C3830');
-    P([WX(v0 + 0.04, z0 + 0.22), WX(v1 - 0.04, z0 + 0.3), WX(v1 - 0.04, z1), WX(v0 + 0.04, z1)], '#435246', 0.8);
-    W(v0 - 0.09, z0 - 0.09, v1 + 0.09, z0 - 0.04, '#7D7F72');
-    for (let i = 0; i < 6; i++) {
-      const y = 0.8 + i * 0.148;
-      w.rod([0.03, y, 1.98], [0.03, y, 2.44], 0.017, 'post', 0.017, 8);
+    if (jobs.has('fenster')) boardedWindow(w, P, v0, v1, z0, z1);
+    else {
+      W(v0, z0, v1, z1, '#0F1412');
+      W(v0 + 0.04, z0 + 0.05, v1 - 0.04, z1, '#2C3830');
+      P([WX(v0 + 0.04, z0 + 0.22), WX(v1 - 0.04, z0 + 0.3), WX(v1 - 0.04, z1), WX(v0 + 0.04, z1)], '#435246', 0.8);
+      W(v0 - 0.09, z0 - 0.09, v1 + 0.09, z0 - 0.04, '#7D7F72');
+      for (let i = 0; i < 6; i++) {
+        const y = 0.8 + i * 0.148;
+        w.rod([0.03, y, 1.98], [0.03, y, 2.44], 0.017, 'post', 0.017, 8);
+      }
+      w.box(0.005, 0.7, 2.19, 0.05, 1.64, 2.225, 'post');
     }
-    w.box(0.005, 0.7, 2.19, 0.05, 1.64, 2.225, 'post');
-    w.rod([0.13, 0.13, 2.8], [0.13, Y, 2.8], 0.085, 'pipe', 0.085, 14);
-    w.rod([0.13, 0.13, 2.885], [0.13, 0.13, 0.0], 0.085, 'pipe', 0.085, 14);
+    w.rod([0.13, 0.13, 2.8], [0.13, Y, 2.8], 0.085, pipe, 0.085, 14);
+    w.rod([0.13, 0.13, 2.885], [0.13, 0.13, 0.0], 0.085, pipe, 0.085, 14);
     for (let y = 2.1; y < Y - 0.4; y += 2.2) {
-      w.rod([0.13, y - 0.05, 2.8], [0.13, y + 0.05, 2.8], 0.108, 'pipe', 0.108, 14);
+      w.rod([0.13, y - 0.05, 2.8], [0.13, y + 0.05, 2.8], 0.108, pipe, 0.108, 14);
       w.box(0.0, y - 0.02, 2.88, 0.13, y + 0.02, 2.94, 'post');
     }
-    w.rod([0.13, 0.13, 1.12], [0.13, 0.13, 1.22], 0.108, 'pipe', 0.108, 14);
-    w.rod([0.13, 0.13, 0.42], [0.13, 0.13, 0.5], 0.108, 'pipe', 0.108, 14);
+    w.rod([0.13, 0.13, 1.12], [0.13, 0.13, 1.22], 0.108, pipe, 0.108, 14);
+    w.rod([0.13, 0.13, 0.42], [0.13, 0.13, 0.5], 0.108, pipe, 0.108, 14);
     const pr = seed(31);
     for (const s of w.s)
-      if (s.mat === 'pipe' && Math.abs(s.d[1]) > 0.9)
+      if (s.mat === pipe && Math.abs(s.d[1]) > 0.9)
         for (let i = 0; i < 34; i++) {
           const y = pr() * (s.b[1] - s.a[1]) + s.a[1],
             a = 0.9 + pr() * 1.5,
@@ -1174,7 +1178,7 @@ function fixtures(sc, look, o, X, Y, door, r, lamp) {
           s.decals.push({
             pts: [q(y, a - 0.3), q(y + k, a - 0.1), q(y + k * 0.8, a + 0.3), q(y - k * 0.4, a + 0.35), q(y - k * 0.7, a)],
             n: norm([Math.cos(a), 0, Math.sin(a)]),
-            m: MOULD[Math.floor(pr() * 5)],
+            m: (pipe === 'pipe' ? MOULD : ['#C07A45', '#2C160B', '#8A4C26', '#3B4E26', '#1A0E07'])[Math.floor(pr() * 5)],
             a: 0.75
           });
         }
@@ -1226,7 +1230,7 @@ function fixtures(sc, look, o, X, Y, door, r, lamp) {
       );
   }
   sc.solids(
-    w.s.map(s => ({ ...s, dim: dimAt(s) })),
+    w.s.map(s => ({ ...s, dim: s.dim || dimAt(s) })),
     o
   );
 }
@@ -1254,8 +1258,8 @@ function hullClip(p, c) {
   return p;
 }
 /** door leaf in hinge space: hinge at the origin, leaf along +y, outside faces the room (+x) */
-export function doorSolids(style, [, NY]) {
-  void NY;
+export function doorSolids(style, old = false) {
+  if (old) return oldDoor();
   const o = new Builder(),
     K = style === 'keller',
     d = o.box(0.0, 0, 0.02, 0.045, 0.9, 2.04, K ? 'door' : 'white'),
