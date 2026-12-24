@@ -22,6 +22,7 @@ Benötigt JDK 21 und das Android SDK (Plattform 37.1).
 | `app` | Einstieg, Navigation, Benachrichtigungen |
 | `core/model` | Datentypen und alle Berechnungen, reines Kotlin |
 | `core/data` | Datenbank, Einstellungen, Sicherung, Übungsliste, Gym-Liste |
+| `core/device` | Musik, Standort und Tageswechsel vom Handy |
 | `core/ui` | Designs, Bausteine der Oberfläche |
 | `core/gymengine` | Gym-Ansicht und Männchen als 3D-Körper, reines Kotlin |
 | `core/updater` | Updates aus den GitHub-Releases |
