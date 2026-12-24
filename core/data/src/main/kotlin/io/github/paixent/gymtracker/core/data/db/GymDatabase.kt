@@ -11,6 +11,7 @@ import kotlinx.coroutines.Dispatchers
 @Database(
     version = 1,
     entities = [
+        ExerciseRow::class,
         PlanRow::class,
         PlanDayRow::class,
         PlanExerciseRow::class,
@@ -22,6 +23,7 @@ import kotlinx.coroutines.Dispatchers
 )
 @ColumnTypeConverters(Converters::class)
 internal abstract class GymDatabase : RoomDatabase() {
+    abstract fun exerciseDao(): ExerciseDao
     abstract fun planDao(): PlanDao
     abstract fun workoutDao(): WorkoutDao
 
