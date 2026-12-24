@@ -84,8 +84,8 @@ class SessionTest {
     @Test
     fun `last sets come from the latest workout with done sets of the exercise`() {
         val history = listOf(
-            workout("2026-12-20", entry(BENCH, set(80.0, 8), set(80.0, 7, done = false))),
             workout("2026-12-10", entry(BENCH, set(70.0, 8)), entry(SQUAT, set(100.0, 5))),
+            workout("2026-12-20", entry(BENCH, set(80.0, 8), set(80.0, 7, done = false))),
             workout("2026-12-22", entry(BENCH, set(90.0, 8, done = false))),
             workout("2026-12-24", entry(BENCH, set(95.0, 8)), minutes = null),
         )
