@@ -180,6 +180,7 @@ internal class JsonBackupRepository(
         plans = dao.plans(),
         planDays = dao.planDays(),
         planExercises = dao.planExercises(),
+        places = dao.places(),
         workouts = dao.workouts(),
         workoutEntries = dao.workoutEntries(),
         workoutSets = dao.workoutSets(),
@@ -192,6 +193,7 @@ internal class JsonBackupRepository(
         gymItems = dao.gymItems(),
         lastGymItemId = dao.lastGymItemId(),
         gymState = dao.gymState(),
+        achievements = dao.achievements(),
         weeklyGoals = dao.weeklyGoals(),
     )
 
@@ -200,6 +202,7 @@ internal class JsonBackupRepository(
         dao.insertPlans(tables.plans)
         dao.insertPlanDays(tables.planDays)
         dao.insertPlanExercises(tables.planExercises)
+        dao.insertPlaces(tables.places)
         dao.insertWorkouts(tables.workouts)
         dao.insertWorkoutEntries(tables.workoutEntries)
         dao.insertWorkoutSets(tables.workoutSets)
@@ -217,6 +220,7 @@ internal class JsonBackupRepository(
             db.gymDao().deleteItem(soldItem.id)
         }
         tables.gymState?.let { dao.insertGymState(it) }
+        dao.insertAchievements(tables.achievements)
         dao.insertWeeklyGoals(tables.weeklyGoals)
     }
 
@@ -230,8 +234,9 @@ internal class JsonBackupRepository(
 
         /** Kinder vor Eltern, sonst löscht SQLite jede Kindzeile einzeln über den Fremdschlüssel. */
         val TABLES = listOf(
-            "workout_sets", "workout_entries", "workouts", "plan_exercises", "plan_days", "plans", "exercises", "sick_periods",
-            "body_weights", "intake_logs", "intake_snoozes", "supplements", "coin_entries", "gym_items", "gym_state", "weekly_goals",
+            "workout_sets", "workout_entries", "workouts", "places", "plan_exercises", "plan_days", "plans", "exercises", "sick_periods",
+            "body_weights", "intake_logs", "intake_snoozes", "supplements", "coin_entries", "gym_items", "gym_state",
+            "achievements", "weekly_goals",
         )
 
         fun notABackup() = BackupException(Reason.NOT_A_BACKUP, "Diese Datei ist keine Sicherung aus dem Gym-Tracker. Wähle eine andere aus.")

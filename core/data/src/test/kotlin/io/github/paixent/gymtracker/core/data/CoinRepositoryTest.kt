@@ -1,15 +1,16 @@
 package io.github.paixent.gymtracker.core.data
 
-import io.github.paixent.gymtracker.core.data.repository.RoomGymRepository
 import io.github.paixent.gymtracker.core.data.repository.RoomSickRepository
 import io.github.paixent.gymtracker.core.data.repository.RoomWeeklyGoalRepository
 import io.github.paixent.gymtracker.core.data.repository.RoomWorkoutRepository
+import io.github.paixent.gymtracker.core.data.repository.toRow
 import io.github.paixent.gymtracker.core.model.CoinEntry
 import io.github.paixent.gymtracker.core.model.CoinReason
 import io.github.paixent.gymtracker.core.model.Equipment
 import io.github.paixent.gymtracker.core.model.Exercise
 import io.github.paixent.gymtracker.core.model.GymItem
 import io.github.paixent.gymtracker.core.model.Muscle
+import io.github.paixent.gymtracker.core.model.Renovation
 import io.github.paixent.gymtracker.core.model.SickPeriod
 import io.github.paixent.gymtracker.core.model.Tracking
 import io.github.paixent.gymtracker.core.model.Workout
@@ -51,16 +52,31 @@ class CoinRepositoryTest : DatabaseTest() {
     @Test
     fun `Startguthaben und Kaeufe bleiben immer`() = runTest {
         coins.syncEarned(listOf(start, monday))
-        RoomGymRepository(db).buyItem(GymItem.MATTE, date = day)
+        gymRepository().buyItem(GymItem.MATTE, date = day)
         coins.syncEarned(emptyList())
         assertEquals(listOf(CoinReason.KAUF, CoinReason.START), coins.observeAll().first().map { it.reason }.sortedBy { it.name })
         assertEquals(200, coins.observeBalance().first())
     }
 
     @Test
-    fun `Abgleich nimmt keine Kaeufe an`() {
-        assertThrows(IllegalArgumentException::class.java) {
-            runBlocking { coins.syncEarned(listOf(CoinEntry("kauf:1", -100, CoinReason.KAUF, day))) }
+    fun `Erfolge und Renovierungen bleiben beim Abgleich unberuehrt`() = runTest {
+        sync(today = day)
+        val achievement = CoinEntry("erfolg:erstes", 25, CoinReason.ERFOLG, day)
+        db.coinDao().insert(achievement.toRow())
+        gymRepository().renovate(Renovation.MUELL, day)
+        assertEquals(emptyList<String>(), sync(today = day))
+        assertEquals(
+            listOf(CoinEntry("reno:muell", -100, CoinReason.RENOVIERUNG, day), achievement, start),
+            coins.observeAll().first(),
+        )
+    }
+
+    @Test
+    fun `Abgleich nimmt nur an, was sich aus dem Verlauf ergibt`() {
+        for (reason in listOf(CoinReason.KAUF, CoinReason.VERKAUF, CoinReason.ERFOLG, CoinReason.RENOVIERUNG)) {
+            assertThrows(IllegalArgumentException::class.java) {
+                runBlocking { coins.syncEarned(listOf(CoinEntry("x:1", -100, reason, day))) }
+            }
         }
     }
 

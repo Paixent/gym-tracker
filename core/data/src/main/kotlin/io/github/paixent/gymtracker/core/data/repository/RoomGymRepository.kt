@@ -12,13 +12,20 @@ import io.github.paixent.gymtracker.core.model.GameRules
 import io.github.paixent.gymtracker.core.model.GridCell
 import io.github.paixent.gymtracker.core.model.GymItem
 import io.github.paixent.gymtracker.core.model.GymState
+import io.github.paixent.gymtracker.core.model.GymStyle
 import io.github.paixent.gymtracker.core.model.OwnedItem
+import io.github.paixent.gymtracker.core.model.Renovation
 import io.github.paixent.gymtracker.core.model.nextUpgradePrice
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import java.time.LocalDate
 
-internal class RoomGymRepository(private val db: GymDatabase, private val rules: GameRules = GameRules()) : GymRepository {
+internal class RoomGymRepository(
+    private val db: GymDatabase,
+    private val rules: GameRules = GameRules(),
+    /** Das Aussehen steht in den Einstellungen, weil es vor der Datenbank gebraucht wird. */
+    private val setGymStyle: suspend (GymStyle) -> Unit,
+) : GymRepository {
     private val dao = db.gymDao()
     private val coins = db.coinDao()
 
@@ -32,6 +39,7 @@ internal class RoomGymRepository(private val db: GymDatabase, private val rules:
                     floorId = state.floorId,
                     ownedDecor = state.ownedDecor.toSet(),
                     savingsGoal = state.savingsGoal?.let(GymItem::byId),
+                    renovated = state.renovated.mapNotNullTo(LinkedHashSet(), Renovation::byId),
                 )
             }
 
@@ -40,6 +48,8 @@ internal class RoomGymRepository(private val db: GymDatabase, private val rules:
         if (ledger.canAfford(item.price)) {
             val id = dao.insert(GymItemRow(0, item.id, level = 1, cell?.x, cell?.y, rotation))
             coins.insert(checkNotNull(ledger.buy(OwnedItem(id, item), date)).toRow())
+            val state = stateRow()
+            if (state.savingsGoal == item.id) dao.upsert(state.copy(savingsGoal = null))
             PurchaseResult.Bought(id)
         } else {
             ledger.tooFewCoins(item.price)
@@ -72,9 +82,30 @@ internal class RoomGymRepository(private val db: GymDatabase, private val rules:
         }
     }
 
+    override suspend fun renovate(renovation: Renovation, date: LocalDate): PurchaseResult {
+        val result = db.withWriteTransaction {
+            val state = stateRow()
+            if (renovation.id in state.renovated) {
+                PurchaseResult.NotAvailable
+            } else {
+                pay(renovation.price, { it.renovate(renovation, date) }) {
+                    dao.upsert(state.copy(renovated = state.renovated + renovation.id))
+                    PurchaseResult.Bought()
+                }
+            }
+        }
+        if (renovation == Renovation.CLEAN && result is PurchaseResult.Bought) setGymStyle(GymStyle.CLEAN)
+        return result
+    }
+
+    override suspend fun setStyle(style: GymStyle) {
+        if (style != GymStyle.CLEAN || Renovation.CLEAN.id in stateRow().renovated) setGymStyle(style)
+    }
+
     override suspend fun buyDecor(id: String, price: Int, date: LocalDate) = db.withWriteTransaction {
         val state = stateRow()
-        if (id in state.ownedDecor) {
+        val renovation = DECOR_NEEDS[id.substringBefore(':')]
+        if (renovation == null || renovation.id !in state.renovated || id in state.ownedDecor) {
             PurchaseResult.NotAvailable
         } else {
             pay(price, { it.buyDecor(id, price, date) }) {
@@ -98,9 +129,9 @@ internal class RoomGymRepository(private val db: GymDatabase, private val rules:
 
     override suspend fun placeItem(id: Long, cell: GridCell?, rotation: Int) = dao.place(id, cell?.x, cell?.y, rotation)
 
-    override suspend fun setWall(id: String) = changeState { it.copy(wallId = id) }
+    override suspend fun setWall(id: String) = changeState { if (it.owns("wand", id)) it.copy(wallId = id) else it }
 
-    override suspend fun setFloor(id: String) = changeState { it.copy(floorId = id) }
+    override suspend fun setFloor(id: String) = changeState { if (it.owns("boden", id)) it.copy(floorId = id) else it }
 
     override suspend fun setSavingsGoal(item: GymItem?) = changeState { it.copy(savingsGoal = item?.id) }
 
@@ -123,6 +154,11 @@ internal class RoomGymRepository(private val db: GymDatabase, private val rules:
 
     private suspend fun changeState(change: (GymStateRow) -> GymStateRow) = db.withWriteTransaction { dao.upsert(change(stateRow())) }
 }
+
+/** Welche Renovierung vor welcher Deko kommt. */
+private val DECOR_NEEDS = mapOf("wand" to Renovation.WAENDE, "boden" to Renovation.BODEN)
+
+private fun GymStateRow.owns(kind: String, id: String) = id == "standard" || "$kind:$id" in ownedDecor
 
 /** Null, wenn es das Gerät in dieser Version der App nicht mehr gibt. */
 private fun GymItemRow.toOwnedItem(): OwnedItem? = GymItem.byId(itemId)?.let { item ->

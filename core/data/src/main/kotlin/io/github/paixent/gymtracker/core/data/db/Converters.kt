@@ -23,6 +23,12 @@ internal object Converters {
     fun jsonToStrings(value: String): List<String> = Json.decodeFromString(value)
 
     @ColumnTypeConverter
+    fun idsToJson(value: List<Long?>): String = Json.encodeToString(value)
+
+    @ColumnTypeConverter
+    fun jsonToIds(value: String): List<Long?> = Json.decodeFromString(value)
+
+    @ColumnTypeConverter
     fun musclesToJson(value: List<Muscle>): String = Json.encodeToString(value)
 
     @ColumnTypeConverter

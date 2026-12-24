@@ -28,6 +28,9 @@ internal class RoomExerciseRepository(
         (bundled.load() + own).sortedWith(compareBy(collator) { it.nameDe })
     }
 
+    override fun observeMap(): Flow<Map<String, Exercise>> =
+        dao.observeAll().toDomain { rows -> (bundled.load() + rows.map { it.toExercise() }).associateBy { it.id } }
+
     override fun observeSearch(): Flow<ExerciseSearch> = observeAll().map(::ExerciseSearch).flowOn(Dispatchers.Default)
 
     override fun observe(id: String): Flow<Exercise?> =

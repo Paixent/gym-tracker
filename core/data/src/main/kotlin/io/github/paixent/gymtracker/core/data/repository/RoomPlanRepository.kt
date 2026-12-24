@@ -31,8 +31,14 @@ internal class RoomPlanRepository(private val db: GymDatabase) : PlanRepository 
             name = plan.name,
             position = old?.plan?.position ?: dao.nextPosition(),
             active = plan.active || activeId == null || activeId == old?.plan?.id,
+            mode = plan.mode,
+            missed = plan.missed,
+            cycle = emptyList(),
+            week = emptyList(),
+            anchorDate = plan.anchorDate,
+            anchorIndex = 0,
         )
-        val planId = if (old == null) dao.insert(row) else plan.id.also { if (row != old.plan) dao.update(row) }
+        val planId = if (old == null) dao.insert(row) else plan.id
         if (row.active) dao.activateOnly(planId)
 
         val days = RowSync(old?.days.orEmpty().map { it.day }.associateBy { it.id }, dao::dayExists, dao::insert, dao::update)
@@ -54,7 +60,13 @@ internal class RoomPlanRepository(private val db: GymDatabase) : PlanRepository 
         // Erst jetzt löschen: Übungen können aus einem entfernten Tag in einen anderen gewandert sein.
         dao.deleteExercises(exercises.removed())
         dao.deleteDays(days.removed())
-        plan.copy(id = planId, days = savedDays, active = row.active)
+
+        // Der Rhythmus verweist auf Tage, deren Ids erst jetzt feststehen. Bei doppelten Ids zählt der erste Tag.
+        val savedIds = plan.days.map { it.id }.zip(savedDays.map { it.id }).asReversed().toMap() - 0L
+        val saved = plan.copy(id = planId, days = savedDays, active = row.active).withDayIds(savedIds)
+        val complete = row.copy(id = planId, cycle = saved.cycle, week = saved.week, anchorIndex = saved.anchorIndex)
+        if (complete != old?.plan) dao.update(complete)
+        saved
     }
 
     override suspend fun delete(id: Long) = db.withWriteTransaction {
@@ -72,11 +84,28 @@ internal class RoomPlanRepository(private val db: GymDatabase) : PlanRepository 
     }
 }
 
+/** Ersetzt die Tages-Ids im Rhythmus. Verweise auf Tage, die es nicht mehr gibt, fallen heraus, ohne dass sich das Heute verschiebt. */
+private fun Plan.withDayIds(savedIds: Map<Long, Long>): Plan {
+    fun known(id: Long?) = id == null || id in savedIds
+    val kept = cycle.filter(::known).map { it?.let(savedIds::getValue) }
+    return copy(
+        cycle = kept,
+        week = week.map { it?.let(savedIds::get) },
+        anchorIndex = cycle.take(anchorIndex).count(::known).coerceAtMost(kept.lastIndex.coerceAtLeast(0)),
+    )
+}
+
 private fun PlanTree.toPlan() = Plan(
     id = plan.id,
     name = plan.name,
     days = days.sortedBy { it.day.position }.map { it.toPlanDay() },
     active = plan.active,
+    mode = plan.mode,
+    missed = plan.missed,
+    cycle = plan.cycle,
+    week = plan.week,
+    anchorDate = plan.anchorDate,
+    anchorIndex = plan.anchorIndex,
 )
 
 private fun PlanDayTree.toPlanDay() = PlanDay(

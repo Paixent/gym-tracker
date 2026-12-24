@@ -92,7 +92,7 @@ class BackupRepositoryTest {
         phone.backups.import(file.inputStream())
 
         assertEquals(before, phone.everything())
-        val plan = phone.plans.save(io.github.paixent.gymtracker.core.model.Plan(name = "Neu"))
+        val plan = phone.plans.save(plan("Neu"))
         assertTrue(plan in phone.plans.observeAll().first())
     }
 
@@ -228,7 +228,38 @@ class BackupRepositoryTest {
         refusesRows("Satz ohne Übung", "workoutSets", set("entryId", JsonPrimitive(999)))
         refusesRows("Häkchen ohne Supplement", "intakeLogs", set("supplementId", JsonPrimitive(999)))
         refusesRows("Verschiebung ohne Supplement", "intakeSnoozes", set("supplementId", JsonPrimitive(999)))
-        for (table in listOf("exercises", "plans", "planDays", "planExercises", "workoutSets", "coinEntries", "bodyWeights", "intakeLogs", "intakeSnoozes", "gymItems", "weeklyGoals")) {
+        fun gymState(key: String, vararg values: String): Map<String, JsonElement>.() -> Map<String, JsonElement> =
+            { this + (key to (if (values.size == 1) JsonPrimitive(values[0]) else JsonArray(values.map(::JsonPrimitive)))) }
+        suspend fun refusesGymState(why: String, change: Map<String, JsonElement>.() -> Map<String, JsonElement>) = phone.refuses(
+            file.edit { root ->
+                val tables = root.getValue("tables").jsonObject
+                root + ("tables" to JsonObject(tables + ("gymState" to JsonObject(tables.getValue("gymState").jsonObject.change()))))
+            },
+            BackupException.Reason.DAMAGED,
+            why,
+        )
+        refusesGymState("Wand, die einem nicht gehört", gymState("wallId", "beton"))
+        refusesGymState("Boden, der einem nicht gehört", gymState("floorId", "estrich"))
+        refusesGymState("Doppelte Renovierung", gymState("renovated", "waende", "boden", "waende"))
+
+        refusesRows("Rhythmus mit fremdem Tag", "plans", set("cycle", JsonArray(listOf(JsonPrimitive(999)))))
+        refusesRows("Tag aus einem anderen Plan", "plans") { rows ->
+            val days = rows.single { it.getValue("name") == JsonPrimitive("Push/Pull") }.getValue("week")
+            rows.map { if (it.getValue("name") == JsonPrimitive("Alter Plan")) JsonObject(it + ("week" to days)) else it }
+        }
+        refusesRows("Woche mit sechs Tagen", "plans", set("week", JsonArray(List(6) { JsonNull })))
+        refusesRows("Stelle außerhalb des Wechsels", "plans", set("anchorIndex", JsonPrimitive(-1)))
+        refusesRows("Unbekannter Rhythmus", "plans", set("mode", JsonPrimitive("MOND")))
+        refusesRows("Training in unbekanntem Gym", "workouts", set("placeId", JsonPrimitive(999)))
+        refusesRows("Gym aus der Liste doppelt", "places") { it + JsonObject(it[0] + ("id" to JsonPrimitive(77))) }
+        refusesRows("Halber Standort", "places") { rows -> rows.map { JsonObject(it - "lon") } }
+        refusesRows("Unmöglicher Breitengrad", "places", set("lat", JsonPrimitive(91)))
+        refusesRows("Stufe über der höchsten", "gymItems", set("level", JsonPrimitive(4)))
+        val tables = listOf(
+            "places", "achievements", "exercises", "plans", "planDays", "planExercises", "workoutSets", "coinEntries", "bodyWeights",
+            "intakeLogs", "intakeSnoozes", "gymItems", "weeklyGoals",
+        )
+        for (table in tables) {
             refusesRows("Doppelte Zeile in $table", table) { it + it[0] }
         }
         refusesRows("Zwei laufende Trainings", "workouts") { rows -> rows.map { JsonObject(it - "endedAt") } }

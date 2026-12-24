@@ -1,9 +1,12 @@
 package io.github.paixent.gymtracker.core.data
 
 import io.github.paixent.gymtracker.core.data.repository.RoomPlanRepository
+import io.github.paixent.gymtracker.core.model.MissedRule
 import io.github.paixent.gymtracker.core.model.Plan
 import io.github.paixent.gymtracker.core.model.PlanDay
 import io.github.paixent.gymtracker.core.model.PlanExercise
+import io.github.paixent.gymtracker.core.model.PlanTemplate
+import io.github.paixent.gymtracker.core.model.dueOn
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -11,9 +14,11 @@ import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.time.LocalDate
 
 class PlanRepositoryTest : DatabaseTest() {
     private val plans by lazy { RoomPlanRepository(db) }
+    private val today = LocalDate.of(2026, 12, 24)
 
     private fun twoDayPlan(name: String = "Oberkörper/Unterkörper") = Plan(
         name = name,
@@ -28,6 +33,7 @@ class PlanRepositoryTest : DatabaseTest() {
             ),
             PlanDay(name = "Tag B", exercises = listOf(PlanExercise(exerciseId = "squat"))),
         ),
+        anchorDate = today,
     )
 
     @Test
@@ -156,7 +162,7 @@ class PlanRepositoryTest : DatabaseTest() {
 
     @Test
     fun `Plaene lassen sich umsortieren`() = runTest {
-        val ids = listOf("A", "B", "C").map { plans.save(Plan(name = it)).id }
+        val ids = listOf("A", "B", "C").map { plans.save(plan(it)).id }
 
         plans.reorder(listOf(ids[2], ids[0]))
 
@@ -165,21 +171,80 @@ class PlanRepositoryTest : DatabaseTest() {
 
     @Test
     fun `neue Plaene kommen ans Ende, Speichern aendert die Reihenfolge nicht`() = runTest {
-        val a = plans.save(Plan(name = "A"))
-        plans.save(Plan(name = "B"))
+        val a = plans.save(plan("A"))
+        plans.save(plan("B"))
         plans.save(a.copy(name = "A2"))
-        plans.save(Plan(name = "C"))
+        plans.save(plan("C"))
         assertEquals(listOf("A2", "B", "C"), plans.observeAll().first().map { it.name })
     }
 
     @Test
     fun `geplante Zeit und Strecke lassen sich speichern, aendern und entfernen`() = runTest {
-        val saved = plans.save(Plan(name = "P", days = listOf(PlanDay(name = "A", exercises = listOf(PlanExercise(exerciseId = "plank", seconds = 45, meters = 40))))))
+        val saved = plans.save(plan("P", listOf(PlanDay(name = "A", exercises = listOf(PlanExercise(exerciseId = "plank", seconds = 45, meters = 40))))))
         assertEquals(45 to 40, plans.observe(saved.id).first()!!.days[0].exercises[0].let { it.seconds to it.meters })
 
         val day = saved.days[0]
         val changed = saved.copy(days = listOf(day.copy(exercises = listOf(day.exercises[0].copy(seconds = 60, meters = null)))))
         plans.save(changed)
         assertEquals(changed, plans.observe(saved.id).first())
+    }
+
+    // Rhythmus
+
+    @Test
+    fun `neue Tage bekommen echte Ids, auch im Rhythmus`() = runTest {
+        val saved = plans.save(PlanTemplate.TORSO.create(today).copy(missed = MissedRule.WEITER, anchorIndex = 1))
+
+        assertEquals(saved, plans.observe(saved.id).first())
+        val (torso, limbs) = saved.days.map { it.id }
+        assertTrue(torso > 0 && limbs > 0)
+        assertEquals(listOf(torso, limbs, null), saved.cycle)
+        assertEquals(listOf(torso, null, limbs, null, torso, null, null), saved.week)
+        assertEquals(PlanTemplate.TORSO.create(today).days.map { it.name }, saved.days.map { it.name })
+        assertEquals(Triple(MissedRule.WEITER, today, 1), Triple(saved.missed, saved.anchorDate, saved.anchorIndex))
+
+        val other = plans.save(PlanTemplate.TORSO.create(today))
+        assertTrue("Dieselben negativen Ids in einem anderen Plan", other.days.map { it.id }.none { it in listOf(torso, limbs) })
+        assertEquals(saved, plans.observe(saved.id).first())
+    }
+
+    @Test
+    fun `ein Tag kommt in den laufenden Plan dazu`() = runTest {
+        val saved = plans.save(PlanTemplate.UPPER.create(today))
+
+        val changed = plans.save(saved.copy(days = saved.days + PlanDay(-1, "Arme"), week = saved.week.dropLast(1) + -1L))
+
+        assertEquals(changed, plans.observe(saved.id).first())
+        assertEquals(saved.days, changed.days.dropLast(1))
+        assertEquals(changed.days.last().id, changed.week.last())
+        assertEquals(saved.cycle, changed.cycle)
+    }
+
+    @Test
+    fun `Verweise auf geloeschte Tage verschwinden, heute bleibt dasselbe dran`() = runTest {
+        val saved = plans.save(PlanTemplate.PPL.create(today).copy(anchorIndex = 2))
+        val (_, pull, legs) = saved.days
+
+        val changed = plans.save(saved.copy(days = listOf(pull, legs)))
+
+        assertEquals(changed, plans.observe(saved.id).first())
+        assertEquals(listOf(pull.id, legs.id, null), changed.cycle)
+        assertEquals(listOf(null, null, pull.id, null, legs.id, null, null), changed.week)
+        assertEquals("Beine", changed.dueOn(today, today)?.day?.name)
+
+        val empty = plans.save(changed.copy(days = emptyList(), cycle = changed.cycle.filterNotNull()))
+        assertEquals(emptyList<Long?>(), empty.cycle)
+        assertEquals(0, empty.anchorIndex)
+    }
+
+    @Test
+    fun `eine Kopie verweist auf ihre eigenen Tage`() = runTest {
+        val original = plans.save(PlanTemplate.TORSO.create(today))
+
+        val copy = plans.save(original.copy(id = 0, active = false))
+
+        assertEquals(copy, plans.observe(copy.id).first())
+        assertEquals(copy.days.map { it.id } + null, copy.cycle)
+        assertEquals(original, plans.observe(original.id).first())
     }
 }

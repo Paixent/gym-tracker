@@ -8,7 +8,6 @@ import io.github.paixent.gymtracker.core.data.repository.RoomWorkoutRepository
 import io.github.paixent.gymtracker.core.model.Equipment
 import io.github.paixent.gymtracker.core.model.Exercise
 import io.github.paixent.gymtracker.core.model.Muscle
-import io.github.paixent.gymtracker.core.model.Plan
 import io.github.paixent.gymtracker.core.model.PlanDay
 import io.github.paixent.gymtracker.core.model.PlanExercise
 import io.github.paixent.gymtracker.core.model.Tracking
@@ -60,6 +59,20 @@ class ExerciseRepositoryTest : DatabaseTest() {
         assertEquals(Equipment.LANGHANTEL, bench.equipment)
         assertTrue(Muscle.BRUST in bench.primary)
         assertNull("Übungen ohne Zeichnung sind erlaubt", all.single { it.id == "cable-hip-abduction" }.images)
+    }
+
+    @Test
+    fun `fuer die Statistik sind auch geloeschte eigene Uebungen dabei`() = runTest {
+        val used = exercises.add(own)
+        RoomPlanRepository(db).save(plan("P", listOf(PlanDay(name = "A", exercises = listOf(PlanExercise(exerciseId = used.id))))))
+        exercises.delete(used.id)
+
+        val all = exercises.observeMap().first()
+
+        assertEquals(362, all.size)
+        assertEquals(used, all[used.id])
+        assertEquals("Bankdrücken", all.getValue("barbell-bench-press").nameDe.take(11))
+        assertFalse(used.id in exercises.observeAll().first().map { it.id })
     }
 
     @Test
@@ -121,7 +134,7 @@ class ExerciseRepositoryTest : DatabaseTest() {
     @Test
     fun `Uebung in einem Plan verschwindet nur aus der Liste`() = runTest {
         val added = exercises.add(own)
-        RoomPlanRepository(db).save(Plan(name = "P", days = listOf(PlanDay(name = "A", exercises = listOf(PlanExercise(exerciseId = added.id))))))
+        RoomPlanRepository(db).save(plan("P", listOf(PlanDay(name = "A", exercises = listOf(PlanExercise(exerciseId = added.id))))))
         exercises.delete(added.id)
         assertEquals(added, exercises.observe(added.id).first())
         assertFalse(exercises.observeAll().first().any { it.id == added.id })
@@ -130,7 +143,7 @@ class ExerciseRepositoryTest : DatabaseTest() {
     @Test
     fun `Loeschen laesst sich rueckgaengig machen`() = runTest {
         val used = exercises.add(own)
-        RoomPlanRepository(db).save(Plan(name = "P", days = listOf(PlanDay(name = "A", exercises = listOf(PlanExercise(exerciseId = used.id))))))
+        RoomPlanRepository(db).save(plan("P", listOf(PlanDay(name = "A", exercises = listOf(PlanExercise(exerciseId = used.id))))))
         val unused = exercises.add(own)
         for (exercise in listOf(used, unused)) {
             exercises.delete(exercise.id)
@@ -162,7 +175,7 @@ class ExerciseRepositoryTest : DatabaseTest() {
     @Test
     fun `Foto einer ausgeblendeten Uebung bleibt`() = runTest {
         val added = exercises.add(own.copy(photoPath = photo("bild").path))
-        RoomPlanRepository(db).save(Plan(name = "P", days = listOf(PlanDay(name = "A", exercises = listOf(PlanExercise(exerciseId = added.id))))))
+        RoomPlanRepository(db).save(plan("P", listOf(PlanDay(name = "A", exercises = listOf(PlanExercise(exerciseId = added.id))))))
         exercises.delete(added.id)
         assertEquals("bild", File(exercises.observe(added.id).first()!!.photoPath!!).readText())
     }
@@ -177,7 +190,7 @@ class ExerciseRepositoryTest : DatabaseTest() {
     @Test
     fun `Aendern holt eine geloeschte Uebung nicht zurueck in die Auswahl`() = runTest {
         val added = exercises.add(own)
-        RoomPlanRepository(db).save(Plan(name = "P", days = listOf(PlanDay(name = "A", exercises = listOf(PlanExercise(exerciseId = added.id))))))
+        RoomPlanRepository(db).save(plan("P", listOf(PlanDay(name = "A", exercises = listOf(PlanExercise(exerciseId = added.id))))))
         exercises.delete(added.id)
         exercises.update(added.copy(nameDe = "Umbenannt"))
         assertEquals("Umbenannt", exercises.observe(added.id).first()?.nameDe)

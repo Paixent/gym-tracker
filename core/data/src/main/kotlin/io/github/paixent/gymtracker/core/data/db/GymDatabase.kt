@@ -19,6 +19,7 @@ import kotlinx.coroutines.Dispatchers
         PlanRow::class,
         PlanDayRow::class,
         PlanExerciseRow::class,
+        PlaceRow::class,
         WorkoutRow::class,
         WorkoutEntryRow::class,
         WorkoutSetRow::class,
@@ -31,6 +32,7 @@ import kotlinx.coroutines.Dispatchers
         CoinEntryRow::class,
         GymItemRow::class,
         GymStateRow::class,
+        AchievementRow::class,
         WeeklyGoalRow::class,
     ],
 )
@@ -38,12 +40,14 @@ import kotlinx.coroutines.Dispatchers
 internal abstract class GymDatabase : RoomDatabase() {
     abstract fun exerciseDao(): ExerciseDao
     abstract fun planDao(): PlanDao
+    abstract fun placeDao(): PlaceDao
     abstract fun workoutDao(): WorkoutDao
     abstract fun sickDao(): SickDao
     abstract fun bodyWeightDao(): BodyWeightDao
     abstract fun supplementDao(): SupplementDao
     abstract fun coinDao(): CoinDao
     abstract fun gymDao(): GymDao
+    abstract fun achievementDao(): AchievementDao
     abstract fun weeklyGoalDao(): WeeklyGoalDao
     abstract fun backupDao(): BackupDao
 

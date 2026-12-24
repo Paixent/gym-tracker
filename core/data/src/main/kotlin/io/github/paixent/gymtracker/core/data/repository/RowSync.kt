@@ -4,7 +4,7 @@ package io.github.paixent.gymtracker.core.data.repository
  * Gleicht eine Liste mit den Zeilen in der Datenbank ab und schreibt nur, was sich geändert hat.
  *
  * Eine Id bleibt, wenn sie zu [old] gehört oder noch nirgends vergeben ist. Sonst entsteht eine neue
- * Zeile, etwa bei Kopien oder doppelt übergebenen Einträgen.
+ * Zeile, etwa bei Kopien, doppelt übergebenen Einträgen oder einer vorläufigen negativen Id.
  */
 internal class RowSync<R>(
     private val old: Map<Long, R>,
@@ -22,7 +22,7 @@ internal class RowSync<R>(
             if (after != before) update(after)
             return id
         }
-        val free = id != 0L && !exists(id)
+        val free = id > 0L && !exists(id)
         return insert(row(if (free) id else 0)).also(kept::add)
     }
 
