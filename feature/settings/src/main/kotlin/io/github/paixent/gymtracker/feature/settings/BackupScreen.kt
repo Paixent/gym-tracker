@@ -1,6 +1,7 @@
 package io.github.paixent.gymtracker.feature.settings
 
 import android.content.ActivityNotFoundException
+import android.net.Uri
 import android.text.format.Formatter
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -31,8 +32,9 @@ import io.github.paixent.gymtracker.core.ui.Text
 import io.github.paixent.gymtracker.core.ui.gymViewModel
 import java.time.ZoneId
 
+/** [beforeUpdate] ist der Stand, den die App vor dem letzten Update bei sich behalten hat. */
 @Composable
-fun BackupScreen(viewModel: BackupViewModel = gymViewModel { BackupViewModel(it) }) {
+fun BackupScreen(beforeUpdate: Uri?, viewModel: BackupViewModel = gymViewModel { BackupViewModel(it) }) {
     val navigator = LocalNavigator.current
     val context = LocalContext.current
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -78,6 +80,7 @@ fun BackupScreen(viewModel: BackupViewModel = gymViewModel { BackupViewModel(it)
         Section("Mehr") {
             RowList {
                 ListRow("Aus einer Datei zurückholen", "Zum Beispiel von deinem alten Handy", onTap = { open { pickFile.launch(arrayOf("application/json", "application/zip", "application/octet-stream")) } })
+                if (beforeUpdate != null) ListRow("Stand vor dem letzten Update", "Falls nach einem Update etwas fehlt", onTap = { viewModel.ask(beforeUpdate, say) })
                 if (state is BackupViewModel.State.Ready) ListRow("Anderen Ordner nehmen", onTap = { open { pickFolder.launch(null) } })
             }
         }

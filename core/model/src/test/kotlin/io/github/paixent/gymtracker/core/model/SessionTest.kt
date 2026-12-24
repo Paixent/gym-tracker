@@ -40,15 +40,15 @@ class SessionTest {
     }
 
     @Test
-    fun `exercises for time and distance start without reps`() {
-        assertEquals(List(3) { WorkoutSet() }, start(plan(PLANK)).sets)
-        assertEquals(List(3) { WorkoutSet() }, start(plan(RUN)).sets)
+    fun `exercises for time and distance start with a usual value instead of reps`() {
+        assertEquals(List(3) { WorkoutSet(seconds = 45) }, start(plan(PLANK)).sets)
+        assertEquals(List(3) { WorkoutSet(seconds = 720, meters = 2_000) }, start(plan(RUN)).sets)
     }
 
     @Test
     fun `planned time and distance fill the first training`() {
-        assertEquals(List(3) { WorkoutSet(seconds = 45) }, start(plan(PLANK).copy(seconds = 45)).sets)
-        assertEquals(List(3) { WorkoutSet(meters = 2_000) }, start(plan(RUN).copy(meters = 2_000)).sets)
+        assertEquals(List(3) { WorkoutSet(seconds = 60) }, start(plan(PLANK).copy(seconds = 60)).sets)
+        assertEquals(List(3) { WorkoutSet(seconds = 720, meters = 5_000) }, start(plan(RUN).copy(meters = 5_000)).sets)
     }
 
     @Test
@@ -221,7 +221,7 @@ class SessionTest {
         val workout = emptyWorkout(now, null).addExercise(BENCH, last).addExercise(PULL_UP, last)
         assertEquals(listOf(40.0, 80.0, 80.0), workout.entries[0].sets.map { it.weightKg })
         assertEquals(List(3) { WorkoutSet(reps = 8) }, workout.entries[1].sets)
-        assertEquals(List(3) { WorkoutSet() }, workout.addExercise(PLANK, last).entries[2].sets)
+        assertEquals(List(3) { WorkoutSet(seconds = 45) }, workout.addExercise(PLANK, last).entries[2].sets)
         assertEquals(0, workout.doneSets)
     }
 

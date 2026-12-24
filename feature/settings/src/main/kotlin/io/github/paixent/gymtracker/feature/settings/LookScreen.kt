@@ -74,6 +74,7 @@ import io.github.paixent.gymtracker.core.ui.Screen
 import io.github.paixent.gymtracker.core.ui.Section
 import io.github.paixent.gymtracker.core.ui.SectionTitle
 import io.github.paixent.gymtracker.core.ui.SplitRow
+import io.github.paixent.gymtracker.core.ui.Swatches
 import io.github.paixent.gymtracker.core.ui.Text
 import io.github.paixent.gymtracker.core.ui.drawPlate
 import io.github.paixent.gymtracker.core.ui.frame
@@ -271,22 +272,6 @@ private fun DrawScope.rack(steel: Long, plate: Long, bar: Long) {
 }
 
 // ---------------------------------------------------------------- Farben
-
-/** Runde Farbfelder in einer Reihe. */
-@Composable
-internal fun Swatches(colors: List<Pair<String, Int>>, value: Int, onChoose: (Int) -> Unit) {
-    val line = Gym.colors
-    Row(Modifier.fillMaxWidth()) {
-        for ((name, color) in colors) {
-            val chosen = color == value
-            Box(
-                Modifier.weight(1f).height(48.dp).selectable(chosen, null, null, role = Role.RadioButton) { onChoose(color) }.semantics { contentDescription = name }
-                    .then(if (chosen) Modifier.frame(Color.Transparent, line.accentLine, width = 2.dp) else Modifier),
-                contentAlignment = Alignment.Center,
-            ) { Spacer(Modifier.size(32.dp).frame(Color(color or OPAQUE), line.lineStrong, 16.dp)) }
-        }
-    }
-}
 
 private enum class Knob(val label: String, val ends: String, val max: Int) {
     HUE("Farbton", "", 360),

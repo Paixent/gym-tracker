@@ -138,7 +138,7 @@ private fun Page(app: GymApp, navigator: Navigator, route: Route) {
                 Route.Settings -> SettingsScreen(BuildConfig.VERSION_NAME, app.updates)
                 Route.Look -> LookScreen()
                 Route.Figure -> Unit
-                Route.Backup -> BackupScreen()
+                Route.Backup -> BackupScreen(remember { UpdateBackup.uri(app) })
                 Route.Licenses -> LicensesScreen()
             }
         }

@@ -1,8 +1,13 @@
 package io.github.paixent.gymtracker
 
+import android.Manifest.permission.POST_NOTIFICATIONS
 import android.app.Activity
+import android.content.pm.PackageManager.PERMISSION_GRANTED
+import android.os.Build
 import android.os.VibrationEffect
 import android.os.Vibrator
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -40,10 +45,11 @@ import io.github.paixent.gymtracker.core.ui.Tab
 import io.github.paixent.gymtracker.core.ui.ToastHost
 import io.github.paixent.gymtracker.core.ui.rememberNavigator
 import io.github.paixent.gymtracker.feature.settings.UpdateSheet
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.collectLatest
 import java.time.Duration
 import java.time.Instant
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.first
 
 /** Bis hierhin wächst die Schrift mit der Einstellung des Handys mit. */
 private const val MAX_FONT_SCALE = 1.3f
@@ -61,6 +67,7 @@ fun AppFrame(app: GymApp, design: DesignControl, wanted: MutableState<Route?>) {
         DesignHost(design) {
             SystemBars(light = design.design.background == AppBackground.HELL)
             Watch(app, navigator)
+            AskToNotify(app)
             LaunchedEffect(wanted.value) {
                 if (wanted.value == Route.Training) openTraining(app, navigator)
                 wanted.value = null
@@ -98,6 +105,18 @@ private fun SystemBars(light: Boolean) {
             isAppearanceLightStatusBars = light
             isAppearanceLightNavigationBars = light
         }
+    }
+}
+
+/** Fragt bei der ersten Pause, ob die App Bescheid geben darf. Vorher wüsste niemand, wofür. Nach einem Nein fragt sie nicht noch einmal. */
+@Composable
+private fun AskToNotify(app: GymApp) {
+    val activity = LocalContext.current as? Activity ?: return
+    val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
+    if (Build.VERSION.SDK_INT >= 33) LaunchedEffect(app) {
+        app.data.session.rest.first { it != null }
+        val allowed = activity.checkSelfPermission(POST_NOTIFICATIONS) == PERMISSION_GRANTED
+        if (!allowed && app.data.settings.settings.first().restReminder && !activity.shouldShowRequestPermissionRationale(POST_NOTIFICATIONS)) ask.launch(POST_NOTIFICATIONS)
     }
 }
 
