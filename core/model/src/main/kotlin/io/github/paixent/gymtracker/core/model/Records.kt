@@ -56,10 +56,14 @@ internal class RecordBook(private val exercises: Map<String, Exercise>) {
 
     fun addEntry(workout: Workout, entry: WorkoutEntry) {
         val tracking = exercises[entry.exerciseId]?.tracking
+        var bestOfExercise = best[entry.exerciseId]
         for (set in entry.sets) {
             val weight = set.comparableWeightKg(tracking) ?: continue
-            val record = RecordSet(workout, set, set.oneRepMaxKg(tracking, workout.bodyWeightKg))
-            best.getOrPut(entry.exerciseId, ::Best).add(record, weight)
+            val known = bestOfExercise ?: Best().also {
+                best[entry.exerciseId] = it
+                bestOfExercise = it
+            }
+            known.add(workout, set, weight, set.oneRepMaxKg(tracking, workout.bodyWeightKg))
         }
     }
 
@@ -74,7 +78,9 @@ internal class RecordBook(private val exercises: Map<String, Exercise>) {
             val tracking = exercises[entry.exerciseId]?.tracking
             entry.sets.forEachIndexed { setIndex, set ->
                 val weight = set.comparableWeightKg(tracking) ?: return@forEachIndexed
-                val candidate = Candidate(entryIndex, setIndex, set, weight, set.oneRepMaxKg(tracking, workout.bodyWeightKg))
+                val oneRepMax = set.oneRepMaxKg(tracking, workout.bodyWeightKg)
+                if (!old.isBeatenBy(weight, set.reps ?: 0, oneRepMax)) return@forEachIndexed
+                val candidate = Candidate(entryIndex, setIndex, set, weight, oneRepMax)
                 today.getOrPut(entry.exerciseId, ::Candidates).add(candidate, old)
             }
         }
@@ -82,26 +88,30 @@ internal class RecordBook(private val exercises: Map<String, Exercise>) {
             .sortedWith(compareBy({ it.entryIndex }, { it.setIndex }))
     }
 
+    /** Legt nur bei einer neuen Bestleistung etwas an, denn hier kommt jeder Satz aus allen Jahren vorbei. */
     private class Best {
         var heaviest: RecordSet? = null
         var heaviestKg = 0.0
         var oneRepMax: RecordSet? = null
         val repsByWeight = ArrayList<RecordSet>()
 
-        fun add(record: RecordSet, weight: Double) {
-            val reps = record.set.reps ?: 0
+        fun add(workout: Workout, set: WorkoutSet, weight: Double, max: Double?) {
+            val reps = set.reps ?: 0
             val heavy = heaviest
             if (heavy == null || weight > heaviestKg || weight == heaviestKg && reps > (heavy.set.reps ?: 0)) {
-                heaviest = record
+                heaviest = RecordSet(workout, set, max)
                 heaviestKg = weight
             }
-            if (record.oneRepMaxKg.beats(oneRepMax?.oneRepMaxKg) || oneRepMax == null && record.oneRepMaxKg != null) oneRepMax = record
+            if (max.beats(oneRepMax?.oneRepMaxKg) || oneRepMax == null && max != null) oneRepMax = RecordSet(workout, set, max)
             if (reps > repsFrom(weight)) {
                 repsByWeight.removeAll { (it.set.weightKg ?: 0.0) <= weight && (it.set.reps ?: 0) <= reps }
                 val at = repsByWeight.indexOfFirst { (it.set.weightKg ?: 0.0) < weight }
-                repsByWeight.add(if (at < 0) repsByWeight.size else at, record)
+                repsByWeight.add(if (at < 0) repsByWeight.size else at, RecordSet(workout, set, max))
             }
         }
+
+        fun isBeatenBy(weight: Double, reps: Int, max: Double?): Boolean =
+            weight > heaviestKg || reps > repsFrom(weight) || max.beats(oneRepMax?.oneRepMaxKg)
 
         /** Meiste Wiederholungen mit diesem Gewicht oder mehr, 0 ohne Vergleich. */
         fun repsFrom(weight: Double): Int {
