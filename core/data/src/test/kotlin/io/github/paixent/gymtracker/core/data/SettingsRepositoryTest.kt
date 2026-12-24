@@ -31,7 +31,7 @@ class SettingsRepositoryTest : DatabaseTest() {
     private var job = Job()
     private val settings by lazy { create() }
 
-    private fun create() = DataStoreSettingsRepository(files, RoomWeeklyGoalRepository(db), CoroutineScope(Dispatchers.IO + job)) { today }
+    private fun create() = DataStoreSettingsRepository(files, lazyOf(RoomWeeklyGoalRepository(db)), CoroutineScope(Dispatchers.IO + job)) { today }
 
     /** Wie ein Neustart der App: DataStore erlaubt pro Datei nur eine offene Instanz. */
     private suspend fun restarted(): DataStoreSettingsRepository {

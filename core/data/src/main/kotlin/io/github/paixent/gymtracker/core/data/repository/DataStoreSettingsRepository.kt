@@ -26,26 +26,32 @@ import java.time.LocalDate
 
 internal class DataStoreSettingsRepository(
     directory: File,
-    private val goals: RoomWeeklyGoalRepository,
+    /** Entsteht wie [store] erst bei Bedarf, damit [startDesign] vor dem ersten Bild nichts anderes lädt. */
+    goals: Lazy<RoomWeeklyGoalRepository>,
     scope: CoroutineScope,
     private val today: () -> LocalDate = LocalDate::now,
 ) : SettingsRepository {
-    private val store = PreferenceDataStoreFactory.create(
-        corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
-        scope = scope,
-        produceFile = { File(directory, "settings.preferences_pb") },
-    )
+    private val goals by goals
+    private val store by lazy {
+        PreferenceDataStoreFactory.create(
+            corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
+            scope = scope,
+            produceFile = { File(directory, "settings.preferences_pb") },
+        )
+    }
 
     /** Kopie des Aussehens als eine Zeile Text, etwa „364F29 DUNKEL“. */
     private val startDesignFile = File(directory, "start-design")
 
-    override val settings: Flow<AppSettings> = store.data
-        .catch { if (it is IOException) emit(emptyPreferences()) else throw it }
-        .map(::read)
-        .distinctUntilChanged()
-        // Holt die Kopie nach, falls die App zwischen beiden Schreibvorgängen beendet wurde.
-        .onEach { copyDesign(it.design) }
-        .flowOn(Dispatchers.IO)
+    override val settings: Flow<AppSettings> by lazy {
+        store.data
+            .catch { if (it is IOException) emit(emptyPreferences()) else throw it }
+            .map(::read)
+            .distinctUntilChanged()
+            // Holt die Kopie nach, falls die App zwischen beiden Schreibvorgängen beendet wurde.
+            .onEach { copyDesign(it.design) }
+            .flowOn(Dispatchers.IO)
+    }
 
     override suspend fun update(change: (AppSettings) -> AppSettings): AppSettings = read(
         store.edit { preferences ->

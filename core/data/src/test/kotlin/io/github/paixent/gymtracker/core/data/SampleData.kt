@@ -68,7 +68,7 @@ internal class Phone(context: Application, val directory: File) {
     val gym: GymRepository = RoomGymRepository(db)
     val coins: CoinRepository = RoomCoinRepository(db)
     val weeklyGoals: WeeklyGoalRepository = goals
-    val settings = DataStoreSettingsRepository(directory, goals, CoroutineScope(Dispatchers.IO + job)) { today }
+    val settings = DataStoreSettingsRepository(directory, lazyOf(goals), CoroutineScope(Dispatchers.IO + job)) { today }
     val backups: BackupRepository = JsonBackupRepository(db, settings, photos, appVersion = "1.2.3") { Instant.parse("2026-12-24T20:00:00Z") }
 
     suspend fun close() {
