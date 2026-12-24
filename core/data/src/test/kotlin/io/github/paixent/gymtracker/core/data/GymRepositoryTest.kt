@@ -60,16 +60,19 @@ class GymRepositoryTest : DatabaseTest() {
         assertEquals(299, balance())
     }
 
+    /** Viele Runden, weil sich Käufe ohne Transaktion nur manchmal überholen. */
     @Test
-    fun `zwei Kaeufe im selben Moment, aber Geld nur fuer einen`() = runTest {
-        earn(300)
-        val results = withContext(Dispatchers.IO) {
-            List(8) { async { gym.buyItem(GymItem.LANGHANTEL, date = today) } }.awaitAll()
+    fun `gleichzeitige Kaeufe, aber Geld nur fuer einen`() = runTest {
+        for (round in 1..30) {
+            earn(300 * round)
+            val results = withContext(Dispatchers.IO) {
+                List(8) { async { gym.buyItem(GymItem.LANGHANTEL, date = today) } }.awaitAll()
+            }
+            assertEquals("Runde $round", 1, results.count { it is PurchaseResult.Bought })
+            assertEquals(7, results.count { it == PurchaseResult.TooFewCoins(missing = 300) })
+            assertEquals(round, gym.observe().first().items.size)
+            assertEquals(0, balance())
         }
-        assertEquals(1, results.count { it is PurchaseResult.Bought })
-        assertEquals(7, results.count { it == PurchaseResult.TooFewCoins(missing = 300) })
-        assertEquals(1, gym.observe().first().items.size)
-        assertEquals(0, balance())
     }
 
     @Test
