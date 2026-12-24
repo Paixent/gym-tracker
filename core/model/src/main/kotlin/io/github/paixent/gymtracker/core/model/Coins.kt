@@ -145,3 +145,17 @@ class CoinLedger(val entries: List<CoinEntry>) {
 
     private fun nextKey(prefix: String): String = prefix + (entries.count { it.key.startsWith(prefix) } + 1)
 }
+
+/** Wofür es diese Coins gab oder was sie gekostet hat. Käufe nennt nur das Gym beim Namen. */
+val CoinEntry.textDe: String
+    get() = when (reason) {
+        CoinReason.START -> "Startguthaben"
+        CoinReason.BESUCH -> "Gym-Besuch"
+        CoinReason.WOCHENZIEL -> "Wochenziel erreicht"
+        CoinReason.REKORD -> "Neuer Rekord"
+        CoinReason.COMEBACK -> "Zurück nach der Pause"
+        CoinReason.KAUF -> "Kauf im Laden"
+        CoinReason.VERKAUF -> "Verkauf"
+        CoinReason.ERFOLG -> Achievement.byId(key.substringAfter(':'))?.let { "Erfolg: ${it.nameDe}" } ?: "Erfolg"
+        CoinReason.RENOVIERUNG -> Renovation.entries.find { it.id == key.substringAfter(':') }?.nameDe ?: "Renovierung"
+    }

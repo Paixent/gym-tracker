@@ -2,6 +2,7 @@ package io.github.paixent.gymtracker.core.model
 
 import java.time.Duration
 import java.time.LocalDate
+import java.time.LocalTime
 import java.time.YearMonth
 import java.time.temporal.ChronoUnit
 import kotlin.math.abs
@@ -80,3 +81,46 @@ fun formatRelativeDate(date: LocalDate, today: LocalDate): String = when (Chrono
     in 2L..6L -> WEEKDAYS[date.dayOfWeek.value - 1]
     else -> if (date.year == today.year) formatDay(date) else "${formatDay(date)} ${date.year}"
 }
+
+/** „Mo“ bis „So“ */
+val WEEKDAYS_SHORT: List<String> = WEEKDAYS.map { it.take(2) }
+
+/** „Mittwoch“ */
+val LocalDate.weekdayName: String get() = WEEKDAYS[dayOfWeek.value - 1]
+
+/** Name eines Wochentags, 0 ist Montag. */
+fun weekdayName(index: Int): String = WEEKDAYS[index]
+
+/** „Mittwoch, 24. Dezember“ */
+fun formatDayWithWeekday(date: LocalDate): String = "${date.weekdayName}, ${formatDay(date)}"
+
+/** „Dezember“ */
+val YearMonth.nameDe: String get() = MONTHS[monthValue - 1]
+
+/** „Dez“ */
+val YearMonth.shortNameDe: String get() = nameDe.take(3)
+
+/** „1 Satz“, „18 Sätze“ */
+fun plural(count: Int, one: String, many: String): String = "${formatNumber(count)} ${if (count == 1) one else many}"
+
+/** Eine Nachkommastelle, wenn nötig: „12,5“ */
+fun formatDecimal(value: Double): String = formatWeight(Math.round(value * 10) / 10.0)
+
+/** „8:00“ */
+fun formatTime(time: LocalTime): String = "${time.hour}:${twoDigits(time.minute.toLong())}"
+
+/** Ein Satz in Kurzform: „60 × 10“, „+10 × 8“, „12 Wdh“, „45 s“ oder „2,5 km“ */
+fun WorkoutSet.text(tracking: Tracking?): String {
+    val weight = weightKg ?: 0.0
+    val count = reps ?: 0
+    return when (tracking) {
+        Tracking.ZEIT -> "${seconds ?: 0} s"
+        Tracking.STRECKE -> "${formatDecimal((meters ?: 0) / 1000.0)} km"
+        Tracking.KOERPERGEWICHT_WDH -> if (weight == 0.0) "$count Wdh" else "${if (weight > 0) "+" else ""}${formatWeight(weight)} × $count"
+        Tracking.GEWICHT_WDH, null -> "${formatWeight(weight)} × $count"
+    }
+}
+
+/** Wie [text], aber mit Einheit am Gewicht: „60 kg × 10“ */
+fun WorkoutSet.textWithUnit(tracking: Tracking?): String =
+    if (tracking == Tracking.GEWICHT_WDH) "${formatWeight(weightKg ?: 0.0)} kg × ${reps ?: 0}" else text(tracking)

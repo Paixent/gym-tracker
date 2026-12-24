@@ -8,7 +8,10 @@ import java.time.temporal.ChronoUnit
 /** [day] ist null bei Pause. [index] ist die Stelle in [Plan.cycle] oder, bei festen Wochentagen, in [Plan.week]. */
 data class Due(val day: PlanDay?, val index: Int)
 
-data class NextTraining(val date: LocalDate, val day: PlanDay)
+data class NextTraining(val date: LocalDate, val day: PlanDay) {
+    /** „Morgen: Limbs“ oder „Freitag: Torso“ */
+    fun whenText(today: LocalDate): String = (if (ChronoUnit.DAYS.between(today, date) == 1L) "Morgen" else date.weekdayName) + ": " + day.name
+}
 
 fun Plan.day(id: Long?): PlanDay? = days.find { it.id == id }
 

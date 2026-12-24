@@ -61,7 +61,7 @@ fun GymField(
     var focused by remember { mutableStateOf(false) }
     val change by rememberUpdatedState(onChange)
     LaunchedEffect(state) { snapshotFlow { state.text.toString() }.drop(1).collect { change(it) } }
-    LaunchedEffect(value) { if (!focused && value != state.text.toString()) state.setTextAndPlaceCursorAtEnd(value) }
+    LaunchedEffect(value) { if ((!focused || value.isEmpty()) && value != state.text.toString()) state.setTextAndPlaceCursorAtEnd(value) }
     val focus = LocalFocusManager.current
 
     Column(modifier) {

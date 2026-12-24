@@ -161,3 +161,26 @@ internal class RecordBook(private val exercises: Map<String, Exercise>) {
 private const val TIE_KG = 0.01
 
 private fun Double?.beats(old: Double?): Boolean = this != null && old != null && this > old + TIE_KG
+
+val RecordKind.nameDe: String
+    get() = when (this) {
+        RecordKind.SCHWERSTER_SATZ -> "Schwerster Satz"
+        RecordKind.BESTES_MAXIMUM -> "Bestes geschätztes Maximum"
+        RecordKind.MEISTE_WDH -> "Meiste Wiederholungen"
+    }
+
+private val RECORD_WEIGHT = listOf(RecordKind.SCHWERSTER_SATZ, RecordKind.BESTES_MAXIMUM, RecordKind.MEISTE_WDH)
+
+/** Ein Rekord zum Zeigen: je Übung nur der, der am meisten zählt. */
+data class RecordLine(val exerciseId: String, val kind: RecordKind, val set: WorkoutSet)
+
+fun List<BrokenRecord>.linePerExercise(): List<RecordLine> = groupBy { it.exerciseId }.map { (exerciseId, records) ->
+    val kind = RECORD_WEIGHT.first { kind -> records.any { kind in it.kinds } }
+    RecordLine(exerciseId, kind, records.first { kind in it.kinds }.set)
+}
+
+/** Der Rekord als Zahl: das geschätzte Maximum in kg oder der ganze Satz. */
+fun RecordLine.valueText(exercise: Exercise?, bodyWeightKg: Double?): String {
+    val max = if (kind == RecordKind.BESTES_MAXIMUM) set.oneRepMaxKg(exercise?.tracking, bodyWeightKg) else null
+    return if (max == null) set.textWithUnit(exercise?.tracking) else "${formatDecimal(max)} kg"
+}

@@ -34,17 +34,21 @@ fun startWorkout(
 fun emptyWorkout(now: Instant, bodyWeightKg: Double?): Workout =
     Workout(title = "Freies Training", startedAt = now, bodyWeightKg = bodyWeightKg)
 
+private const val FIRST_SECONDS = 45
+private const val FIRST_METERS = 2000
+private const val FIRST_DISTANCE_SECONDS = 12 * 60
+
 /**
  * Aufwärmsätze wie beim letzten Mal, dazu so viele Arbeitssätze wie geplant mit den Werten vom letzten Mal. Waren es
  * damals weniger, wiederholt sich der letzte normale Satz. Beim ersten Mal kommen die Wiederholungen aus dem Plan.
  */
 private fun plannedSets(planned: PlanExercise, last: List<WorkoutSet>?, tracking: Tracking?): List<WorkoutSet> {
     val (warmUps, working) = last.orEmpty().partition { it.kind == SetKind.AUFWAERMEN }
-    val first = WorkoutSet(
-        reps = if (tracking == Tracking.ZEIT || tracking == Tracking.STRECKE) null else planned.repsMin,
-        seconds = planned.seconds,
-        meters = planned.meters,
-    )
+    val first = when (tracking) {
+        Tracking.ZEIT -> WorkoutSet(seconds = planned.seconds ?: FIRST_SECONDS)
+        Tracking.STRECKE -> WorkoutSet(seconds = planned.seconds ?: FIRST_DISTANCE_SECONDS, meters = planned.meters ?: FIRST_METERS)
+        else -> WorkoutSet(reps = planned.repsMin, seconds = planned.seconds, meters = planned.meters)
+    }
     val filler = (working.lastOrNull { it.kind != SetKind.DROPSATZ } ?: working.lastOrNull() ?: first).asPlanned()
     return warmUps.map { it.asPlanned(it.kind) } + List(planned.sets) { i -> working.getOrNull(i)?.let { it.asPlanned(it.kind) } ?: filler }
 }
@@ -163,6 +167,13 @@ fun Workout.moveEntry(from: Int, to: Int): Workout {
     list.add(to, entry.copy(supersetGroup = group))
     return copy(entries = list.withCleanSupersets())
 }
+
+/** Pause nach jedem Satz dieser Übung. */
+fun Workout.changeRestSeconds(entryIndex: Int, seconds: Int): Workout =
+    updateEntry(entryIndex) { it.copy(restSeconds = seconds.coerceIn(MIN_REST_SECONDS, MAX_REST_SECONDS)) }
+
+private const val MIN_REST_SECONDS = 15
+private const val MAX_REST_SECONDS = 600
 
 fun Workout.changeNote(entryIndex: Int, note: String): Workout = updateEntry(entryIndex) { it.copy(note = note) }
 

@@ -5,6 +5,8 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.paixent.gymtracker.core.data.DataContainer
+import io.github.paixent.gymtracker.core.model.Place
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
 import java.time.LocalDate
@@ -16,7 +18,18 @@ class AppServices(
     val today: StateFlow<LocalDate>,
     /** Ob auf dem Handy gerade Musik läuft. */
     val musicPlaying: Flow<Boolean>,
+    /** Vergleicht den Standort mit den bekannten Gyms. Null ohne Berechtigung oder Empfang. */
+    val findPlace: suspend () -> FoundPlace?,
+    /** Für alles, was zu Ende laufen soll, auch wenn der Bildschirm schon geschlossen ist. */
+    val scope: CoroutineScope,
 )
+
+sealed interface FoundPlace {
+    data class Known(val place: Place) : FoundPlace
+
+    /** Hier ist kein bekanntes Gym. */
+    data class Unknown(val lat: Double, val lon: Double) : FoundPlace
+}
 
 val LocalServices = staticCompositionLocalOf<AppServices> { error("Keine AppServices") }
 

@@ -71,6 +71,7 @@ data class ProgressPoint(
     val volumeKg: Double,
     val longestSeconds: Int?,
     val farthestMeters: Int?,
+    val mostReps: Int? = null,
 )
 
 /** Fortschritt einer Übung mit höchstens einem Punkt pro Tag, der älteste zuerst. */
@@ -105,7 +106,41 @@ private fun ProgressPoint.plus(set: WorkoutSet, tracking: Tracking?, bodyWeightK
         volumeKg = volumeKg + set.volumeKg(tracking, bodyWeightKg),
         longestSeconds = maxOfNullable(longestSeconds, set.seconds),
         farthestMeters = maxOfNullable(farthestMeters, set.meters),
+        mostReps = maxOfNullable(mostReps, set.reps),
     )
 }
 
 private fun <T : Comparable<T>> maxOfNullable(a: T?, b: T?): T? = if (a == null) b else if (b == null) a else maxOf(a, b)
+
+/** Was ein Graph zum Fortschritt einer Übung zeigt. */
+enum class Metric(val nameDe: String, val unit: String, val about: String) {
+    MAXIMUM("Maximum", "kg", "geschätztes Maximum"),
+    MENGE("Menge", "kg", "bewegt im Training"),
+    WIEDERHOLUNGEN("Wdh", "Wdh", "meiste Wiederholungen"),
+    ZEIT("Zeit", "s", "längste Zeit"),
+    STRECKE("Strecke", "km", "weiteste Strecke"),
+    ;
+
+    fun valueOf(point: ProgressPoint): Double? = when (this) {
+        MAXIMUM -> point.bestOneRepMaxKg
+        MENGE -> point.volumeKg
+        WIEDERHOLUNGEN -> point.mostReps?.toDouble()
+        ZEIT -> point.longestSeconds?.toDouble()
+        STRECKE -> point.farthestMeters?.let { it / 1000.0 }
+    }?.takeIf { it > 0 }
+
+    fun textOf(value: Double): String = if (this == MAXIMUM || this == STRECKE) formatDecimal(value) else formatNumber(Math.round(value))
+}
+
+/** Passende Werte zu dem, was die Übung misst, der wichtigste zuerst. */
+val Tracking.metrics: List<Metric>
+    get() = when (this) {
+        Tracking.GEWICHT_WDH -> listOf(Metric.MAXIMUM, Metric.MENGE, Metric.WIEDERHOLUNGEN)
+        Tracking.KOERPERGEWICHT_WDH -> listOf(Metric.WIEDERHOLUNGEN)
+        Tracking.ZEIT -> listOf(Metric.ZEIT)
+        Tracking.STRECKE -> listOf(Metric.STRECKE)
+    }
+
+data class DatedValue(val date: LocalDate, val value: Double)
+
+fun ExerciseProgress.values(metric: Metric): List<DatedValue> = points.mapNotNull { point -> metric.valueOf(point)?.let { DatedValue(point.date, it) } }

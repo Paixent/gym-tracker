@@ -39,9 +39,9 @@ class ExerciseSearch(exercises: List<Exercise>) {
      * Treffer nach Güte: genauer Name, Anfang des Namens, Anfang eines Wortes, Teil eines Wortes, Tippfehler. Bei
      * gleicher Güte entscheiden Häufigkeit und Name. Bei mehreren Wörtern muss jedes passen. Ohne Eingabe kommen alle.
      *
-     * [group] meint die Hauptmuskeln.
+     * [group] meint die Hauptmuskeln. Mit [usage] stehen bei gleicher Güte die Übungen vorn, die man am häufigsten macht.
      */
-    fun search(query: String, group: MuscleGroup? = null, equipment: Equipment? = null): List<Exercise> {
+    fun search(query: String, group: MuscleGroup? = null, equipment: Equipment? = null, usage: Map<String, Int> = emptyMap()): List<Exercise> {
         val whole = SearchText(query)
         val words = whole.words().let { all -> all.filter { it !in FILLER_WORDS }.ifEmpty { all } }
         val matcher = Matcher()
@@ -52,7 +52,7 @@ class ExerciseSearch(exercises: List<Exercise>) {
             val quality = if (words.isEmpty()) EXACT else matcher.quality(item, whole.text, words)
             if (quality < NO_MATCH) byQuality[quality] += item.exercise
         }
-        return byQuality.flatMap { it }
+        return byQuality.flatMap { hits -> if (usage.isEmpty()) hits else hits.sortedByDescending { usage[it.id] ?: 0 } }
     }
 
     private class Item(val exercise: Exercise) {

@@ -1,8 +1,4 @@
-package io.github.paixent.gymtracker.core.data
-
-import io.github.paixent.gymtracker.core.model.Equipment
-import io.github.paixent.gymtracker.core.model.Muscle
-import io.github.paixent.gymtracker.core.model.MuscleGroup
+package io.github.paixent.gymtracker.core.model
 
 val Equipment.nameDe: String
     get() = when (this) {
@@ -51,3 +47,7 @@ val Muscle.nameDe: String
         Muscle.ABDUKTOREN -> "Abduktoren"
         Muscle.WADEN -> "Waden"
     }
+
+/** „Brust und Arme, Langhantel“ */
+val Exercise.subtitleDe: String
+    get() = (primary.map { it.group.nameDe }.distinct().joinToString(" und ") + ", " + equipment.nameDe).removePrefix(", ")

@@ -16,9 +16,20 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
+import io.github.paixent.gymtracker.core.model.DayState
 
 /** Zeichen für einen Tag im Kalender: Hantelscheiben von vorne. Größe und Farbe zeigen beide, wie schwer es war. */
 enum class Plate(internal val radius: Float) { LEICHT(10f), MITTEL(14f), SCHWER(18f), RUHETAG(2f), KRANK(10f) }
+
+/** Null für Tage, die noch kommen. */
+fun DayState.toPlate(): Plate? = when (this) {
+    DayState.LIGHT -> Plate.LEICHT
+    DayState.MEDIUM -> Plate.MITTEL
+    DayState.HARD -> Plate.SCHWER
+    DayState.REST -> Plate.RUHETAG
+    DayState.SICK -> Plate.KRANK
+    DayState.FUTURE -> null
+}
 
 /** Ganze Zelle mit 48 dp. */
 @Composable
