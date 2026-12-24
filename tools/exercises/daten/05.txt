@@ -1,0 +1,283 @@
+fed:Barbell_Deadlift | Kreuzheben | Barbell Deadlift | LH G p1 | GE BH RU > BV TZ LAT UA RO | unk:279 @unten t1
+~ Klassisches Kreuzheben; Kreuzheben Langhantel; Deadlift; Konventionelles Kreuzheben; deadlift; deadlifts; conventional deadlift
+- Vor die beladene Langhantel stellen, mit möglichst geradem Rücken die Knie beugen und die Stange schulterbreit im Obergriff fassen. // Mit den Beinen drücken und gleichzeitig den Oberkörper aufrichten. // Oben die Brust herausstrecken und die Schulterblätter nach hinten ziehen. // Die Knie beugen und mit vorgeneigtem Oberkörper zurück in die Ausgangsposition senken.
+
+fed:Sumo_Deadlift | Sumo-Kreuzheben | Sumo Deadlift | LH G p1 | GE BV AD > BH RU TZ UA | kein
+~ Sumo Kreuzheben; Sumo Deadlift; Kreuzheben Sumo; Kreuzheben breiter Stand; sumo deadlifts
+- Die Füße sehr weit aufstellen, die Stange liegt über der Mitte der Füße. // Die Hüfte beugen und die Stange innerhalb der Beine fassen, die Arme hängen senkrecht unter den Schultern. // Die Hüfte senken, Blick nach vorn, Brust hoch, und mit den Füßen in den Boden drücken, bis Hüfte und Knie gestreckt sind. // Sobald die Stange an den Knien vorbei ist, die Hüfte zur Stange schieben und die Schulterblätter zusammenziehen. // Das Gewicht wieder zum Boden senken.
+
+fed:Rack_Pulls | Rack Pulls | Rack Pull | LH G p2 | RU GE > TZ BH UA | kein
+~ Rack Pull; Teilkreuzheben; Kreuzheben aus dem Rack; Kreuzheben erhöht; rack pulls
+- Die Stange im Rack auf die Ablagen legen: knapp unter den Knien, knapp darüber oder auf Höhe der Oberschenkelmitte. // Füße unter der Hüfte, Griff schulterbreit, Rücken gestreckt, Hüfte nach hinten. // Hüfte und Knie strecken und das Gewicht bis in den Stand ziehen, die Schultern dabei zurücknehmen. // Zurück auf die Ablagen senken.
+
+fed:Trap_Bar_Deadlift | Trap-Bar-Kreuzheben | Trap Bar Deadlift | SO G p2 | BV GE > BH RU TZ UA | kein
+~ Kreuzheben Trap Bar; Hex Bar Kreuzheben; Hexbar Deadlift; Kreuzheben Hexagonstange; hex bar deadlift
+- In die Mitte der beladenen Trap-Bar stellen und beide Griffe fassen. // Die Hüfte senken, Blick nach vorn, Brust hoch. // Durch die Fersen drücken und Hüfte und Knie strecken, den Rücken nicht runden. // Das Gewicht kontrolliert zum Boden senken.
+
+fed:Barbell_Hip_Thrust | Hip Thrust | Barbell Hip Thrust | LH G p1 | GE > BH BV AD | eigen:barbell-hip-thrust
+~ Hip Thrusts; Hüftstoß; Beckenheben mit Langhantel; Hüftheben Langhantel; Hip Thrust Langhantel; barbell hip thrusts; hip thrusts
+- Auf den Boden setzen, eine Bank direkt hinter sich, die beladene Langhantel über den Beinen. // Die Stange bis über die Hüfte rollen und an die Bank lehnen, die Schulterblätter liegen nahe der Oberkante. // Durch die Füße drücken und die Hüfte nach oben strecken, das Gewicht tragen Schulterblätter und Füße. // So weit wie möglich strecken und zurück in die Ausgangsposition.
+
+fed:Face_Pull | Face Pull | Face Pull | KA G p1 | SH RO > TZ | unk:327
+~ Face Pulls; Facepull; Seilzug zum Gesicht; Gesichtsziehen; face pulls; cable face pull
+- Mit dem Gesicht zum hohen Kabelzug stellen, an dem ein Seil oder zwei Griffe befestigt sind. // Das Gewicht direkt zum Gesicht ziehen und die Hände dabei auseinanderführen. // Die Oberarme bleiben parallel zum Boden.
+
+fed:Reverse_Machine_Flyes | Reverse Butterfly | Reverse Pec Deck | MA G p1 | SH > RO TZ | kein
+~ Butterfly Reverse; Reverse Butterfly Maschine; hintere Schulter Maschine; Butterfly rückwärts; Fliegende rückwärts Maschine; Reverse Fly Maschine; reverse fly; reverse machine fly; rear delt machine; reverse pec dec
+- Die Griffe ganz nach hinten und den Sitz so einstellen, dass die Griffe auf Schulterhöhe sind. // Die Griffe fassen, die Hände zeigen nach innen. // Die Hände im Halbkreis zur Seite und nach hinten ziehen, die Arme bleiben leicht gebeugt. // Hinten kurz halten und langsam zurück in die Ausgangsposition.
+
+fed:Plank | Plank (Unterarmstütz) | Plank | KG Z p1 | BA > RU SB | unk:848/-
+~ Plank; Planke; Unterarmstütz; Planking; Brett; Unterarmstütze; front plank; planks; forearm plank
+- In Bauchlage auf Zehen und Unterarme stützen, die gebeugten Arme direkt unter den Schultern. // Den Körper die ganze Zeit gerade halten und die Position so lange wie möglich halten.
+
+fed:Russian_Twist | Russian Twist | Russian Twist | KG K p1 | SB BA > RU | unk:616
+~ Russian Twists; Russische Drehung; Rumpfdrehen sitzend; Russischer Twist; russian twists
+- Auf den Boden legen, Knie gebeugt, die Füße fixiert. // Den Oberkörper anheben, sodass er mit den Oberschenkeln ein V bildet, die Hände vor dem Körper zusammen. // Den Oberkörper zur rechten Seite drehen und kurz halten. // Zurück zur Mitte und zur linken Seite drehen.
+
+fed:Standing_Military_Press | Schulterdrücken mit der Langhantel im Stehen | Standing Barbell Overhead Press | LH G p1 | SV > SS TRI BA | unk:767 @unten
+~ Military Press; Überkopfdrücken; Schulterdrücken stehend; Overhead Press; OHP; Langhantel Schulterdrücken stehend; military press; shoulder press; standing military press
+- Die Stange etwa auf Brusthöhe aus dem Rack nehmen, weiter als schulterbreit gefasst, Handflächen nach vorn. // Die Stange auf dem Schlüsselbein ablegen, einen Schritt zurückgehen und schulterbreit stehen. // Die Stange über den Kopf drücken, bis die Arme gestreckt sind. // Langsam bis zum Schlüsselbein absenken.
+
+fed:Push_Press | Push Press | Push Press | LH G p2 | SV > SS TRI BV GE | kein
+~ Schwungdrücken; Push-Press; Schulterdrücken mit Schwung; barbell push press
+- Die Stange liegt vorn auf den Schultern, die Füße hüftbreit. // Mit aufrechtem Oberkörper die Knie kurz und flach beugen. // Mit den Beinen nach oben drücken und die Stange bis zu gestreckten Armen über den Kopf drücken, ohne die Knie nochmals zu beugen. // Die Stange oben stabilisieren und kontrolliert auf die Schultern senken.
+
+fed:Smith_Machine_Overhead_Shoulder_Press | Schulterdrücken an der Multipresse | Smith Machine Shoulder Press | SM G p1 | SV > SS TRI | kein
+~ Multipresse Schulterdrücken; Schulterdrücken Smith Machine; smith machine overhead press; smith shoulder press
+- Eine Bank, am besten mit Lehne, unter die Multipresse stellen und die Stange so einstellen, dass sie im Sitzen mit fast gestreckten Armen erreichbar ist. // Knapp hinter der Stange sitzen, sie fassen, Handflächen nach vorn, ausklinken und die Arme strecken. // Die Stange langsam bis auf Kinnhöhe senken. // Wieder nach oben drücken.
+
+fed:Standing_Low-Pulley_Deltoid_Raise | Seitheben am Kabel | Cable Lateral Raise | KA G p1 1s | SS > TZ UA | kein
+~ Kabel Seitheben; Seitheben Kabelzug; Seitheben einarmig Kabel; cable side raise; single arm cable lateral raise; cable lateral raises
+- Seitlich neben den tiefen Kabelzug stellen und den Griff mit der äußeren Hand vor dem Körper fassen, Handfläche nach unten. // Rücken gerade, schulterbreit stehen, mit der anderen Hand am Gerät festhalten. // Den Arm quer vor dem Körper nach außen bis auf Schulterhöhe heben. // Kurz halten, langsam absenken und danach den Arm wechseln.
+
+fed:Lateral_Raise_-_With_Bands | Seitheben mit Band | Band Lateral Raise | BD G p2 | SS > TZ | kein
+~ Seitheben Theraband; Seitheben Widerstandsband; resistance band lateral raise
+- So auf das Band stellen, dass bei hängenden Armen Spannung entsteht, die Griffe liegen seitlich an den Oberschenkeln. // Die Arme mit leicht gebeugten Ellenbogen zur Seite heben, bis die Griffe etwas über Schulterhöhe sind. // Kurz halten, der Oberkörper bleibt ruhig. // Langsam absenken.
+
+fed:Front_Plate_Raise | Frontheben mit Hantelscheibe | Plate Front Raise | SO G p2 | SV > SS BR | kein
+~ Scheibe Frontheben; Frontheben Scheibe; front plate raise; weight plate front raise
+- Aufrecht stehen und eine Hantelscheibe links und rechts fassen (auf 3 und 9 Uhr), die Arme hängen leicht gebeugt vor der Hüfte. // Die Scheibe langsam heben, bis sie etwas über Schulterhöhe ist. // Kurz halten, der Oberkörper bleibt ruhig. // Langsam absenken.
+
+fed:Seated_Bent-Over_Rear_Delt_Raise | Vorgebeugtes Seitheben im Sitzen | Seated Bent-Over Rear Delt Raise | KH G p1 | SH > RO TZ | kein
+~ Vorgebeugtes Seitheben; Reverse Flys sitzend; hintere Schulter Kurzhantel; Seitheben vorgebeugt; bent over lateral raise; seated rear delt fly; rear delt raise
+- Mit geschlossenen Beinen auf das Ende einer Flachbank setzen, die Kurzhanteln hinter den Waden. // Mit geradem Rücken vorbeugen und die Hanteln fassen, Handflächen zueinander. // Die Arme mit leicht gebeugten Ellenbogen zur Seite heben, bis sie parallel zum Boden sind. // Kurz halten und langsam absenken.
+
+fed:Reverse_Flyes | Reverse Flys auf der Schrägbank | Incline Dumbbell Reverse Fly | KH G p1 | SH > RO TZ | kein
+~ Reverse Flys; Reverse Fly Kurzhantel; Reverse Butterfly Kurzhantel; Fliegende rückwärts; Reverse Flyes; dumbbell reverse fly; chest supported rear delt fly
+- Mit Brust und Bauch auf eine Schrägbank legen, in jeder Hand eine Kurzhantel, Handflächen zueinander. // Die Arme im rechten Winkel zur Bank nach vorn strecken, die Zehen stützen am Boden ab. // Die Hanteln mit leicht gebeugten Ellenbogen im Bogen zur Seite führen, bis die Arme parallel zum Boden sind. // Langsam zurück in die Ausgangsposition.
+
+fed:Cable_Rear_Delt_Fly | Reverse Flys am Kabel | Cable Rear Delt Fly | KA G p1 | SH > RO TZ | kein
+~ Reverse Butterfly Kabel; hintere Schulter Kabel; Reverse Fly Kabelzug; Reverse Flys Kabelzug über Kreuz; cable reverse fly; rear delt cable fly
+- Die Kabelzüge über Kopfhöhe einstellen. // Den linken Griff mit der rechten und den rechten mit der linken Hand fassen, sodass sich die Kabel vor dem Körper kreuzen. // Die gestreckten Arme nach hinten und außen führen. // Am Ende kurz halten und zurück in die Ausgangsposition.
+
+fed:Band_Pull_Apart | Band Pull-Aparts | Band Pull-Apart | BD K p2 | SH RO > TZ | kein
+~ Band auseinanderziehen; Pull Aparts; Band Pull Apart; band pull aparts; resistance band pull apart
+- Die Arme gestreckt nach vorn halten, das Band in beiden Händen. // Die Hände wie beim Reverse Fly zur Seite führen. // Die Ellenbogen bleiben gestreckt, bis das Band die Brust erreicht. // Kurz halten und kontrolliert zurück.
+
+fed:External_Rotation_with_Cable | Außenrotation am Kabel | Cable External Rotation | KA G p2 1s | SH > RO | kein
+~ Außenrotation Schulter; Rotatorenmanschette außen; Rotatorenmanschette; Rotatorentraining; external rotation; rotator cuff external rotation
+- Den Kabelzug auf Ellenbogenhöhe einstellen und seitlich dazu stehen. // Den Griff mit der äußeren Hand fassen, den Ellenbogen fest an die Seite drücken. // Der Ellenbogen ist im rechten Winkel gebeugt, die Hand liegt vor dem Bauch. // Den Unterarm nach außen drehen, der Ellenbogen bleibt an seinem Platz.
+
+fed:Handstand_Push-Ups | Handstand-Liegestütze | Handstand Push-Up | KG K p3 | SV > SS TRI TZ | unk:559 @unten
+~ Handstand Push Ups; Handstandliegestütze; HSPU; Handstand Liegestütz; handstand pushup
+- Mit dem Rücken zur Wand vorbeugen und beide Hände schulterbreit auf den Boden setzen. // Mit gestreckten Armen in den Handstand an die Wand schwingen, der Körper ist möglichst gerade. // Langsam absenken, bis der Kopf fast den Boden berührt. // Langsam wieder hochdrücken, bis die Ellenbogen fast gestreckt sind.
+
+fed:Bent_Over_Two-Dumbbell_Row | Kurzhantelrudern beidarmig | Bent-Over Dumbbell Row | KH G p1 | LAT RO > BI SH TZ RU | kein
+~ Kurzhantelrudern vorgebeugt; Rudern mit zwei Kurzhanteln; Rudern Kurzhanteln vorgebeugt; two dumbbell row; bent over two dumbbell row
+- In jeder Hand eine Kurzhantel, Knie leicht gebeugt, mit geradem Rücken vorbeugen, bis der Oberkörper fast parallel zum Boden ist. // Die Hanteln hängen senkrecht nach unten. // Den Oberkörper ruhig halten und die Hanteln zur Seite des Körpers ziehen, die Ellenbogen bleiben nah am Körper. // Kurz halten und langsam absenken.
+
+fed:Dumbbell_Incline_Row | Kurzhantelrudern auf der Schrägbank | Chest-Supported Dumbbell Row | KH G p1 | RO LAT > BI SH TZ | kein
+~ Rudern Schrägbank; Kurzhantelrudern Brust gestützt; Rudern auf der Schrägbank; Seal Row Kurzhantel; incline dumbbell row; chest supported row
+- Bäuchlings an eine Schrägbank lehnen. // In jeder Hand eine Kurzhantel im neutralen Griff, die Arme hängen gestreckt. // Die Schulterblätter zurückziehen und die Hanteln zur Seite des Körpers rudern. // Oben kurz halten und zurück in die Ausgangsposition.
+
+fed:Lying_T-Bar_Row | T-Bar-Rudern mit Brustpolster | Chest-Supported T-Bar Row | MA G p1 | RO LAT > BI SH TZ | kein
+~ T-Bar Rudern Brust gestützt; T-Bar mit Auflage; Rudermaschine T-Bar; lying t-bar row; chest supported t bar row
+- Die Maschine beladen und so einstellen, dass die obere Brust am Ende des Polsters liegt. // Bäuchlings auf das Polster legen und die Griffe fassen. // Die Stange aus der Ablage heben und die Arme strecken. // Das Gewicht langsam nach oben ziehen und den Rücken oben anspannen, die Oberarme bleiben nah am Körper. // Langsam zurück in die Ausgangsposition.
+
+fed:Leverage_Iso_Row | Rudermaschine sitzend | Seated Row Machine | MA G p1 | LAT RO > BI SH TZ | kein
+~ Rudern an der Maschine; Rudern Maschine; Hammer Strength Rudern; Rudern mit Brustpolster; Rudergerät Kraft; seated machine row; machine row; leverage iso row; iso-lateral row
+- Den Sitz so einstellen, dass die Griffe auf Brusthöhe sind. // Die Griffe im neutralen oder im Obergriff fassen. // Die Griffe zum Körper ziehen, die Schulterblätter gehen dabei zurück. // Kurz halten und langsam in die Ausgangsposition zurückführen.
+
+fed:Leverage_High_Row | Hohes Rudern an der Maschine | Machine High Row | MA G p1 | LAT RO > BI SH | kein
+~ High Row; High Row Maschine; Hammer Strength High Row; Latzug Maschine Hammer; leverage high row; iso-lateral high row
+- Den Sitz so einstellen, dass die Griffe über dem Kopf gerade erreichbar sind, und das Kniepolster anpassen. // Die Griffe im Obergriff fassen. // Die Griffe zum Körper ziehen, die Schulterblätter gehen dabei zurück. // Kurz halten und langsam in die Ausgangsposition zurückführen.
+
+fed:Smith_Machine_Bent_Over_Row | Rudern an der Multipresse | Smith Machine Bent-Over Row | SM G p2 | LAT RO > BI SH RU TZ | kein
+~ Multipresse Rudern; Rudern Smith Machine; vorgebeugtes Rudern Multipresse; smith machine row
+- Die Stange etwa 5 cm unter Kniehöhe einstellen. // Knie leicht beugen und mit geradem Rücken vorbeugen, bis der Oberkörper fast parallel zum Boden ist. // Die Stange im Obergriff fassen, ausklinken und mit gestreckten Armen hängen lassen. // Den Oberkörper ruhig halten und die Stange nach oben ziehen, die Ellenbogen bleiben nah am Körper. // Kurz halten und langsam absenken.
+
+fed:Seated_One-arm_Cable_Pulley_Rows | Einarmiges Rudern am Kabel | One-Arm Seated Cable Row | KA G p2 1s | LAT RO > BI TZ SH | kein
+~ Kabelrudern einarmig; Rudern einarmig Kabelzug; single arm cable row; one arm cable row
+- An den Kabelzug setzen, Füße auf die Stütze, Knie leicht gebeugt. // Mit geradem Rücken vorbeugen und den Einhandgriff im Obergriff fassen. // Den Oberkörper aufrichten, bis er senkrecht ist, der Arm bleibt gestreckt. // Den Oberkörper ruhig halten und den Griff eng am Körper zum Rumpf ziehen. // Langsam zurück, danach den Arm wechseln.
+
+fed:One_Arm_Lat_Pulldown | Einarmiger Latzug | One-Arm Lat Pulldown | KA G p2 1s | LAT > BI RO | kein
+~ Latzug einarmig; Latziehen einarmig; single arm lat pulldown; one arm pulldown
+- Das Kniepolster anpassen und den Einhandgriff im Obergriff fassen. // Den Griff nach unten ziehen, der Ellenbogen geht an die Seite des Körpers. // Unten kurz halten und langsam in die Ausgangsposition zurückführen.
+
+fed:Wide-Grip_Pulldown_Behind_The_Neck | Latzug in den Nacken | Behind-the-Neck Lat Pulldown | KA G p2 | LAT > BI RO SH | kein
+~ Latziehen in den Nacken; Latzug Nacken; Latzug hinter den Kopf; pulldown behind the neck; behind neck pulldown
+- An den Latzug setzen und das Kniepolster an die Körpergröße anpassen. // Die breite Stange weiter als schulterbreit fassen, Handflächen nach vorn. // Oberkörper und Kopf leicht nach vorn neigen und die Stange zum Nacken ziehen. // Langsam zurück, bis die Arme gestreckt sind.
+
+fed:Weighted_Pull_Ups | Klimmzüge mit Zusatzgewicht | Weighted Pull-Up | KG G p2 | LAT > BI RO UA | kein
+~ Gewichtete Klimmzüge; Klimmzüge mit Gewicht; Weighted Pullups; weighted pull ups; weighted chin up
+- Ein Gewicht an einem Dip-Gürtel befestigen und um die Hüfte legen. // Die Stange im Obergriff fassen, mit gestreckten Armen hängen, den Oberkörper leicht zurücklehnen und die Brust herausstrecken. // Hochziehen, bis der Kopf über den Händen ist, die Schulterblätter nach hinten unten ziehen. // Kurz halten und langsam absenken, bis die Arme gestreckt sind.
+
+fed:Band_Assisted_Pull-Up | Klimmzüge mit Band | Band-Assisted Pull-Up | BD K p2 | LAT > BI RO UA | kein
+~ Klimmzüge mit Unterstützung Band; assistierte Klimmzüge; Klimmzughilfe; band assisted pull ups; assisted pull up band
+- Das Band um die Mitte der Klimmzugstange schlingen. // Das Ende nach unten ziehen und ein gebeugtes Knie in die Schlaufe stellen, die Stange mittelweit bis weit fassen. // Hochziehen, bis das Kinn über der Stange ist, die Ellenbogen gehen zur Seite des Körpers. // Kurz halten und zurück in die Ausgangsposition.
+
+fed:Low_Cable_Crossover | Cable Crossover von unten | Low-to-High Cable Fly | KA G p1 | BR > SV | kein
+~ Kabelfliegende von unten; Kabelzug über Kreuz von unten; Crossover unten; Fliegende von unten nach oben; low cable crossover; low cable fly
+- Die Kabelzüge ganz unten einstellen und in jede Hand einen Griff nehmen. // Einen Schritt nach vorn gehen, bis Spannung auf den Kabeln ist, Handflächen nach vorn, die Hände unter Hüfthöhe. // Die Hände mit leicht gebeugten Armen nach oben zur Körpermitte führen, bis sie vor der Brust zusammenkommen. // Kurz halten und zurück in die Ausgangsposition.
+
+fed:Incline_Push-Up | Liegestütze mit erhöhten Händen | Incline Push-Up | KG K p2 | BR > TRI SV BA | kein
+~ Schräge Liegestütze; Liegestütze an der Bank; erhöhte Liegestütze; Liegestütze Anfänger; incline pushup; incline push ups
+- Vor eine Bank oder eine stabile Erhöhung stellen und die Hände etwas weiter als schulterbreit auf die Kante setzen. // Die Füße zurückstellen, bis Körper und Arme gestreckt sind. // Den Körper gerade halten und die Brust zur Kante senken. // Wieder hochdrücken, bis die Arme gestreckt sind.
+
+fed:Triceps_Overhead_Extension_with_Rope | Trizepsstrecken über Kopf am Kabel | Overhead Cable Triceps Extension | KA G p1 | TRI > | kein
+~ Überkopf Trizepsstrecken Seil; Trizeps über Kopf Kabel; Trizepsstrecken Seil über Kopf; overhead rope extension; overhead cable extension; rope overhead triceps extension
+- Ein Seil am tiefen Kabelzug befestigen, mit beiden Händen fassen und vom Gerät wegdrehen. // Die Hände hinter dem Kopf, die gebeugten Ellenbogen zeigen nach oben. // Die Ellenbogen strecken und die Hände über den Kopf heben, die Oberarme bleiben an ihrem Platz. // Oben den Trizeps anspannen und langsam absenken.
+
+fed:Reverse_Barbell_Curl | Reverse Curls mit der Langhantel | Barbell Reverse Curl | LH G p2 | UA BI > | unk:630
+~ Reverse Curls Langhantel; Bizepscurls im Obergriff Langhantel; Unterarm Curls Obergriff; reverse barbell curl
+- Aufrecht stehen und die Langhantel schulterbreit halten, Handflächen nach unten, die Ellenbogen nah am Körper. // Die Oberarme ruhig halten und die Stange bis auf Schulterhöhe heben. // Kurz halten. // Langsam zurück in die Ausgangsposition.
+
+fed:Palms-Up_Barbell_Wrist_Curl_Over_A_Bench | Unterarmcurls | Barbell Wrist Curl | LH G p1 | UA > | kein
+~ Unterarm Curls; Handgelenkcurls; Handgelenksbeugen; Unterarmbeugen; Wrist Curls; wrist curl; palms up wrist curl
+- Vor einer Flachbank knien. // Die Langhantel mit den Handflächen nach oben fassen und die Unterarme auf die Bank legen, die Handgelenke ragen über die Kante. // Die Handgelenke nach oben beugen, die Unterarme bleiben liegen. // Langsam zurück in die Ausgangsposition senken.
+
+fed:Palms-Down_Wrist_Curl_Over_A_Bench | Unterarmcurls im Obergriff | Barbell Reverse Wrist Curl | LH G p2 | UA > | kein
+~ Reverse Wrist Curls; Handgelenkstrecken; Unterarmstrecker; Unterarm Curls Obergriff; reverse wrist curl; palms down wrist curl
+- Vor einer Flachbank knien. // Die Langhantel mit den Handflächen nach unten fassen und die Unterarme auf die Bank legen, die Handgelenke ragen über die Kante. // Die Handgelenke nach oben strecken, die Unterarme bleiben liegen. // Langsam zurück in die Ausgangsposition senken.
+
+fed:Wrist_Roller | Unterarmroller | Wrist Roller | SO G p3 | UA > SV | unk:651
+~ Wrist Roller; Handgelenkroller; Handgelenktrainer; Unterarm Roller; Gewicht aufrollen; wrist roller
+- Aufrecht und schulterbreit stehen, den Roller im Obergriff fassen. // Beide Arme heben, bis sie gestreckt und parallel zum Boden sind. // Die Handgelenke abwechselnd nach oben drehen und das Seil aufrollen, bis das Gewicht an der Stange ist. // Das Gewicht durch Drehen nach unten langsam wieder abrollen.
+
+fed:Farmers_Walk | Farmer's Walk | Farmer's Walk | KH S p1 | UA TZ > BA GE BH BV RU | kein
+~ Farmers Walk; Farmers Carry; Koffertragen; Gewichte tragen; Farmer Walk; farmers walk; farmer's carry
+- Zwischen die Gewichte stellen, zum Beispiel schwere Kurzhanteln, und die Griffe fassen. // Durch die Fersen drücken und die Gewichte anheben, Rücken gerade, Kopf oben. // Mit kurzen, schnellen Schritten die festgelegte Strecke gehen.
+
+fed:Hanging_Leg_Raise | Beinheben hängend | Hanging Leg Raise | KG K p1 | BA > UA | unk:753 @oben
+~ Beinheben; Hängendes Beinheben; Beinheben an der Klimmzugstange; Leg Raises hängend; Beinheben im Hang; leg raises; hanging leg raises
+- Mit gestreckten Armen an die Klimmzugstange hängen, die Beine gerade nach unten, das Becken leicht nach hinten gerollt. // Die Beine heben, bis sie mit dem Oberkörper einen rechten Winkel bilden, und kurz halten. // Langsam zurück in die Ausgangsposition.
+
+fed:Knee_Hip_Raise_On_Parallel_Bars | Beinheben im Stütz | Captain's Chair Leg Raise | KG K p1 | BA > | kein
+~ Beinheben am Gerät; Beinheben Maschine; Knieheben; Knieheben im Stütz; Captains Chair; vertical leg raise; captains chair leg raise; knee raise
+- Die Unterarme auf die Polster legen und die Griffe fassen, die Arme sind im rechten Winkel gebeugt. // Den unteren Rücken an das Polster drücken, die Beine hängen gestreckt. // Die gestreckten Beine heben, bis sie etwa parallel zum Boden sind, und kurz halten. // Langsam zurück in die Ausgangsposition.
+
+fed:Hanging_Pike | Hängender Klappmesser | Hanging Pike | KG K p3 | BA > UA | unk:690 @oben v=256,-150
+~ Toes to Bar; Füße zur Stange; Klappmesser hängend; toes to bar; hanging pike
+- Mit geschlossenen Beinen im Obergriff etwas weiter als schulterbreit an die Klimmzugstange hängen. // Die Knie im rechten Winkel beugen und die Oberschenkel parallel zum Boden heben. // Die Beine weiter hochziehen, bis die Schienbeine fast die Stange berühren. // Die Beine so langsam wie möglich absenken.
+
+fed:Cable_Crunch | Crunches am Kabel kniend | Kneeling Cable Crunch | KA G p1 | BA > SB | unk:732
+~ Kabelcrunches; Cable Crunch; Crunch am Kabelzug; Bauch am Kabelzug; Crunches Kabel; Kabel Crunch; cable crunch; cable crunches; rope crunch
+- Unter den hohen Kabelzug knien und das Seil bis neben das Gesicht ziehen. // Die Hüfte leicht beugen. // Die Hüfte ruhig halten und den Oberkörper beugen, bis die Ellenbogen in Richtung Mitte der Oberschenkel gehen, und kurz halten. // Langsam zurück in die Ausgangsposition.
+
+fed:Ab_Crunch_Machine | Bauchmaschine | Ab Crunch Machine | MA G p1 | BA > | unk:719
+~ Crunch Maschine; Bauchpresse; Bauchtrainer; Crunches an der Maschine; Bauchmuskelmaschine; ab machine; machine crunch
+- In die Maschine setzen, die Füße unter die Polster, die oberen Griffe fassen, die Arme im rechten Winkel. // Gleichzeitig die Beine anheben und den Oberkörper einrollen. // Kurz halten. // Langsam zurück in die Ausgangsposition.
+
+fed:Ab_Roller | Bauchroller | Ab Wheel Rollout | SO K p1 | BA > SV LAT RU | unk:728
+~ Ab Roller; Ab Wheel; Bauchrad; Bauch Roller; Bauchroller Rad; ab roller; ab wheel
+- Den Bauchroller mit beiden Händen fassen und auf den Boden knien. // Den Roller vor sich aufsetzen, sodass Hände und Knie stützen. // Langsam gerade nach vorn rollen, bis der Körper gestreckt ist. // Kurz halten und zurück in die Ausgangsposition ziehen.
+
+fed:Sit-Up | Sit-ups | Sit-Up | KG K p1 | BA > SB | unk:620
+~ Situps; Sit Up; Rumpfbeugen; Aufrichten; Situp; sit ups; situp
+- Auf den Boden legen, Knie gebeugt, die Füße fixiert. // Die Hände hinter dem Kopf verschränken. // Den Oberkörper anheben, bis er mit den Oberschenkeln ein V bildet. // Kurz halten und wieder absenken.
+
+fed:Jackknife_Sit-Up | Klappmesser | Jackknife Sit-Up | KG K p2 | BA > SV | unk:735
+~ Klappmesser Crunch; Taschenmesser; V-Ups; V-Up; jackknife; v up; jackknife sit up
+- Auf den Rücken legen, Arme gestreckt hinter dem Kopf, Beine gestreckt. // In der Hüfte beugen und gleichzeitig Beine und Arme heben, bis sie sich annähern, der Oberkörper hebt vom Boden ab. // Arme und Beine wieder in die Ausgangsposition senken.
+
+fed:Alternate_Heel_Touchers | Fersentippen | Alternating Heel Touch | KG K p2 | SB BA > | kein
+~ Heel Touches; Fersenberührer; Heel Touch; Heel Tap; alternate heel touchers; heel touches
+- Auf den Rücken legen, Knie gebeugt, die Füße 45 bis 60 cm auseinander, die Arme seitlich gestreckt. // Den Oberkörper etwas anheben, nach rechts neigen und die rechte Ferse berühren, kurz halten. // Langsam zurück in die Ausgangsposition. // Dasselbe zur linken Seite, dann im Wechsel fortsetzen.
+
+fed:Scissor_Kick | Scherenschläge | Scissor Kick | KG K p2 | BA > | unk:581
+~ Scissor Kicks; Beinschere; Scheren; Flutter Kicks; scissor kicks; flutter kicks
+- Auf den Rücken legen, den unteren Rücken an den Boden drücken, die Arme seitlich, Handflächen nach unten. // Die Beine leicht gebeugt anheben, bis die Fersen etwa 15 cm über dem Boden sind. // Ein Bein auf etwa 45 Grad heben und das andere bis knapp über den Boden senken. // Die Beine im Wechsel bewegen, die Arme bleiben ruhig.
+
+fed:Decline_Reverse_Crunch | Reverse Crunches auf der Negativbank | Decline Reverse Crunch | KG K p2 | BA > | unk:724
+~ Beinheben Negativbank; Reverse Crunch Schrägbank; decline leg raise; decline reverse crunches
+- Rücklings auf die Negativbank legen und sich mit beiden Händen am oberen Ende festhalten. // Die fast gestreckten Beine geschlossen parallel zum Boden halten. // Die Beine zum Oberkörper führen, das Becken einrollen und die Hüfte von der Bank abheben, bis die Knie die Brust berühren. // Kurz halten und zurück in die Ausgangsposition.
+
+fed:Seated_Flat_Bench_Leg_Pull-In | Knieanziehen auf der Bank sitzend | Seated Bench Leg Pull-In | KG K p2 | BA > | unk:618
+~ Beinanziehen auf der Bank; Knie anziehen sitzend; seated leg pull in; seated knee tuck; bench knee tuck
+- Auf eine Bank setzen, die Beine nach vorn gestreckt, mit den Händen seitlich an der Bank festhalten. // Den Oberkörper etwa 45 Grad nach hinten lehnen. // Die Knie zum Körper ziehen und den Oberkörper gleichzeitig zu den Knien führen. // Kurz halten und zurück in die Ausgangsposition.
+
+fed:Dead_Bug | Dead Bug | Dead Bug | KG K p2 | BA > RU | kein
+~ Deadbug; Toter Käfer; Käfer; Dead Bugs; dead bugs
+- Auf den Rücken legen, die Arme zeigen zur Decke, Hüfte und Knie sind im rechten Winkel gebeugt. // Den Rücken flach an den Boden drücken und die Position halten. // Ein Bein ausstrecken, bis es knapp über dem Boden ist, Becken und unterer Rücken bleiben ruhig. // Zurück in die Ausgangsposition und mit der anderen Seite wiederholen.
+
+fed:Pallof_Press | Pallof Press | Pallof Press | KA G p2 1s | BA SB > SV | kein
+~ Palloff Press; Anti-Rotation Press; Pallof Drücken; palof press; anti rotation press
+- Den Kabelzug möglichst auf Schulterhöhe einstellen und seitlich dazu stehen, den Griff mit beiden Händen fassen und einen Schritt weggehen. // Hüftbreit stehen, Knie leicht gebeugt, den Griff vor die Brust halten. // Den Griff nach vorn drücken, bis beide Arme gestreckt sind, der Rumpf bleibt angespannt. // Einige Sekunden halten und zurück in die Ausgangsposition. // Nach dem Satz die Seite wechseln.
+
+fed:Standing_Cable_Wood_Chop | Holzhacker am Kabel | Cable Wood Chop | KA G p2 1s | SB BA > SV | unk:949
+~ Woodchopper; Wood Chop; Holzhacker; Rumpfdrehen am Kabel; Cable Woodchop; cable woodchopper; wood choppers
+- Den Kabelzug ganz oben einstellen und seitlich dazu stehen. // Den Griff mit beiden Händen fassen, die Arme sind gestreckt, Füße schulterbreit. // Den Griff in einer Bewegung quer vor dem Körper nach unten zum vorderen Knie ziehen und den Oberkörper dabei drehen. // Rücken und Arme bleiben gerade, der hintere Fuß dreht mit. // Langsam zurück in die Ausgangsposition.
+
+fed:Barbell_Side_Bend | Seitbeugen mit der Langhantel | Barbell Side Bend | LH G p3 | SB > RU | unk:640/b,c
+~ Seitneigen Langhantel; side bend barbell; barbell side bends
+- Aufrecht und schulterbreit stehen, die Langhantel hinten auf den Schultern. // Mit geradem Rücken und erhobenem Kopf nur in der Taille so weit wie möglich nach rechts neigen. // Kurz halten und wieder aufrichten. // Zur linken Seite wiederholen.
+
+fed:Goblet_Squat | Goblet Squat | Goblet Squat | KB G p1 | BV GE > BH BA | unk:473 @unten
+~ Goblet Squats; Goblet Kniebeuge; Kettlebell Kniebeuge; Kniebeuge mit Kettlebell; goblet squats; kettlebell squat
+- Aufrecht stehen und die Kettlebell an den Seiten des Griffs nah vor der Brust halten. // In die Hocke gehen, bis die Beinrückseiten auf den Waden sind, Brust und Kopf oben, Rücken gerade. // Unten kurz halten und die Knie mit den Ellenbogen nach außen drücken. // Zurück in die Ausgangsposition.
+
+fed:Bodyweight_Squat | Kniebeuge ohne Gewicht | Bodyweight Squat | KG K p1 | BV GE > BH | kein
+~ Kniebeugen Körpergewicht; Luftkniebeuge; Air Squat; Air Squats; freie Kniebeuge; bodyweight squats
+- Schulterbreit stehen, die Hände können hinter den Kopf. // Knie und Hüfte beugen und die Hüfte nach hinten schieben. // So tief wie möglich gehen und zügig wieder aufrichten, Kopf und Brust bleiben oben, die Knie gehen nach außen.
+
+fed:Split_Squat_with_Dumbbells | Bulgarische Kniebeuge | Bulgarian Split Squat | KH G p1 1s | BV GE > BH AD | kein
+~ Bulgarian Split Squats; Bulgarische Split Squats; Bulgarische Kniebeugen; Bulgarische Kniebeuge Kurzhantel; Split Squat; Split Squats; Split Kniebeuge; bulgarian split squat; dumbbell bulgarian split squat
+- In Schrittstellung stehen, der hintere Fuß ist erhöht abgelegt. // In jeder Hand eine Kurzhantel seitlich am Körper halten. // Das vordere Knie und die Hüfte beugen und den Körper absenken, das Knie bleibt in einer Linie mit dem Fuß. // Durch die Ferse drücken und zurück in die Ausgangsposition.
+
+fed:Smith_Single-Leg_Split_Squat | Bulgarische Kniebeuge an der Multipresse | Smith Machine Bulgarian Split Squat | SM G p2 1s | BV GE > BH AD | alt:f154/f,s
+~ Bulgarian Split Squat Multipresse; Split Squat Smith Machine; smith machine split squat
+- Eine Flachbank 60 bis 90 cm hinter die Multipresse stellen und die Stange auf die Schultern nehmen. // Einen Fuß leicht vor die Stange stellen, den anderen mit dem Fußrücken auf die Bank legen. // Mit aufrechtem Oberkörper das Knie langsam beugen und die Stange senken. // Wieder hochdrücken, danach das Bein wechseln.
+
+fed:Single-Leg_Leg_Extension | Beinstrecker einbeinig | Single-Leg Extension | MA G p2 1s | BV > | kein
+~ Einbeiniger Beinstrecker; Beinstrecken einbeinig; one leg extension; single leg leg extension
+- Die Maschine so einstellen, dass das Polster am unteren Schienbein liegt und der Drehpunkt auf Höhe des Knies ist. // Ein Bein ganz strecken und oben kurz halten. // Zurück in die Ausgangsposition, ohne das Gewicht abzusetzen.
+
+fed:Smith_Machine_Calf_Raise | Wadenheben an der Multipresse | Smith Machine Calf Raise | SM G p1 | WA > | kein
+~ Multipresse Wadenheben; Wadenheben Smith Machine; smith machine calf raises
+- Einen Block oder eine Hantelscheibe unter die Stange legen und mit den Fußballen daraufstellen, die Stange liegt hinten auf den Schultern. // Die Stange fassen und ausklinken. // Die Fersen so hoch wie möglich heben, die Knie bleiben gestreckt, und oben kurz halten. // Die Fersen langsam absenken.
+
+fed:Reverse_Hyperextension | Reverse Hyperextension | Reverse Hyperextension | MA G p3 | GE BH > RU | kein
+~ Reverse Hyper; Reverse Hypers; umgekehrte Hyperextension; reverse hyper
+- Die Füße zwischen die Polster stellen und bäuchlings auf das obere Polster legen, die Hüfte hängt hinten über die Kante, an den Griffen festhalten. // Die Hüfte beugen und die Beine nach vorn ziehen. // Die Hüfte strecken und die Beine nach hinten führen, ohne sie zu überstrecken. // Die Hüfte wieder beugen und so weit wie möglich nach vorn zurückführen.
+
+fed:Glute_Ham_Raise | Glute-Ham Raise | Glute-Ham Raise | MA K p3 | BH > GE WA | kein
+~ GHR; Glute Ham Raise; Glute Ham Developer; GHD Beinbeuger; glute ham raises
+- Das Gerät anpassen und bäuchlings die Füße zwischen den Rollen gegen die Fußplatte stellen, die Knie knapp hinter dem Polster. // Unten beginnen, den Rücken gestreckt halten und die Knie beugen, die Zehen drücken in die Platte. // Den Oberkörper gerade halten, bis er aufrecht ist. // Kontrolliert zurück in die Ausgangsposition.
+
+fed:Natural_Glute_Ham_Raise | Nordic Curls | Nordic Hamstring Curl | KG K p2 | BH > GE WA RU | kein
+~ Nordic Hamstring Curls; Nordic Curl; Nordische Beinbeuger; natural glute ham raise; nordic curls
+- Die Knöchel unter Polstern fixieren, zum Beispiel am Latzug, die Knie auf dem Sitz, das Gesicht vom Gerät weg, der Oberkörper aufrecht. // Kontrolliert nach vorn senken, bis die Knie fast gestreckt sind. // Kontrolliert zurück in die Ausgangsposition aufrichten.
+
+fed:Glute_Kickback | Kickbacks im Vierfüßlerstand | Quadruped Glute Kickback | KG K p1 1s | GE > BH | ai:0110/S,F
+~ Glute Kickbacks; Beinrückheben im Vierfüßlerstand; Donkey Kicks; Eselskick; donkey kick; glute kickback; glute kickbacks
+- Auf Hände und Knie gehen, die Arme senkrecht unter den Schultern, die Knie im rechten Winkel gebeugt. // Ein Bein anheben, bis der Oberschenkel auf einer Linie mit dem Rücken ist, das Knie bleibt im rechten Winkel. // Das Gesäß anspannen und oben kurz halten. // Zurück in die Ausgangsposition.
+
+fed:Pull_Through | Pull-Through am Kabel | Cable Pull-Through | KA G p2 | GE BH > RU | kein
+~ Cable Pull Through; Pull Through; Kabelzug durch die Beine; pull through; rope pull through
+- Mit dem Rücken zum tiefen Kabelzug weit im Stand stehen, das Kabel zwischen den Beinen. // Aus der Hüfte beugen und so weit wie möglich durch die Beine greifen, die Knie bleiben leicht gebeugt. // Mit gestreckten Armen die Hüfte strecken und gerade aufrichten. // Nicht mit den Schultern ziehen, die Bewegung kommt nur aus der Hüfte.
+
+fed:Single_Leg_Glute_Bridge | Einbeiniges Beckenheben | Single-Leg Glute Bridge | KG K p2 1s | GE > BH BA | kein
+~ Beckenheben einbeinig; einbeinige Glute Bridge; einbeinige Brücke; one leg glute bridge; single leg hip raise
+- Auf den Rücken legen, Füße flach am Boden, Knie gebeugt. // Ein Bein vom Boden heben und das Knie zur Brust ziehen. // Durch die Ferse drücken und Hüfte und Gesäß vom Boden heben. // So weit wie möglich strecken, kurz halten und zurück in die Ausgangsposition.
+
+fed:Monster_Walk | Monster Walk | Monster Walk | BD Z p2 | AB > GE | kein
+~ Monster Walks; Bandgang; Seitgang mit Band; band walk; monster walks
+- Ein Band um beide Knöchel und eins um beide Knie legen, bei schulterbreitem Stand steht es unter Spannung. // Mit kurzen Schritten im Wechsel links und rechts nach vorn gehen. // Nach einigen Schritten rückwärts zurück zum Ausgangspunkt gehen.
+
+fed:Freehand_Jump_Squat | Sprungkniebeuge | Jump Squat | KG K p2 | BV GE > BH WA | kein
+~ Jump Squats; Squat Jumps; Kniebeugensprung; Strecksprünge; Sprungkniebeugen; squat jump; jump squats
+- Die Arme vor der Brust verschränken, schulterbreit stehen, Rücken gerade, Kopf oben. // In die Hocke gehen, bis die Oberschenkel mindestens parallel zum Boden sind. // Aus dem Fußballen so hoch wie möglich gerade nach oben springen. // Nach der Landung sofort wieder in die Hocke gehen.
+
+fed:Front_Box_Jump | Box Jumps | Box Jump | SO K p2 | BV GE > BH WA | kein
+~ Box Jump; Kastensprünge; Sprung auf die Box; Kastensprung; box jumps
+- Eine Box passender Höhe 30 bis 60 cm vor sich stellen, Füße schulterbreit. // Kurz in die Hocke gehen und die Arme nach hinten schwingen. // Hüfte, Knie und Sprunggelenke strecken, so hoch wie möglich springen und die Arme nach vorn oben schwingen. // Mit gebeugten Knien auf der Box landen und am besten einzeln wieder heruntersteigen.

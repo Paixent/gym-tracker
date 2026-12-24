@@ -1,0 +1,247 @@
+0062 | Fliegende auf der Schrägbank | Incline Dumbbell Fly | KH G p1 | BR > SV | x t2
+~ Schrägbank Fliegende; Fliegende schräg; Kurzhantelfliegende Schrägbank; Schrägbankfliegende; incline fly; incline dumbbell flyes
+- Mit einer Kurzhantel in jeder Hand auf eine Schrägbank mit 45 Grad legen, Füße fest am Boden. // Die Hanteln mit gestreckten Armen über die Brust heben, Handflächen zueinander. // Mit leicht gebeugten Ellenbogen im Bogen in Richtung Boden senken. // Langsam in die Ausgangsposition zurückführen.
+
+0063 | Fliegende auf der Schrägbank mit Drehung | Incline Dumbbell Fly with a Twist | KH G p3 | BR > SV |
+~ Schrägbankfliegende mit Eindrehen; Fliegende mit Twist; incline fly twist
+- Auf eine Schrägbank mit 45 Grad legen, Füße flach am Boden, die Kurzhanteln seitlich der Brust halten. // Die Hanteln im Bogen über die Brust heben und oben die kleinen Finger nach innen drehen. // Langsam in die Ausgangsposition zurückführen.
+
+0064 | Überzüge auf der Negativbank mit weitem Griff | Wide-Grip Decline Barbell Pullover | LH G p3 | BR > LAT | x
+~ Negativ Überzüge Langhantel; decline barbell pullover
+- Auf die Negativbank legen, die Füße sind höher als der Kopf. // Die Langhantel sehr weit fassen, die Hände nahe an den Scheiben. // Die Stange von den Oberschenkeln im Bogen über den Kopf in Richtung Boden führen. // Langsam zu den Oberschenkeln zurückführen.
+
+0066 | Brustpresse | Machine Chest Press | MA G p1 | BR > TRI SV |
+~ Brustpresse sitzend; Bankdrücken an der Maschine; Brustdrücken Maschine; Brustmaschine; Chestpress; chest press; seated chest press; machine bench press
+- Die Maschine so einstellen, dass die Griffe auf Brusthöhe sind. // Die Griffe fassen und die Füße auf die Fußstütze stellen. // Gleichmäßig nach vorn drücken und die Arme so weit wie möglich strecken. // Kurz halten und langsam zurück.
+
+0067 | Guillotine Press | Barbell Neck Press | LH G p3 | BR > SV TRI | x
+~ Bankdrücken zum Hals; Nackendrücken Bank; neck press; guillotine bench press
+- Auf die Flachbank legen, Füße fest am Boden, die Stange etwas weiter als schulterbreit greifen. // Die Stange über den oberen Teil der Brust nahe am Hals heben. // Absenken, bis die Stange den oberen Teil der Brust leicht berührt. // Nach oben drücken, bis die Arme gestreckt sind.
+
+0068 | Einarmiges Bankdrücken mit der Kurzhantel | One-Arm Dumbbell Bench Press | KH G p3 1s | BR > TRI SV BA |
+~ Bankdrücken einarmig; Kurzhantel Bankdrücken einarmig; single arm dumbbell bench press
+- Auf die Flachbank legen, Füße fest am Boden, Bauch angespannt. // Die Kurzhantel mit einer Hand seitlich an der Brust halten. // Nach oben drücken, bis der Arm gestreckt ist. // Langsam und kontrolliert absenken, nach dem Satz den Arm wechseln.
+
+0069 | Liegestütze auf dem Bosu-Ball | Bosu Ball Push-Up | SO K p3 | BR > TRI SV BA | x
+~ Liegestütz Bosu; Bosu Liegestütze; push up bosu ball
+- Den Bosu-Ball mit der flachen Seite nach unten auf den Boden legen. // Die gestreckten Arme auf dem Ball abstützen, der Körper bildet eine gerade Linie. // Bauch anspannen, die Ellenbogen beugen und die Brust zum Ball senken. // Kurz halten und zurück nach oben drücken.
+
+0070 | Einarmiges Bodendrücken mit der Langhantel | One-Arm Barbell Floor Press | LH G p3 1s | BR > TRI SV |
+~ Floor Press einarmig; Bodendrücken; Floor Press; one arm floor press
+- Flach auf den Rücken legen, Knie gebeugt, Füße fest am Boden, Bauch und Gesäß anspannen. // Die Stange von einem Partner geben lassen, der Oberarm liegt parallel zum Boden. // Den Arm nach oben strecken. // Zurück in die Ausgangsposition, nach dem Satz den Arm wechseln.
+
+0071 | Einarmige Fliegende auf der Flachbank | One-Arm Dumbbell Fly | KH G p3 1s | BR > SV |
+~ Fliegende einarmig; Kurzhantelfliegende einarmig; one arm flat bench fly; single arm fly
+- Auf die Flachbank legen und sich mit der freien Hand an der Bank festhalten. // Die Kurzhantel im Bogen über die Mitte der Brust heben. // Langsam auf demselben Weg zurück in die Ausgangsposition senken.
+
+0073 | Breite Liegestütze | Wide-Grip Push-Up | KG K p2 | BR > SV TRI BA |
+~ Liegestütze breit; Liegestütz weiter Griff; wide push up; wide grip pushup
+- Bäuchlings auf den Boden legen, Füße zusammen auf den Fußballen, die Hände etwas weiter als schulterbreit aufsetzen. // Bauch anspannen und den Körper nach oben drücken, bis die Arme gestreckt sind. // Kopf und Nacken in einer Linie mit dem Körper halten, der Rücken bleibt gerade. // Den Körper wieder zum Boden senken.
+
+0075 | Liegestütze mit erhöhten Füßen | Feet-Elevated Push-Up | KG K p2 | BR SV > TRI BA |
+~ Decline Liegestütze; Liegestütze Füße auf der Bank; negative Liegestütze; decline push up; decline pushup
+- Die Füße auf eine Bank legen, die mindestens 45 cm hoch ist. // Die Hände etwas weiter als schulterbreit auf den Boden setzen. // Nach oben drücken, Rücken und Nacken bleiben in einer geraden Linie. // Mit gestreckten Armen kurz halten und langsam wieder absenken.
+
+0076 | Liegestütze mit Füßen auf dem Gymnastikball | Exercise Ball Push-Up | SO K p3 | BR > TRI SV BA |
+~ Liegestütze Gymnastikball; Liegestütz Pezziball; push up exercise ball; stability ball push up; swiss ball push up
+- Füße und Schienbeine auf den Gymnastikball legen. // Die Hände schulterbreit unter den Armen aufsetzen und nach oben drücken, bis die Arme gestreckt sind. // Oben kurz halten und das Gleichgewicht finden. // Langsam absenken, bis die Brust wieder nahe am Boden ist.
+
+0077 | Liegestütze | Push-Up | KG K p1 | BR > TRI SV BA |
+~ Liegestütz; Pushups; Push-Ups; push up; pushup; Liegestützen; klassische Liegestütze
+- Bäuchlings auf den Boden legen, Füße zusammen auf den Fußballen, die Hände schulterbreit neben der Brust. // Bauch anspannen und den Körper nach oben drücken, bis die Arme gestreckt sind. // Kopf und Nacken in einer Linie mit dem Körper halten, der Rücken bleibt gerade. // Den Körper wieder zum Boden senken.
+
+0078 | Bankdrücken an der Multipresse | Smith Machine Bench Press | SM G p1 | BR > TRI SV | x
+~ Multipresse Bankdrücken; Bankdrücken Smith Machine; Bankdrücken geführt; bench press smith machine
+- Eine Flachbank in die Mitte der Multipresse stellen, die Stange liegt über der Mitte der Brust. // Die Stange schulterbreit fassen und ausklinken. // Langsam zur Brust absenken. // Nach oben drücken, bis die Arme gestreckt sind.
+
+0079 | Überzüge mit gestreckten Armen | Straight-Arm Dumbbell Pullover | KH G p3 | LAT BR > TRI SV | x
+~ Pullover gestreckte Arme; Überzug gestreckt; straight arm pullover
+- Auf die Flachbank legen, Füße flach am Boden, der Kopf liegt am Ende der Bank. // Eine Kurzhantel über die Brust heben. // Die Hantel mit möglichst gestreckten Armen im Bogen hinter den Kopf senken, so tief es ohne Schmerzen geht. // Zurück in die Ausgangsposition.
+
+0080 | Schrägbankdrücken mit Kurzhanteln | Incline Dumbbell Bench Press | KH G p1 | BR > SV TRI |
+~ Kurzhantel Schrägbankdrücken; Schrägbankdrücken Kurzhantel; Schrägbank Kurzhantel; incline dumbbell press; incline db press
+- Eine Schrägbank auf 45 Grad einstellen. // Die Kurzhanteln auf Schulterhöhe halten, die Ellenbogen zeigen nach unten. // Nach oben drücken und die Hanteln über der Brust zusammenführen. // Langsam in die Ausgangsposition absenken.
+
+0081 | Schrägbankdrücken an der Multipresse | Smith Machine Incline Bench Press | SM G p1 | BR > SV TRI | x
+~ Multipresse Schrägbankdrücken; Schrägbankdrücken Smith Machine; incline smith machine press; smith incline press
+- Eine Schrägbank mit 45 Grad so in die Multipresse stellen, dass die Stange über der oberen Brust liegt. // Die Stange schulterbreit fassen und ausklinken. // Langsam zur Brust absenken, ohne sie abprallen zu lassen. // Kontrolliert nach oben drücken.
+
+0082 | Bankdrücken mit weitem Griff | Wide-Grip Barbell Bench Press | LH G p2 | BR > TRI SV | x
+~ Bankdrücken breit; breites Bankdrücken; Bankdrücken weiter Griff; wide grip bench press
+- Auf die Flachbank legen, Füße flach am Boden, die Stange weiter als schulterbreit greifen und aus der Ablage heben. // Die Stange über die Brust führen und bis knapp über den Körper absenken. // Gerade nach oben drücken, bis die Arme gestreckt sind. // Kurz halten und langsam zurück.
+
+0083 | Negativ-Bankdrücken mit weitem Griff | Wide-Grip Decline Barbell Bench Press | LH G p3 | BR > TRI SV |
+~ Negativbankdrücken breit; decline wide grip bench press
+- Auf die Negativbank legen, der Kopf ist tiefer als die Füße. // Die Stange weiter als schulterbreit greifen und bis knapp über den unteren Teil der Brust absenken. // Gerade nach oben drücken, bis die Arme gestreckt sind. // Kurz halten und absenken.
+
+0084 | Schräge Brustpresse | Incline Machine Chest Press | MA G p1 | BR > SV TRI | ai:0084/S,F
+~ Schrägbankpresse; Brustpresse schräg; Schrägbankdrücken Maschine; obere Brustpresse; incline chest press; incline machine press
+- Den Sitz so einstellen, dass die Griffe auf Höhe der oberen Brust sind. // Die Griffe langsam nach vorn drücken, bis die Arme gestreckt sind, die Ellenbogen nicht ganz durchdrücken. // Kurz halten und kontrolliert zurück in die Ausgangsposition.
+
+0085 | Negativ-Brustpresse | Decline Machine Chest Press | MA G p2 | BR > TRI SV |
+~ Brustpresse negativ; Brustpresse abwärts; untere Brustpresse; decline chest press; decline press machine
+- Den Sitz so einstellen, dass die Griffe auf Höhe der unteren Brust sind. // Die Griffe langsam nach vorn drücken, bis die Arme gestreckt sind, die Ellenbogen nicht ganz durchdrücken. // Kurz halten und kontrolliert zurück in die Ausgangsposition.
+
+0086 | Umgekehrtes Rudern | Inverted Row | KG K p2 | RO LAT > BI SH BA |
+~ Inverted Row; Australische Klimmzüge; Rudern im Liegehang; Body Row; Klimmzüge schräg; australian pull up; bodyweight row
+- Unter eine Stange legen, die auf Höhe der Brustmitte ist, Füße fest am Boden. // Bauch anspannen und den Rücken gerade halten. // Den Körper mit den Armen zur Stange ziehen. // Kurz halten und langsam absenken.
+
+0087 | Klimmzüge | Pull-Up | KG K p1 | LAT > BI RO UA |
+~ Klimmzug; Klimmzüge Obergriff; Klimmzüge weiter Griff; Pullups; Pull Ups; pull up; pullup
+- Die Stange im Obergriff fassen, Handflächen nach vorn. // Mit gestreckten Armen hängen, den Oberkörper leicht zurücklehnen und die Brust herausstrecken. // Den Körper hochziehen, bis die Stange die obere Brust berührt, Schultern und Oberarme gehen nach unten und hinten. // Kurz halten und langsam absenken, bis die Arme ganz gestreckt sind.
+
+0088 | Gironda-Klimmzüge | Gironda Sternum Chin-Up | KG K p3 | LAT RO > BI BA | ai:088/S,F @oben
+~ Klimmzüge zum Brustbein; Sternum Chins; gironda sternum chins; sternum pull ups
+- Die Stange schulterbreit im Untergriff fassen und mit gestreckten Armen hängen. // Den Körper hochziehen, dabei den Kopf weit zurücklehnen und den Rücken wölben. // Weiter ziehen, bis das Schlüsselbein über der Stange ist und das Brustbein sie berührt. // Langsam absenken.
+
+0089 | Klimmzüge im Untergriff | Chin-Up | KG K p1 | LAT BI > RO UA | @oben
+~ Chin-Ups; Chinups; Untergriff Klimmzüge; Klimmzüge Kammgriff; Klimmzüge Bizeps; chin ups; chin up
+- Die Stange im Untergriff fassen. // Mit gestreckten Armen hängen. // Langsam hochziehen, bis das Kinn über der Stange ist. // Kontrolliert absenken.
+
+0090 | Klimmzüge im engen Parallelgriff | Close Neutral-Grip Pull-Up | KG K p2 | LAT > BI RO BA |
+~ Klimmzüge eng; Klimmzüge Hammergriff; Klimmzüge neutraler Griff; neutral grip pull up; narrow parallel grip chin ups; v-bar pull up
+- Die Griffe eng fassen, die Handflächen zeigen zueinander. // Mit gestreckten Armen hängen. // Langsam hochziehen, bis das Kinn über der Stange ist. // Kontrolliert absenken.
+
+0091 | Breite Klimmzüge | Wide-Grip Pull-Up | KG K p2 | LAT RO > BI TZ |
+~ Klimmzüge breit; Klimmzüge breiter Griff; Klimmzüge weit; wide grip chin up; wide pull ups
+- Die Stange etwas weiter als schulterbreit fassen. // Den Körper gerade halten und zur Stange hochziehen. // Zurück in die Ausgangsposition absenken.
+
+0092 | Überzüge am Kabel stehend | Straight-Arm Pulldown | KA G p1 | LAT > TRI RO |
+~ Straight Arm Pulldown; Latziehen mit gestreckten Armen; Kabel Pullover; Überzug am Kabelzug; Lat Pushdown; Latzug gestreckte Arme; straight arm push down; cable pullover
+- Die breite Stange am hohen Kabelzug weit fassen, die Hände liegen am gebogenen Teil. // Aufrecht stehen, Bauch angespannt. // Die Stange mit leicht gebeugten Ellenbogen und festen Handgelenken bis zu den Oberschenkeln ziehen. // Kontrolliert nach oben zurückführen.
+
+0093 | Latzug im Untergriff | Underhand Lat Pulldown | KA G p1 | LAT > BI RO |
+~ Latziehen Untergriff; Latzug eng Untergriff; Latzug Kammgriff; underhand pulldown; reverse grip lat pulldown
+- Aufrecht hinsetzen, Bauch angespannt, die Stange schulterbreit im Untergriff fassen. // Die Stange zur oberen Brust ziehen, die Ellenbogen bleiben nah am Körper. // Langsam zurück in die Ausgangsposition.
+
+0094 | Aufrechtes Rudern mit Band | Band Upright Row | BD G p3 | SS > TZ BI | @unten
+~ aufrechtes Rudern Theraband; aufrechtes Rudern Widerstandsband; upright band rows; resistance band upright row
+- Auf das Band stellen, die Griffe sind auf Höhe der oberen Oberschenkel. // Mit geradem Rücken und angespanntem Bauch die Hände bis zum Schlüsselbein ziehen. // Ellenbogen und Arme sind dabei parallel zum Boden. // Langsam absenken.
+
+0096 | Latzug mit engem Griff | Close-Grip Lat Pulldown | KA G p1 | LAT > BI RO |
+~ Latzug eng; Latziehen eng; Latzug Parallelgriff; Latzug V-Griff; v bar pulldown; close grip pulldown; Latzug neutraler Griff
+- Einen V-Griff am hohen Kabelzug befestigen. // Aufrecht hinsetzen, Bauch angespannt, den Griff fassen, die Handflächen zeigen zueinander. // Den Griff gerade nach unten zur oberen Brust ziehen. // Kurz halten und langsam zurück.
+
+0097 | Latzug zur Brust | Wide-Grip Lat Pulldown | KA G p1 | LAT > BI RO | svg:0098
+~ Latzug; Latziehen; Latzug breit; Lat Pulldown; Latissimuszug; Latzug weiter Griff; Latzug Maschine; Lat ziehen; lat pull down
+- An den Latzug setzen und die breite Stange weit im Obergriff fassen, Handflächen nach vorn. // Mit geradem Rücken und angespanntem Bauch die Stange zur oberen Brust ziehen. // Kurz halten und die Stange zurück in die Ausgangsposition führen.
+
+0098 | Überzüge auf dem Gymnastikball | Stability Ball Pullover | SO G p3 | LAT BR > SV TRI BA | x @unten
+~ Pullover Gymnastikball; Überzug Pezziball; pullover on stability ball; swiss ball pullover
+- Mit dem Gewicht auf den Ball setzen, Füße fest am Boden, und so weit ablegen, dass nur der obere Rücken auf dem Ball liegt. // Das Gewicht mit gestreckten Armen über der Brust halten. // Im Bogen über den Kopf nach hinten in Richtung Boden führen. // Zurück in die Ausgangsposition.
+
+0099 | Gestrecktes Kreuzheben | Stiff-Leg Barbell Deadlift | LH G p1 | BH RU > GE UA | t1
+~ Kreuzheben mit gestreckten Beinen; Kreuzheben gestreckt; Stiff Leg Deadlift; stiff legged deadlift; straight leg deadlift; SLDL
+- Schulterbreit stehen, die Füße unter der Stange. // Mit geradem Rücken aus der Hüfte vorbeugen, die Knie nur leicht gebeugt. // Die Stange im Obergriff etwa 40 cm weit fassen. // Den Oberkörper aufrichten, die Arme bleiben gestreckt. // Wieder vorbeugen und die Stange bis knapp über den Boden senken.
+
+0100 | Gestrecktes Kreuzheben an der Multipresse | Smith Machine Stiff-Leg Deadlift | SM G p3 | BH RU > GE UA | t1
+~ Multipresse Kreuzheben; Kreuzheben Smith Machine; smith machine deadlift
+- Schulterbreit stehen, die Füße unter der Stange. // Mit geradem Rücken aus der Hüfte vorbeugen, die Knie nur leicht gebeugt. // Die Stange im Obergriff etwa 40 cm weit fassen. // Den Oberkörper aufrichten, die Arme bleiben gestreckt. // Wieder vorbeugen und die Stange bis knapp über den Boden senken.
+
+0101 | Good Mornings | Barbell Good Morning | LH G p2 | BH RU > GE |
+~ Good Morning; Rumpfbeugen mit Langhantel; Guten Morgen Übung; good mornings barbell
+- Die Langhantel auf die Schultern legen. // Den Kopf oben und den Rücken ganz gerade halten und aus der Hüfte vorbeugen, bis der Rücken parallel zum Boden ist. // Zurück in die Ausgangsposition aufrichten.
+
+0102 | Good Mornings an der Multipresse | Smith Machine Good Morning | SM G p3 | BH RU > GE | x
+~ Good Morning Multipresse; Good Mornings Smith Machine; good mornings smith machine
+- Die Stange der Multipresse auf die Schultern legen. // Den Kopf oben und den Rücken ganz gerade halten und aus der Hüfte vorbeugen, bis der Rücken parallel zum Boden ist. // Zurück in die Ausgangsposition aufrichten.
+
+0103 | Rückenstrecken (Hyperextensions) | Hyperextension | KG K p1 | RU > GE BH | x
+~ Hyperextensions; Rückenstrecker; Rückenstrecker Bank; Römischer Stuhl; Back Extension; back extensions; 45 degree back extension
+- Die Bank so einstellen, dass die Knöchel unter den Fußpolstern liegen und die Oberschenkel auf dem Polster aufliegen. // Die Arme vor der Brust verschränken und mit geradem Rücken langsam aus der Hüfte vorbeugen. // Langsam zurück in die Ausgangsposition.
+
+0104 | Rückenstrecken auf dem Gymnastikball | Stability Ball Back Extension | SO K p3 | RU > GE BH |
+~ Hyperextensions Gymnastikball; Rückenstrecker Pezziball; back extension stability ball; swiss ball back extension
+- Bäuchlings auf den Ball legen, die Zehen fest am Boden. // Die Hände vor der Brust oder an den Ohren halten und die Brust vom Ball abheben. // Die Brust langsam wieder zum Ball senken.
+
+0105 | Superman | Superman | KG K p2 | RU > GE SH |
+~ Supermans; Rückenstrecken am Boden; Schwimmer am Boden; supermans; prone back extension
+- Flach auf den Bauch legen, die Arme nach vorn gestreckt. // Arme und Beine vom Boden abheben und 2 Sekunden halten. // Wieder zum Boden absenken.
+
+0107 | Kreuzheben mit Kurzhanteln | Dumbbell Deadlift | KH G p2 | BH RU > GE UA | t1
+~ Kurzhantel Kreuzheben; Rumänisches Kreuzheben Kurzhantel; Kreuzheben Kurzhanteln gestreckt; dumbbell romanian deadlift; dumbbell deadlifts
+- Mit zwei Kurzhanteln im Obergriff schulterbreit stehen. // Mit geradem Rücken aus der Hüfte vorbeugen, die Knie nur leicht gebeugt. // Den Oberkörper aufrichten, die Arme bleiben gestreckt. // Wieder vorbeugen und die Hanteln bis knapp über den Boden senken.
+
+0109 | Beckenheben | Glute Bridge | KG K p1 | GE > BH BA RU |
+~ Glute Bridge; Brücke; Schulterbrücke; Hüftheben; Gesäßbrücke; Bridging; bridge; hip raise
+- Auf den Rücken legen, Knie gebeugt, Füße flach am Boden. // Bauch und Gesäß anspannen und Hüfte und Po vom Boden abheben.
+
+0111 | Beinrückheben stehend | Standing Leg Kickback | KG K p3 1s | GE > BH |
+~ Beinheben nach hinten; Kickback stehend; Beinstrecken nach hinten; body leg lifts; standing hip extension
+- Aufrecht stehen, Bauch angespannt, sich an einem Pfosten oder einer Bank festhalten. // Ein Bein nach hinten anheben, das andere Bein steht. // Das Bein langsam senken und mit angespanntem Gesäß wieder heben. // Mit dem anderen Bein wiederholen.
+
+0112 | Kickbacks am Kabel | Cable Glute Kickback | KA G p1 1s | GE > BH |
+~ Glute Kickback Kabel; Beinrückheben am Kabel; Kabel Kickbacks Po; Hüftstreckung am Kabelzug; one legged cable kickback; cable kickback
+- Eine Fußschlaufe am unteren Kabelzug befestigen und ans Fußgelenk legen. // Mit dem Gesicht zu den Gewichten stehen, Knie leicht gebeugt, Bauch angespannt. // Das Bein langsam im Bogen so weit wie möglich nach hinten oben führen. // Zurück in die Ausgangsposition, danach das Bein wechseln.
+
+0113 | Seitstütz | Side Plank | KG Z p1 1s | SB > BA AB |
+~ Side Plank; Seitlicher Unterarmstütz; Seitstütz statisch; Seitplank; seitliche Planke; side planks
+- Auf die Seite legen, Beine gestreckt, den Unterarm im rechten Winkel zum Körper aufsetzen. // Bauch anspannen und langsam hochdrücken, bis der Körper nur noch auf Füßen und Unterarm ruht. // Die Position halten, langsam absenken und die Seite wechseln.
+
+0114 | Ausfallschritte mit der Langhantel | Barbell Lunge | LH G p1 1s | BV GE > BH AD WA |
+~ Langhantel Ausfallschritte; Ausfallschritt Langhantel; Lunges Langhantel; barbell lunges
+- Die Langhantel auf den oberen Rücken legen, etwas weiter als schulterbreit gefasst. // Mit etwa 20 cm Abstand zwischen den Füßen stehen, die Zehen zeigen nach vorn. // Einen Schritt von 60 bis 90 cm nach vorn machen, Bauch angespannt, Oberkörper aufrecht. // Absenken, bis das hintere Knie knapp über dem Boden ist, das vordere Knie ist im rechten Winkel. // Kurz halten, zurück in die Ausgangsposition und die Seite wechseln.
+
+0115 | Ausfallschritte mit Kurzhanteln | Dumbbell Lunge | KH G p1 1s | BV GE > BH AD WA | x
+~ Ausfallschritte; Lunges; Kurzhantel Ausfallschritte; Ausfallschritt; dumbbell lunges; lunge
+- In jeder Hand eine Kurzhantel, mit etwa 20 cm Abstand zwischen den Füßen stehen, die Zehen zeigen nach vorn. // Einen Schritt von 60 bis 90 cm nach vorn machen, Bauch angespannt, Oberkörper aufrecht. // Absenken, bis das hintere Knie knapp über dem Boden ist, das vordere Knie ist im rechten Winkel. // Kurz halten, zurück in die Ausgangsposition und die Seite wechseln.
+
+0116 | Flutter Kicks in Bauchlage | Prone Flutter Kicks | KG K p3 | GE BH > RU |
+~ Beinschlag auf der Bank; Kraulbeinschlag; flutter kicks bench; reverse flutter kicks
+- Bäuchlings auf die Bank legen, die Hüfte an der Kante, sich mit den Händen an der Bank festhalten. // Beine und Zehen hängen lassen. // Bauch, Gesäß und Beinrückseite anspannen. // Die Beine abwechselnd nach hinten oben schlagen, die Hüfte bleibt auf der Bank.
+
+0117 | Beinbeuger liegend | Lying Leg Curl | MA G p1 | BH > WA |
+~ Beinbeuger; Beincurl liegend; Leg Curl; Beinbeugen; Beinbeuger Maschine; Beincurls; hamstring curl; leg curls
+- Bäuchlings auf die Maschine legen, die Fersen unter der Rolle. // An den Griffen festhalten und die Beine langsam in Richtung Gesäß beugen. // Kurz halten und zurück in die Ausgangsposition.
+
+0118 | Rumänisches Kreuzheben | Romanian Deadlift | LH G p1 | BH GE > RU UA | t1
+~ RDL; Rumänisches Kreuzheben Langhantel; Romanian Deadlift; Kreuzheben rumänisch; romanian dead lift; barbell rdl
+- Die Langhantel vor den Füßen am Boden etwas weiter als schulterbreit fassen. // Knie leicht beugen, Hüfte und Rücken gerade halten. // Die Stange gerade nach oben heben, die Bewegung kommt aus der Hüfte, bis sie an den Oberschenkeln liegt. // Mit leicht gebeugten Knien und nach hinten geschobener Hüfte wieder zum Boden senken.
+
+0119 | Beinbeuger sitzend | Seated Leg Curl | MA G p1 | BH > WA |
+~ Beincurl sitzend; Leg Curl sitzend; Beinbeugemaschine sitzend; seated hamstring curl; seated leg curls
+- Die Maschine so einstellen, dass das Fußpolster knapp über den Fersen liegt. // Aufrecht sitzen, Bauch angespannt, die Beine nach vorn. // Die Beine langsam nach hinten beugen und kurz halten. // Kontrolliert zurück in die Ausgangsposition.
+
+0120 | Beinbeuger stehend | Standing Leg Curl | MA G p2 1s | BH > WA |
+~ Beincurl stehend; Leg Curl stehend; Beinbeuger einbeinig; standing hamstring curl; standing leg curls
+- Das hintere Fußpolster knapp über das Fußgelenk einstellen. // An den Griffen festhalten, Bauch anspannen. // Den Fuß langsam in Richtung Gesäß ziehen. // Zurück in die Ausgangsposition, danach das Bein wechseln.
+
+0121 | Gehende Ausfallschritte mit Kurzhanteln | Walking Dumbbell Lunge | KH G p1 1s | BV GE > BH AD WA |
+~ Walking Lunges; Ausfallschritte gehend; Ausfallschritte im Gehen; walking lunge; dumbbell walking lunges
+- In jeder Hand eine Kurzhantel, mit etwa 20 cm Abstand zwischen den Füßen stehen. // Einen Ausfallschritt nach vorn machen, Bauch angespannt, Oberkörper aufrecht. // Absenken, bis das hintere Knie knapp über dem Boden ist, das vordere Knie ist im rechten Winkel. // Kurz halten und mit dem hinteren Fuß abdrücken. // Durchgehen und mit dem anderen Bein wiederholen.
+
+0122 | Kniebeuge | Barbell Back Squat | LH G p1 | BV GE > BH RU AD | x
+~ Kniebeugen; Langhantel Kniebeuge; Kniebeuge Langhantel; Squats; Squat; barbell squat; back squat; Nackenkniebeuge
+- Die Langhantel aus der Ablage auf die Schultern nehmen. // Die Füße etwas weiter als schulterbreit stellen, Knie und Zehen leicht nach außen. // Bauch anspannen und langsam in Knie und Hüfte beugen, als würde man sich hinsetzen. // So tief gehen, wie es kontrolliert möglich ist, ohne dass sich der Körper zu den Zehen verlagert. // Unten kurz halten und langsam aufrichten.
+
+0123 | Hackenschmidt-Kniebeuge | Machine Hack Squat | MA G p1 | BV > GE BH WA | x
+~ Hack Squat; Hackenschmidt; Hackenschmidt Maschine; Hacksquat; Hack Squat Maschine; hack squat machine
+- Rücklings in die Maschine legen, die Schultern an den Polstern. // Die Füße etwas enger als schulterbreit aufstellen, Zehen leicht nach außen, die Sicherung lösen und die Griffe fassen. // Bauch anspannen und den Körper aufrichten. // In die Hocke absenken, als würde man sich hinsetzen. // Zurück in die Ausgangsposition drücken.
+
+0124 | Kniebeuge an der Multipresse | Smith Machine Squat | SM G p1 | BV GE > BH WA | x
+~ Multipresse Kniebeuge; Kniebeugen Smith Machine; Kniebeuge geführt; Kniebeugen Multipresse; squats smith machine
+- Die Stange auf Schulterhöhe einstellen. // Die Füße etwas weiter als schulterbreit stellen, Knie und Zehen leicht nach außen. // Bauch anspannen und langsam in Knie und Hüfte beugen, als würde man sich hinsetzen. // So tief gehen, wie es kontrolliert möglich ist. // Unten kurz halten und langsam aufrichten.
+
+0125 | Hackenschmidt-Kniebeuge mit der Langhantel | Barbell Hack Squat | LH G p3 | BV > GE BH UA | t1
+~ Hack Squat Langhantel; Kreuzheben hinter dem Körper; barbell hack squats
+- Die Langhantel direkt hinter den Beinen auf den Boden legen, schulterbreit stehen, die Zehen zeigen nach vorn. // Die Stange im Obergriff von hinten fassen. // Durch Strecken von Hüfte und Knien anheben, die Knie nicht ganz durchdrücken. // Absenken, bis die Oberschenkel parallel zum Boden sind. // Langsam wieder aufrichten.
+
+0126 | Hackenschmidt-Kniebeuge an der Multipresse | Smith Machine Hack Squat | SM G p3 | BV > GE BH UA | t1
+~ Hack Squat Multipresse; Hack Squat Smith Machine; smith hack squat
+- Die Stange knapp über den Knöcheln einstellen und mit dem Rücken zur Stange schulterbreit stehen, die Zehen zeigen nach vorn. // Die Stange im Obergriff von hinten fassen. // Durch Strecken von Hüfte und Knien anheben, die Knie nicht ganz durchdrücken. // Absenken, bis die Oberschenkel parallel zum Boden sind. // Langsam wieder aufrichten.
+
+0127 | Beinpresse | Leg Press | MA G p1 | BV GE > BH WA AD | x
+~ Beinpresse 45 Grad; Beinpresse schräg; Beinpressen; Legpress; Beinpresse Maschine; leg press machine; 45 degree leg press
+- Den Sitz so einstellen, dass die Füße mit leicht gebeugten Knien bequem auf die Platte reichen. // Die Füße schulterbreit aufsetzen, die Platte wegdrücken und die Sicherung lösen. // Das Gewicht langsam zum Körper senken, bis die Knie im rechten Winkel sind, die Knie zeigen in Richtung der Füße. // Wieder wegdrücken, die Knie nicht ganz durchdrücken und das Gewicht nicht federn lassen.
+
+0128 | Ausfallschritte rückwärts mit der Langhantel | Barbell Reverse Lunge | LH G p2 1s | BV GE > BH AB WA |
+~ Reverse Lunges Langhantel; Rückwärts Ausfallschritte Langhantel; barbell rear lunge; reverse lunge barbell
+- Die Langhantel aus der Ablage auf die Schultern nehmen, etwas weiter als schulterbreit gefasst. // Mit etwa 20 cm Abstand zwischen den Füßen stehen, die Zehen zeigen nach vorn. // Mit einem Bein langsam einen Schritt nach hinten machen. // Absenken, bis das hintere Knie fast am Boden ist, Bauch angespannt, Oberkörper aufrecht. // Kurz halten und zurück in die Ausgangsposition.
+
+0129 | Ausfallschritte rückwärts mit Kurzhanteln | Dumbbell Reverse Lunge | KH G p1 1s | BV GE > BH AB WA | x
+~ Reverse Lunges; Rückwärts Ausfallschritte; Ausfallschritt nach hinten; reverse lunge; dumbbell rear lunge
+- In jeder Hand eine Kurzhantel, mit etwa 20 cm Abstand zwischen den Füßen stehen, die Zehen zeigen nach vorn. // Mit einem Bein langsam einen Schritt nach hinten machen. // Absenken, bis das hintere Knie fast am Boden ist, Bauch angespannt, Oberkörper aufrecht. // Kurz halten und zurück in die Ausgangsposition.
+
+0130 | Kniebeuge mit Kurzhanteln | Dumbbell Squat | KH G p1 | BV GE > BH WA | x
+~ Kurzhantel Kniebeugen; Kniebeugen Kurzhantel; Squats Kurzhanteln; dumbbell squats
+- In jeder Hand eine Kurzhantel, die Füße etwas weiter als schulterbreit, Knie und Zehen leicht nach außen. // Bauch anspannen und langsam in Knie und Hüfte beugen, als würde man sich hinsetzen. // So tief gehen, wie es kontrolliert möglich ist, ohne dass sich der Körper zu den Zehen verlagert. // Unten kurz halten und langsam aufrichten.
