@@ -1,0 +1,23 @@
+/* Handyrahmen und Simulationsfeld */
+.panel { font-size: 16px; color: #E3E6E1; }
+.panel h1 { font: 600 24px/30px Barlow, sans-serif; }
+.panel p { margin-top: 8px; color: #A5ABA2; line-height: 23px; }
+.panel .tag { margin-top: 20px; color: #E3E6E1; font: 600 16px/22px Barlow, sans-serif; }
+.panel ul { margin-top: 12px; display: grid; gap: 8px; }
+.panel .btn { --fill: #1D201C; --hi: #383D36; color: #E3E6E1; min-height: 48px; border-radius: 8px; }
+.panel .btn.weg { color: #E3756B; }
+.strip { flex: none; position: relative; z-index: 5; width: 100%; height: calc(48px + env(safe-area-inset-top)); margin-bottom: -16px; padding: env(safe-area-inset-top) 20px 14px; display: flex; align-items: center; justify-content: space-between; font-weight: 500; font-size: 13px; line-height: 18px; color: var(--muted); }
+.strip::after { content: ''; width: 8px; height: 8px; border: solid var(--muted); border-width: 0 1.75px 1.75px 0; rotate: 45deg; translate: 0 -3px; }
+.strip[aria-expanded=true]::after { rotate: 225deg; translate: 0 2px; }
+.strip:active { scale: 1; }
+
+@media (max-width: 599px) {
+  .panel { position: fixed; z-index: 100; left: 0; right: 0; top: 0; padding: calc(16px + env(safe-area-inset-top)) 20px 20px; max-height: 100%; overflow-y: auto; background: #141613; border-bottom: 1px solid #383D36; translate: 0 -105%; visibility: hidden; transition: translate .24s cubic-bezier(.2, 0, 0, 1), visibility 0s .24s; }
+  .panel.auf { translate: 0 0; visibility: visible; transition-delay: 0s; }
+}
+@media (min-width: 600px) {
+  body { display: flex; align-items: center; justify-content: center; gap: clamp(28px, 5vw, 72px); padding: 20px; background: #1A1C19; }
+  .phone { position: relative; inset: auto; flex: none; width: 390px; height: min(844px, calc(100dvh - 44px)); border-radius: 30px; box-shadow: 0 0 0 8px #050605, 0 0 0 9px #3A3F38; }
+  .strip { pointer-events: none; height: 40px; margin-bottom: -12px; padding: 0 24px 6px; } .strip::after, .panel .zu { display: none; }
+  .panel { flex: 0 1 300px; }
+}
