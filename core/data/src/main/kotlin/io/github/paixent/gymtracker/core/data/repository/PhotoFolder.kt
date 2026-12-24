@@ -21,4 +21,16 @@ internal class PhotoFolder(private val directory: File) {
     fun delete(name: String) {
         file(name).delete()
     }
+
+    fun put(name: String, source: File) {
+        directory.mkdirs()
+        source.copyTo(file(name))
+    }
+
+    fun deleteAllExcept(names: Set<String>) {
+        directory.listFiles().orEmpty().filter { it.name !in names }.forEach { it.delete() }
+    }
+
+    /** Leerer Ordner neben den Fotos. Wer ihn anlegt, löscht ihn auch wieder. */
+    fun createTemporaryDirectory(): File = File(directory.parentFile, "photos-${UUID.randomUUID()}").apply { mkdirs() }
 }

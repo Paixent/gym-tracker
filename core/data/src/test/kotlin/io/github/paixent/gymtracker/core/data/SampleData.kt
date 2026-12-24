@@ -1,0 +1,162 @@
+package io.github.paixent.gymtracker.core.data
+
+import android.app.Application
+import io.github.paixent.gymtracker.core.data.db.GymDatabase
+import io.github.paixent.gymtracker.core.data.repository.BundledExercises
+import io.github.paixent.gymtracker.core.data.repository.DataStoreSettingsRepository
+import io.github.paixent.gymtracker.core.data.repository.JsonBackupRepository
+import io.github.paixent.gymtracker.core.data.repository.PhotoFolder
+import io.github.paixent.gymtracker.core.data.repository.RoomBodyWeightRepository
+import io.github.paixent.gymtracker.core.data.repository.RoomCoinRepository
+import io.github.paixent.gymtracker.core.data.repository.RoomExerciseRepository
+import io.github.paixent.gymtracker.core.data.repository.RoomGymRepository
+import io.github.paixent.gymtracker.core.data.repository.RoomPlanRepository
+import io.github.paixent.gymtracker.core.data.repository.RoomSickRepository
+import io.github.paixent.gymtracker.core.data.repository.RoomSupplementRepository
+import io.github.paixent.gymtracker.core.data.repository.RoomWeeklyGoalRepository
+import io.github.paixent.gymtracker.core.data.repository.RoomWorkoutRepository
+import io.github.paixent.gymtracker.core.model.AppBackground
+import io.github.paixent.gymtracker.core.model.AppDesign
+import io.github.paixent.gymtracker.core.model.BodyWeight
+import io.github.paixent.gymtracker.core.model.CoinEntry
+import io.github.paixent.gymtracker.core.model.CoinReason
+import io.github.paixent.gymtracker.core.model.Equipment
+import io.github.paixent.gymtracker.core.model.Exercise
+import io.github.paixent.gymtracker.core.model.FigureBody
+import io.github.paixent.gymtracker.core.model.FigureLook
+import io.github.paixent.gymtracker.core.model.GridCell
+import io.github.paixent.gymtracker.core.model.GymItem
+import io.github.paixent.gymtracker.core.model.IntakeKey
+import io.github.paixent.gymtracker.core.model.IntakeLog
+import io.github.paixent.gymtracker.core.model.Muscle
+import io.github.paixent.gymtracker.core.model.Plan
+import io.github.paixent.gymtracker.core.model.PlanDay
+import io.github.paixent.gymtracker.core.model.PlanExercise
+import io.github.paixent.gymtracker.core.model.SetKind
+import io.github.paixent.gymtracker.core.model.SickPeriod
+import io.github.paixent.gymtracker.core.model.Supplement
+import io.github.paixent.gymtracker.core.model.SupplementDays
+import io.github.paixent.gymtracker.core.model.Tracking
+import io.github.paixent.gymtracker.core.model.Workout
+import io.github.paixent.gymtracker.core.model.WorkoutEntry
+import io.github.paixent.gymtracker.core.model.WorkoutSet
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.flow.first
+import java.io.File
+import java.time.DayOfWeek
+import java.time.Instant
+import java.time.LocalDate
+import java.time.LocalTime
+
+/** Ein Handy mit eigener Datenbank, eigenen Einstellungen und eigenen Fotos. */
+internal class Phone(context: Application, val directory: File) {
+    private val job = Job()
+    val today: LocalDate = LocalDate.of(2026, 12, 24)
+    val photoDirectory = File(directory, "photos")
+    val db = GymDatabase.open(context, File(directory, "phone.db").path)
+    private val photos = PhotoFolder(photoDirectory)
+    private val goals = RoomWeeklyGoalRepository(db)
+    val exercises: ExerciseRepository = RoomExerciseRepository(db, BundledExercises(context.assets), photos)
+    val plans: PlanRepository = RoomPlanRepository(db)
+    val workouts: WorkoutRepository = RoomWorkoutRepository(db)
+    val sick: SickRepository = RoomSickRepository(db)
+    val bodyWeights: BodyWeightRepository = RoomBodyWeightRepository(db)
+    val supplements: SupplementRepository = RoomSupplementRepository(db)
+    val gym: GymRepository = RoomGymRepository(db)
+    val coins: CoinRepository = RoomCoinRepository(db)
+    val weeklyGoals: WeeklyGoalRepository = goals
+    val settings = DataStoreSettingsRepository(directory, goals, CoroutineScope(Dispatchers.IO + job)) { today }
+    val backups: BackupRepository = JsonBackupRepository(db, settings, photos, appVersion = "1.2.3") { Instant.parse("2026-12-24T20:00:00Z") }
+
+    suspend fun close() {
+        db.close()
+        job.cancelAndJoin()
+    }
+
+    /** Alles, was der Nutzer sieht, ohne den Weg über Export oder Datenbankzeilen. */
+    suspend fun everything(): List<Any?> = listOf(
+        exercises.observeAll().first().filter { it.isCustom }.map { it.copy(photoPath = it.photoPath?.let { path -> File(path).readText() }) },
+        plans.observeAll().first(),
+        workouts.observeRunning().first(),
+        workouts.history(limit = 100).workouts,
+        sick.observeAll().first(),
+        bodyWeights.observeAll().first(),
+        supplements.observeAll().first(),
+        supplements.observeLogs(LocalDate.of(2000, 1, 1), LocalDate.of(2100, 1, 1)).first(),
+        gym.observe().first(),
+        coins.observeAll().first(),
+        weeklyGoals.observeAll().first(),
+        settings.settings.first(),
+    )
+
+    /** Füllt jede Tabelle und dabei jede Spalte mindestens einmal mit etwas anderem als der Voreinstellung. */
+    suspend fun fill(withPhoto: Boolean = false) {
+        val now = Instant.parse("2026-12-24T17:00:00.123Z")
+        val photo = if (withPhoto) File(directory, "kamera.jpg").apply { writeText("ein Foto") }.path else null
+        val own = exercises.add(
+            Exercise(
+                "", "Eigene \"Übung\"", "Own", listOf("Ü"), Equipment.BAND, Tracking.STRECKE, listOf(Muscle.WADEN), listOf(Muscle.BAUCH),
+                unilateral = true, stepsDe = listOf("Los.\nWeiter."), popularity = 1, photoPath = photo,
+            ),
+        )
+        val hidden = exercises.add(Exercise("", "Alt", equipment = Equipment.SONSTIGES, tracking = Tracking.ZEIT, primary = listOf(Muscle.BRUST)))
+        plans.save(Plan(name = "Alter Plan"))
+        val plan = plans.save(
+            Plan(
+                name = "Push/Pull",
+                active = true,
+                days = listOf(
+                    PlanDay(name = "Tag A", exercises = listOf(PlanExercise(0, own.id, 5, 3, 5, 200, 1, "Notiz"), PlanExercise(exerciseId = hidden.id))),
+                    PlanDay(name = "Leer"),
+                ),
+            ),
+        )
+        exercises.delete(hidden.id)
+        workouts.saveFinished(
+            Workout(
+                title = "Tag A", startedAt = now.minusSeconds(200_000), endedAt = now.minusSeconds(196_000), planDayId = plan.days[0].id,
+                note = "Gut", bodyWeightKg = 81.4,
+                entries = listOf(
+                    WorkoutEntry(
+                        exerciseId = own.id, restSeconds = 60, supersetGroup = 3, note = "schwer",
+                        sets = listOf(
+                            WorkoutSet(kind = SetKind.DROPSATZ, weightKg = -2.5, reps = 8, doneAt = now.minusSeconds(199_000)),
+                            WorkoutSet(seconds = 30, meters = 100),
+                        ),
+                    ),
+                ),
+            ),
+        )
+        workouts.start(Workout(title = "Läuft", startedAt = now, entries = listOf(WorkoutEntry(exerciseId = "squat", sets = listOf(WorkoutSet(reps = 5))))))
+        sick.save(SickPeriod(from = today.minusDays(40), to = today.minusDays(35), note = "Grippe"))
+        bodyWeights.save(BodyWeight(today, 81.4))
+        val magnesium = supplements.save(
+            Supplement(
+                name = "Magnesium", amount = "2 Kapseln", times = listOf(LocalTime.of(21, 30), LocalTime.of(8, 0)),
+                days = SupplementDays.Wochentage(setOf(DayOfWeek.FRIDAY)), startDate = today.minusDays(9), endDate = today, reminder = false,
+            ),
+        )
+        supplements.log(IntakeLog(IntakeKey(magnesium.id, today, LocalTime.of(21, 30)), true, now))
+        coins.syncEarned(listOf(CoinEntry("start", 1_000, CoinReason.START, today)))
+        val plant = gym.buyItem(GymItem.PFLANZE, GridCell(1, 2), 3, today) as PurchaseResult.Bought
+        gym.sellItem(plant.itemId!!, today)
+        val press = gym.buyItem(GymItem.KETTLEBELLS, GridCell(1, 2), 3, today) as PurchaseResult.Bought
+        gym.upgradeItem(press.itemId!!, 2, today)
+        gym.buyFloor(1, today)
+        gym.buyDecor("wand-rot", 150, today)
+        gym.setWall("wand-rot")
+        gym.setFloor("gummi")
+        gym.setSavingsGoal(GymItem.BOXRING)
+        settings.update {
+            it.copy(
+                design = AppDesign(0xB3261E, AppBackground.SCHWARZ),
+                figure = FigureLook(FigureBody.FRAU, shirtColor = 0x112233),
+                weeklyGoal = 4,
+                setupDone = true,
+            )
+        }
+    }
+}

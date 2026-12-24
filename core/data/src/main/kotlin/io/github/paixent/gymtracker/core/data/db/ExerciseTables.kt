@@ -9,8 +9,10 @@ import io.github.paixent.gymtracker.core.model.Equipment
 import io.github.paixent.gymtracker.core.model.Muscle
 import io.github.paixent.gymtracker.core.model.Tracking
 import kotlinx.coroutines.flow.Flow
+import kotlinx.serialization.Serializable
 
 /** Nur eigene Übungen. Die mitgelieferten stehen in den Assets und dürfen sich mit jedem Update ändern. */
+@Serializable
 @Entity(tableName = "exercises")
 internal data class ExerciseRow(
     @PrimaryKey val id: String,

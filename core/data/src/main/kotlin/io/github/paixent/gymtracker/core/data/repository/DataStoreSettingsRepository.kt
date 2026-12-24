@@ -57,6 +57,19 @@ internal class DataStoreSettingsRepository(
         },
     )
 
+    /**
+     * Ersetzt die Einstellungen beim Einspielen einer Sicherung, ohne die Wochenziele anzufassen. [writeData] läuft
+     * davor im selben Schritt; schlägt es fehl, bleiben auch die Einstellungen.
+     */
+    suspend fun replace(settings: (AppSettings) -> AppSettings, writeData: suspend () -> Unit) {
+        store.edit { preferences ->
+            val after = settings(read(preferences))
+            writeData()
+            preferences[KEY] = encodeSettings(after).toString()
+            copyDesign(after.design)
+        }
+    }
+
     override fun startDesign(): AppDesign = try {
         val (color, background) = startDesignFile.readText().split(' ')
         AppDesign(color.toInt(16), AppBackground.valueOf(background))

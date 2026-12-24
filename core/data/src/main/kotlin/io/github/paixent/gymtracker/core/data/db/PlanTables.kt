@@ -12,7 +12,9 @@ import androidx.room3.Relation
 import androidx.room3.Transaction
 import androidx.room3.Update
 import kotlinx.coroutines.flow.Flow
+import kotlinx.serialization.Serializable
 
+@Serializable
 @Entity(tableName = "plans")
 internal data class PlanRow(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
@@ -21,6 +23,7 @@ internal data class PlanRow(
     val active: Boolean,
 )
 
+@Serializable
 @Entity(
     tableName = "plan_days",
     foreignKeys = [ForeignKey(PlanRow::class, ["id"], ["planId"], onDelete = ForeignKey.CASCADE)],
@@ -33,6 +36,7 @@ internal data class PlanDayRow(
     val name: String,
 )
 
+@Serializable
 @Entity(
     tableName = "plan_exercises",
     foreignKeys = [ForeignKey(PlanDayRow::class, ["id"], ["planDayId"], onDelete = ForeignKey.CASCADE)],

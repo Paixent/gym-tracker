@@ -1,3 +1,5 @@
+@file:UseSerializers(InstantSerializer::class, LocalDateSerializer::class, LocalTimeSerializer::class)
+
 package io.github.paixent.gymtracker.core.data.db
 
 import androidx.room3.Dao
@@ -9,11 +11,14 @@ import androidx.room3.PrimaryKey
 import androidx.room3.Query
 import androidx.room3.Upsert
 import kotlinx.coroutines.flow.Flow
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.UseSerializers
 import java.time.DayOfWeek
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
 
+@Serializable
 @Entity(tableName = "sick_periods", indices = [Index("fromDate")])
 internal data class SickPeriodRow(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
@@ -22,11 +27,13 @@ internal data class SickPeriodRow(
     val note: String,
 )
 
+@Serializable
 @Entity(tableName = "body_weights")
 internal data class BodyWeightRow(@PrimaryKey val date: LocalDate, val kg: Double)
 
 internal enum class IntakeDays { TAEGLICH, WOCHENTAGE, TRAININGSTAGE }
 
+@Serializable
 @Entity(tableName = "supplements")
 internal data class SupplementRow(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
@@ -41,6 +48,7 @@ internal data class SupplementRow(
     val reminder: Boolean,
 )
 
+@Serializable
 @Entity(
     tableName = "intake_logs",
     primaryKeys = ["supplementId", "date", "time"],

@@ -88,4 +88,25 @@ class VolumeTest : DatabaseTest() {
         assertEquals(all[99].id, measure("Seite weit hinten im Verlauf", 100.0, times = 15) { workouts.history(after = old) }.workouts[0].id)
         println("MENGE  Größe der Datenbank: ${java.io.File(folder.root, "test.db").length() / 1024} KB")
     }
+
+    @Test
+    fun `Sicherung mit fuenf Jahren Training`() = runBlocking {
+        val old = Phone(context, folder.newFolder())
+        val new = Phone(context, folder.newFolder())
+        try {
+            old.fill()
+            repeat(800) { old.workouts.saveFinished(workout(it)) }
+            var file = ByteArray(0)
+            measure("Sicherung schreiben", 2_000.0, times = 5) {
+                file = java.io.ByteArrayOutputStream().also { old.backups.export().writeTo(it) }.toByteArray()
+            }
+            measure("Sicherung prüfen", 2_000.0, times = 5) { old.backups.inspect(file.inputStream()) }
+            measure("Sicherung einspielen", 5_000.0, times = 5) { new.backups.import(file.inputStream()) }
+            assertEquals(old.workouts.observeFinished().first(), new.workouts.observeFinished().first())
+            println("MENGE  Größe der Sicherung: ${file.size / 1024} KB")
+        } finally {
+            old.close()
+            new.close()
+        }
+    }
 }

@@ -1,3 +1,5 @@
+@file:UseSerializers(LocalDateSerializer::class)
+
 package io.github.paixent.gymtracker.core.data.db
 
 import androidx.room3.Dao
@@ -9,8 +11,11 @@ import androidx.room3.Query
 import androidx.room3.Upsert
 import io.github.paixent.gymtracker.core.model.CoinReason
 import kotlinx.coroutines.flow.Flow
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.UseSerializers
 import java.time.LocalDate
 
+@Serializable
 @Entity(tableName = "coin_entries", indices = [Index("date")])
 internal data class CoinEntryRow(
     @PrimaryKey val key: String,
@@ -19,6 +24,7 @@ internal data class CoinEntryRow(
     val date: LocalDate,
 )
 
+@Serializable
 @Entity(tableName = "gym_items")
 internal data class GymItemRow(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
@@ -31,6 +37,7 @@ internal data class GymItemRow(
 )
 
 /** Höchstens eine Zeile mit [id] 0. */
+@Serializable
 @Entity(tableName = "gym_state")
 internal data class GymStateRow(
     @PrimaryKey val id: Int = 0,
@@ -41,6 +48,7 @@ internal data class GymStateRow(
     val savingsGoal: String? = null,
 )
 
+@Serializable
 @Entity(tableName = "weekly_goals")
 internal data class WeeklyGoalRow(@PrimaryKey val fromWeek: LocalDate, val visits: Int)
 

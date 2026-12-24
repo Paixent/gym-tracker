@@ -40,6 +40,7 @@ internal abstract class GymDatabase : RoomDatabase() {
     abstract fun coinDao(): CoinDao
     abstract fun gymDao(): GymDao
     abstract fun weeklyGoalDao(): WeeklyGoalDao
+    abstract fun backupDao(): BackupDao
 
     companion object {
         const val FILE_NAME = "gym-tracker.db"

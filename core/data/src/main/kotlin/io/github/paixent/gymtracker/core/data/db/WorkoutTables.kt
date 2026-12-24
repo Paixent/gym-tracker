@@ -1,3 +1,5 @@
+@file:UseSerializers(InstantSerializer::class)
+
 package io.github.paixent.gymtracker.core.data.db
 
 import androidx.room3.Dao
@@ -13,8 +15,11 @@ import androidx.room3.Transaction
 import androidx.room3.Update
 import io.github.paixent.gymtracker.core.model.SetKind
 import kotlinx.coroutines.flow.Flow
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.UseSerializers
 import java.time.Instant
 
+@Serializable
 @Entity(
     tableName = "workouts",
     foreignKeys = [ForeignKey(PlanDayRow::class, ["id"], ["planDayId"], onDelete = ForeignKey.SET_NULL)],
@@ -31,6 +36,7 @@ internal data class WorkoutRow(
     val bodyWeightKg: Double?,
 )
 
+@Serializable
 @Entity(
     tableName = "workout_entries",
     foreignKeys = [ForeignKey(WorkoutRow::class, ["id"], ["workoutId"], onDelete = ForeignKey.CASCADE)],
@@ -46,6 +52,7 @@ internal data class WorkoutEntryRow(
     val note: String,
 )
 
+@Serializable
 @Entity(
     tableName = "workout_sets",
     foreignKeys = [ForeignKey(WorkoutEntryRow::class, ["id"], ["entryId"], onDelete = ForeignKey.CASCADE)],
