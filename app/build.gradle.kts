@@ -38,10 +38,11 @@ android {
 dependencies {
     implementation(project(":core:model"))
     implementation(project(":core:data"))
+    implementation(project(":core:device"))
     implementation(project(":core:ui"))
     implementation(project(":core:updater"))
     implementation(project(":core:gymengine"))
-    listOf("home", "training", "exercises", "stats", "supplements", "gym", "settings").forEach { implementation(project(":feature:$it")) }
+    listOf("home", "plan", "training", "exercises", "stats", "supplements", "gym", "settings").forEach { implementation(project(":feature:$it")) }
     implementation(libs.activity.compose)
     implementation(libs.core.ktx)
     implementation(libs.core.splashscreen)
