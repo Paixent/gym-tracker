@@ -40,7 +40,11 @@ fun emptyWorkout(now: Instant, bodyWeightKg: Double?): Workout =
  */
 private fun plannedSets(planned: PlanExercise, last: List<WorkoutSet>?, tracking: Tracking?): List<WorkoutSet> {
     val (warmUps, working) = last.orEmpty().partition { it.kind == SetKind.AUFWAERMEN }
-    val first = WorkoutSet(reps = if (tracking == Tracking.ZEIT || tracking == Tracking.STRECKE) null else planned.repsMin)
+    val first = WorkoutSet(
+        reps = if (tracking == Tracking.ZEIT || tracking == Tracking.STRECKE) null else planned.repsMin,
+        seconds = planned.seconds,
+        meters = planned.meters,
+    )
     val filler = (working.lastOrNull { it.kind != SetKind.DROPSATZ } ?: working.lastOrNull() ?: first).asPlanned()
     return warmUps.map { it.asPlanned(it.kind) } + List(planned.sets) { i -> working.getOrNull(i)?.let { it.asPlanned(it.kind) } ?: filler }
 }

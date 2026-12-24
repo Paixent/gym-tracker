@@ -46,6 +46,12 @@ class SessionTest {
     }
 
     @Test
+    fun `planned time and distance fill the first training`() {
+        assertEquals(List(3) { WorkoutSet(seconds = 45) }, start(plan(PLANK).copy(seconds = 45)).sets)
+        assertEquals(List(3) { WorkoutSet(meters = 2_000) }, start(plan(RUN).copy(meters = 2_000)).sets)
+    }
+
+    @Test
     fun `sets start with the values of the last time`() {
         val last = mapOf(BENCH.id to listOf(set(80.0, 10).copy(id = 4), set(77.5, 9), set(75.0, 8)))
         assertEquals(
