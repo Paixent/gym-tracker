@@ -3,20 +3,20 @@ package io.github.paixent.gymtracker.core.data.repository
 import androidx.room3.withWriteTransaction
 import io.github.paixent.gymtracker.core.data.GymRepository
 import io.github.paixent.gymtracker.core.data.PurchaseResult
-import io.github.paixent.gymtracker.core.data.db.CoinEntryRow
 import io.github.paixent.gymtracker.core.data.db.GymDatabase
 import io.github.paixent.gymtracker.core.data.db.GymItemRow
 import io.github.paixent.gymtracker.core.data.db.GymStateRow
-import io.github.paixent.gymtracker.core.model.CoinReason
+import io.github.paixent.gymtracker.core.model.CoinEntry
+import io.github.paixent.gymtracker.core.model.CoinLedger
 import io.github.paixent.gymtracker.core.model.GameRules
 import io.github.paixent.gymtracker.core.model.GridCell
 import io.github.paixent.gymtracker.core.model.GymItem
 import io.github.paixent.gymtracker.core.model.GymState
 import io.github.paixent.gymtracker.core.model.OwnedItem
+import io.github.paixent.gymtracker.core.model.nextUpgradePrice
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import java.time.LocalDate
-import java.util.UUID
 
 internal class RoomGymRepository(private val db: GymDatabase, private val rules: GameRules = GameRules()) : GymRepository {
     private val dao = db.gymDao()
@@ -35,18 +35,24 @@ internal class RoomGymRepository(private val db: GymDatabase, private val rules:
                 )
             }
 
-    override suspend fun buyItem(item: GymItem, cell: GridCell?, rotation: Int, date: LocalDate) =
-        purchase(item.price, item.id, date) {
-            PurchaseResult.Bought(dao.insert(GymItemRow(0, item.id, level = 1, cell?.x, cell?.y, rotation)))
+    override suspend fun buyItem(item: GymItem, cell: GridCell?, rotation: Int, date: LocalDate) = db.withWriteTransaction {
+        val ledger = ledger()
+        if (ledger.canAfford(item.price)) {
+            val id = dao.insert(GymItemRow(0, item.id, level = 1, cell?.x, cell?.y, rotation))
+            coins.insert(checkNotNull(ledger.buy(OwnedItem(id, item), date)).toRow())
+            PurchaseResult.Bought(id)
+        } else {
+            ledger.tooFewCoins(item.price)
         }
+    }
 
     override suspend fun upgradeItem(id: Long, toLevel: Int, date: LocalDate) = db.withWriteTransaction {
-        val row = dao.item(id)
-        val item = row?.let { GymItem.byId(it.itemId) }
-        if (item == null || !item.upgradable || toLevel != row.level + 1 || toLevel > GymItem.MAX_LEVEL) {
+        val owned = dao.item(id)?.toOwnedItem()
+        val price = owned?.nextUpgradePrice
+        if (price == null || toLevel != owned.level + 1) {
             PurchaseResult.NotAvailable
         } else {
-            purchase(item.upgradePrice(toLevel), "${item.id}:stufe$toLevel", date) {
+            pay(price, { it.upgrade(owned, date) }) {
                 dao.setLevel(id, toLevel)
                 PurchaseResult.Bought(id)
             }
@@ -55,11 +61,11 @@ internal class RoomGymRepository(private val db: GymDatabase, private val rules:
 
     override suspend fun buyFloor(toLevel: Int, date: LocalDate) = db.withWriteTransaction {
         val state = stateRow()
-        val price = rules.floorPrices.getOrNull(toLevel - 1)
+        val price = rules.floorPrices.getOrNull(state.floorLevel)
         if (price == null || toLevel != state.floorLevel + 1) {
             PurchaseResult.NotAvailable
         } else {
-            purchase(price, "flaeche:stufe$toLevel", date) {
+            pay(price, { it.buyFloor(state.floorLevel, date, rules) }) {
                 dao.upsert(state.copy(floorLevel = toLevel))
                 PurchaseResult.Bought()
             }
@@ -71,7 +77,7 @@ internal class RoomGymRepository(private val db: GymDatabase, private val rules:
         if (id in state.ownedDecor) {
             PurchaseResult.NotAvailable
         } else {
-            purchase(price, id, date) {
+            pay(price, { it.buyDecor(id, price, date) }) {
                 dao.upsert(state.copy(ownedDecor = state.ownedDecor + id))
                 PurchaseResult.Bought()
             }
@@ -79,15 +85,14 @@ internal class RoomGymRepository(private val db: GymDatabase, private val rules:
     }
 
     override suspend fun sellItem(id: Long, date: LocalDate): Int? = db.withWriteTransaction {
-        val row = dao.item(id)
-        val item = row?.let { GymItem.byId(it.itemId) }
-        if (item == null) {
+        val owned = dao.item(id)?.toOwnedItem()
+        if (owned == null) {
             null
         } else {
-            val refund = item.price + (2..row.level).sumOf(item::upgradePrice)
+            val refund = ledger().sell(owned, date)
             dao.deleteItem(id)
-            book(refund, CoinReason.VERKAUF, "verkauf:${item.id}", date)
-            refund
+            refund?.let { coins.insert(it.toRow()) }
+            refund?.amount ?: 0
         }
     }
 
@@ -99,24 +104,20 @@ internal class RoomGymRepository(private val db: GymDatabase, private val rules:
 
     override suspend fun setSavingsGoal(item: GymItem?) = changeState { it.copy(savingsGoal = item?.id) }
 
-    /** Kontostand prüfen, liefern und abbuchen gehören in dieselbe Transaktion, sonst reicht das Geld zweimal. */
-    private suspend fun purchase(
-        price: Int,
-        what: String,
-        date: LocalDate,
-        deliver: suspend () -> PurchaseResult.Bought,
-    ): PurchaseResult = db.withWriteTransaction {
-        val missing = price - coins.balance()
-        if (missing > 0) {
-            PurchaseResult.TooFewCoins(missing)
-        } else {
-            book(-price, CoinReason.KAUF, "kauf:$what", date)
-            deliver()
-        }
+    /**
+     * Nur in einer Transaktion aufrufen: Kontostand prüfen, abbuchen und liefern gehören zusammen, sonst reicht das Geld
+     * zweimal. [booking] liefert null, wenn es nicht reicht.
+     */
+    private suspend fun pay(price: Int, booking: (CoinLedger) -> CoinEntry?, deliver: suspend () -> PurchaseResult.Bought): PurchaseResult {
+        val ledger = ledger()
+        val entry = booking(ledger) ?: return ledger.tooFewCoins(price)
+        coins.insert(entry.toRow())
+        return deliver()
     }
 
-    private suspend fun book(amount: Int, reason: CoinReason, keyPrefix: String, date: LocalDate) =
-        coins.insert(CoinEntryRow("$keyPrefix:${UUID.randomUUID()}", amount, reason, date))
+    private suspend fun ledger() = CoinLedger(coins.all().map { it.toEntry() })
+
+    private fun CoinLedger.tooFewCoins(price: Int) = PurchaseResult.TooFewCoins(missing = price - balance)
 
     private suspend fun stateRow() = dao.state() ?: GymStateRow()
 

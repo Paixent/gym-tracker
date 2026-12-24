@@ -102,4 +102,38 @@ class SupplementRepositoryTest : DatabaseTest() {
         assertFalse(supplements.log(IntakeLog(IntakeKey(id, day, morning), true, now)))
         assertEquals(0, db.count("intake_logs"))
     }
+
+    @Test
+    fun `verschobene Erinnerung uebersteht einen Neustart, bis abgehakt wird`() = runTest {
+        val id = supplements.save(creatine).id
+        val key = IntakeKey(id, day, morning)
+        assertTrue(supplements.snooze(key, now.plusSeconds(1800)))
+        assertTrue(supplements.snooze(key, now.plusSeconds(3600)))
+
+        reopenDatabase()
+
+        val reopened = RoomSupplementRepository(db)
+        assertEquals(mapOf(key to now.plusSeconds(3600)), reopened.observeSnoozed().first())
+        reopened.log(IntakeLog(key, taken = true, loggedAt = now))
+        assertEquals(emptyMap<IntakeKey, Instant>(), reopened.observeSnoozed().first())
+    }
+
+    @Test
+    fun `alte Verschiebungen sammeln sich nicht an`() = runTest {
+        val id = supplements.save(creatine).id
+        val keys = (0L..3L).map { IntakeKey(id, day.plusDays(it), morning) }
+        keys.forEachIndexed { i, key -> supplements.snooze(key, now.plusSeconds(86_400L * i)) }
+        assertEquals(keys.takeLast(2).toSet(), supplements.observeSnoozed().first().keys)
+    }
+
+    @Test
+    fun `geloeschtes Supplement laesst sich nicht verschieben und nimmt Verschiebungen mit`() = runTest {
+        val id = supplements.save(creatine).id
+        val key = IntakeKey(id, day, morning)
+        supplements.snooze(key, now)
+        supplements.delete(id)
+        assertEquals(0, db.count("intake_snoozes"))
+        assertFalse(supplements.snooze(key, now))
+        assertEquals(0, db.count("intake_snoozes"))
+    }
 }

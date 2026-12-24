@@ -14,6 +14,7 @@ import io.github.paixent.gymtracker.core.data.backup.BackupTables
 import io.github.paixent.gymtracker.core.data.backup.PHOTO_NAME
 import io.github.paixent.gymtracker.core.data.backup.validate
 import io.github.paixent.gymtracker.core.data.db.GymDatabase
+import io.github.paixent.gymtracker.core.data.db.GymItemRow
 import io.github.paixent.gymtracker.core.data.decodeSettings
 import io.github.paixent.gymtracker.core.data.encodeSettings
 import io.github.paixent.gymtracker.core.model.AppSettings
@@ -186,8 +187,10 @@ internal class JsonBackupRepository(
         bodyWeights = dao.bodyWeights(),
         supplements = dao.supplements(),
         intakeLogs = dao.intakeLogs(),
+        intakeSnoozes = dao.intakeSnoozes(),
         coinEntries = dao.coinEntries(),
         gymItems = dao.gymItems(),
+        lastGymItemId = dao.lastGymItemId(),
         gymState = dao.gymState(),
         weeklyGoals = dao.weeklyGoals(),
     )
@@ -204,8 +207,15 @@ internal class JsonBackupRepository(
         dao.insertBodyWeights(tables.bodyWeights)
         dao.insertSupplements(tables.supplements)
         dao.insertIntakeLogs(tables.intakeLogs)
+        dao.insertIntakeSnoozes(tables.intakeSnoozes)
         dao.insertCoinEntries(tables.coinEntries)
         dao.insertGymItems(tables.gymItems)
+        if (tables.lastGymItemId > 0 && tables.gymItems.none { it.id == tables.lastGymItemId }) {
+            // SQLite merkt sich die höchste Id, die je in der Tabelle stand.
+            val soldItem = GymItemRow(tables.lastGymItemId, itemId = "", level = 1, cellX = null, cellY = null, rotation = 0)
+            dao.insertGymItems(listOf(soldItem))
+            db.gymDao().deleteItem(soldItem.id)
+        }
         tables.gymState?.let { dao.insertGymState(it) }
         dao.insertWeeklyGoals(tables.weeklyGoals)
     }
@@ -221,7 +231,7 @@ internal class JsonBackupRepository(
         /** Kinder vor Eltern, sonst löscht SQLite jede Kindzeile einzeln über den Fremdschlüssel. */
         val TABLES = listOf(
             "workout_sets", "workout_entries", "workouts", "plan_exercises", "plan_days", "plans", "exercises", "sick_periods",
-            "body_weights", "intake_logs", "supplements", "coin_entries", "gym_items", "gym_state", "weekly_goals",
+            "body_weights", "intake_logs", "intake_snoozes", "supplements", "coin_entries", "gym_items", "gym_state", "weekly_goals",
         )
 
         fun notABackup() = BackupException(Reason.NOT_A_BACKUP, "Diese Datei ist keine Sicherung aus dem Gym-Tracker. Wähle eine andere aus.")

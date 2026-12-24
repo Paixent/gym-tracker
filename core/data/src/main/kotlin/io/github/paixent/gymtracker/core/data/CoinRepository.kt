@@ -1,7 +1,10 @@
 package io.github.paixent.gymtracker.core.data
 
 import io.github.paixent.gymtracker.core.model.CoinEntry
+import io.github.paixent.gymtracker.core.model.entriesFor
 import kotlinx.coroutines.flow.Flow
+import java.time.LocalDate
+import java.time.ZoneId
 
 interface CoinRepository {
     /**
@@ -14,11 +17,13 @@ interface CoinRepository {
     fun observeAll(): Flow<List<CoinEntry>>
 
     /**
-     * Gleicht die verdienten Coins mit dem berechneten Stand ab: Fehlendes kommt dazu, geänderte Beträge werden
-     * angepasst, und was nicht mehr gilt, verschwindet. Käufe, Verkäufe und das Startguthaben bleiben immer.
+     * Rechnet die verdienten Coins mit [entriesFor] aus dem ganzen Verlauf neu und gleicht die Buchungen ab: Fehlendes
+     * kommt dazu, und was nicht mehr gilt, verschwindet. Käufe, Verkäufe und das Startguthaben bleiben immer.
      *
-     * @param earned alles, was laut Verlauf verdient ist, nicht nur das Neue
+     * Aufrufen nach jedem Start der App und jeder Änderung an beendeten Trainings, Krankheitstagen oder Wochenziel. Der
+     * erste Aufruf bucht das Startguthaben; sein Datum bleibt der Tag der ersten Nutzung.
+     *
      * @return die neu dazugekommenen Buchungen
      */
-    suspend fun syncEarned(earned: Collection<CoinEntry>): List<CoinEntry>
+    suspend fun sync(zone: ZoneId = ZoneId.systemDefault(), today: LocalDate = LocalDate.now(zone)): List<CoinEntry>
 }

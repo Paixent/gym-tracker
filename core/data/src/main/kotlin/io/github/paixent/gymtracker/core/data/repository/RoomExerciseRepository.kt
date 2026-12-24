@@ -2,10 +2,10 @@ package io.github.paixent.gymtracker.core.data.repository
 
 import androidx.room3.withWriteTransaction
 import io.github.paixent.gymtracker.core.data.ExerciseRepository
-import io.github.paixent.gymtracker.core.data.ExerciseSearch
 import io.github.paixent.gymtracker.core.data.db.ExerciseRow
 import io.github.paixent.gymtracker.core.data.db.GymDatabase
 import io.github.paixent.gymtracker.core.model.Exercise
+import io.github.paixent.gymtracker.core.model.ExerciseSearch
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOn

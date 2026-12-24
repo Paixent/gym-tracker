@@ -57,8 +57,8 @@ internal interface CoinDao {
     @Query("SELECT COALESCE(SUM(amount), 0) FROM coin_entries")
     fun observeBalance(): Flow<Int>
 
-    @Query("SELECT COALESCE(SUM(amount), 0) FROM coin_entries")
-    suspend fun balance(): Int
+    @Query("SELECT date FROM coin_entries WHERE reason = :reason ORDER BY date LIMIT 1")
+    suspend fun date(reason: CoinReason): LocalDate?
 
     @Query("SELECT * FROM coin_entries ORDER BY date DESC, rowid DESC")
     fun observeAll(): Flow<List<CoinEntryRow>>

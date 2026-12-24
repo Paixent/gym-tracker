@@ -5,12 +5,15 @@ import io.github.paixent.gymtracker.core.data.SupplementRepository
 import io.github.paixent.gymtracker.core.data.db.GymDatabase
 import io.github.paixent.gymtracker.core.data.db.IntakeDays
 import io.github.paixent.gymtracker.core.data.db.IntakeLogRow
+import io.github.paixent.gymtracker.core.data.db.IntakeSnoozeRow
 import io.github.paixent.gymtracker.core.data.db.SupplementRow
 import io.github.paixent.gymtracker.core.model.IntakeKey
 import io.github.paixent.gymtracker.core.model.IntakeLog
 import io.github.paixent.gymtracker.core.model.Supplement
 import io.github.paixent.gymtracker.core.model.SupplementDays
 import kotlinx.coroutines.flow.Flow
+import java.time.Duration
+import java.time.Instant
 import java.time.LocalDate
 
 internal class RoomSupplementRepository(private val db: GymDatabase) : SupplementRepository {
@@ -34,11 +37,25 @@ internal class RoomSupplementRepository(private val db: GymDatabase) : Supplemen
 
     override suspend fun log(entry: IntakeLog): Boolean = db.withWriteTransaction {
         val exists = dao.get(entry.key.supplementId) != null
-        if (exists) with(entry) { dao.upsertLog(IntakeLogRow(key.supplementId, key.date, key.time, taken, loggedAt)) }
+        if (exists) {
+            with(entry) { dao.upsertLog(IntakeLogRow(key.supplementId, key.date, key.time, taken, loggedAt)) }
+            dao.deleteSnooze(entry.key.supplementId, entry.key.date, entry.key.time)
+        }
         exists
     }
 
     override suspend fun clearLog(key: IntakeKey) = dao.deleteLog(key.supplementId, key.date, key.time)
+
+    override fun observeSnoozed(): Flow<Map<IntakeKey, Instant>> = dao.observeSnoozes().toDomain { rows ->
+        rows.associate { IntakeKey(it.supplementId, it.date, it.time) to it.until }
+    }
+
+    override suspend fun snooze(key: IntakeKey, until: Instant): Boolean = db.withWriteTransaction {
+        dao.deleteSnoozesBefore(until - Duration.ofDays(1))
+        val exists = dao.get(key.supplementId) != null
+        if (exists) dao.upsertSnooze(IntakeSnoozeRow(key.supplementId, key.date, key.time, until))
+        exists
+    }
 }
 
 private fun SupplementRow.toSupplement() = Supplement(

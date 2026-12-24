@@ -171,4 +171,15 @@ class PlanRepositoryTest : DatabaseTest() {
         plans.save(Plan(name = "C"))
         assertEquals(listOf("A2", "B", "C"), plans.observeAll().first().map { it.name })
     }
+
+    @Test
+    fun `geplante Zeit und Strecke lassen sich speichern, aendern und entfernen`() = runTest {
+        val saved = plans.save(Plan(name = "P", days = listOf(PlanDay(name = "A", exercises = listOf(PlanExercise(exerciseId = "plank", seconds = 45, meters = 40))))))
+        assertEquals(45 to 40, plans.observe(saved.id).first()!!.days[0].exercises[0].let { it.seconds to it.meters })
+
+        val day = saved.days[0]
+        val changed = saved.copy(days = listOf(day.copy(exercises = listOf(day.exercises[0].copy(seconds = 60, meters = null)))))
+        plans.save(changed)
+        assertEquals(changed, plans.observe(saved.id).first())
+    }
 }

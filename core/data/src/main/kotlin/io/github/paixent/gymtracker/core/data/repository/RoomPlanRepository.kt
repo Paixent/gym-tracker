@@ -83,9 +83,9 @@ private fun PlanDayTree.toPlanDay() = PlanDay(
     id = day.id,
     name = day.name,
     exercises = exercises.sortedBy { it.position }.map {
-        PlanExercise(it.id, it.exerciseId, it.sets, it.repsMin, it.repsMax, it.restSeconds, it.supersetGroup, it.note)
+        PlanExercise(it.id, it.exerciseId, it.sets, it.repsMin, it.repsMax, it.restSeconds, it.supersetGroup, it.note, it.seconds, it.meters)
     },
 )
 
 private fun PlanExercise.toRow(id: Long, planDayId: Long, position: Int) =
-    PlanExerciseRow(id, planDayId, position, exerciseId, sets, repsMin, repsMax, restSeconds, supersetGroup, note)
+    PlanExerciseRow(id, planDayId, position, exerciseId, sets, repsMin, repsMax, restSeconds, supersetGroup, note, seconds, meters)

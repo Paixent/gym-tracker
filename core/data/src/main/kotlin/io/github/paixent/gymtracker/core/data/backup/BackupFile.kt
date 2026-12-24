@@ -9,6 +9,7 @@ import io.github.paixent.gymtracker.core.data.db.GymItemRow
 import io.github.paixent.gymtracker.core.data.db.GymStateRow
 import io.github.paixent.gymtracker.core.data.db.InstantSerializer
 import io.github.paixent.gymtracker.core.data.db.IntakeLogRow
+import io.github.paixent.gymtracker.core.data.db.IntakeSnoozeRow
 import io.github.paixent.gymtracker.core.data.db.PlanDayRow
 import io.github.paixent.gymtracker.core.data.db.PlanExerciseRow
 import io.github.paixent.gymtracker.core.data.db.PlanRow
@@ -57,8 +58,11 @@ internal data class BackupTables(
     val bodyWeights: List<BodyWeightRow>,
     val supplements: List<SupplementRow>,
     val intakeLogs: List<IntakeLogRow>,
+    val intakeSnoozes: List<IntakeSnoozeRow>,
     val coinEntries: List<CoinEntryRow>,
     val gymItems: List<GymItemRow>,
+    /** Höchste je vergebene Id. Buchungen nennen auch verkaufte Geräte, deshalb darf keine wiederkommen. */
+    val lastGymItemId: Long,
     val gymState: GymStateRow?,
     val weeklyGoals: List<WeeklyGoalRow>,
 )
@@ -75,6 +79,7 @@ internal fun BackupTables.validate() {
     require(plans.count { it.active } <= 1) { "plans: mehrere aktive Pläne" }
     require(planDays.all { it.planId in planIds }) { "planDays: Tag ohne Plan" }
     require(planExercises.all { it.planDayId in dayIds }) { "planExercises: Übung ohne Tag" }
+    require(planExercises.all { it.sets >= 0 && (it.seconds ?: 0) >= 0 && (it.meters ?: 0) >= 0 }) { "planExercises: negativer Wert" }
 
     val workoutIds = requireIds("workouts", workouts) { it.id }
     val entryIds = requireIds("workoutEntries", workoutEntries) { it.id }
@@ -95,10 +100,13 @@ internal fun BackupTables.validate() {
     val supplementIds = requireIds("supplements", supplements) { it.id }
     requireUnique("intakeLogs", intakeLogs) { Triple(it.supplementId, it.date, it.time) }
     require(intakeLogs.all { it.supplementId in supplementIds }) { "intakeLogs: Häkchen ohne Supplement" }
+    requireUnique("intakeSnoozes", intakeSnoozes) { Triple(it.supplementId, it.date, it.time) }
+    require(intakeSnoozes.all { it.supplementId in supplementIds }) { "intakeSnoozes: Verschiebung ohne Supplement" }
 
     requireUnique("coinEntries", coinEntries) { it.key }
     requireIds("gymItems", gymItems) { it.id }
     require(gymItems.all { it.level in 1..GymItem.MAX_LEVEL && it.rotation in 0..3 }) { "gymItems: unmögliche Stufe oder Drehung" }
+    require(lastGymItemId in 0..Int.MAX_VALUE && gymItems.all { it.id <= lastGymItemId }) { "lastGymItemId: passt nicht zu den Geräten" }
     require(gymState == null || gymState.id == 0 && gymState.floorLevel >= 0) { "gymState: ungültig" }
     requireUnique("weeklyGoals", weeklyGoals) { it.fromWeek }
 }

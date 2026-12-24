@@ -18,6 +18,7 @@ import io.github.paixent.gymtracker.core.model.SetKind
 import io.github.paixent.gymtracker.core.model.Workout
 import io.github.paixent.gymtracker.core.model.WorkoutEntry
 import io.github.paixent.gymtracker.core.model.WorkoutSet
+import io.github.paixent.gymtracker.core.model.finish
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -35,20 +36,23 @@ internal class RoomWorkoutRepository(private val db: GymDatabase) : WorkoutRepos
         return db.withWriteTransaction { dao.running()?.toWorkout() ?: write(workout, old = null) }
     }
 
-    override suspend fun saveRunning(workout: Workout): Workout? {
+    override suspend fun saveRunning(workout: Workout, now: Instant): Workout? {
         require(workout.running) { "Beenden geht nur mit finish()" }
         return db.withWriteTransaction {
             val old = dao.running()?.takeIf { it.workout.id == workout.id }
-            if (old == null) null else write(workout, old)
+            if (old == null) null else write(workout, old).also { if (it != old.toWorkout()) dao.setLastInputAt(it.id, now) }
         }
     }
 
+    override suspend fun lastInputAt(): Instant? = dao.lastInputAt()
+
     override suspend fun finish(id: Long, endedAt: Instant): Workout? = db.withWriteTransaction {
-        if (dao.finish(id, endedAt) == 0) {
-            null
-        } else {
-            dao.bumpRevision()
-            dao.get(id)?.toWorkout()
+        val old = dao.running()?.takeIf { it.workout.id == id }
+        val finished = old?.toWorkout()?.finish(endedAt)
+        when {
+            finished == null -> null
+            finished.entries.isEmpty() -> null.also { dao.deleteRunning(id) }
+            else -> write(finished, old).also { dao.bumpRevision() }
         }
     }
 
@@ -146,6 +150,7 @@ internal class RoomWorkoutRepository(private val db: GymDatabase) : WorkoutRepos
             planDayId = planDayId,
             note = workout.note,
             bodyWeightKg = workout.bodyWeightKg,
+            lastInputAt = if (workout.running) old?.workout?.lastInputAt ?: workout.startedAt else null,
         )
         val workoutId = if (old == null) dao.insert(row) else row.id.also { if (row != old.workout) dao.update(row) }
 

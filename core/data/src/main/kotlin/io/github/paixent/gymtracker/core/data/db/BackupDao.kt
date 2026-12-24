@@ -40,11 +40,18 @@ internal interface BackupDao {
     @Query("SELECT * FROM intake_logs ORDER BY date, time, supplementId")
     suspend fun intakeLogs(): List<IntakeLogRow>
 
+    @Query("SELECT * FROM intake_snoozes ORDER BY date, time, supplementId")
+    suspend fun intakeSnoozes(): List<IntakeSnoozeRow>
+
     @Query("SELECT * FROM coin_entries ORDER BY rowid")
     suspend fun coinEntries(): List<CoinEntryRow>
 
     @Query("SELECT * FROM gym_items ORDER BY id")
     suspend fun gymItems(): List<GymItemRow>
+
+    /** Höchste je vergebene Id, auch wenn das Gerät schon verkauft ist. */
+    @Query("SELECT COALESCE(MAX(seq), 0) FROM sqlite_sequence WHERE name = 'gym_items'")
+    suspend fun lastGymItemId(): Long
 
     @Query("SELECT * FROM gym_state")
     suspend fun gymState(): GymStateRow?
@@ -84,6 +91,9 @@ internal interface BackupDao {
 
     @Insert
     suspend fun insertIntakeLogs(rows: List<IntakeLogRow>)
+
+    @Insert
+    suspend fun insertIntakeSnoozes(rows: List<IntakeSnoozeRow>)
 
     @Insert
     suspend fun insertCoinEntries(rows: List<CoinEntryRow>)

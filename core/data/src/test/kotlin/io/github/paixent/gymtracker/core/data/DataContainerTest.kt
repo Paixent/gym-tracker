@@ -4,7 +4,6 @@ import android.app.Application
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.paixent.gymtracker.core.model.AppDesign
-import io.github.paixent.gymtracker.core.model.CoinEntry
 import io.github.paixent.gymtracker.core.model.CoinReason
 import io.github.paixent.gymtracker.core.model.GymItem
 import io.github.paixent.gymtracker.core.model.Plan
@@ -16,7 +15,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.ByteArrayOutputStream
-import java.time.LocalDate
 
 @RunWith(AndroidJUnit4::class)
 class DataContainerTest {
@@ -30,13 +28,13 @@ class DataContainerTest {
 
         data.plans.save(Plan(name = "Push/Pull"))
         data.settings.update { it.copy(weeklyGoal = 4) }
-        data.coins.syncEarned(listOf(CoinEntry("start", 300, CoinReason.START, LocalDate.of(2026, 12, 24))))
+        assertEquals(listOf(CoinReason.START), data.coins.sync().map { it.reason })
         data.gym.buyItem(GymItem.MATTE)
         val file = ByteArrayOutputStream().also { data.backups.export().writeTo(it) }.toByteArray()
 
         assertTrue(context.getDatabasePath("gym-tracker.db").exists())
         assertEquals(200, data.coins.observeBalance().first())
-        assertEquals(4, data.weeklyGoals.observeAll().first().last().visits)
+        assertEquals(4, data.weeklyGoals.observeAll().first().last().goal)
         assertEquals(361, data.exercises.observeAll().first().size)
         assertEquals(0, data.workouts.history().workouts.size)
         assertEquals(0, data.sick.observeAll().first().size + data.bodyWeights.observeAll().first().size + data.supplements.observeAll().first().size)

@@ -7,6 +7,7 @@ import io.github.paixent.gymtracker.core.model.AppDesign
 import io.github.paixent.gymtracker.core.model.AppSettings
 import io.github.paixent.gymtracker.core.model.FigureBody
 import io.github.paixent.gymtracker.core.model.FigureLook
+import io.github.paixent.gymtracker.core.model.GoalChange
 import io.github.paixent.gymtracker.core.model.GymStyle
 import io.github.paixent.gymtracker.core.model.TrouserLength
 import kotlinx.coroutines.CoroutineScope
@@ -137,12 +138,12 @@ class SettingsRepositoryTest : DatabaseTest() {
     @Test
     fun `neues Wochenziel wird mit seiner Woche festgehalten`() = runTest {
         settings.update { it.copy(setupDone = true) }
-        assertEquals(emptyList<WeeklyGoal>(), RoomWeeklyGoalRepository(db).observeAll().first())
+        assertEquals(emptyList<GoalChange>(), RoomWeeklyGoalRepository(db).observeAll().first())
 
         settings.update { it.copy(weeklyGoal = 4) }
 
         val history = RoomWeeklyGoalRepository(db).observeAll().first()
-        assertEquals(listOf(3, 4), history.map { it.visits })
-        assertEquals(LocalDate.of(2026, 12, 21), history.last().fromWeek)
+        assertEquals(listOf(3, 4), history.map { it.goal })
+        assertEquals(LocalDate.of(2026, 12, 21), history.last().date)
     }
 }

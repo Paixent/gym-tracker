@@ -23,6 +23,7 @@ import kotlinx.coroutines.Dispatchers
         BodyWeightRow::class,
         SupplementRow::class,
         IntakeLogRow::class,
+        IntakeSnoozeRow::class,
         CoinEntryRow::class,
         GymItemRow::class,
         GymStateRow::class,

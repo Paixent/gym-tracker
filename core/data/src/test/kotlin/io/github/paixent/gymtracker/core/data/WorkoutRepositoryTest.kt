@@ -129,8 +129,8 @@ class WorkoutRepositoryTest : DatabaseTest() {
         val changes = db.scalar("SELECT total_changes()", writer = true).toInt() - before
 
         assertEquals(ticked, workouts.observeRunning().first())
-        // Eine Zeile Nutzdaten; Room merkt sich mit einer weiteren, welche Tabelle sich geändert hat.
-        assertTrue("$changes Zeilen geschrieben", changes in 1..2)
+        // Der Satz und der Zeitpunkt der Eingabe. Room merkt sich zu jeder geänderten Tabelle noch eine Zeile.
+        assertTrue("$changes Zeilen geschrieben", changes in 2..4)
     }
 
     @Test
@@ -174,16 +174,57 @@ class WorkoutRepositoryTest : DatabaseTest() {
     }
 
     @Test
-    fun `Beenden setzt die Endzeit und behaelt alle Saetze`() = runTest {
-        val started = workouts.start(workout(monday, entry("bench-press", done(80.0, 8), open(80.0, 8))))
+    fun `Beenden setzt die Endzeit und behaelt nur abgehakte Saetze`() = runTest {
+        val started = workouts.start(
+            workout(monday, entry("bench-press", done(80.0, 8), open(80.0, 8)), entry("curl", open(15.0, 12)), entry("dip", open(0.0, 9), done(0.0, 10))),
+        )
+        val (bench, _, dip) = started.entries
         val end = monday.plusSeconds(3600)
+        val expected = started.copy(
+            endedAt = end,
+            entries = listOf(bench.copy(sets = bench.sets.take(1)), dip.copy(sets = dip.sets.drop(1))),
+        )
 
-        assertEquals(started.copy(endedAt = end), workouts.finish(started.id, end))
+        assertEquals(expected, workouts.finish(started.id, end))
 
         assertNull(workouts.observeRunning().first())
-        assertEquals(started.copy(endedAt = end), workouts.observe(started.id).first())
+        assertEquals(expected, workouts.observe(started.id).first())
+        assertEquals(2, db.count("workout_entries"))
+        assertEquals(2, db.count("workout_sets"))
         assertNull("Zweimal beenden ändert nichts mehr", workouts.finish(started.id, end.plusSeconds(50)))
         assertEquals(end, workouts.observe(started.id).first()?.endedAt)
+    }
+
+    @Test
+    fun `Beenden vor dem letzten Haken endet mit ihm`() = runTest {
+        val lastTick = monday.plusSeconds(5000)
+        val started = workouts.start(workout(monday, entry("bench-press", done(80.0, 8, lastTick))))
+        assertEquals(lastTick, workouts.finish(started.id, monday)?.endedAt)
+    }
+
+    @Test
+    fun `Beenden ohne einen Haken hinterlaesst kein leeres Training`() = runTest {
+        val started = workouts.start(workout(monday, entry("bench-press", open(80.0, 8))))
+        assertNull(workouts.finish(started.id, monday.plusSeconds(3600)))
+        for (table in listOf("workouts", "workout_entries", "workout_sets")) assertEquals(table, 0, db.count(table))
+    }
+
+    @Test
+    fun `Zeitpunkt der letzten Eingabe uebersteht einen Neustart der App`() = runTest {
+        assertNull(workouts.lastInputAt())
+        val started = workouts.start(workout(monday, entry("bench-press", open(80.0, 8))))
+        assertEquals(monday, workouts.lastInputAt())
+
+        val input = monday.plusSeconds(700)
+        val heavier = started.copy(entries = listOf(started.entries[0].copy(sets = listOf(started.entries[0].sets[0].copy(weightKg = 82.5)))))
+        workouts.saveRunning(heavier, now = input)
+        workouts.saveRunning(heavier, now = input.plusSeconds(900))
+        reopenDatabase()
+
+        assertEquals("Speichern ohne Änderung ist keine Eingabe", input, workouts.lastInputAt())
+        workouts.saveRunning(heavier.copy(entries = listOf(heavier.entries[0].copy(sets = listOf(heavier.entries[0].sets[0].copy(doneAt = input))))), now = input)
+        workouts.finish(started.id, input)
+        assertNull(workouts.lastInputAt())
     }
 
     @Test

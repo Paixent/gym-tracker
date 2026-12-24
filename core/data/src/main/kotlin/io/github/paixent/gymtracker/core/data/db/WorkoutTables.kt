@@ -34,6 +34,8 @@ internal data class WorkoutRow(
     val planDayId: Long?,
     val note: String,
     val bodyWeightKg: Double?,
+    /** Nur im laufenden Training gesetzt. */
+    val lastInputAt: Instant?,
 )
 
 @Serializable
@@ -178,8 +180,11 @@ internal interface WorkoutDao {
     @Update
     suspend fun update(row: WorkoutSetRow)
 
-    @Query("UPDATE workouts SET endedAt = MAX(startedAt, :endedAt) WHERE id = :id AND endedAt IS NULL")
-    suspend fun finish(id: Long, endedAt: Instant): Int
+    @Query("SELECT lastInputAt FROM workouts WHERE endedAt IS NULL ORDER BY id LIMIT 1")
+    suspend fun lastInputAt(): Instant?
+
+    @Query("UPDATE workouts SET lastInputAt = :at WHERE id = :id")
+    suspend fun setLastInputAt(id: Long, at: Instant)
 
     @Query("DELETE FROM workouts WHERE id = :id AND endedAt IS NULL")
     suspend fun deleteRunning(id: Long)

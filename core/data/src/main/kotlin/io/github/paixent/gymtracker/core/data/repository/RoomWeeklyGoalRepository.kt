@@ -1,10 +1,10 @@
 package io.github.paixent.gymtracker.core.data.repository
 
 import androidx.room3.withWriteTransaction
-import io.github.paixent.gymtracker.core.data.WeeklyGoal
 import io.github.paixent.gymtracker.core.data.WeeklyGoalRepository
 import io.github.paixent.gymtracker.core.data.db.GymDatabase
 import io.github.paixent.gymtracker.core.data.db.WeeklyGoalRow
+import io.github.paixent.gymtracker.core.model.GoalChange
 import kotlinx.coroutines.flow.Flow
 import java.time.DayOfWeek
 import java.time.LocalDate
@@ -13,8 +13,8 @@ import java.time.temporal.TemporalAdjusters
 internal class RoomWeeklyGoalRepository(private val db: GymDatabase) : WeeklyGoalRepository {
     private val dao = db.weeklyGoalDao()
 
-    override fun observeAll(): Flow<List<WeeklyGoal>> =
-        dao.observeAll().toDomain { rows -> rows.map { WeeklyGoal(it.fromWeek, it.visits) } }
+    override fun observeAll(): Flow<List<GoalChange>> =
+        dao.observeAll().toDomain { rows -> rows.map { GoalChange(it.fromWeek, it.visits) } }
 
     /** Das neue Ziel gilt schon für die Woche, in der [day] liegt. */
     suspend fun change(from: Int, to: Int, day: LocalDate) = db.withWriteTransaction {

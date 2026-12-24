@@ -63,6 +63,20 @@ internal data class IntakeLogRow(
     val loggedAt: Instant,
 )
 
+/** Verschobene Erinnerungen. */
+@Serializable
+@Entity(
+    tableName = "intake_snoozes",
+    primaryKeys = ["supplementId", "date", "time"],
+    foreignKeys = [ForeignKey(SupplementRow::class, ["id"], ["supplementId"], onDelete = ForeignKey.CASCADE)],
+)
+internal data class IntakeSnoozeRow(
+    val supplementId: Long,
+    val date: LocalDate,
+    val time: LocalTime,
+    val until: Instant,
+)
+
 @Dao
 internal interface SickDao {
     @Query("SELECT * FROM sick_periods ORDER BY fromDate")
@@ -115,4 +129,16 @@ internal interface SupplementDao {
 
     @Query("DELETE FROM intake_logs WHERE supplementId = :supplementId AND date = :date AND time = :time")
     suspend fun deleteLog(supplementId: Long, date: LocalDate, time: LocalTime)
+
+    @Query("SELECT * FROM intake_snoozes")
+    fun observeSnoozes(): Flow<List<IntakeSnoozeRow>>
+
+    @Upsert
+    suspend fun upsertSnooze(row: IntakeSnoozeRow)
+
+    @Query("DELETE FROM intake_snoozes WHERE supplementId = :supplementId AND date = :date AND time = :time")
+    suspend fun deleteSnooze(supplementId: Long, date: LocalDate, time: LocalTime)
+
+    @Query("DELETE FROM intake_snoozes WHERE until < :before")
+    suspend fun deleteSnoozesBefore(before: Instant)
 }

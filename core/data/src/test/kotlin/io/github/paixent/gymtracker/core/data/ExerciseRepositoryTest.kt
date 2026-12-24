@@ -183,4 +183,12 @@ class ExerciseRepositoryTest : DatabaseTest() {
         assertEquals("Umbenannt", exercises.observe(added.id).first()?.nameDe)
         assertFalse(exercises.observeAll().first().any { it.id == added.id })
     }
+
+    @Test
+    fun `Suche kennt mitgelieferte und neue eigene Uebungen`() = runTest {
+        val search = observe(exercises.observeSearch())
+        assertEquals("barbell-bench-press", search.next().search("bankdrükcen").first().id)
+        val added = exercises.add(own)
+        assertEquals(listOf(added), search.next().search(own.nameDe).take(1))
+    }
 }

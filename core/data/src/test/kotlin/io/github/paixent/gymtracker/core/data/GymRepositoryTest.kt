@@ -1,8 +1,8 @@
 package io.github.paixent.gymtracker.core.data
 
-import io.github.paixent.gymtracker.core.data.repository.RoomCoinRepository
 import io.github.paixent.gymtracker.core.data.repository.RoomGymRepository
 import io.github.paixent.gymtracker.core.model.CoinEntry
+import io.github.paixent.gymtracker.core.model.CoinLedger
 import io.github.paixent.gymtracker.core.model.CoinReason
 import io.github.paixent.gymtracker.core.model.GridCell
 import io.github.paixent.gymtracker.core.model.GymItem
@@ -22,7 +22,7 @@ import java.time.LocalDate
 
 class GymRepositoryTest : DatabaseTest() {
     private val gym by lazy { RoomGymRepository(db) }
-    private val coins by lazy { RoomCoinRepository(db) }
+    private val coins by lazy { coinRepository() }
     private val today = LocalDate.of(2026, 12, 24)
 
     private suspend fun earn(amount: Int) {
@@ -149,7 +149,7 @@ class GymRepositoryTest : DatabaseTest() {
         assertEquals(listOf(OwnedItem(a, GymItem.MATTE), OwnedItem(b, GymItem.PFLANZE, 1, GridCell(4, 1), 3)), state.items)
         assertEquals("wand-rot" to "gummi", state.wallId to state.floorId)
         assertEquals(GymItem.BOXRING, state.savingsGoal)
-        assertEquals(300, RoomCoinRepository(db).observeBalance().first())
+        assertEquals(300, coinRepository().observeBalance().first())
 
         RoomGymRepository(db).setSavingsGoal(null)
         assertNull(RoomGymRepository(db).observe().first().savingsGoal)
@@ -163,5 +163,34 @@ class GymRepositoryTest : DatabaseTest() {
         assertEquals(-200, balance())
         assertEquals(PurchaseResult.TooFewCoins(missing = 300), gym.buyItem(GymItem.MATTE, date = today))
         assertTrue(gym.observe().first().items.size == 1)
+    }
+
+    /** Die Regeln für Rückgabe und Preise stehen im [CoinLedger] und erkennen Käufe nur an diesen Schlüsseln. */
+    @Test
+    fun `Buchungen passen zum Kontobuch der Spielregeln`() = runTest {
+        earn(10_000)
+        val press = (gym.buyItem(GymItem.BRUSTPRESSE, date = today) as PurchaseResult.Bought).itemId!!
+        val second = (gym.buyItem(GymItem.BRUSTPRESSE, date = today) as PurchaseResult.Bought).itemId!!
+        gym.upgradeItem(press, 2, today)
+        gym.buyFloor(1, today)
+        gym.buyDecor("wand-rot", 150, today)
+        gym.sellItem(second, today)
+
+        val ledger = CoinLedger(coins.observeAll().first())
+        val owned = gym.observe().first().items.single()
+        assertEquals(750, ledger.saleValue(owned))
+        assertEquals(0, ledger.saleValue(owned.copy(id = second)))
+        assertEquals(300, ledger.sellFloor(1, today)?.amount)
+        assertEquals(150, ledger.sellDecor("wand-rot", today)?.amount)
+    }
+
+    @Test
+    fun `verkaufte Geraete geben ihre Id nicht weiter`() = runTest {
+        earn(1_000)
+        val sold = (gym.buyItem(GymItem.MATTE, date = today) as PurchaseResult.Bought).itemId!!
+        gym.sellItem(sold, today)
+        reopenDatabase()
+        val next = (RoomGymRepository(db).buyItem(GymItem.MATTE, date = today) as PurchaseResult.Bought).itemId!!
+        assertTrue(next > sold)
     }
 }

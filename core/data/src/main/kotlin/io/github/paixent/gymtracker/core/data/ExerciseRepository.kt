@@ -1,6 +1,7 @@
 package io.github.paixent.gymtracker.core.data
 
 import io.github.paixent.gymtracker.core.model.Exercise
+import io.github.paixent.gymtracker.core.model.ExerciseSearch
 import kotlinx.coroutines.flow.Flow
 
 /** Mitgelieferte und eigene Übungen. Die Zeichnungen liegen in den Assets unter `exercises/img` und `exercises/thumb`. */

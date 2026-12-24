@@ -3,6 +3,7 @@ package io.github.paixent.gymtracker.core.data
 import android.app.Application
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import io.github.paixent.gymtracker.core.model.GymItem
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
@@ -93,6 +94,21 @@ class BackupRepositoryTest {
         assertEquals(before, phone.everything())
         val plan = phone.plans.save(io.github.paixent.gymtracker.core.model.Plan(name = "Neu"))
         assertTrue(plan in phone.plans.observeAll().first())
+    }
+
+    @Test
+    fun `verkaufte Geraete geben ihre Id auch auf einem neuen Handy nicht weiter`() = runTest {
+        val old = newPhone().apply { fill() }
+        val sold = (old.gym.buyItem(GymItem.MATTE, date = old.today) as PurchaseResult.Bought).itemId!!
+        old.gym.sellItem(sold, old.today)
+
+        val new = newPhone()
+        new.backups.import(old.exportBytes().inputStream())
+        val state = new.gym.observe().first()
+
+        val next = (new.gym.buyItem(GymItem.MATTE, date = new.today) as PurchaseResult.Bought).itemId!!
+        assertTrue("$next wurde schon einmal vergeben", next > sold)
+        assertEquals(old.gym.observe().first(), state)
     }
 
     @Test
@@ -210,7 +226,8 @@ class BackupRepositoryTest {
         refusesRows("Übung ohne Training", "workoutEntries", set("workoutId", JsonPrimitive(999)))
         refusesRows("Satz ohne Übung", "workoutSets", set("entryId", JsonPrimitive(999)))
         refusesRows("Häkchen ohne Supplement", "intakeLogs", set("supplementId", JsonPrimitive(999)))
-        for (table in listOf("exercises", "plans", "planDays", "planExercises", "workoutSets", "coinEntries", "bodyWeights", "intakeLogs", "gymItems", "weeklyGoals")) {
+        refusesRows("Verschiebung ohne Supplement", "intakeSnoozes", set("supplementId", JsonPrimitive(999)))
+        for (table in listOf("exercises", "plans", "planDays", "planExercises", "workoutSets", "coinEntries", "bodyWeights", "intakeLogs", "intakeSnoozes", "gymItems", "weeklyGoals")) {
             refusesRows("Doppelte Zeile in $table", table) { it + it[0] }
         }
         refusesRows("Zwei laufende Trainings", "workouts") { rows -> rows.map { JsonObject(it - "endedAt") } }
@@ -220,6 +237,8 @@ class BackupRepositoryTest {
         refusesRows("Überlappende Kranktage", "sickPeriods") { it + JsonObject(it[0] + ("id" to JsonPrimitive(77))) }
         refusesRows("Kein Gewicht", "bodyWeights", set("kg", JsonPrimitive(0)))
         refusesRows("Negative Wiederholungen", "workoutSets", set("reps", JsonPrimitive(-1)))
+        refusesRows("Negative Zahl an Sätzen im Plan", "planExercises", set("sets", JsonPrimitive(-1)))
+        refusesRows("Negative Dauer im Plan", "planExercises", set("seconds", JsonPrimitive(-1)))
         refusesRows("Unbekannte Satzart", "workoutSets", set("kind", JsonPrimitive("QUATSCH")))
         refusesRows("Kein Datum", "coinEntries", set("date", JsonPrimitive("gestern")))
         refusesRows("Text statt Zahl", "gymItems", set("level", JsonPrimitive("hoch")))

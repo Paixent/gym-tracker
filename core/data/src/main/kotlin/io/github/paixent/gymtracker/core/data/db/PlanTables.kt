@@ -53,6 +53,8 @@ internal data class PlanExerciseRow(
     val restSeconds: Int,
     val supersetGroup: Int?,
     val note: String,
+    val seconds: Int?,
+    val meters: Int?,
 )
 
 internal data class PlanDayTree(

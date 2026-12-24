@@ -66,9 +66,9 @@ internal class Phone(context: Application, val directory: File) {
     val bodyWeights: BodyWeightRepository = RoomBodyWeightRepository(db)
     val supplements: SupplementRepository = RoomSupplementRepository(db)
     val gym: GymRepository = RoomGymRepository(db)
-    val coins: CoinRepository = RoomCoinRepository(db)
     val weeklyGoals: WeeklyGoalRepository = goals
     val settings = DataStoreSettingsRepository(directory, lazyOf(goals), CoroutineScope(Dispatchers.IO + job)) { today }
+    val coins = RoomCoinRepository(db, workouts, exercises, sick, goals) { settings.settings.first().weeklyGoal }
     val backups: BackupRepository = JsonBackupRepository(db, settings, photos, appVersion = "1.2.3") { Instant.parse("2026-12-24T20:00:00Z") }
 
     suspend fun close() {
@@ -86,6 +86,8 @@ internal class Phone(context: Application, val directory: File) {
         bodyWeights.observeAll().first(),
         supplements.observeAll().first(),
         supplements.observeLogs(LocalDate.of(2000, 1, 1), LocalDate.of(2100, 1, 1)).first(),
+        supplements.observeSnoozed().first(),
+        workouts.lastInputAt(),
         gym.observe().first(),
         coins.observeAll().first(),
         weeklyGoals.observeAll().first(),
@@ -109,7 +111,7 @@ internal class Phone(context: Application, val directory: File) {
                 name = "Push/Pull",
                 active = true,
                 days = listOf(
-                    PlanDay(name = "Tag A", exercises = listOf(PlanExercise(0, own.id, 5, 3, 5, 200, 1, "Notiz"), PlanExercise(exerciseId = hidden.id))),
+                    PlanDay(name = "Tag A", exercises = listOf(PlanExercise(0, own.id, 5, 3, 5, 200, 1, "Notiz", 40, 250), PlanExercise(exerciseId = hidden.id))),
                     PlanDay(name = "Leer"),
                 ),
             ),
@@ -140,6 +142,7 @@ internal class Phone(context: Application, val directory: File) {
             ),
         )
         supplements.log(IntakeLog(IntakeKey(magnesium.id, today, LocalTime.of(21, 30)), true, now))
+        supplements.snooze(IntakeKey(magnesium.id, today, LocalTime.of(8, 0)), now.plusSeconds(1800))
         coins.syncEarned(listOf(CoinEntry("start", 1_000, CoinReason.START, today)))
         val plant = gym.buyItem(GymItem.PFLANZE, GridCell(1, 2), 3, today) as PurchaseResult.Bought
         gym.sellItem(plant.itemId!!, today)

@@ -19,6 +19,7 @@ import io.github.paixent.gymtracker.core.data.repository.RoomWorkoutRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.first
 import java.io.File
 
 /**
@@ -42,7 +43,9 @@ class DataContainer(context: Context) {
     val sick: SickRepository by lazy { RoomSickRepository(database) }
     val bodyWeights: BodyWeightRepository by lazy { RoomBodyWeightRepository(database) }
     val supplements: SupplementRepository by lazy { RoomSupplementRepository(database) }
-    val coins: CoinRepository by lazy { RoomCoinRepository(database) }
+    val coins: CoinRepository by lazy {
+        RoomCoinRepository(database, workouts, exercises, sick, goals) { settings.settings.first().weeklyGoal }
+    }
     val gym: GymRepository by lazy { RoomGymRepository(database) }
     val backups: BackupRepository by lazy { JsonBackupRepository(database, dataStoreSettings, photos, appVersion()) }
     val backupStore: BackupStore by lazy { SafBackupStore(this.context, backups, settings) }

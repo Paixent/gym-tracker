@@ -4,6 +4,13 @@ import android.app.Application
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.paixent.gymtracker.core.data.db.GymDatabase
+import io.github.paixent.gymtracker.core.data.repository.BundledExercises
+import io.github.paixent.gymtracker.core.data.repository.PhotoFolder
+import io.github.paixent.gymtracker.core.data.repository.RoomCoinRepository
+import io.github.paixent.gymtracker.core.data.repository.RoomExerciseRepository
+import io.github.paixent.gymtracker.core.data.repository.RoomSickRepository
+import io.github.paixent.gymtracker.core.data.repository.RoomWeeklyGoalRepository
+import io.github.paixent.gymtracker.core.data.repository.RoomWorkoutRepository
 import org.junit.After
 import org.junit.Before
 import org.junit.Rule
@@ -27,6 +34,12 @@ abstract class DatabaseTest {
 
     @After
     fun closeDatabase() = db.close()
+
+    internal fun exerciseRepository() = RoomExerciseRepository(db, BundledExercises(context.assets), PhotoFolder(File(folder.root, "photos")))
+
+    internal fun coinRepository(weeklyGoal: Int = 3) = RoomCoinRepository(
+        db, RoomWorkoutRepository(db), exerciseRepository(), RoomSickRepository(db), RoomWeeklyGoalRepository(db), { weeklyGoal },
+    )
 
     protected fun reopenDatabase() {
         db.close()
