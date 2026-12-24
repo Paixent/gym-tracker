@@ -12,6 +12,7 @@ import io.github.paixent.gymtracker.core.model.Supplement
 import io.github.paixent.gymtracker.core.model.Workout
 import io.github.paixent.gymtracker.core.model.WorkoutEntry
 import io.github.paixent.gymtracker.core.model.WorkoutSet
+import kotlinx.coroutines.flow.first
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneId
@@ -79,4 +80,8 @@ suspend fun DataContainer.fillWithDemo(today: LocalDate) {
         val date = today.minusDays(offset)
         supplements.log(IntakeLog(IntakeKey(creatine.id, date, LocalTime.of(8, 0)), true, date.atTime(8, 3).atZone(zone).toInstant()))
     }
+    // Sonst verdeckt der Hinweis auf die Erfolge jedes Bild.
+    finished.first { list -> list != null && list.size > 90 }
+    coins.sync()
+    while (achievements.collect(today).isNotEmpty()) coins.sync()
 }
