@@ -41,6 +41,8 @@ import io.github.paixent.gymtracker.core.ui.Tab
 import io.github.paixent.gymtracker.feature.exercises.ExerciseDetailSheet
 import io.github.paixent.gymtracker.feature.exercises.ExerciseListScreen
 import io.github.paixent.gymtracker.feature.exercises.PickExerciseSheet
+import io.github.paixent.gymtracker.feature.gym.FigureScreen
+import io.github.paixent.gymtracker.feature.gym.GymScreen
 import io.github.paixent.gymtracker.feature.home.DaySheet
 import io.github.paixent.gymtracker.feature.home.HomeScreen
 import io.github.paixent.gymtracker.feature.home.SickSheet
@@ -122,7 +124,7 @@ private fun Page(app: GymApp, navigator: Navigator, route: Route) {
                     Tab.HEUTE -> HomeScreen()
                     Tab.PLAN -> PlanScreen()
                     Tab.VERLAUF -> HistoryScreen()
-                    Tab.GYM -> Unit
+                    Tab.GYM -> GymScreen()
                 }
                 Route.PlanTemplates -> PlanTemplatesScreen()
                 Route.Rhythm -> RhythmScreen()
@@ -137,7 +139,7 @@ private fun Page(app: GymApp, navigator: Navigator, route: Route) {
                 Route.Supplements -> SupplementsScreen()
                 Route.Settings -> SettingsScreen(BuildConfig.VERSION_NAME, app.updates)
                 Route.Look -> LookScreen()
-                Route.Figure -> Unit
+                Route.Figure -> FigureScreen()
                 Route.Backup -> BackupScreen(remember { UpdateBackup.uri(app) })
                 Route.Licenses -> LicensesScreen()
             }

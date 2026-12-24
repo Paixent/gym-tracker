@@ -96,6 +96,9 @@ class TourTest {
         compose.onNodeWithContentDescription("Einstellungen").performClick()
         waitFor("Wochenziel")
         picture("04-einstellungen")
+        tap("Dein Männchen")
+        picture("04-maennchen")
+        compose.onNodeWithContentDescription("Zurück").performClick()
         tap("Aussehen")
         picture("05-aussehen")
         tap("Eigene Farbe")
@@ -105,6 +108,31 @@ class TourTest {
         compose.onNodeWithContentDescription("Zurück").performClick()
         tap("Datensicherung")
         picture("08-sicherung")
+    }
+
+    @Test
+    fun `Mein Gym`() {
+        start(demo = true)
+        tap("Mein Gym")
+        waitFor("Laden")
+        picture("20-gym")
+        tap("Laden")
+        picture("21-laden")
+        for ((page, name) in listOf("Geräte" to "geraete", "Musik" to "musik", "Fläche" to "flaeche", "Wände" to "waende")) {
+            tap(page)
+            picture("22-laden-$name")
+        }
+        tap("Geräte")
+        compose.onNodeWithContentDescription("Matte für 100 Coins kaufen").performClick()
+        waitFor("Verkaufen")
+        picture("23-umbauen")
+        tap("Verkaufen")
+        waitFor("Verkaufen?")
+        picture("24-verkaufen")
+        tap("Behalten")
+        tap("Fertig")
+        compose.onNodeWithContentDescription("Coins, Verlauf zeigen", substring = true).performClick()
+        picture("25-coins")
     }
 
     @Test
