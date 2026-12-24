@@ -14,7 +14,6 @@ val sqliteHost = configurations.create("sqliteHost") { isTransitive = false }
 dependencies {
     api(project(":core:model"))
     implementation(libs.datastore.preferences)
-    implementation(libs.documentfile)
 
     robolectricAndroid("org.robolectric:android-all-instrumented:16-robolectric-13921718-2-i7")
     sqliteHost("androidx.sqlite:sqlite-bundled-jvm:${libs.versions.sqlite.get()}")
