@@ -11,4 +11,13 @@
     <string name="updater_not_newer">Die heruntergeladene Datei ist nicht neuer als deine Version. Die App hat sie gelöscht und nichts installiert.</string>
     <string name="updater_wrong_version">In der heruntergeladenen Datei steckt eine andere Version als angekündigt. Die App hat sie gelöscht und nichts installiert.</string>
     <string name="updater_wrong_signature">Die heruntergeladene Datei ist nicht mit unserem Schlüssel unterschrieben. Die App hat sie gelöscht und nichts installiert.</string>
+    <string name="updater_install_cancelled">Die Installation wurde abgebrochen. Hast du selbst gar nichts abgebrochen? Dann schau nach, ob der Auto Blocker an ist: Einstellungen, Sicherheit und Datenschutz, Auto Blocker.</string>
+    <string name="updater_install_blocked">Dein Handy hat die Installation blockiert. Meistens steckt der Auto Blocker von Samsung dahinter (Einstellungen, Sicherheit und Datenschutz, Auto Blocker) oder Google Play Protect.</string>
+    <string name="updater_developer_not_verified">Google hat den Entwickler dieser App nicht bestätigt, deshalb installiert dein Handy das Update nicht.</string>
+    <string name="updater_verification_offline">Android wollte das Update online prüfen und hatte keine Verbindung. Versuch es mit Internet noch einmal.</string>
+    <string name="updater_install_signature">Android lehnt das Update ab, weil es anders unterschrieben ist als deine App. Deine Daten sind noch da, installiert wurde nichts.</string>
+    <string name="updater_install_invalid">Android kann mit der Datei nichts anfangen. Du kannst das Update neu laden.</string>
+    <string name="updater_install_incompatible">Diese Version läuft nicht auf deinem Handy, zum Beispiel weil sie ein neueres Android braucht.</string>
+    <string name="updater_install_timeout">Die Installation hat zu lange gedauert. Versuch es noch einmal.</string>
+    <string name="updater_install_failed">Android konnte das Update nicht installieren. Starte dein Handy neu und versuch es dann noch einmal.</string>
 </resources>

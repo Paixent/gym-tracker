@@ -15,4 +15,13 @@ enum class UpdateProblem(@StringRes val text: Int) {
     NOT_NEWER(R.string.updater_not_newer),
     WRONG_VERSION(R.string.updater_wrong_version),
     WRONG_SIGNATURE(R.string.updater_wrong_signature),
+    INSTALL_CANCELLED(R.string.updater_install_cancelled),
+    INSTALL_BLOCKED(R.string.updater_install_blocked),
+    DEVELOPER_NOT_VERIFIED(R.string.updater_developer_not_verified),
+    VERIFICATION_OFFLINE(R.string.updater_verification_offline),
+    INSTALL_SIGNATURE(R.string.updater_install_signature),
+    INSTALL_INVALID(R.string.updater_install_invalid),
+    INSTALL_INCOMPATIBLE(R.string.updater_install_incompatible),
+    INSTALL_TIMEOUT(R.string.updater_install_timeout),
+    INSTALL_FAILED(R.string.updater_install_failed),
 }
