@@ -10,7 +10,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 
-interface ApkVerifier {
+internal interface ApkVerifier {
     /** Liefert `null`, wenn die Datei installiert werden darf. Sonst ist sie danach gelöscht. */
     suspend fun verify(file: File, release: Release): UpdateProblem?
 }

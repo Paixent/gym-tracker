@@ -19,14 +19,14 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.IOException
 
-sealed interface InstallResult {
+internal sealed interface InstallResult {
     data object Installed : InstallResult
 
     /** [detail] ist die Meldung von Android, nur für die Fehlersuche. */
     data class Failed(val problem: UpdateProblem, val detail: String? = null) : InstallResult
 }
 
-interface ApkInstaller {
+internal interface ApkInstaller {
     /** Ob diese App andere Apps, also auch sich selbst, installieren darf. */
     fun isAllowed(): Boolean
 

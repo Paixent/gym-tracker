@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="updater_rate_limited">GitHub nimmt gerade keine Anfragen mehr an. Ab %1$s Uhr klappt es wieder.</string>
+    <string name="updater_no_release">Bei GitHub liegt noch keine fertige Version.</string>
+    <string name="updater_broken_answer">Die Antwort von GitHub war unvollständig. Versuch es später noch einmal.</string>
+    <string name="updater_backup_failed">Die Sicherung deiner Trainingsdaten hat nicht geklappt. Deshalb hat die App das Update nicht installiert.</string>
     <string name="updater_no_connection">Keine Verbindung zu GitHub. Sobald du wieder Internet hast, kannst du es noch einmal versuchen.</string>
     <string name="updater_untrusted_address">Der Download wollte auf eine fremde Seite umleiten. Die App hat ihn deshalb abgebrochen.</string>
     <string name="updater_download_unavailable">GitHub gibt die Datei gerade nicht heraus. Versuch es später noch einmal.</string>

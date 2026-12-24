@@ -14,7 +14,7 @@ import java.io.IOException
 import java.net.HttpURLConnection
 import java.security.MessageDigest
 
-sealed interface DownloadEvent {
+internal sealed interface DownloadEvent {
     data class Progress(val bytes: Long, val total: Long) : DownloadEvent
 
     /** Die Datei ist vollständig und ihre Prüfsumme stimmt. */
@@ -22,7 +22,7 @@ sealed interface DownloadEvent {
     data class Failed(val problem: UpdateProblem) : DownloadEvent
 }
 
-interface ApkDownloader {
+internal interface ApkDownloader {
     /** Endet mit [DownloadEvent.Finished] oder [DownloadEvent.Failed]. Abbrechen über das Sammeln, der Anfang bleibt liegen. */
     fun download(release: Release): Flow<DownloadEvent>
 

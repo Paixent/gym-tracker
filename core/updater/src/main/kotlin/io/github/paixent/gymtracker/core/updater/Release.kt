@@ -17,9 +17,9 @@ data class Release(
 
 /** Die letzte vollständige Antwort. GitHub bestätigt sie über das [etag] mit 304, ohne sie noch einmal zu schicken. */
 @Serializable
-data class KnownAnswer(val etag: String, val release: Release?)
+internal data class KnownAnswer(val etag: String?, val release: Release?)
 
-sealed interface ReleaseResult {
+internal sealed interface ReleaseResult {
     data class UpToDate(val etag: String?) : ReleaseResult
     data class Available(val release: Release, val etag: String?) : ReleaseResult
     data object NoConnection : ReleaseResult
@@ -30,6 +30,6 @@ sealed interface ReleaseResult {
     data class BrokenAnswer(val reason: String) : ReleaseResult
 }
 
-interface ReleaseSource {
+internal interface ReleaseSource {
     suspend fun latest(installed: AppVersion, known: KnownAnswer?): ReleaseResult
 }

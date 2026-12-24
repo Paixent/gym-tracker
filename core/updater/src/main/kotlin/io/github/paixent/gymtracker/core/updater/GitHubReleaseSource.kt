@@ -10,17 +10,15 @@ import java.net.HttpURLConnection
 import java.time.Clock
 
 /** Fragt den neuesten Release über die öffentliche Schnittstelle von GitHub ab, ohne Anmeldung (60 Abfragen pro Stunde). */
-class GitHubReleaseSource internal constructor(
+internal class GitHubReleaseSource(
     private val http: GitHubHttp,
     private val clock: Clock,
 ) : ReleaseSource {
-    constructor() : this(GitHubHttp(), Clock.systemUTC())
-
     override suspend fun latest(installed: AppVersion, known: KnownAnswer?): ReleaseResult {
         val headers = buildMap {
             put("Accept", "application/vnd.github+json")
             put("X-GitHub-Api-Version", "2022-11-28")
-            known?.let { put("If-None-Match", it.etag) }
+            known?.etag?.let { put("If-None-Match", it) }
         }
         return try {
             http.get(LATEST_URL, headers) { read(it, installed, known) }
@@ -37,7 +35,7 @@ class GitHubReleaseSource internal constructor(
         when (val status = connection.responseCode) {
             200 -> evaluate(connection.inputStream.readLimited(), connection.getHeaderField("ETag"), installed)
             304 -> when {
-                known == null -> ReleaseResult.BrokenAnswer("304 ohne bekannte Antwort")
+                known?.etag == null -> ReleaseResult.BrokenAnswer("304 ohne bekannte Antwort")
                 known.release != null && known.release.version > installed ->
                     ReleaseResult.Available(known.release, known.etag)
                 else -> ReleaseResult.UpToDate(known.etag)
