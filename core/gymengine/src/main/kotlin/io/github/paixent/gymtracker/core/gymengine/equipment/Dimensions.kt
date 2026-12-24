@@ -40,6 +40,7 @@ internal object LegPress {
 }
 
 internal object Bike {
+    const val SEAT_X = 0.56
     const val CRANK_X = 0.9
     const val CRANK_Z = 0.44
     const val CRANK_RADIUS = 0.155

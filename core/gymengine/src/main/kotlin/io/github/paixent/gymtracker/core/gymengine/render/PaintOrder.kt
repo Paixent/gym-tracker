@@ -360,7 +360,7 @@ private class OrderMemo {
         val key = a.uid.toLong() shl 32 or b.uid.toLong()
         var slot = slotOf(key)
         if (keys[slot] == 0L) {
-            if (size >= MAX_SIZE) {
+            if (size > MAX_SIZE) {
                 clear()
                 slot = slotOf(key)
             }
