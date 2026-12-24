@@ -1,5 +1,7 @@
 package io.github.paixent.gymtracker.core.updater
 
+import android.content.Context
+import androidx.core.content.pm.PackageInfoCompat
 import io.github.paixent.gymtracker.core.updater.UpdateState.Available
 import io.github.paixent.gymtracker.core.updater.UpdateState.CheckFailed
 import io.github.paixent.gymtracker.core.updater.UpdateState.Checking
@@ -14,6 +16,7 @@ import io.github.paixent.gymtracker.core.updater.UpdateState.UpToDate
 import io.github.paixent.gymtracker.core.updater.UpdateState.WaitingForWorkout
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
@@ -21,6 +24,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.plus
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import java.io.File
@@ -274,9 +278,44 @@ class UpdateManager internal constructor(
         false
     }
 
-    private companion object {
-        val CHECK_INTERVAL_MILLIS = Duration.ofHours(24).toMillis()
-        val PERMISSION_TRIP_MILLIS = Duration.ofMinutes(10).toMillis()
-        const val BUSY_POLL_MILLIS = 30_000L
+    companion object {
+        private val CHECK_INTERVAL_MILLIS = Duration.ofHours(24).toMillis()
+        private val PERMISSION_TRIP_MILLIS = Duration.ofMinutes(10).toMillis()
+        private const val BUSY_POLL_MILLIS = 30_000L
+
+        /**
+         * [isBusy] sagt, ob gerade ein Training läuft. [beforeInstall] legt die Sicherung an und liefert `true`, wenn
+         * sie geklappt hat. Alles andere, auch eine Exception, verhindert die Installation.
+         */
+        fun create(
+            context: Context,
+            scope: CoroutineScope,
+            isBusy: suspend () -> Boolean,
+            beforeInstall: suspend () -> Boolean,
+        ): UpdateManager = create(context, scope, isBusy, beforeInstall, GitHubHttp())
+
+        internal fun create(
+            context: Context,
+            scope: CoroutineScope,
+            isBusy: suspend () -> Boolean,
+            beforeInstall: suspend () -> Boolean,
+            http: GitHubHttp,
+        ): UpdateManager {
+            val app = context.applicationContext
+            val installed = PackageInfoCompat.getLongVersionCode(app.packageManager.getPackageInfo(app.packageName, 0))
+            return UpdateManager(
+                scope = scope + Dispatchers.Main.immediate,
+                installed = AppVersion.fromCode(installed),
+                source = GitHubReleaseSource(http, Clock.systemUTC()),
+                downloader = GitHubApkDownloader(http, File(app.cacheDir, "updates")) { app.cacheDir.usableSpace },
+                verifier = PackageApkVerifier(app),
+                installer = SessionApkInstaller(app),
+                // Gehört zu diesem Handy und soll nicht über die Android-Sicherung auf ein neues wandern.
+                store = FileUpdateStore(File(app.noBackupFilesDir, "updater.json")),
+                isBusy = isBusy,
+                beforeInstall = beforeInstall,
+                clock = Clock.systemUTC(),
+            )
+        }
     }
 }

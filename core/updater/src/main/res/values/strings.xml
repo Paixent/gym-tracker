@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="updater_idle">Du kannst jederzeit nach einem Update suchen.</string>
+    <string name="updater_checking">Die App sucht nach einem Update.</string>
+    <string name="updater_up_to_date">Alles aktuell, zuletzt gesucht am %1$s um %2$s Uhr.</string>
+    <string name="updater_available">Version %1$s ist da.</string>
+    <string name="updater_permission_needed">Android braucht einmal deine Erlaubnis, damit die App sich selbst aktualisieren darf. Schalte sie auf der nächsten Seite ein und komm dann zurück.</string>
+    <string name="updater_downloading">Version %1$s wird geladen, %2$d %%.</string>
+    <string name="updater_preparing">Die App prüft Version %1$s und sichert deine Trainingsdaten.</string>
+    <string name="updater_waiting_for_workout">Version %1$s ist geladen. Installieren kannst du sie nach deinem Training.</string>
+    <string name="updater_installing">Version %1$s wird installiert. Die App schließt sich dabei, danach kannst du sie wieder öffnen.</string>
+    <string name="updater_confirmation_needed">Android möchte, dass du Version %1$s noch bestätigst.</string>
+    <string name="updater_updated">Aktualisiert von %1$s auf %2$s.</string>
+
     <string name="updater_rate_limited">GitHub nimmt gerade keine Anfragen mehr an. Ab %1$s Uhr klappt es wieder.</string>
     <string name="updater_no_release">Bei GitHub liegt noch keine fertige Version.</string>
     <string name="updater_broken_answer">Die Antwort von GitHub war unvollständig. Versuch es später noch einmal.</string>
