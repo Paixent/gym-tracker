@@ -5,6 +5,7 @@ import io.github.paixent.gymtracker.core.gymengine.exercise.Exercise
 import io.github.paixent.gymtracker.core.gymengine.exercise.Hold
 import io.github.paixent.gymtracker.core.gymengine.exercise.PoseValues
 import io.github.paixent.gymtracker.core.gymengine.geometry.Point3
+import io.github.paixent.gymtracker.core.gymengine.solid.Tag
 
 /** Was das Männchen in einem Augenblick tut. Wird überschrieben statt neu angelegt. */
 internal class FigureState {
@@ -13,8 +14,7 @@ internal class FigureState {
     /** Steht noch oder schon hinter der Tür. */
     @JvmField var isHidden = false
 
-    /** Geht gerade durch die Tür. */
-    @JvmField var opensDoor = false
+    @JvmField var passage = Passage.NONE
 
     @JvmField var hold: Hold? = null
     @JvmField var held: HeldThing? = null
@@ -38,7 +38,7 @@ internal class FigureState {
 
     fun reset() {
         isHidden = false
-        opensDoor = false
+        passage = Passage.NONE
         hold = null
         held = null
         turnFromShelf = NOT_TURNING
@@ -62,12 +62,18 @@ internal class FigureState {
     }
 }
 
+internal enum class Passage { NONE, ENTERING, LEAVING }
+
 /** Gewicht aus einem Regal. */
 internal class HeldThing(
-    /** Stufe des Regals, sie bestimmt die Farbe der Kettlebell. */
-    @JvmField val level: Int,
+    @JvmField val source: Machine,
+    /** Diese Teile fehlen solange im Regal. */
+    @JvmField val tags: List<Tag>,
     @JvmField val radiusRight: Double,
     @JvmField val radiusLeft: Double,
     /** Richtung des Griffs im Regal. */
     @JvmField val axis: Point3,
-)
+) {
+    /** Bestimmt die Farbe der Kettlebell. */
+    val level: Int get() = source.level
+}

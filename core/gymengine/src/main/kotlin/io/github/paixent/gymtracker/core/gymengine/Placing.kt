@@ -43,6 +43,26 @@ fun placeAll(layout: GymLayout): GymLayout {
 }
 
 /**
+ * Der nächste Platz, wenn das Gerät [id] gedreht wird: eine Vierteldrehung weiter, notfalls ein Feld verschoben oder noch weiter gedreht.
+ * Null, wenn es an der Stelle gar nicht geht.
+ */
+fun rotatedPlace(layout: GymLayout, id: Long): Place? {
+    val o = layout.items.find { it.id == id } ?: return null
+    val cell = o.cell ?: return null
+    val search = PlaceSearch(layout, id)
+    for (quarters in 1..3) {
+        val rotation = (o.rotation + quarters) % 4
+        // um die Mitte drehen
+        val x = cell.x + Math.floorDiv(o.item.widthAt(o.rotation) - o.item.widthAt(rotation) + 1, 2)
+        val y = cell.y + Math.floorDiv(o.item.depthAt(o.rotation) - o.item.depthAt(rotation) + 1, 2)
+        val cells = arrayListOf(Cell(x, y), cell)
+        if (quarters != 2) cells += listOf(Cell(x - 1, y), Cell(x + 1, y), Cell(x, y - 1), Cell(x, y + 1))
+        cells.firstOrNull { search.check(o.item, it, rotation, checksWays = true) == PlaceCheck.OK }?.let { return Place(it, rotation) }
+    }
+    return null
+}
+
+/**
  * Vergrößert die Fläche auf [floorLevel]. Die Tür wandert dabei mit, darum bekommen Geräte einen neuen Platz,
  * die jetzt vor ihr stehen oder einen Weg versperren. Was im Lager ist, bleibt dort.
  */
