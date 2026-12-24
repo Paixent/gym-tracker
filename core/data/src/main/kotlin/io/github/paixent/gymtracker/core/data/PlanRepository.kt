@@ -26,6 +26,9 @@ interface PlanRepository {
      */
     suspend fun save(plan: Plan): Plan
 
+    /** Liest den Plan, ändert ihn und speichert ihn in einem Zug, damit schnelle Tipps sich nicht gegenseitig überschreiben. Null, wenn es ihn nicht mehr gibt. */
+    suspend fun update(id: Long, change: (Plan) -> Plan): Plan?
+
     /** War der Plan aktiv, wird der erste übrige aktiv. */
     suspend fun delete(id: Long)
 

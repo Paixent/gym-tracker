@@ -184,3 +184,19 @@ fun RecordLine.valueText(exercise: Exercise?, bodyWeightKg: Double?): String {
     val max = if (kind == RecordKind.BESTES_MAXIMUM) set.oneRepMaxKg(exercise?.tracking, bodyWeightKg) else null
     return if (max == null) set.textWithUnit(exercise?.tracking) else "${formatDecimal(max)} kg"
 }
+
+data class RecentRecord(val workout: Workout, val line: RecordLine)
+
+/** Die letzten Rekorde, der neueste zuerst und jede Übung nur einmal. */
+fun lastRecords(workouts: List<Workout>, exercises: Map<String, Exercise>, count: Int): List<RecentRecord> {
+    val book = RecordBook(exercises)
+    val newest = LinkedHashMap<String, RecentRecord>()
+    for (workout in workouts.sortedBy { it.startedAt }) {
+        for (line in book.brokenBy(workout).linePerExercise()) {
+            newest.remove(line.exerciseId)
+            newest[line.exerciseId] = RecentRecord(workout, line)
+        }
+        book.add(workout)
+    }
+    return newest.values.reversed().take(count)
+}

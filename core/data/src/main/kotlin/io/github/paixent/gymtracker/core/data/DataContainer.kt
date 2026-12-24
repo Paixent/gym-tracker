@@ -20,18 +20,21 @@ import io.github.paixent.gymtracker.core.data.repository.RoomSupplementRepositor
 import io.github.paixent.gymtracker.core.data.repository.RoomWeeklyGoalRepository
 import io.github.paixent.gymtracker.core.data.repository.RoomWorkoutRepository
 import io.github.paixent.gymtracker.core.model.Exercise
+import io.github.paixent.gymtracker.core.model.WeeklyGoals
 import io.github.paixent.gymtracker.core.model.Workout
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import java.io.File
+import java.time.ZoneId
 
 /**
  * Alle gespeicherten Daten der App. Davon darf es nur ein Objekt geben, am besten in der Application-Klasse. Jeder
@@ -73,6 +76,18 @@ class DataContainer(context: Context) {
 
     /** Alle Übungen nach Id, auch gelöschte eigene, die noch in Trainings vorkommen. Null, bis sie da sind. */
     val exerciseMap: StateFlow<Map<String, Exercise>?> by lazy { exercises.observeMap().stateIn(scope, SharingStarted.Eagerly, null) }
+
+    /** Trainings, Übungen und Kranktage zusammen, für Kalender, Serie und Statistik. Null, bis alles da ist. */
+    val history: StateFlow<History?> by lazy {
+        val goalFor = combine(goals.observeAll(), settings.settings.map { it.weeklyGoal }.distinctUntilChanged(), ::WeeklyGoals)
+        combine(finished.filterNotNull(), exerciseMap.filterNotNull(), sick.observeAll(), goalFor) { workouts, exercises, sick, goalFor ->
+            History(workouts, exercises, sick, goalFor, ZoneId.systemDefault())
+        }.stateIn(scope, SharingStarted.Eagerly, null)
+    }
+
+    /** Das laufende Training, für alle Bildschirme dasselbe. */
+    val session: TrainingSession by lazy { TrainingSession(workouts, plans, exercises, bodyWeights, scope) }
+
     val backups: BackupRepository by lazy { JsonBackupRepository(database, dataStoreSettings, photos, appVersion()) }
     val backupStore: BackupStore by lazy { SafBackupStore(this.context, backups, settings) }
 

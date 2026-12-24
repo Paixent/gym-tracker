@@ -151,7 +151,7 @@ private fun TodayCard(state: HomeState, onStart: () -> Unit, onFree: () -> Unit,
                 GymButton("Ich bin wieder fit", onHealthy, Modifier.padding(top = 14.dp))
             }
             is TodayCard.Pause -> {
-                CardTitle(card.plan, "Heute ist Pause", card.next?.text(state.today))
+                CardTitle(card.plan, "Heute ist Pause", card.next?.whenText(state.today))
                 GymButton("Trotzdem trainieren", onChoose, Modifier.padding(top = 14.dp))
             }
             is TodayCard.Training -> TrainingCard(card, onStart, onChoose) { navigator.show(Overlay.Sick(state.today.toEpochDay())) }

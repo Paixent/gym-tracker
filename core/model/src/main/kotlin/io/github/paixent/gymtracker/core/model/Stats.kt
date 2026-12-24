@@ -78,6 +78,20 @@ fun sickDaysPerMonth(periods: List<SickPeriod>): Map<YearMonth, Int> {
 fun sickDaysPerYear(periods: List<SickPeriod>): Map<Int, Int> =
     sickDaysPerMonth(periods).entries.groupingBy { it.key.year }.fold(0) { sum, (_, days) -> sum + days }
 
+/** Kranktage von [from] bis [to] einschließlich. */
+fun sickDays(periods: List<SickPeriod>, from: LocalDate, to: LocalDate): Int {
+    var days = 0
+    var next = from
+    for (period in periods.sortedBy { it.from }) {
+        val start = maxOf(period.from, next)
+        val end = minOf(period.to, to)
+        if (start > end) continue
+        days += (end.toEpochDay() - start.toEpochDay() + 1).toInt()
+        next = end.plusDays(1)
+    }
+    return days
+}
+
 /** Dauer eines beendeten Trainings. */
 val Workout.duration: Duration? get() = endedAt?.let { Duration.between(startedAt, it) }
 

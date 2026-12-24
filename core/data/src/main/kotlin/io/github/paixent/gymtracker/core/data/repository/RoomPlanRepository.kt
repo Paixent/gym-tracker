@@ -69,6 +69,12 @@ internal class RoomPlanRepository(private val db: GymDatabase) : PlanRepository 
         saved
     }
 
+    override suspend fun update(id: Long, change: (Plan) -> Plan): Plan? = db.withWriteTransaction {
+        val old = dao.get(id)?.toPlan() ?: return@withWriteTransaction null
+        val new = change(old)
+        if (new == old) old else save(new)
+    }
+
     override suspend fun delete(id: Long) = db.withWriteTransaction {
         dao.deletePlan(id)
         if (dao.activeId() == null) dao.ids().firstOrNull()?.let { dao.activateOnly(it) }

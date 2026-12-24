@@ -166,8 +166,7 @@ class TrainingSession internal constructor(
 
     private suspend fun advancePlan(dayId: Long, date: LocalDate) {
         val plan = plans.observeActive().first() ?: return
-        val next = plan.advance(dayId, date)
-        if (next != plan) plans.save(next)
+        plans.update(plan.id) { it.advance(dayId, date) }
     }
 
     /** Neue Sätze bekommen dabei ihre Id. Hat sich inzwischen etwas geändert, übernimmt sie erst das nächste Speichern. */
