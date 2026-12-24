@@ -13,7 +13,7 @@ dependencies {
     val bom = platform(libs.findLibrary("compose-bom").get())
     "implementation"(bom)
     "testImplementation"(bom)
-    listOf("compose-ui", "compose-foundation", "compose-animation", "compose-material3", "compose-ui-tooling-preview", "lifecycle-runtime-compose", "lifecycle-viewmodel-compose")
+    listOf("compose-ui", "compose-foundation", "compose-animation", "compose-ui-tooling-preview", "lifecycle-runtime-compose", "lifecycle-viewmodel-compose")
         .forEach { "implementation"(libs.findLibrary(it).get()) }
     "debugImplementation"(libs.findLibrary("compose-ui-tooling").get())
     "debugImplementation"(libs.findLibrary("compose-ui-test-manifest").get())
