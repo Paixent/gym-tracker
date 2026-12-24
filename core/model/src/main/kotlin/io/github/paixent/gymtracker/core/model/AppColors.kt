@@ -162,6 +162,27 @@ fun AppDesign.colors(): AppColors {
     )
 }
 
+/** Größte Sättigung, die der Farbmischer anbietet. */
+private const val MAX_CHROMA = 0.2
+
+/**
+ * Stand des Farbmischers: Farbton 0 bis 360, Kraft und Helligkeit 0 bis 100. Er bleibt neben der Farbe bestehen, weil Grau
+ * und Schwarz keinen Farbton haben und der Regler sonst springen würde.
+ */
+data class ColorMix(val hue: Int, val strength: Int, val lightness: Int) {
+    val color: Int get() = toRgb(lightness / 100.0, strength / 100.0 * MAX_CHROMA, hue.toDouble())
+}
+
+/** [before] liefert den Farbton, wenn [color] selbst keinen hat. */
+fun colorMix(color: Int, before: ColorMix? = null): ColorMix {
+    val lch = toLch(color and 0xFFFFFF)
+    return ColorMix(
+        hue = if (lch.chroma < 0.004) before?.hue ?: 130 else Math.round(lch.hue).toInt(),
+        strength = Math.round(lch.chroma / MAX_CHROMA * 100).toInt().coerceIn(0, 100),
+        lightness = Math.round(lch.lightness * 100).toInt(),
+    )
+}
+
 /** Kontrast nach WCAG, von 1 (gleich) bis 21 (Schwarz auf Weiß). */
 fun contrast(a: Int, b: Int): Double {
     val x = luminance(a)

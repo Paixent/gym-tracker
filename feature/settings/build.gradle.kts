@@ -1,6 +1,6 @@
 plugins { id("gym.feature") }
 
 dependencies {
-    implementation(project(":core:gymengine"))
-    implementation(project(":core:updater"))
+    "implementation"(project(":core:updater"))
+    "implementation"(libs.activity.compose)
 }

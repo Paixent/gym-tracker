@@ -157,6 +157,13 @@ class TrainingSession internal constructor(
         finished
     }
 
+    /** Liest nach dem Einspielen einer Sicherung neu, ob ein Training läuft. */
+    suspend fun reload() = writing.withLock {
+        restChange.value = null
+        _entry.value = 0
+        _workout.value = workouts.observeRunning().first()
+    }
+
     suspend fun discard() = writing.withLock {
         val running = _workout.value ?: return@withLock
         workouts.discard(running.id)

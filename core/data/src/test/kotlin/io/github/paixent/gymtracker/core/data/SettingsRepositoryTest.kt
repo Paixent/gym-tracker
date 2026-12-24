@@ -50,8 +50,8 @@ class SettingsRepositoryTest : DatabaseTest() {
         figure = FigureLook(FigureBody.FRAU, 0xFFFFFF, TrouserLength.KURZ, 0x000000),
         weeklyGoal = 5,
         setupDone = true,
-        restTimerSound = false,
-        restTimerVibration = false,
+        restReminder = false,
+        supplementReminders = false,
         backupFolder = "content://ordner/baum",
         updateCheckEnabled = false,
         showFrameMeter = true,
@@ -76,11 +76,11 @@ class SettingsRepositoryTest : DatabaseTest() {
         withContext(Dispatchers.IO) {
             listOf(
                 async { settings.update { it.copy(setupDone = true) } },
-                async { settings.update { it.copy(restTimerSound = false) } },
+                async { settings.update { it.copy(restReminder = false) } },
                 async { settings.update { it.copy(gymStyle = GymStyle.CLEAN) } },
             ).awaitAll()
         }
-        assertEquals(AppSettings(setupDone = true, restTimerSound = false, gymStyle = GymStyle.CLEAN), settings.settings.first())
+        assertEquals(AppSettings(setupDone = true, restReminder = false, gymStyle = GymStyle.CLEAN), settings.settings.first())
     }
 
     @Test

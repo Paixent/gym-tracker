@@ -36,8 +36,10 @@ data class AppSettings(
     /** Besuche pro Woche. */
     val weeklyGoal: Int = 3,
     val setupDone: Boolean = false,
-    val restTimerSound: Boolean = true,
-    val restTimerVibration: Boolean = true,
+    /** Meldet das Ende der Pause, auch bei gesperrtem Handy. */
+    val restReminder: Boolean = true,
+    /** Aus heißt: keine Erinnerung an Supplements, egal was bei den einzelnen steht. */
+    val supplementReminders: Boolean = true,
     /** Läuft auf dem Handy Musik, spielt die Anlage im eigenen Gym mit. */
     val musicInGym: Boolean = true,
     /** Beim Tippen auf „Ich bin im Gym“ nachsehen, in welchem. */
