@@ -105,6 +105,7 @@ class BackupRepositoryTest {
         val new = newPhone()
         new.backups.import(old.exportBytes().inputStream())
         val state = new.gym.observe().first()
+        assertEquals("verkaufte Geräte bleiben weg", state.items.size, new.db.count("gym_items"))
 
         val next = (new.gym.buyItem(GymItem.MATTE, date = new.today) as PurchaseResult.Bought).itemId!!
         assertTrue("$next wurde schon einmal vergeben", next > sold)

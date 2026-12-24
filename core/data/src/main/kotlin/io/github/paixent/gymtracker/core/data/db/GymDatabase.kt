@@ -8,6 +8,10 @@ import androidx.room3.RoomDatabase
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import kotlinx.coroutines.Dispatchers
 
+/**
+ * Für neue Tabellen und Spalten genügt eine höhere Version mit `AutoMigration`. Neue Spalten müssen dafür null erlauben
+ * oder einen `@ColumnInfo(defaultValue)` haben. In die Sicherung kommen sie über BackupFile.
+ */
 @Database(
     version = 1,
     entities = [
