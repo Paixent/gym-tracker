@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "8e64a48b0ec302323446225119f92bc8",
+    "identityHash": "fe1740b43ac6a12fa4e50c744faa5bec",
     "entities": [
       {
         "tableName": "plans",
@@ -445,13 +445,14 @@
         },
         "indices": [
           {
-            "name": "index_workout_sets_entryId",
+            "name": "index_workout_sets_entryId_position",
             "unique": false,
             "columnNames": [
-              "entryId"
+              "entryId",
+              "position"
             ],
             "orders": [],
-            "createSql": "CREATE INDEX IF NOT EXISTS `index_workout_sets_entryId` ON `${TABLE_NAME}` (`entryId`)"
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_workout_sets_entryId_position` ON `${TABLE_NAME}` (`entryId`, `position`)"
           }
         ],
         "foreignKeys": [
@@ -495,7 +496,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '8e64a48b0ec302323446225119f92bc8')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'fe1740b43ac6a12fa4e50c744faa5bec')"
     ]
   }
 }

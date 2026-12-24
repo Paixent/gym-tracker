@@ -277,7 +277,8 @@ class WorkoutRepositoryTest : DatabaseTest() {
     @Test
     fun `Statistik enthaelt beendete Trainings der Reihe nach, nur mit abgehakten Saetzen`() = runTest {
         val later = finished(monday, entry("bench-press", done(80.0, 8), open(80.0, 8)), entry("curl", open(15.0, 10)))
-        val earlier = finished(monday.minusSeconds(200_000), entry("squat", done(100.0, 5)))
+        val sprint = WorkoutSet(kind = SetKind.BIS_VERSAGEN, seconds = 60, meters = 250, doneAt = monday.minusSeconds(199_000))
+        val earlier = finished(monday.minusSeconds(200_000), entry("squat", done(100.0, 5)), entry("rowing", sprint))
         val empty = finished(monday.minusSeconds(100_000))
         workouts.start(workout(monday.plusSeconds(9999), entry("dip", done(0.0, 10))))
 

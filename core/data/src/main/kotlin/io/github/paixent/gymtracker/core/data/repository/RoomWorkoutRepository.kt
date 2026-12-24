@@ -1,5 +1,8 @@
 package io.github.paixent.gymtracker.core.data.repository
 
+import androidx.room3.PooledConnection
+import androidx.room3.deferredTransaction
+import androidx.room3.useReaderConnection
 import androidx.room3.withReadTransaction
 import androidx.room3.withWriteTransaction
 import io.github.paixent.gymtracker.core.data.HistoryCursor
@@ -11,6 +14,7 @@ import io.github.paixent.gymtracker.core.data.db.WorkoutEntryRow
 import io.github.paixent.gymtracker.core.data.db.WorkoutRow
 import io.github.paixent.gymtracker.core.data.db.WorkoutSetRow
 import io.github.paixent.gymtracker.core.data.db.WorkoutTree
+import io.github.paixent.gymtracker.core.model.SetKind
 import io.github.paixent.gymtracker.core.model.Workout
 import io.github.paixent.gymtracker.core.model.WorkoutEntry
 import io.github.paixent.gymtracker.core.model.WorkoutSet
@@ -85,26 +89,50 @@ internal class RoomWorkoutRepository(private val db: GymDatabase) : WorkoutRepos
             }
         }
 
-    /** Drei flache Abfragen statt eines Joins, damit Übungsnamen und Titel nicht für jeden Satz neu entstehen. */
-    private suspend fun loadFinished(): List<Workout> {
-        lateinit var workouts: List<WorkoutRow>
-        lateinit var entries: List<WorkoutEntryRow>
-        lateinit var sets: List<WorkoutSetRow>
-        db.withReadTransaction {
-            workouts = dao.finishedWorkouts()
-            entries = dao.allEntries()
-            sets = dao.allDoneSets()
+    private suspend fun loadFinished(): List<Workout> = db.useReaderConnection { connection ->
+        connection.deferredTransaction {
+            val sets = readDoneSets()
+            val entries = dao.allEntries().groupBy { it.workoutId }
+            dao.finishedWorkouts().map { workout ->
+                workout.toWorkout(
+                    entries[workout.id].orEmpty()
+                        .sortedBy { it.position }
+                        .mapNotNull { entry -> sets[entry.id]?.let { entry.toEntryWith(it) } },
+                )
+            }
         }
-        val setsByEntry = sets.groupBy { it.entryId }
-        val entriesByWorkout = entries.groupBy { it.workoutId }
-        return workouts.map { workout ->
-            workout.toWorkout(
-                entriesByWorkout[workout.id].orEmpty()
-                    .filter { it.id in setsByEntry }
-                    .sortedBy { it.position }
-                    .map { it.toEntry(setsByEntry.getValue(it.id)) },
+    }
+
+    /**
+     * Liest alle abgehakten Sätze nach Übung geordnet. Von Hand statt über das DAO, weil es nach ein paar
+     * Jahren über zehntausend Zeilen sind: So entsteht pro Satz genau ein Objekt.
+     */
+    private suspend fun PooledConnection.readDoneSets(): Map<Long, List<WorkoutSet>> = usePrepared(
+        """
+        SELECT entryId, id, NULLIF(kind, 'NORMAL'), weightKg, reps, seconds, meters, doneAt
+        FROM workout_sets WHERE doneAt IS NOT NULL ORDER BY entryId, position
+        """,
+    ) { row ->
+        val byEntry = HashMap<Long, MutableList<WorkoutSet>>()
+        var entryId = 0L
+        var sets = mutableListOf<WorkoutSet>()
+        while (row.step()) {
+            if (row.getLong(0) != entryId) {
+                entryId = row.getLong(0)
+                sets = mutableListOf()
+                byEntry[entryId] = sets
+            }
+            sets += WorkoutSet(
+                id = row.getLong(1),
+                kind = if (row.isNull(2)) SetKind.NORMAL else SetKind.valueOf(row.getText(2)),
+                weightKg = if (row.isNull(3)) null else row.getDouble(3),
+                reps = if (row.isNull(4)) null else row.getInt(4),
+                seconds = if (row.isNull(5)) null else row.getInt(5),
+                meters = if (row.isNull(6)) null else row.getInt(6),
+                doneAt = Instant.ofEpochMilli(row.getLong(7)),
             )
         }
+        byEntry
     }
 
     private suspend fun write(workout: Workout, old: WorkoutTree?): Workout {
@@ -148,10 +176,14 @@ private fun WorkoutTree.toWorkout() =
 private fun WorkoutRow.toWorkout(entries: List<WorkoutEntry>) =
     Workout(id, title, startedAt, endedAt, planDayId, entries, note, bodyWeightKg)
 
-private fun WorkoutEntryRow.toEntry(sets: List<WorkoutSetRow>) = WorkoutEntry(
+private fun WorkoutEntryRow.toEntry(rows: List<WorkoutSetRow>) = toEntryWith(
+    rows.sortedBy { it.position }.map { WorkoutSet(it.id, it.kind, it.weightKg, it.reps, it.seconds, it.meters, it.doneAt) },
+)
+
+private fun WorkoutEntryRow.toEntryWith(sets: List<WorkoutSet>) = WorkoutEntry(
     id = id,
     exerciseId = exerciseId,
-    sets = sets.sortedBy { it.position }.map { WorkoutSet(it.id, it.kind, it.weightKg, it.reps, it.seconds, it.meters, it.doneAt) },
+    sets = sets,
     restSeconds = restSeconds,
     supersetGroup = supersetGroup,
     note = note,

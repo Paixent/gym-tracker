@@ -49,7 +49,7 @@ internal data class WorkoutEntryRow(
 @Entity(
     tableName = "workout_sets",
     foreignKeys = [ForeignKey(WorkoutEntryRow::class, ["id"], ["entryId"], onDelete = ForeignKey.CASCADE)],
-    indices = [Index("entryId")],
+    indices = [Index("entryId", "position")],
 )
 internal data class WorkoutSetRow(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
@@ -123,9 +123,6 @@ internal interface WorkoutDao {
 
     @Query("SELECT * FROM workout_entries")
     suspend fun allEntries(): List<WorkoutEntryRow>
-
-    @Query("SELECT * FROM workout_sets WHERE doneAt IS NOT NULL")
-    suspend fun allDoneSets(): List<WorkoutSetRow>
 
     @Query(
         """
