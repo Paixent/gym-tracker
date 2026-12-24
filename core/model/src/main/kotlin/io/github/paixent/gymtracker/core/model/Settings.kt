@@ -2,7 +2,18 @@ package io.github.paixent.gymtracker.core.model
 
 import kotlinx.serialization.Serializable
 
-enum class AppDesign { GRUEN, BLAU, ROT, HELL }
+enum class AppBackground { KELLER, SCHLICHT, HELL }
+
+/**
+ * Aussehen der App: eine frei wählbare Farbe und ein Hintergrund. Alle übrigen Farben werden daraus berechnet.
+ *
+ * [color] ist 0xRRGGBB, voreingestellt ist Moosgrün.
+ */
+@Serializable
+data class AppDesign(
+    val color: Int = 0x364F29,
+    val background: AppBackground = AppBackground.KELLER,
+)
 
 enum class FigureBody { MANN, FRAU }
 
@@ -19,7 +30,7 @@ data class FigureLook(
 
 @Serializable
 data class AppSettings(
-    val design: AppDesign = AppDesign.GRUEN,
+    val design: AppDesign = AppDesign(),
     val gymStyle: GymStyle = GymStyle.KELLER,
     val figure: FigureLook = FigureLook(),
     /** Besuche pro Woche. */
