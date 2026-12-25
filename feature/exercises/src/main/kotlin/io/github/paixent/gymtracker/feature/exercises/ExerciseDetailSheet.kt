@@ -113,7 +113,10 @@ fun ExerciseDetailSheet(exerciseId: String, onClose: () -> Unit) {
         exercise?.nameDe.orEmpty(),
         exercise?.let { listOf(it.nameEn, it.equipment.nameDe).filter(String::isNotEmpty).joinToString(", ") },
         foot = { GymButton(if (state?.inPlan == true) "Im Plan ändern" else "In den Plan", { inPlan = true }, accent = true, size = ButtonSize.SMALL, enabled = state != null) },
-    ) { if (state != null) Details(state) }
+    ) {
+        if (state != null) Details(state)
+        if (exercise?.isCustom == true) OwnExerciseRows(exercise, onClose)
+    }
     if (inPlan) InPlanSheet(exerciseId) { inPlan = false }
 }
 

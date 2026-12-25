@@ -3,6 +3,7 @@ package io.github.paixent.gymtracker.feature.training
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
@@ -145,7 +146,7 @@ fun EditWorkoutScreen(workoutId: Long, viewModel: EditWorkoutViewModel = gymView
                         })
                     }
                 }
-                TextButton("Satz ergänzen", { viewModel.addSet(e) })
+                TextButton("Satz ergänzen", { viewModel.addSet(e) }, Modifier.offset(x = (-10).dp))
             }
         }
         GymButton("Training löschen", { deleting = true }, Modifier.padding(top = 28.dp), size = ButtonSize.SMALL)

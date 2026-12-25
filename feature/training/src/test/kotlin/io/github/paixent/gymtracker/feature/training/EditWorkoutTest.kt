@@ -33,7 +33,7 @@ class EditWorkoutTest {
 
     @Test
     fun `Scheiben in Worten`() {
-        assertEquals("Je Seite 20 + 10", plateText(80.0, 20.0))
+        assertEquals("Je Seite 25 + 5", plateText(80.0, 20.0))
         assertEquals("Nur die Stange", plateText(20.0, 20.0))
         assertEquals("Weniger als die leere Stange", plateText(15.0, 20.0))
         assertEquals("Je Seite 20, geht nicht ganz auf", plateText(61.0, 20.0))

@@ -142,7 +142,7 @@ open class TourTest {
         picture("02-plan")
         tap("Verlauf")
         picture("03-verlauf")
-        for ((card, name) in listOf("Kraft" to "kraft", "Muskeln" to "muskeln", "Ausdauer" to "ausdauer", "Körpergewicht" to "gewicht", "Erfolge" to "erfolge", "Meine Gyms" to "gyms")) {
+        for ((card, name) in listOf("Kraft" to "kraft", "Muskeln" to "muskeln", "Läufe und Radtouren" to "ausdauer", "Körpergewicht" to "gewicht", "Erfolge" to "erfolge", "Meine Gyms" to "gyms")) {
             tap(card)
             picture("03-$name")
             compose.onNodeWithContentDescription("Zurück").performClick()
@@ -169,7 +169,7 @@ open class TourTest {
     fun `Ausdauer und alte Trainings`() {
         start(demo = true)
         tap("Verlauf")
-        tap("Ausdauer")
+        tap("Läufe und Radtouren")
         waitFor("Kilometer pro Woche")
         tap("Eintragen")
         picture("40-lauf-eintragen")
@@ -177,8 +177,9 @@ open class TourTest {
         tap("Strava verbinden")
         waitFor("Gut zu wissen")
         picture("41-strava")
-        compose.onNodeWithContentDescription("Zurück").performClick()
-        compose.onNodeWithContentDescription("Zurück").performClick()
+        back()
+        waitFor("Kilometer pro Woche")
+        back()
         tap("Körpergewicht")
         tap("Eintragen")
         picture("42-gewicht-eintragen")
@@ -190,7 +191,7 @@ open class TourTest {
         tap("Training ändern")
         waitFor("Satz ergänzen")
         picture("44-training-aendern")
-        compose.onAllNodesWithText("kg ×", substring = true)[0].performClick()
+        compose.onAllNodesWithText(" × ", substring = true)[0].performClick()
         waitFor("Fertig")
         picture("45-satz-aendern")
     }
