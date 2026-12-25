@@ -118,6 +118,7 @@ internal sealed interface GymNews {
 class GymViewModel(private val services: AppServices) : ViewModel() {
     private val data = services.data
     private val repository = data.gym
+    internal val scene = SceneKeeper().also(::addCloseable)
 
     /** Gerade verschobene Geräte, bis die Datenbank sie auch dort hat. Sonst spränge das Gerät kurz zurück. */
     private val moved = MutableStateFlow<Map<Long, Spot>>(emptyMap())
@@ -172,7 +173,7 @@ class GymViewModel(private val services: AppServices) : ViewModel() {
     fun buyItem(item: GymItem) = buy { state ->
         val place = withContext(Dispatchers.Default) { findPlace(state.layout, item.toEquipment()) }
         repository.buyItem(item, place?.cell?.toGrid(), place?.rotation ?: 0, services.today.value).then { bought ->
-            val text = if (place != null) "${item.nameAt(1)} steht. Zieh es, wohin du willst." else "Kein Platz, es steht im Lager"
+            val text = if (place != null) "${item.nameAt(1)} steht. Zum Verschieben ziehen." else "Kein Platz, es steht im Lager"
             bought.itemId?.let { _news.trySend(GymNews.NewItem(it, text)) }
         }
     }

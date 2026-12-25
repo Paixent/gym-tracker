@@ -1,5 +1,6 @@
 package io.github.paixent.gymtracker
 
+import android.os.Looper
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -17,6 +18,8 @@ import org.junit.After
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Shadows.shadowOf
+import java.time.Duration
 import java.time.LocalDate
 
 /** Geht mit Beispieldaten durch die echte App und legt von jedem Bildschirm ein Bild ab. */
@@ -67,6 +70,12 @@ class TourTest {
         compose.onRoot().captureRoboImage("build/tour/$name.png")
     }
 
+    /** Die Bilder der Szene entstehen im Hintergrund. */
+    private fun waitForGym() = repeat(20) {
+        Thread.sleep(150)
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(50))
+    }
+
     @Test
     fun `erster Start ohne Daten`() {
         start(demo = false)
@@ -115,6 +124,7 @@ class TourTest {
         start(demo = true)
         tap("Mein Gym")
         waitFor("Laden")
+        waitForGym()
         picture("20-gym")
         tap("Laden")
         picture("21-laden")

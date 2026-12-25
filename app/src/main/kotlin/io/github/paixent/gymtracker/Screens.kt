@@ -43,6 +43,7 @@ import io.github.paixent.gymtracker.feature.exercises.ExerciseListScreen
 import io.github.paixent.gymtracker.feature.exercises.PickExerciseSheet
 import io.github.paixent.gymtracker.feature.gym.FigureScreen
 import io.github.paixent.gymtracker.feature.gym.GymScreen
+import io.github.paixent.gymtracker.feature.gym.rememberFigureImage
 import io.github.paixent.gymtracker.feature.home.DaySheet
 import io.github.paixent.gymtracker.feature.home.HomeScreen
 import io.github.paixent.gymtracker.feature.home.SickSheet
@@ -135,7 +136,7 @@ private fun Page(app: GymApp, navigator: Navigator, route: Route) {
                 Route.Strength -> StrengthScreen()
                 Route.Muscles -> MusclesScreen()
                 Route.Achievements -> AchievementsScreen()
-                Route.Places -> PlacesScreen(face = null)
+                Route.Places -> PlacesScreen(face = rememberFigureImage())
                 Route.Supplements -> SupplementsScreen()
                 Route.Settings -> SettingsScreen(BuildConfig.VERSION_NAME, app.updates)
                 Route.Look -> LookScreen()

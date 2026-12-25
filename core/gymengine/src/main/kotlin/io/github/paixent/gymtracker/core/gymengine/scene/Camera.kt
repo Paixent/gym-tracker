@@ -44,8 +44,10 @@ internal class Camera {
     val hasSize: Boolean get() = width > 0 && height > 0
 
     /** Bei dieser Größe passt der ganze Raum ins Bild. */
-    val fitScale: Double
-        get() = min(width / ((room.width + room.depth) * COS30 + 0.5), height / ((room.width + room.depth) / 2.0 + WALL_HEIGHT + 0.9))
+    val fitScale: Double get() = fitScaleOf(room)
+
+    fun fitScaleOf(size: RoomSize): Double =
+        min(width / ((size.width + size.depth) * COS30 + 0.5), height / ((size.width + size.depth) / 2.0 + WALL_HEIGHT + 0.9))
 
     private val fitX: Double get() = width / 2 - (room.width - room.depth) / 2.0 * COS30 * fitScale
     private val fitY: Double get() = height / 2 - ((room.width + room.depth) / 2.0 - WALL_HEIGHT + 0.1) / 2 * fitScale
@@ -158,6 +160,7 @@ internal class Camera {
         }
         isMoving = isBusy
         if (!isBusy) {
+            if (abs(scale - fitScale) < 0.02) scale = fitScale
             // auf ganze Bildpunkte, damit die fertigen Bilder scharf bleiben
             x = floor(x * density + 0.5) / density
             y = floor(y * density + 0.5) / density

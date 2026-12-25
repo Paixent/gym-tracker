@@ -6,8 +6,10 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
@@ -77,4 +79,12 @@ fun FigureScreen(viewModel: FigureViewModel = gymViewModel { FigureViewModel(it)
         }
         Swatches(TROUSERS, look.trousersColor) { color -> viewModel.change { it.copy(trousersColor = color) } }
     }
+}
+
+/** Das Männchen als kleines Bild, zum Beispiel für die Karte. Null, bis es gemalt ist. */
+@Composable
+fun rememberFigureImage(viewModel: FigureViewModel = gymViewModel { FigureViewModel(it) }): ImageBitmap? {
+    val look = viewModel.look.collectAsStateWithLifecycle().value
+    val accent = Gym.colors.accentLine.toArgb() and 0xFFFFFF
+    return produceState<ImageBitmap?>(null, look, accent) { if (look != null) value = figureImage(look.toLook(accent), 180, 226) }.value
 }

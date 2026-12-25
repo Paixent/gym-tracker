@@ -1,13 +1,13 @@
 package io.github.paixent.gymtracker
 
 import android.Manifest.permission.POST_NOTIFICATIONS
-import android.app.Activity
 import android.content.pm.PackageManager.PERMISSION_GRANTED
 import android.os.Build
 import android.os.VibrationEffect
 import android.os.Vibrator
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -82,7 +82,7 @@ fun AppFrame(app: GymApp, design: DesignControl, wanted: MutableState<Route?>) {
                         UpdateSheet(updates, busy = !loaded || workout != null)
                     }
                 }
-                ToastHost(navigator, Modifier.align(Alignment.BottomCenter))
+                ToastHost(navigator, Modifier.align(Alignment.TopCenter))
                 FrameMeter(app, Modifier.align(Alignment.TopEnd).statusBarsPadding())
             }
         }
@@ -99,7 +99,7 @@ private suspend fun openTraining(app: GymApp, navigator: Navigator) {
 @Composable
 private fun SystemBars(light: Boolean) {
     val view = LocalView.current
-    val window = (LocalContext.current as? Activity)?.window ?: return
+    val window = LocalActivity.current?.window ?: return
     SideEffect {
         WindowCompat.getInsetsController(window, view).run {
             isAppearanceLightStatusBars = light
@@ -111,7 +111,7 @@ private fun SystemBars(light: Boolean) {
 /** Fragt bei der ersten Pause, ob die App Bescheid geben darf. Vorher wüsste niemand, wofür. Nach einem Nein fragt sie nicht noch einmal. */
 @Composable
 private fun AskToNotify(app: GymApp) {
-    val activity = LocalContext.current as? Activity ?: return
+    val activity = LocalActivity.current ?: return
     val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
     if (Build.VERSION.SDK_INT >= 33) LaunchedEffect(app) {
         app.data.session.rest.first { it != null }

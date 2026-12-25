@@ -1,4 +1,7 @@
-plugins { id("gym.feature") }
+plugins {
+    id("gym.feature")
+    id("gym.dbtest")
+}
 
 dependencies {
     implementation(project(":core:gymengine"))

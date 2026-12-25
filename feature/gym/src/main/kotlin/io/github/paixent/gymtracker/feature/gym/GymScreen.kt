@@ -110,7 +110,7 @@ fun GymScreen(viewModel: GymViewModel = gymViewModel { GymViewModel(it) }) {
         Box(Modifier.weight(1f).fillMaxWidth()) {
             val accent = Gym.colors.accentLine.toArgb() and 0xFFFFFF
             GymCanvas(
-                state.layout, state.style.toRoomStyle(), remember(state.figure, accent) { state.figure.toLook(accent) }, accent, remember(state.running) { state.running?.toTraining() },
+                viewModel.scene, state.layout, state.style.toRoomStyle(), remember(state.figure, accent) { state.figure.toLook(accent) }, accent, remember(state.running) { state.running?.toTraining() },
                 if (music) MUSIC else null, if (building) SceneMode.BUILD else SceneMode.VIEW, chosen?.id,
                 Modifier.fillMaxSize().semantics { contentDescription = "Dein Gym mit ${plural(state.gym.items.size, "Gerät", "Geräten")}" },
             ) { event ->

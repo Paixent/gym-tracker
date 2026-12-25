@@ -126,7 +126,7 @@ fun PlacesScreen(face: ImageBitmap?, viewModel: PlacesViewModel = gymViewModel {
                     val chosen = place.id == selected
                     ListRow(
                         place.name,
-                        (if (place.id == state.here) "Zuletzt hier, " else "") + formatRelativeDate(visited.last, state.today).replaceFirstChar { if (place.id == state.here) it.lowercaseChar() else it },
+                        visited.lastText(state),
                         Modifier.semantics { this.selected = chosen },
                         onTap = { selected = place.id; map.show(place) },
                         arrow = false,
@@ -144,4 +144,10 @@ fun PlacesScreen(face: ImageBitmap?, viewModel: PlacesViewModel = gymViewModel {
             }
         }
     }
+}
+
+private fun VisitedPlace.lastText(state: PlacesState): String {
+    val day = formatRelativeDate(last, state.today)
+    if (place.id != state.here) return day
+    return "Zuletzt hier, " + if (last >= state.today.minusDays(1)) day.replaceFirstChar(Char::lowercaseChar) else day
 }
