@@ -126,10 +126,20 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "cable-external-rotation": {
-  "text": "free-exercise-db External_Rotation_with_Cable"
+  "text": "free-exercise-db External_Rotation_with_Cable",
+  "bilder": [
+   "eigene/cable-external-rotation_1.svg",
+   "eigene/cable-external-rotation_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "band-pull-apart": {
-  "text": "free-exercise-db Band_Pull_Apart"
+  "text": "free-exercise-db Band_Pull_Apart",
+  "bilder": [
+   "eigene/band-pull-apart_1.svg",
+   "eigene/band-pull-apart_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "bench-dips": {
   "text": "Everkinetic 0162",
@@ -188,7 +198,12 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "battle-ropes": {
-  "text": "free-exercise-db Battling_Ropes"
+  "text": "free-exercise-db Battling_Ropes",
+  "bilder": [
+   "eigene/battle-ropes_1.svg",
+   "eigene/battle-ropes_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "ab-crunch-machine": {
   "text": "free-exercise-db Ab_Crunch_Machine",
@@ -470,7 +485,12 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "low-to-high-cable-fly": {
-  "text": "free-exercise-db Low_Cable_Crossover"
+  "text": "free-exercise-db Low_Cable_Crossover",
+  "bilder": [
+   "eigene/low-to-high-cable-fly_1.svg",
+   "eigene/low-to-high-cable-fly_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "band-crossover": {
   "text": "Everkinetic 0050",
@@ -635,7 +655,12 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "one-arm-lat-pulldown": {
-  "text": "free-exercise-db One_Arm_Lat_Pulldown"
+  "text": "free-exercise-db One_Arm_Lat_Pulldown",
+  "bilder": [
+   "eigene/one-arm-lat-pulldown_1.svg",
+   "eigene/one-arm-lat-pulldown_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "one-arm-dumbbell-upright-row": {
   "text": "Everkinetic 0039",
@@ -694,7 +719,12 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "one-arm-seated-cable-row": {
-  "text": "free-exercise-db Seated_One-arm_Cable_Pulley_Rows"
+  "text": "free-exercise-db Seated_One-arm_Cable_Pulley_Rows",
+  "bilder": [
+   "eigene/one-arm-seated-cable-row_1.svg",
+   "eigene/one-arm-seated-cable-row_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "one-arm-dumbbell-shoulder-press": {
   "text": "Everkinetic 0038",
@@ -993,7 +1023,12 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "plate-front-raise": {
-  "text": "free-exercise-db Front_Plate_Raise"
+  "text": "free-exercise-db Front_Plate_Raise",
+  "bilder": [
+   "eigene/plate-front-raise_1.svg",
+   "eigene/plate-front-raise_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "dumbbell-front-raise": {
   "text": "Everkinetic 0033",
@@ -1220,7 +1255,12 @@
   "text": "eigener Text"
  },
  "machine-high-row": {
-  "text": "free-exercise-db Leverage_High_Row"
+  "text": "free-exercise-db Leverage_High_Row",
+  "bilder": [
+   "eigene/machine-high-row_1.svg",
+   "eigene/machine-high-row_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "cable-wood-chop": {
   "text": "free-exercise-db Standing_Cable_Wood_Chop",
@@ -1263,7 +1303,12 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "katana-cable-triceps-extension": {
-  "text": "eigener Text"
+  "text": "eigener Text",
+  "bilder": [
+   "eigene/katana-cable-triceps-extension_1.svg",
+   "eigene/katana-cable-triceps-extension_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "kettlebell-swing": {
   "text": "eigener Text"
@@ -1317,13 +1362,28 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "band-assisted-pull-up": {
-  "text": "free-exercise-db Band_Assisted_Pull-Up"
+  "text": "free-exercise-db Band_Assisted_Pull-Up",
+  "bilder": [
+   "eigene/band-assisted-pull-up_1.svg",
+   "eigene/band-assisted-pull-up_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "weighted-pull-up": {
-  "text": "free-exercise-db Weighted_Pull_Ups"
+  "text": "free-exercise-db Weighted_Pull_Ups",
+  "bilder": [
+   "eigene/weighted-pull-up_1.svg",
+   "eigene/weighted-pull-up_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "assisted-pull-up-machine": {
-  "text": "eigener Text"
+  "text": "eigener Text",
+  "bilder": [
+   "eigene/assisted-pull-up-machine_1.svg",
+   "eigene/assisted-pull-up-machine_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "seated-bench-leg-pull-in": {
   "text": "free-exercise-db Seated_Flat_Bench_Leg_Pull-In",
@@ -1449,10 +1509,20 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "chest-supported-dumbbell-row": {
-  "text": "free-exercise-db Dumbbell_Incline_Row"
+  "text": "free-exercise-db Dumbbell_Incline_Row",
+  "bilder": [
+   "eigene/chest-supported-dumbbell-row_1.svg",
+   "eigene/chest-supported-dumbbell-row_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "bent-over-dumbbell-row": {
-  "text": "free-exercise-db Bent_Over_Two-Dumbbell_Row"
+  "text": "free-exercise-db Bent_Over_Two-Dumbbell_Row",
+  "bilder": [
+   "eigene/bent-over-dumbbell-row_1.svg",
+   "eigene/bent-over-dumbbell-row_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "one-arm-dumbbell-row": {
   "text": "Everkinetic 0024",
@@ -1495,7 +1565,12 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "behind-the-neck-lat-pulldown": {
-  "text": "free-exercise-db Wide-Grip_Pulldown_Behind_The_Neck"
+  "text": "free-exercise-db Wide-Grip_Pulldown_Behind_The_Neck",
+  "bilder": [
+   "eigene/behind-the-neck-lat-pulldown_1.svg",
+   "eigene/behind-the-neck-lat-pulldown_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "close-grip-lat-pulldown": {
   "text": "Everkinetic 0096",
@@ -1627,7 +1702,12 @@
   "text": "free-exercise-db Natural_Glute_Ham_Raise"
  },
  "pallof-press": {
-  "text": "free-exercise-db Pallof_Press"
+  "text": "free-exercise-db Pallof_Press",
+  "bilder": [
+   "eigene/pallof-press_1.svg",
+   "eigene/pallof-press_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "kettlebell-pistol-squat": {
   "text": "free-exercise-db Kettlebell_Pistol_Squat",
@@ -1648,13 +1728,23 @@
   "text": "free-exercise-db Power_Clean"
  },
  "one-arm-cable-lat-pull-around": {
-  "text": "eigener Text"
+  "text": "eigener Text",
+  "bilder": [
+   "eigene/one-arm-cable-lat-pull-around_1.svg",
+   "eigene/one-arm-cable-lat-pull-around_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "cable-pull-through": {
   "text": "free-exercise-db Pull_Through"
  },
  "push-press": {
-  "text": "free-exercise-db Push_Press"
+  "text": "free-exercise-db Push_Press",
+  "bilder": [
+   "eigene/push-press_1.svg",
+   "eigene/push-press_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "rack-pull": {
   "text": "free-exercise-db Rack_Pulls"
@@ -1679,7 +1769,12 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "reverse-pec-deck": {
-  "text": "free-exercise-db Reverse_Machine_Flyes"
+  "text": "free-exercise-db Reverse_Machine_Flyes",
+  "bilder": [
+   "eigene/reverse-pec-deck_1.svg",
+   "eigene/reverse-pec-deck_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "reverse-crunch": {
   "text": "Everkinetic 0287",
@@ -1722,7 +1817,12 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "cable-rear-delt-fly": {
-  "text": "free-exercise-db Cable_Rear_Delt_Fly"
+  "text": "free-exercise-db Cable_Rear_Delt_Fly",
+  "bilder": [
+   "eigene/cable-rear-delt-fly_1.svg",
+   "eigene/cable-rear-delt-fly_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "lying-rear-lateral-raise": {
   "text": "Everkinetic 0023",
@@ -1733,7 +1833,12 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "incline-dumbbell-reverse-fly": {
-  "text": "free-exercise-db Reverse_Flyes"
+  "text": "free-exercise-db Reverse_Flyes",
+  "bilder": [
+   "eigene/incline-dumbbell-reverse-fly_1.svg",
+   "eigene/incline-dumbbell-reverse-fly_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "band-reverse-fly": {
   "text": "Everkinetic 0020",
@@ -1770,7 +1875,12 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "seated-row-machine": {
-  "text": "free-exercise-db Leverage_Iso_Row"
+  "text": "free-exercise-db Leverage_Iso_Row",
+  "bilder": [
+   "eigene/seated-row-machine_1.svg",
+   "eigene/seated-row-machine_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "seated-cable-row": {
   "text": "Everkinetic 0025",
@@ -1781,7 +1891,12 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "smith-machine-bent-over-row": {
-  "text": "free-exercise-db Smith_Machine_Bent_Over_Row"
+  "text": "free-exercise-db Smith_Machine_Bent_Over_Row",
+  "bilder": [
+   "eigene/smith-machine-bent-over-row_1.svg",
+   "eigene/smith-machine-bent-over-row_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "romanian-deadlift": {
   "text": "Everkinetic 0118",
@@ -1792,10 +1907,20 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "cable-torso-rotation": {
-  "text": "eigener Text"
+  "text": "eigener Text",
+  "bilder": [
+   "eigene/cable-torso-rotation_1.svg",
+   "eigene/cable-torso-rotation_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "torso-rotation-machine": {
-  "text": "eigener Text"
+  "text": "eigener Text",
+  "bilder": [
+   "eigene/torso-rotation-machine_1.svg",
+   "eigene/torso-rotation-machine_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "russian-twist": {
   "text": "free-exercise-db Russian_Twist",
@@ -1889,7 +2014,12 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "smith-machine-shoulder-press": {
-  "text": "free-exercise-db Smith_Machine_Overhead_Shoulder_Press"
+  "text": "free-exercise-db Smith_Machine_Overhead_Shoulder_Press",
+  "bilder": [
+   "eigene/smith-machine-shoulder-press_1.svg",
+   "eigene/smith-machine-shoulder-press_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "seated-barbell-shoulder-press": {
   "text": "Everkinetic 0004",
@@ -1982,13 +2112,28 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "cable-lateral-raise": {
-  "text": "free-exercise-db Standing_Low-Pulley_Deltoid_Raise"
+  "text": "free-exercise-db Standing_Low-Pulley_Deltoid_Raise",
+  "bilder": [
+   "eigene/cable-lateral-raise_1.svg",
+   "eigene/cable-lateral-raise_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "machine-lateral-raise": {
-  "text": "eigener Text"
+  "text": "eigener Text",
+  "bilder": [
+   "eigene/machine-lateral-raise_1.svg",
+   "eigene/machine-lateral-raise_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "band-lateral-raise": {
-  "text": "free-exercise-db Lateral_Raise_-_With_Bands"
+  "text": "free-exercise-db Lateral_Raise_-_With_Bands",
+  "bilder": [
+   "eigene/band-lateral-raise_1.svg",
+   "eigene/band-lateral-raise_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "dumbbell-lateral-raise": {
   "text": "Everkinetic 0018",
@@ -2185,7 +2330,12 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "chest-supported-t-bar-row": {
-  "text": "free-exercise-db Lying_T-Bar_Row"
+  "text": "free-exercise-db Lying_T-Bar_Row",
+  "bilder": [
+   "eigene/chest-supported-t-bar-row_1.svg",
+   "eigene/chest-supported-t-bar-row_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "kettlebell-thruster": {
   "text": "free-exercise-db Kettlebell_Thruster",
@@ -2335,7 +2485,12 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "overhead-cable-triceps-extension": {
-  "text": "free-exercise-db Triceps_Overhead_Extension_with_Rope"
+  "text": "free-exercise-db Triceps_Overhead_Extension_with_Rope",
+  "bilder": [
+   "eigene/overhead-cable-triceps-extension_1.svg",
+   "eigene/overhead-cable-triceps-extension_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "kneeling-cable-triceps-extension": {
   "text": "Everkinetic 0177",
@@ -2450,10 +2605,20 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "barbell-wrist-curl": {
-  "text": "free-exercise-db Palms-Up_Barbell_Wrist_Curl_Over_A_Bench"
+  "text": "free-exercise-db Palms-Up_Barbell_Wrist_Curl_Over_A_Bench",
+  "bilder": [
+   "eigene/barbell-wrist-curl_1.svg",
+   "eigene/barbell-wrist-curl_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "barbell-reverse-wrist-curl": {
-  "text": "free-exercise-db Palms-Down_Wrist_Curl_Over_A_Bench"
+  "text": "free-exercise-db Palms-Down_Wrist_Curl_Over_A_Bench",
+  "bilder": [
+   "eigene/barbell-reverse-wrist-curl_1.svg",
+   "eigene/barbell-reverse-wrist-curl_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "wrist-roller": {
   "text": "free-exercise-db Wrist_Roller",
@@ -2488,7 +2653,12 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "seated-bent-over-rear-delt-raise": {
-  "text": "free-exercise-db Seated_Bent-Over_Rear_Delt_Raise"
+  "text": "free-exercise-db Seated_Bent-Over_Rear_Delt_Raise",
+  "bilder": [
+   "eigene/seated-bent-over-rear-delt-raise_1.svg",
+   "eigene/seated-bent-over-rear-delt-raise_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "head-supported-rear-delt-raise": {
   "text": "Everkinetic 0032",
@@ -2567,10 +2737,20 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "cable-y-raise": {
-  "text": "eigener Text"
+  "text": "eigener Text",
+  "bilder": [
+   "eigene/cable-y-raise_1.svg",
+   "eigene/cable-y-raise_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "incline-dumbbell-y-raise": {
-  "text": "eigener Text"
+  "text": "eigener Text",
+  "bilder": [
+   "eigene/incline-dumbbell-y-raise_1.svg",
+   "eigene/incline-dumbbell-y-raise_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "zottman-curl": {
   "text": "Everkinetic 0251",
