@@ -52,6 +52,7 @@ jobs:
           arch: x86_64
           profile: pixel_6
           disable-animations: true
+          emulator-options: -no-window -gpu swangle_indirect -no-snapshot -noaudio -no-boot-anim
           script: .github/scripts/probe.sh
       - name: Verkleinerte Bilder ins Protokoll schreiben
         if: always()

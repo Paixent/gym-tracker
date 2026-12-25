@@ -61,6 +61,13 @@ class MainActivity : ComponentActivity() {
             androidx.compose.runtime.SideEffect { stufe("Compose") }
         }
         stufe("Activity fertig")
+        var count = 0
+        window.addOnFrameMetricsAvailableListener({ _, m, _ ->
+            if (count++ < 6) {
+                fun ms(id: Int) = m.getMetric(id) / 1_000_000
+                stufe("Bild $count: warten ${ms(0)} eingabe ${ms(1)} anim ${ms(2)} layout ${ms(3)} malen ${ms(4)} sync ${ms(5)} gpu-befehle ${ms(6)} tausch ${ms(7)} gesamt ${ms(8)}")
+            }
+        }, android.os.Handler(android.os.Looper.getMainLooper()))
         window.decorView.viewTreeObserver.addOnDrawListener { if (!drawn) { drawn = true; stufe("erstes Bild") } }
     }
 
