@@ -223,6 +223,36 @@ time.sleep(3)
 picture("21-genommen")
 check_running("Supplement")
 
+# Ein Lauf von Hand, dann die Verbindung zu Health Connect bis zur Frage von Android.
+tap("Verlauf")
+tap("Läufe und Radtouren")
+tap("Strava verbinden")
+picture("22-strava")
+tap("Verbinden")
+time.sleep(4)
+picture("23-health-connect-fragt")
+check_running("Health Connect")
+shell(f"am force-stop {PACKAGE}")
+for permission in ("EXERCISE", "DISTANCE", "TOTAL_CALORIES_BURNED"):
+    shell(f"pm grant {PACKAGE} android.permission.health.READ_{permission}")
+start()
+time.sleep(2)
+tap("Verlauf")
+tap("Läufe und Radtouren")
+tap("Strava verbinden")
+tap("Verbinden")
+time.sleep(3)
+picture("24-verbunden")
+if find("Jetzt abgleichen") is None:
+    problems.append(f"Health Connect ist nicht verbunden: {texts()[:25]}")
+tap("Zurück")
+time.sleep(1)
+picture("25-ausdauer")
+# Der Lauf stammt aus emulator-health.sh.
+if find("5,2 km", exact=False) is None:
+    problems.append(f"Der Lauf aus Health Connect fehlt: {texts()[:40]}")
+check_running("Abgleich")
+
 for problem in problems:
     print(f"::error::{problem}")
 sys.exit(bool(problems))

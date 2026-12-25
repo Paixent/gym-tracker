@@ -14,6 +14,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
@@ -33,11 +34,14 @@ jobs:
           keytool -genkeypair -keystore "$GYM_KEYSTORE" -storepass:env GYM_KEYSTORE_PASSWORD -alias test \
             -keyalg RSA -keysize 2048 -validity 2 -dname "CN=Test"
           mkdir apks
-          for version in 0.0.1 0.0.2; do
-            echo "$version" > version.txt
-            ./gradlew :app:assembleRelease --console=plain
-            cp app/build/outputs/apk/release/app-release.apk "apks/$version.apk"
-          done
+          # Die erste ausgelieferte Version, 0.1.0. So zeigt sich, ob ihre Daten das Update überstehen.
+          git worktree add "$RUNNER_TEMP/alt" 9a40e96
+          (cd "$RUNNER_TEMP/alt" && echo 0.0.1 > version.txt && ./gradlew :app:assembleRelease --console=plain)
+          cp "$RUNNER_TEMP/alt/app/build/outputs/apk/release/app-release.apk" apks/0.0.1.apk
+          echo 0.0.2 > version.txt
+          ./gradlew :app:assembleRelease :core:device:assembleDebugAndroidTest --console=plain
+          cp app/build/outputs/apk/release/app-release.apk apks/0.0.2.apk
+          cp core/device/build/outputs/apk/androidTest/debug/*.apk apks/health.apk
       - name: KVM freigeben
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -56,6 +60,7 @@ jobs:
           emulator-options: -no-window -gpu swangle_indirect -no-snapshot -noaudio -no-boot-anim
           script: |
             .github/scripts/emulator-update.sh apks/0.0.1.apk apks/0.0.2.apk emulator-ergebnis
+            .github/scripts/emulator-health.sh apks/health.apk
             .github/scripts/emulator-rundgang.py emulator-ergebnis/rundgang
       - name: Verkleinerte Bilder ins Protokoll schreiben
         if: always()
