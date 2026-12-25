@@ -18,18 +18,18 @@ own | Katana Extensions | Katana Cable Triceps Extension | KA G p1 | TRI > SH | 
 ~ Katana Extension; Katanas; Katana Trizeps; Trizepsstrecken über Kreuz über Kopf; Überkopf Trizeps über Kreuz am Kabel; katana triceps extensions; cross cable overhead extension
 - Beide Kabelzüge ganz unten einstellen und mit dem Rücken dazu auf eine steile Schrägbank setzen. // Die Kabel über Kreuz fassen, rechte Hand das linke und linke Hand das rechte, und hinter dem Kopf führen, die Ellenbogen zeigen nach oben. // Die Arme nach oben strecken, bis Arme und Kabel eine Linie bilden. // Die Ellenbogen langsam beugen, die Oberarme bleiben ruhig.
 
-own | Radfahren draußen | Outdoor Cycling | CA S p1 | BV > BH GE WA | kein
+own | Radfahren draußen | Outdoor Cycling | CA S p1 | BV > BH GE WA | ai1:road-bike
 ~ Radfahren; Fahrradfahren; Fahrrad; Rennrad; Mountainbike; Radtour; cycling; bike ride; biking
 - Sattel so einstellen, dass das Knie am tiefsten Punkt leicht gebeugt ist. // Gleichmäßig und eher schnell als schwer treten. // Den Rücken gerade und die Schultern locker lassen. // Das Tempo an Strecke und Wetter anpassen.
 
-own | Spazieren gehen | Outdoor Walking | CA S p1 | BV > WA GE | kein
+own | Spazieren gehen | Outdoor Walking | CA S p1 | BV > WA GE | eigen1:outdoor-walking
 ~ Spaziergang; Gehen draußen; Gehen; Walken; Walking; Nordic Walking; walk; walking
 - Aufrecht gehen und den Blick nach vorn richten. // Mit der Ferse aufsetzen und über den ganzen Fuß abrollen. // Die Arme locker mitschwingen lassen. // Ein Tempo wählen, bei dem man noch gut reden kann.
 
-own | Wandern | Hiking | CA S p2 | BV GE > WA BH | kein
+own | Wandern | Hiking | CA S p2 | BV GE > WA BH | eigen1:hiking
 ~ Wanderung; Bergwandern; Bergtour; Trekking; hike; trekking
 - Feste Schuhe anziehen und genug zu trinken mitnehmen. // Bergauf kleine Schritte machen und gleichmäßig atmen. // Bergab die Knie leicht gebeugt lassen und langsam auftreten. // Regelmäßig Pause machen.
 
-own | Schwimmen | Swimming | CA S p1 | LAT SV > BR TRI BV | kein
+own | Schwimmen | Swimming | CA S p1 | LAT SV > BR TRI BV | eigen1:swimming
 ~ Kraulen; Brustschwimmen; Bahnen schwimmen; Schwimmbad; swim; freestyle; laps
 - Flach im Wasser liegen und den Körper lang machen. // Die Arme abwechselnd weit nach vorn strecken und das Wasser kräftig nach hinten ziehen. // Aus der Hüfte locker mit den Beinen schlagen. // Im gleichen Rhythmus zur Seite einatmen.

@@ -70,7 +70,7 @@ def lies():
             opt = dict(ref=None, tausch=False, thumb=2, anker=None, versatz=None, weg=[])
             rest = " " + rest + " "
             kein = " kein " in rest
-            m = re.search(r" ((?:ek|svg|ai|ai1|unk|alt|web|eigen):.*?)(?= x | t[12] | @| v=| weg=| $)", rest)
+            m = re.search(r" ((?:ek|svg|ai|ai1|unk|alt|web|eigen1?):.*?)(?= x | t[12] | @| v=| weg=| $)", rest)
             if m:
                 opt["ref"] = m.group(1).strip()
                 rest = rest.replace(m.group(0), " ", 1)

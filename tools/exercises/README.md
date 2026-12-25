@@ -34,7 +34,7 @@ python3 kontaktbogen.py       # Bilderbögen zum Ansehen in pruefung/
 | `bilder.py` | Zeichnung laden, Start und Ende ausrichten, zuschneiden, einfärben |
 | `quellen.json` | je Übung: Herkunft des Textes und der verwendeten Zeichnungen |
 | `hip_thrust_zeichnen.py` | erzeugt die Hip-Thrust-Zeichnung in `quellen/eigene/` |
-| `zeichnen_a.py` | setzt 36 weitere Zeichnungen aus Everkinetic-Teilen zusammen, Vorlagen je Übung in `@uebung(...)` und als Kommentar im SVG |
+| `zeichnen_a.py`, `zeichnen_b.py` | setzen je 36 weitere Zeichnungen aus Everkinetic-Teilen zusammen, Vorlagen je Übung in `@uebung(...)` und als Kommentar im SVG |
 
 Die `id` einer Übung entsteht aus dem englischen Namen. Wer `nameEn` ändert, ändert die `id` und trennt damit gespeicherte Trainings von der Übung.
 

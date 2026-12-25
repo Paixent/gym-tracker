@@ -90,6 +90,8 @@ def dateien(ref):
         return [f"everkinetic/src/images-web/{nr}-{n}.png" for n in teile[1].split(",")]
     if art == "eigen":
         return [f"eigene/{nr}_{n}.svg" for n in (1, 2)]
+    if art == "eigen1":    # eigene Zeichnung, nur ein Bild
+        return [f"eigene/{nr}_1.svg"]
     raise ValueError(f"unbekannter Bildverweis {ref}")
 
 
