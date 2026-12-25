@@ -1,0 +1,4 @@
+# Der eigene Code wird schon beim Installieren übersetzt, nicht erst beim Benutzen.
+# Die Bibliotheken bringen ihre eigenen Profile mit.
+HSPLio/github/paixent/gymtracker/**;->**(**)**
+Lio/github/paixent/gymtracker/**;

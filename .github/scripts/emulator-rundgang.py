@@ -83,18 +83,32 @@ def start():
 
 shell(f"pm clear {PACKAGE}")
 adb("logcat", "-c")
-# Berlin, Alexanderplatz: dort liegen Gyms aus der Liste in der Nähe.
-adb("emu", "geo", "fix", "13.4125", "52.5219", check=False)
+# Ein Gym aus der Liste in Berlin, damit die App es erkennt.
+adb("emu", "geo", "fix", "13.41132", "52.52069", check=False)
 for permission in ("POST_NOTIFICATIONS", "ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION"):
     shell(f"pm grant {PACKAGE} android.permission.{permission}", check=False)
 
-times = []
-for _ in range(5):
-    shell(f"am force-stop {PACKAGE}")
-    time.sleep(1)
-    times += re.findall(r"TotalTime: (\d+)", start())
-    time.sleep(2)
-(results / "startzeit.txt").write_text("Kaltstart in ms (Emulator): " + ", ".join(times) + "\n")
+def start_times(package, activity):
+    times = []
+    for _ in range(5):
+        shell(f"am force-stop {package}")
+        time.sleep(1)
+        times += re.findall(r"TotalTime: (\d+)", shell(f"am start -W -n {package}/{activity}"))
+        time.sleep(1.5)
+    return ", ".join(times)
+
+
+report = ["Frisch installiert: " + start_times(PACKAGE, ".MainActivity")]
+# So übersetzt Android die App nach der ersten Nacht am Ladekabel.
+shell(f"am broadcast -a androidx.profileinstaller.action.INSTALL_PROFILE {PACKAGE}/androidx.profileinstaller.ProfileInstallReceiver")
+time.sleep(2)
+report.append("Übersetzen: " + shell(f"cmd package compile -m speed-profile -f {PACKAGE}").strip())
+report.append("Mit Profil: " + start_times(PACKAGE, ".MainActivity"))
+report.append("Zum Vergleich die Einstellungen von Android: " + start_times("com.android.settings", ".Settings"))
+shell("am force-stop com.android.settings")
+(results / "startzeit.txt").write_text("Kaltstart in ms (Emulator)\n" + "\n".join(report) + "\n")
+start()
+time.sleep(2)
 
 picture("01-heute")
 tap("Plan")
@@ -124,13 +138,10 @@ tap("Ohne Plan trainieren")
 time.sleep(8)
 picture("08-gym-erkannt")
 seen = texts()
-hint = next((i for i, t in enumerate(seen) if t.startswith("Hier in der Nähe gibt es")), None)
-if hint is None:
-    problems.append(f"Kein Gym in der Nähe erkannt: {seen[:25]}")
+if not any("Gold's Gym" in t for t in seen):
+    problems.append(f"Das Gym wurde nicht erkannt: {seen[:25]}")
     if "Später" in seen:
         tap("Später")
-else:
-    tap(seen[hint + 1])
 tap("Übung hinzufügen")
 time.sleep(1)
 picture("09-uebungen")
@@ -141,13 +152,15 @@ picture("10-uebung")
 # Pause läuft, App ist zu: danach muss Bescheid kommen.
 tap("Satz 1 abhaken")
 picture("11-pause")
+if "Satz 2 abhaken" not in texts():
+    problems.append(f"Satz 1 ist nicht abgehakt: {texts()[:25]}")
 tap("Training kleiner machen")
 tap("Mein Gym")
 time.sleep(6)
 picture("12-gym-mit-maennchen")
 shell(f"dumpsys gfxinfo {PACKAGE} reset")
 time.sleep(10)
-(results / "bilder-pro-sekunde.txt").write_text(shell(f"dumpsys gfxinfo {PACKAGE}"))
+(results / "bilder-pro-sekunde.txt").write_text(shell(f"dumpsys gfxinfo {PACKAGE} framestats"))
 picture("13-gym-spaeter")
 check_running("Training")
 shell("input keyevent HOME")
