@@ -26,9 +26,11 @@ private const val LONGEST_SPLASH_MILLIS = 1_200L
 
 class MainActivity : ComponentActivity() {
     /** Wohin eine angetippte Benachrichtigung führt. */
+    private var drawn = false
     private val wanted = mutableStateOf<Route?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        stufe("Activity onCreate")
         val splash = installSplashScreen()
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
@@ -43,6 +45,7 @@ class MainActivity : ComponentActivity() {
         lifecycleScope.launch {
             combine(data.history, data.session.loaded) { history, loaded -> history != null && loaded }.first { it }
             ready = true
+            stufe("bereit")
         }
 
         val design = DesignControl(start, app.services.scope) { new -> data.settings.update { it.copy(design = new) } }
@@ -53,7 +56,12 @@ class MainActivity : ComponentActivity() {
             }
         }
         if (savedInstanceState == null) follow(intent)
-        setContent { AppFrame(app, design, wanted) }
+        setContent {
+            AppFrame(app, design, wanted)
+            androidx.compose.runtime.SideEffect { stufe("Compose") }
+        }
+        stufe("Activity fertig")
+        window.decorView.viewTreeObserver.addOnDrawListener { if (!drawn) { drawn = true; stufe("erstes Bild") } }
     }
 
     override fun onNewIntent(intent: Intent) {

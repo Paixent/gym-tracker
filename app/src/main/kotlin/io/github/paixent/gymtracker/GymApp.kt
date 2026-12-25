@@ -18,6 +18,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 
 /** Alles, was es in der App genau einmal gibt. */
 class GymApp : Application() {
@@ -48,11 +49,18 @@ class GymApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        stufe("App onCreate")
+        scope.launch { data.settings.settings.first(); stufe("Einstellungen") }
+        scope.launch { data.exerciseMap.first { it != null }; stufe("Übungen") }
+        scope.launch { data.finished.first { it != null }; stufe("Trainings") }
+        scope.launch { data.history.first { it != null }; stufe("Verlauf") }
+        scope.launch { data.session.loaded.first { it }; stufe("Session") }
         registerActivityLifecycleCallbacks(Visibility(_visible))
         createChannels()
         bookkeeper.start()
         restReminder.start()
         supplementReminder.start()
+        stufe("App fertig")
     }
 }
 
@@ -72,4 +80,8 @@ private class Visibility(private val visible: MutableStateFlow<Boolean>) : Appli
     override fun onActivityPaused(activity: Activity) = Unit
     override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) = Unit
     override fun onActivityDestroyed(activity: Activity) = Unit
+}
+
+fun stufe(name: String) {
+    android.util.Log.w("Probe", "$name ${android.os.SystemClock.uptimeMillis() - android.os.Process.getStartUptimeMillis()} ms")
 }
