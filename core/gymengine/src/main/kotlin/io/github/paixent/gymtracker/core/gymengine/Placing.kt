@@ -88,7 +88,7 @@ private fun GymLayout.withPlaceFor(item: PlacedItem): GymLayout {
 }
 
 /** Prüft viele Plätze im selben Raum. Die Wege ohne das neue Gerät werden dabei nur einmal gesucht. */
-private class PlaceSearch(layout: GymLayout, ignoreId: Long?) {
+internal class PlaceSearch(layout: GymLayout, ignoreId: Long?) {
     private val size = roomSize(layout.floorLevel)
     private val others = layout.items.filter { it.cell != null && it.id != ignoreId }
     private val door = Doorway(size).cell

@@ -56,6 +56,8 @@ internal class PartRenderer(var palette: Palette) {
         order.density = density
     }
 
+    fun prepare(view: Projection, density: Double) = prepare(view.scale, view.originX, view.originY, density)
+
     /** Rechnet Raum- und Bildschirmpunkte, sichtbare Flächen und den Umriss aus. Vor dem Zeichnen für jedes Teil nötig. */
     fun update(part: Part) {
         project(part)

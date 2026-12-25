@@ -45,4 +45,6 @@ internal class Lamp(size: RoomSize, private val strength: Double = 1.0) {
     }
 
     fun point(z: Double) = Vec3(x, y, z)
+
+    fun isAsStrongAs(o: Lamp): Boolean = strength == o.strength
 }

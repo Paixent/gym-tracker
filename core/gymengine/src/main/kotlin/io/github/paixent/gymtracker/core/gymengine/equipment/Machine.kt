@@ -71,6 +71,7 @@ internal class Machine(val id: Long, val model: ItemModel, val cell: Cell, val r
             }
         }
         for (g in Group.entries) if (byGroup[g.ordinal].isNotEmpty()) groups[g.ordinal] = byGroup[g.ordinal].toTypedArray()
+        rest()
     }
 
     fun has(group: Group): Boolean = groups[group.ordinal] != null
