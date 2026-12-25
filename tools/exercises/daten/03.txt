@@ -43,7 +43,7 @@
 - Die Langhantel zwischen den Beinen auf den Boden legen, quer zu den Füßen. // Die Stange im Obergriff fassen, eine Hand vor dem Körper, eine dahinter. // Aus der Hocke, Oberschenkel parallel zum Boden, langsam aufstehen und das Gewicht zwischen den Beinen anheben. // Langsam bis knapp über den Boden absenken.
 
 0142 | Beinstrecker | Leg Extension | MA G p1 | BV > | x
-~ Beinstrecker Maschine; Leg Extensions; Beinstrecken; Beinstreckmaschine; Quadrizeps Maschine; leg extensions; quad extension
+~ Beinstrecker Maschine; Leg Extensions; Beinstrecken; Beinstreckmaschine; Quadrizeps Maschine; leg extensions; quad extension; Beinstrecker an der Maschine
 - Den Sitz so einstellen, dass sich die Knie frei bewegen können und das Fußpolster knapp über den Knöcheln liegt. // An den Griffen festhalten, Hüfte und Rücken bleiben am Polster. // Die Beine langsam strecken, die Knie nicht ganz durchdrücken. // Kurz halten und kontrolliert zurück in die Ausgangsposition.
 
 0143 | Beinpresse mit engem Stand | Narrow-Stance Leg Press | MA G p2 | BV > GE BH WA | x
@@ -259,7 +259,7 @@
 - Neben einer Flachbank stehen, linkes Knie und linke Hand auf der Bank abstützen, der Rücken ist etwa 45 Grad geneigt. // Eine Kurzhantel in der rechten Hand halten, der rechte Fuß steht am Boden. // Den rechten Arm beugen und den Oberarm anheben, dann den Unterarm kontrolliert nach hinten strecken, bis der Arm gerade ist. // Den Arm wechseln.
 
 0205 | Trizepsdrücken am Kabel | Cable Triceps Pushdown | KA G p1 | TRI > |
-~ Trizepsdrücken; Trizepsdrücken Stange; Trizeps Kabelzug; Pushdowns; Trizeps Pushdown; Trizepsdrücken gerade Stange; triceps pushdown; tricep pushdown; cable pushdown
+~ Trizepsdrücken; Trizepsdrücken Stange; Trizeps Kabelzug; Pushdowns; Trizeps Pushdown; Trizepsdrücken gerade Stange; triceps pushdown; tricep pushdown; cable pushdown; Trizeps Extensions am Kabelturm; Trizeps Extensions
 - Vor dem Kabelzug stehen und eine kurze Stange am hohen Kabelzug befestigen. // Die Stange fassen, Handflächen nach unten, Bauch angespannt, Rücken gerade. // Die Ellenbogen am Körper halten und die Stange zu den Oberschenkeln drücken. // Kurz halten und zurück in die Ausgangsposition.
 
 0206 | Trizepsdrücken am Kabel mit Seil | Rope Triceps Pushdown | KA G p1 | TRI > |

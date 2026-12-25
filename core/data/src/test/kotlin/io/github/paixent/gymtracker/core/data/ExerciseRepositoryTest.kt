@@ -51,8 +51,8 @@ class ExerciseRepositoryTest : DatabaseTest() {
     fun `mitgelieferte Liste wird vollstaendig geladen`() = runTest {
         val all = exercises.observeAll().first()
 
-        assertEquals(361, all.size)
-        assertEquals(361, all.map { it.id }.toSet().size)
+        assertEquals(370, all.size)
+        assertEquals(370, all.map { it.id }.toSet().size)
         assertTrue(all.none { it.isCustom })
         assertTrue("Jede Übung braucht Namen und Hauptmuskel", all.all { it.nameDe.isNotBlank() && it.primary.isNotEmpty() })
         val bench = all.single { it.id == "barbell-bench-press" }
@@ -69,7 +69,7 @@ class ExerciseRepositoryTest : DatabaseTest() {
 
         val all = exercises.observeMap().first()
 
-        assertEquals(362, all.size)
+        assertEquals(371, all.size)
         assertEquals(used, all[used.id])
         assertEquals("Bankdrücken", all.getValue("barbell-bench-press").nameDe.take(11))
         assertFalse(used.id in exercises.observeAll().first().map { it.id })
@@ -89,7 +89,7 @@ class ExerciseRepositoryTest : DatabaseTest() {
         assertTrue(added.isCustom)
         assertEquals(own.copy(id = added.id), added)
         assertEquals(added, exercises.observe(added.id).first())
-        assertEquals(362, exercises.observeAll().first().size)
+        assertEquals(371, exercises.observeAll().first().size)
         assertTrue(added in exercises.observeAll().first())
         assertTrue(exercises.add(own).id != added.id)
     }

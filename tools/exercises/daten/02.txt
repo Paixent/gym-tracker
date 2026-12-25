@@ -191,15 +191,15 @@
 - Bäuchlings auf die Bank legen, die Hüfte an der Kante, sich mit den Händen an der Bank festhalten. // Beine und Zehen hängen lassen. // Bauch, Gesäß und Beinrückseite anspannen. // Die Beine abwechselnd nach hinten oben schlagen, die Hüfte bleibt auf der Bank.
 
 0117 | Beinbeuger liegend | Lying Leg Curl | MA G p1 | BH > WA |
-~ Beinbeuger; Beincurl liegend; Leg Curl; Beinbeugen; Beinbeuger Maschine; Beincurls; hamstring curl; leg curls
+~ Beinbeuger; Beincurl liegend; Leg Curl; Beinbeugen; Beinbeuger Maschine; Beincurls; hamstring curl; leg curls; Beinbeuger an der Maschine
 - Bäuchlings auf die Maschine legen, die Fersen unter der Rolle. // An den Griffen festhalten und die Beine langsam in Richtung Gesäß beugen. // Kurz halten und zurück in die Ausgangsposition.
 
 0118 | Rumänisches Kreuzheben | Romanian Deadlift | LH G p1 | BH GE > RU UA | t1
-~ RDL; Rumänisches Kreuzheben Langhantel; Romanian Deadlift; Kreuzheben rumänisch; romanian dead lift; barbell rdl
+~ RDL; Rumänisches Kreuzheben Langhantel; Romanian Deadlift; Kreuzheben rumänisch; romanian dead lift; barbell rdl; Romanian Deadlift Langhantel
 - Die Langhantel vor den Füßen am Boden etwas weiter als schulterbreit fassen. // Knie leicht beugen, Hüfte und Rücken gerade halten. // Die Stange gerade nach oben heben, die Bewegung kommt aus der Hüfte, bis sie an den Oberschenkeln liegt. // Mit leicht gebeugten Knien und nach hinten geschobener Hüfte wieder zum Boden senken.
 
 0119 | Beinbeuger sitzend | Seated Leg Curl | MA G p1 | BH > WA |
-~ Beincurl sitzend; Leg Curl sitzend; Beinbeugemaschine sitzend; seated hamstring curl; seated leg curls
+~ Beincurl sitzend; Leg Curl sitzend; Beinbeugemaschine sitzend; seated hamstring curl; seated leg curls; Beinbeuger an der Maschine
 - Die Maschine so einstellen, dass das Fußpolster knapp über den Fersen liegt. // Aufrecht sitzen, Bauch angespannt, die Beine nach vorn. // Die Beine langsam nach hinten beugen und kurz halten. // Kontrolliert zurück in die Ausgangsposition.
 
 0120 | Beinbeuger stehend | Standing Leg Curl | MA G p2 1s | BH > WA |
@@ -211,7 +211,7 @@
 - In jeder Hand eine Kurzhantel, mit etwa 20 cm Abstand zwischen den Füßen stehen. // Einen Ausfallschritt nach vorn machen, Bauch angespannt, Oberkörper aufrecht. // Absenken, bis das hintere Knie knapp über dem Boden ist, das vordere Knie ist im rechten Winkel. // Kurz halten und mit dem hinteren Fuß abdrücken. // Durchgehen und mit dem anderen Bein wiederholen.
 
 0122 | Kniebeuge | Barbell Back Squat | LH G p1 | BV GE > BH RU AD | x
-~ Kniebeugen; Langhantel Kniebeuge; Kniebeuge Langhantel; Squats; Squat; barbell squat; back squat; Nackenkniebeuge
+~ Kniebeugen; Langhantel Kniebeuge; Kniebeuge Langhantel; Squats; Squat; barbell squat; back squat; Nackenkniebeuge; Kniebeugen Langhantel
 - Die Langhantel aus der Ablage auf die Schultern nehmen. // Die Füße etwas weiter als schulterbreit stellen, Knie und Zehen leicht nach außen. // Bauch anspannen und langsam in Knie und Hüfte beugen, als würde man sich hinsetzen. // So tief gehen, wie es kontrolliert möglich ist, ohne dass sich der Körper zu den Zehen verlagert. // Unten kurz halten und langsam aufrichten.
 
 0123 | Hackenschmidt-Kniebeuge | Machine Hack Squat | MA G p1 | BV > GE BH WA | x

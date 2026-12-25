@@ -87,7 +87,7 @@ fed:Bent_Over_Two-Dumbbell_Row | Kurzhantelrudern beidarmig | Bent-Over Dumbbell
 - In jeder Hand eine Kurzhantel, Knie leicht gebeugt, mit geradem Rücken vorbeugen, bis der Oberkörper fast parallel zum Boden ist. // Die Hanteln hängen senkrecht nach unten. // Den Oberkörper ruhig halten und die Hanteln zur Seite des Körpers ziehen, die Ellenbogen bleiben nah am Körper. // Kurz halten und langsam absenken.
 
 fed:Dumbbell_Incline_Row | Kurzhantelrudern auf der Schrägbank | Chest-Supported Dumbbell Row | KH G p1 | RO LAT > BI SH TZ | kein
-~ Rudern Schrägbank; Kurzhantelrudern Brust gestützt; Rudern auf der Schrägbank; Seal Row Kurzhantel; incline dumbbell row; chest supported row
+~ Rudern Schrägbank; Kurzhantelrudern Brust gestützt; Rudern auf der Schrägbank; Seal Row Kurzhantel; incline dumbbell row; chest supported row; Kurzhantelrudern bankgestützt; Bankgestütztes Kurzhantelrudern
 - Bäuchlings an eine Schrägbank lehnen. // In jeder Hand eine Kurzhantel im neutralen Griff, die Arme hängen gestreckt. // Die Schulterblätter zurückziehen und die Hanteln zur Seite des Körpers rudern. // Oben kurz halten und zurück in die Ausgangsposition.
 
 fed:Lying_T-Bar_Row | T-Bar-Rudern mit Brustpolster | Chest-Supported T-Bar Row | MA G p1 | RO LAT > BI SH TZ | kein
@@ -95,7 +95,7 @@ fed:Lying_T-Bar_Row | T-Bar-Rudern mit Brustpolster | Chest-Supported T-Bar Row 
 - Die Maschine beladen und so einstellen, dass die obere Brust am Ende des Polsters liegt. // Bäuchlings auf das Polster legen und die Griffe fassen. // Die Stange aus der Ablage heben und die Arme strecken. // Das Gewicht langsam nach oben ziehen und den Rücken oben anspannen, die Oberarme bleiben nah am Körper. // Langsam zurück in die Ausgangsposition.
 
 fed:Leverage_Iso_Row | Rudermaschine sitzend | Seated Row Machine | MA G p1 | LAT RO > BI SH TZ | kein
-~ Rudern an der Maschine; Rudern Maschine; Hammer Strength Rudern; Rudern mit Brustpolster; Rudergerät Kraft; seated machine row; machine row; leverage iso row; iso-lateral row
+~ Rudern an der Maschine; Rudern Maschine; Hammer Strength Rudern; Rudern mit Brustpolster; Rudergerät Kraft; seated machine row; machine row; leverage iso row; iso-lateral row; Rudern am Gerät
 - Den Sitz so einstellen, dass die Griffe auf Brusthöhe sind. // Die Griffe im neutralen oder im Obergriff fassen. // Die Griffe zum Körper ziehen, die Schulterblätter gehen dabei zurück. // Kurz halten und langsam in die Ausgangsposition zurückführen.
 
 fed:Leverage_High_Row | Hohes Rudern an der Maschine | Machine High Row | MA G p1 | LAT RO > BI SH | kein
@@ -135,7 +135,7 @@ fed:Incline_Push-Up | Liegestütze mit erhöhten Händen | Incline Push-Up | KG 
 - Vor eine Bank oder eine stabile Erhöhung stellen und die Hände etwas weiter als schulterbreit auf die Kante setzen. // Die Füße zurückstellen, bis Körper und Arme gestreckt sind. // Den Körper gerade halten und die Brust zur Kante senken. // Wieder hochdrücken, bis die Arme gestreckt sind.
 
 fed:Triceps_Overhead_Extension_with_Rope | Trizepsstrecken über Kopf am Kabel | Overhead Cable Triceps Extension | KA G p1 | TRI > | kein
-~ Überkopf Trizepsstrecken Seil; Trizeps über Kopf Kabel; Trizepsstrecken Seil über Kopf; overhead rope extension; overhead cable extension; rope overhead triceps extension
+~ Überkopf Trizepsstrecken Seil; Trizeps über Kopf Kabel; Trizepsstrecken Seil über Kopf; overhead rope extension; overhead cable extension; rope overhead triceps extension; Trizeps Extensions am Kabelturm; Trizeps Extensions über Kopf
 - Ein Seil am tiefen Kabelzug befestigen, mit beiden Händen fassen und vom Gerät wegdrehen. // Die Hände hinter dem Kopf, die gebeugten Ellenbogen zeigen nach oben. // Die Ellenbogen strecken und die Hände über den Kopf heben, die Oberarme bleiben an ihrem Platz. // Oben den Trizeps anspannen und langsam absenken.
 
 fed:Reverse_Barbell_Curl | Reverse Curls mit der Langhantel | Barbell Reverse Curl | LH G p2 | UA BI > | unk:630

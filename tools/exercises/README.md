@@ -1,6 +1,6 @@
 # Übungsbibliothek
 
-Daten und Bilder für die Übungsauswahl der App: 361 Übungen mit deutschen und englischen Namen, Suchbegriffen, Muskeln, kurzer Anleitung und Zeichnungen (weiße Linien, transparenter Grund).
+Daten und Bilder für die Übungsauswahl der App: 370 Übungen mit deutschen und englischen Namen, Suchbegriffen, Muskeln, kurzer Anleitung und Zeichnungen (weiße Linien, transparenter Grund).
 
 ## Was in die App gehört
 
@@ -50,7 +50,7 @@ Die `id` einer Übung entsteht aus dem englischen Namen. Wer `nameEn` ändert, �
 - https://github.com/yuhonas/free-exercise-db, Stand `a304abf2afcf2d2e89db658431f2a1ae52b5ebf1` (20.12.2026)
 - Lizenz: The Unlicense (gemeinfrei)
 
-**Eigene Texte:** 8 Übungen, in `exercises.json` mit `"source": "OWN"`.
+**Eigene Texte:** 17 Übungen, in `exercises.json` mit `"source": "OWN"`.
 
 **Änderungen an den Zeichnungen:** weiße Flächen und Krümel entfernt, Linien weiß eingefärbt und vereinheitlicht, Start- und Endbild ausgerichtet und zugeschnitten, Reihenfolge an die Anleitung angepasst. Der Hip Thrust ist aus Teilen der Zeichnungen 0026 und 0098 zusammengesetzt und ergänzt.
 

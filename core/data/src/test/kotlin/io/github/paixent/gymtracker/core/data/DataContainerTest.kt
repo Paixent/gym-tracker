@@ -42,7 +42,7 @@ class DataContainerTest {
         assertTrue(context.getDatabasePath("gym-tracker.db").exists())
         assertEquals(200, data.coins.observeBalance().first())
         assertEquals(4, data.weeklyGoals.observeAll().first().last().goal)
-        assertEquals(361, data.exercises.observeAll().first().size)
+        assertEquals(370, data.exercises.observeAll().first().size)
         assertEquals(0, data.workouts.history().workouts.size)
         assertEquals(0, data.sick.observeAll().first().size + data.bodyWeights.observeAll().first().size + data.supplements.observeAll().first().size)
 
@@ -75,7 +75,7 @@ class DataContainerTest {
         val loaded = finished.next() ?: finished.next()
         assertEquals(listOf(workout), loaded)
         assertSame("Kein zweites Laden", loaded, data.finished.value)
-        assertEquals(361, data.exerciseMap.filterNotNull().first().size)
+        assertEquals(370, data.exerciseMap.filterNotNull().first().size)
 
         val gym = data.places.save(Place(name = "Gym am Park", lat = 52.5106, lon = 13.3625))
         data.workouts.saveFinished(workout.copy(placeId = gym.id))

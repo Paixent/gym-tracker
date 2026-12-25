@@ -59,7 +59,7 @@
 - Den Griff des unteren Kabelzugs mit der rechten Hand fassen. // Aus der Hüfte vorbeugen, bis der Oberkörper fast parallel zum Boden ist, Knie leicht gebeugt, linke Hand auf dem linken Oberschenkel. // Den rechten Arm mit leicht gebeugtem Ellenbogen seitlich heben, bis er parallel zum Boden ist. // Langsam zurückführen, danach den Arm wechseln.
 
 0018 | Seitheben mit Kurzhanteln | Dumbbell Lateral Raise | KH G p1 | SS > TZ UA |
-~ Seitheben; Seitheben Kurzhantel; Seitenheben; Schulterheben seitlich; lateral raise; side raise; side lateral raise
+~ Seitheben; Seitheben Kurzhantel; Seitenheben; Schulterheben seitlich; lateral raise; side raise; side lateral raise; Seitheben Kurzhanteln
 - Schulterbreit stehen, Bauch angespannt, Knie leicht gebeugt, die Kurzhanteln seitlich am Körper, Handflächen nach innen. // Den Oberkörper ruhig halten und die Arme mit leicht gebeugten Ellenbogen seitlich heben. // Bis auf Schulterhöhe heben, die Handflächen zeigen zum Boden. // Kurz halten und kontrolliert absenken.
 
 0020 | Reverse Flys mit Band | Band Reverse Fly | BD G p2 | SH > RO TZ |
@@ -83,7 +83,7 @@
 - Den rechten Fuß auf den Boden stellen, linkes Knie und linke Hand auf einer Flachbank abstützen. // Den Rücken flach halten und die Kurzhantel mit der rechten Hand fassen. // Die Hantel so nah wie möglich an die Brust ziehen, der Ellenbogen geht weit nach hinten. // Oben kurz halten, kontrolliert absenken und danach die Seite wechseln.
 
 0025 | Rudern am Kabel sitzend | Seated Cable Row | KA G p1 | LAT RO > BI TZ SH |
-~ Kabelrudern; Rudern am Kabel; Kabelzugrudern; Rudern sitzend; Rudern am Kabelzug eng; seated cable rows; cable row; low row
+~ Kabelrudern; Rudern am Kabel; Kabelzugrudern; Rudern sitzend; Rudern am Kabelzug eng; seated cable rows; cable row; low row; enges Rudern am Kabelturm; Enges Rudern; Rudern eng am Kabel; Rudern am Kabelturm
 - An den tiefen Kabelzug setzen, Füße an die Stützen, Knie leicht gebeugt. // Mit geradem Rücken und angespanntem Bauch leicht vorbeugen und den Griff fassen. // Den Griff langsam zum Bauch ziehen, dabei aufrecht sitzen und die Ellenbogen eng am Körper führen. // Kurz halten und langsam zurück.
 
 0026 | Langhantelrudern im Untergriff | Reverse-Grip Barbell Row | LH G p2 | LAT RO > BI RU TZ | x @unten

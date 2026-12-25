@@ -1,0 +1,35 @@
+own | Pull-Arounds am Kabel einarmig | One-Arm Cable Lat Pull Around | KA G p1 1s | LAT > RO BI | kein
+~ Pull Arounds; Pull-Arounds; Pullarounds; Pull-Arounds unilateral; Lat Pull Around; Cross Body Lat Pull Around; Latzug einarmig über Kreuz; Unilaterales Latziehen; half kneeling lat pull around
+- Den Kabelzug etwa auf Kopfhöhe einstellen und seitlich davor ein Knie auf den Boden setzen, der arbeitende Arm ist auf der vom Kabel entfernten Seite. // Den Griff fassen und den Arm quer vor dem Körper zum Kabel strecken, bis der Lat gedehnt ist. // Den Ellenbogen in einem Bogen um den Körper herum nach hinten unten zur Hüfte ziehen. // Kurz halten, langsam zurück und nach dem Satz die Seite wechseln.
+
+own | Rumpfrotation am Kabelturm | Cable Torso Rotation | KA G p1 1s | SB BA > SV | kein
+~ Rumpfrotation; Rumpfrotation am Kabel; Rumpfdrehen am Kabelzug; Oberkörperrotation Kabel; Seitliche Rotation am Kabel; standing cable rotation; cable twist; cable oblique twist
+- Den Kabelzug auf Brusthöhe einstellen und seitlich dazu stehen, Füße etwas weiter als schulterbreit. // Den Griff mit beiden Händen fassen und die Arme vor der Brust fast gestreckt halten. // Den Oberkörper vom Kabelturm wegdrehen, die Arme bleiben vor der Brust und die Hüfte dreht kaum mit. // Langsam zurückdrehen und nach dem Satz die Seite wechseln.
+
+own | Y-Raises am Kabel | Cable Y Raise | KA G p1 | SS SH > TZ RO | kein
+~ Y-Raises; Y Raises; Y-Raise; Kabel Y-Heben; Y-Heben; cable y raises; cable y raise
+- Beide Kabelzüge ganz unten einstellen, zwischen den Türmen stehen und die Griffe über Kreuz fassen. // Mit leicht gebeugten Ellenbogen und geradem Rücken stehen. // Die Arme schräg nach oben und außen heben, bis sie mit dem Körper ein Y bilden. // Langsam und kontrolliert absenken.
+
+own | Y-Raises auf der Schrägbank | Incline Dumbbell Y Raise | KH G p1 | TZ SH > SS RO | kein
+~ Y-Raises; Y Raises; Y-Raise mit Kurzhanteln; Y-Heben auf der Schrägbank; Trap 3 Raise; dumbbell y raise; prone y raise; incline y raises
+- Mit der Brust auf eine Schrägbank legen und zwei leichte Kurzhanteln locker nach unten hängen lassen, die Daumen zeigen nach oben. // Die Arme fast gestreckt schräg nach vorn oben heben, bis sie mit dem Körper ein Y bilden. // Oben kurz halten, die Schulterblätter ziehen nach hinten unten. // Langsam absenken.
+
+own | Katana Extensions | Katana Cable Triceps Extension | KA G p1 | TRI > SH | kein
+~ Katana Extension; Katanas; Katana Trizeps; Trizepsstrecken über Kreuz über Kopf; Überkopf Trizeps über Kreuz am Kabel; katana triceps extensions; cross cable overhead extension
+- Beide Kabelzüge ganz unten einstellen und mit dem Rücken dazu auf eine steile Schrägbank setzen. // Die Kabel über Kreuz fassen, rechte Hand das linke und linke Hand das rechte, und hinter dem Kopf führen, die Ellenbogen zeigen nach oben. // Die Arme nach oben strecken, bis Arme und Kabel eine Linie bilden. // Die Ellenbogen langsam beugen, die Oberarme bleiben ruhig.
+
+own | Radfahren draußen | Outdoor Cycling | CA S p1 | BV > BH GE WA | kein
+~ Radfahren; Fahrradfahren; Fahrrad; Rennrad; Mountainbike; Radtour; cycling; bike ride; biking
+- Sattel so einstellen, dass das Knie am tiefsten Punkt leicht gebeugt ist. // Gleichmäßig und eher schnell als schwer treten. // Den Rücken gerade und die Schultern locker lassen. // Das Tempo an Strecke und Wetter anpassen.
+
+own | Spazieren gehen | Outdoor Walking | CA S p1 | BV > WA GE | kein
+~ Spaziergang; Gehen draußen; Gehen; Walken; Walking; Nordic Walking; walk; walking
+- Aufrecht gehen und den Blick nach vorn richten. // Mit der Ferse aufsetzen und über den ganzen Fuß abrollen. // Die Arme locker mitschwingen lassen. // Ein Tempo wählen, bei dem man noch gut reden kann.
+
+own | Wandern | Hiking | CA S p2 | BV GE > WA BH | kein
+~ Wanderung; Bergwandern; Bergtour; Trekking; hike; trekking
+- Feste Schuhe anziehen und genug zu trinken mitnehmen. // Bergauf kleine Schritte machen und gleichmäßig atmen. // Bergab die Knie leicht gebeugt lassen und langsam auftreten. // Regelmäßig Pause machen.
+
+own | Schwimmen | Swimming | CA S p1 | LAT SV > BR TRI BV | kein
+~ Kraulen; Brustschwimmen; Bahnen schwimmen; Schwimmbad; swim; freestyle; laps
+- Flach im Wasser liegen und den Körper lang machen. // Die Arme abwechselnd weit nach vorn strecken und das Wasser kräftig nach hinten ziehen. // Aus der Hüfte locker mit den Beinen schlagen. // Im gleichen Rhythmus zur Seite einatmen.

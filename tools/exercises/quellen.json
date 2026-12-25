@@ -1262,6 +1262,9 @@
   ],
   "bildlizenz": "CC BY-SA 4.0"
  },
+ "katana-cable-triceps-extension": {
+  "text": "eigener Text"
+ },
  "kettlebell-swing": {
   "text": "eigener Text"
  },
@@ -1644,6 +1647,9 @@
  "power-clean": {
   "text": "free-exercise-db Power_Clean"
  },
+ "one-arm-cable-lat-pull-around": {
+  "text": "eigener Text"
+ },
  "cable-pull-through": {
   "text": "free-exercise-db Pull_Through"
  },
@@ -1652,6 +1658,9 @@
  },
  "rack-pull": {
   "text": "free-exercise-db Rack_Pulls"
+ },
+ "outdoor-cycling": {
+  "text": "eigener Text"
  },
  "barbell-snatch": {
   "text": "free-exercise-db Snatch",
@@ -1782,6 +1791,9 @@
   ],
   "bildlizenz": "CC BY-SA 4.0"
  },
+ "cable-torso-rotation": {
+  "text": "eigener Text"
+ },
  "torso-rotation-machine": {
   "text": "eigener Text"
  },
@@ -1902,6 +1914,9 @@
    "everkinetic/src/images-ai/0012-F.ai.png"
   ],
   "bildlizenz": "CC BY-SA 4.0"
+ },
+ "swimming": {
+  "text": "eigener Text"
  },
  "machine-preacher-curl": {
   "text": "Everkinetic 0236",
@@ -2046,6 +2061,9 @@
    "everkinetic/src/images-png-unknown/620b.svg.png"
   ],
   "bildlizenz": "CC BY-SA 4.0"
+ },
+ "outdoor-walking": {
+  "text": "eigener Text"
  },
  "barbell-spider-curl": {
   "text": "Everkinetic 0245",
@@ -2534,6 +2552,9 @@
  "standing-dumbbell-calf-raise": {
   "text": "Everkinetic 0283"
  },
+ "hiking": {
+  "text": "eigener Text"
+ },
  "wall-sit": {
   "text": "eigener Text"
  },
@@ -2544,6 +2565,12 @@
    "everkinetic/src/images-png-unknown/370b.svg.png"
   ],
   "bildlizenz": "CC BY-SA 4.0"
+ },
+ "cable-y-raise": {
+  "text": "eigener Text"
+ },
+ "incline-dumbbell-y-raise": {
+  "text": "eigener Text"
  },
  "zottman-curl": {
   "text": "Everkinetic 0251",
