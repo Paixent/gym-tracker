@@ -52,6 +52,8 @@ jobs:
           arch: x86_64
           profile: pixel_6
           disable-animations: true
+          # Mit dem üblichen swiftshader_indirect zeichnet MapLibre weder Nadeln noch Ortsnamen.
+          emulator-options: -no-window -gpu swangle_indirect -no-snapshot -noaudio -no-boot-anim
           script: |
             .github/scripts/emulator-update.sh apks/0.0.1.apk apks/0.0.2.apk emulator-ergebnis
             .github/scripts/emulator-rundgang.py emulator-ergebnis/rundgang

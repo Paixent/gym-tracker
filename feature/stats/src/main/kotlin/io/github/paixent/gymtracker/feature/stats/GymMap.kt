@@ -62,7 +62,7 @@ import org.maplibre.android.style.layers.PropertyFactory.iconAnchor
 import org.maplibre.android.style.layers.PropertyFactory.iconIgnorePlacement
 import org.maplibre.android.style.layers.PropertyFactory.iconImage
 import org.maplibre.android.style.layers.PropertyFactory.iconOffset
-import org.maplibre.android.style.layers.PropertyFactory.symbolSortKey
+import org.maplibre.android.style.layers.PropertyFactory.symbolZOrder
 import org.maplibre.android.style.layers.SymbolLayer
 import org.maplibre.android.style.sources.GeoJsonSource
 import org.maplibre.geojson.Feature
@@ -207,14 +207,15 @@ private fun FollowLifecycle(view: MapView) {
 private fun Place.image(named: Boolean) = "$id-$named"
 
 private fun Style.showPins(places: List<VisitedPlace>, here: Long?, selected: Long?) {
-    val features = places.mapNotNull { visited ->
+    // Das gewählte Gym liegt oben, darunter das letzte. symbolSortKey lässt neue Nadeln kurz blinken (maplibre-native 5194).
+    val order = compareBy<VisitedPlace>({ it.place.id == selected }, { it.place.id == here })
+    val features = places.sortedWith(order).mapNotNull { visited ->
         val at = visited.place.position ?: return@mapNotNull null
         val id = visited.place.id
         Feature.fromGeometry(Point.fromLngLat(at.longitude, at.latitude)).apply {
             addNumberProperty("id", id)
             addStringProperty("kurz", visited.place.image(id == selected))
             addStringProperty("lang", visited.place.image(true))
-            addNumberProperty("ebene", if (id == selected) 2 else if (id == here) 1 else 0)
         }
     }
     val pins = FeatureCollection.fromFeatures(features)
@@ -231,7 +232,7 @@ private fun Style.showPins(places: List<VisitedPlace>, here: Long?, selected: Lo
             iconOffset(arrayOf(0f, PinPainter.BELOW)),
             iconAllowOverlap(true),
             iconIgnorePlacement(true),
-            symbolSortKey(get("ebene")),
+            symbolZOrder(Property.SYMBOL_Z_ORDER_SOURCE),
         ),
     )
 }
