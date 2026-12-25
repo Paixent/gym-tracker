@@ -23,7 +23,7 @@ internal class HandTool(@JvmField val parts: Array<Part>) {
     }
 }
 
-/** Baut die Dinge in den Händen beim ersten Gebrauch und hebt sie auf. */
+/** Baut die Dinge in den Händen. Gewichte entstehen beim ersten Gebrauch und werden aufgehoben. */
 internal class HandTools(private val isKeller: Boolean) {
     private class Dumbbell(val radius: Double, val side: Int, val tool: HandTool)
 
@@ -50,23 +50,19 @@ internal class HandTools(private val isKeller: Boolean) {
         }.also { kettlebells[index] = it }
     }
 
-    val rightGlove by lazy(LazyThreadSafetyMode.NONE) { glove(-1) }
-    val leftGlove by lazy(LazyThreadSafetyMode.NONE) { glove(1) }
+    val rightGlove = glove(-1)
+    val leftGlove = glove(1)
 
     /** Springseil aus kurzen Stücken der Länge 1. */
-    val jumpRope by lazy(LazyThreadSafetyMode.NONE) {
-        make { repeat(ROPE_PIECES) { rod(Vec3.ZERO, Vec3.Z, 0.013, Material.ACCENT, 0.013, 6) } }
-    }
-    val cup by lazy(LazyThreadSafetyMode.NONE) {
-        make {
-            val cup = rod(Vec3(0.0, 0.0, -0.07), Vec3(0.0, 0.0, 0.07), 0.04, Material.WHITE, 0.052, 12)
-            caps(cup, listOf(Disc(0.044, Material.WATER.tone(1))))
-        }
+    val jumpRope = make { repeat(ROPE_PIECES) { rod(Vec3.ZERO, Vec3.Z, 0.013, Material.ACCENT, 0.013, 6) } }
+    val cup = make {
+        val cup = rod(Vec3(0.0, 0.0, -0.07), Vec3(0.0, 0.0, 0.07), 0.04, Material.WHITE, 0.052, 12)
+        caps(cup, listOf(Disc(0.044, Material.WATER.tone(1))))
     }
 
     /** Die zwei Enden des Seils am Kabelzug, Länge 1. */
-    val leftRope by lazy(LazyThreadSafetyMode.NONE) { ropeEnd() }
-    val rightRope by lazy(LazyThreadSafetyMode.NONE) { ropeEnd() }
+    val leftRope = ropeEnd()
+    val rightRope = ropeEnd()
 
     private fun ropeEnd() = make { rod(Vec3.ZERO, Vec3.Z, 0.02, Material.ROPE, 0.02, 8) }
 

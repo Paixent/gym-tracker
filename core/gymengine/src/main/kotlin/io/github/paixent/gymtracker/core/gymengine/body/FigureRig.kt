@@ -57,6 +57,13 @@ internal class FigureRig(style: RoomStyle, body: Body, hasLongTrousers: Boolean)
         }
     }
 
+    /** Baut die üblichen Gewichte schon jetzt statt mitten in der Bewegung. */
+    fun warmUp() {
+        tools.dumbbell(SINGLE_DUMBBELL, 0)
+        for (side in -1..1 step 2) tools.dumbbell(DUMBBELL, side)
+        for (level in listOf(1, 3)) tools.kettlebell(level)
+    }
+
     private fun add(part: Part) {
         part.brightness = brightness
         parts += part

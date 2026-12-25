@@ -128,6 +128,9 @@ internal class PaintOrder {
 
     fun overlaps(a: Part, b: Part): Boolean = boxesTouch(a, b) && outlinesTouch(a, b)
 
+    /** Wie [sort] entscheidet: 1 heißt [a] liegt vor [b], 0 heißt sie überdecken sich nicht. */
+    fun compareTouching(a: Part, b: Part): Int = if (boxesTouch(a, b)) decide(a, b) else 0
+
     private fun boxesTouch(a: Part, b: Part): Boolean =
         !(a.left > b.right || b.left > a.right || a.top > b.bottom || b.top > a.bottom)
 
