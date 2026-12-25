@@ -450,9 +450,9 @@ private fun ValueSetter(field: SetField, value: String, of: Any, onStep: (Int) -
         Row(verticalAlignment = Alignment.CenterVertically) {
             StepButton(GymIcon.MINUS, "${field.nameDe} verringern", { step(-1) })
             Box(
-                Modifier.weight(1f).height(52.dp).tap(shrinkTo = 0.95f, onTap = onEnter).semantics { contentDescription = "${field.nameDe}: $value, direkt eingeben" },
+                Modifier.weight(1f).heightIn(min = 52.dp).tap(shrinkTo = 0.95f, onTap = onEnter).semantics { contentDescription = "${field.nameDe}: $value, direkt eingeben" },
                 contentAlignment = Alignment.Center,
-            ) { FittedText(value, Modifier.padding(horizontal = 3.dp).graphicsLayer { translationY = nudge.value.dp.toPx() }, Gym.type.number(36, 52)) }
+            ) { FittedText(value, Modifier.padding(horizontal = 3.dp).graphicsLayer { translationY = nudge.value.dp.toPx() }, Gym.type.number(36, 40)) }
             StepButton(GymIcon.PLUS, "${field.nameDe} erhöhen", { step(1) })
         }
     }
