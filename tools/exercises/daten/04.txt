@@ -178,7 +178,7 @@
 ~ Wadenheben; Wadenheben stehend; Wadenmaschine; Wadenmaschine stehend; standing calf raise; calf raise; calf raises
 - Mit den Zehen auf die Fußstütze stellen, die Schultern unter die oberen Polster. // Auf die Fußballen hochgehen und die Fersen anheben. // Kurz halten und zurück in die Ausgangsposition.
 
-0283 | Wadenheben stehend mit Kurzhanteln | Standing Dumbbell Calf Raise | KH G p2 | WA > | kein
+0283 | Wadenheben stehend mit Kurzhanteln | Standing Dumbbell Calf Raise | KH G p2 | WA > | eigen:standing-dumbbell-calf-raise
 ~ Wadenheben Kurzhantel; dumbbell calf raise; standing calf raise with dumbbell
 - Einen Block oder zwei Hantelscheiben auf den Boden legen. // Mit einer Kurzhantel in jeder Hand mit den Fußballen auf den Block steigen. // Die Fersen langsam heben. // Die Fersen in Richtung Boden senken, sodass die Waden möglichst weit gedehnt werden.
 

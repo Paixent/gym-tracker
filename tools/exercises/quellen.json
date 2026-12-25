@@ -1,6 +1,11 @@
 {
  "cable-hip-abduction": {
-  "text": "eigener Text"
+  "text": "eigener Text",
+  "bilder": [
+   "eigene/cable-hip-abduction_1.svg",
+   "eigene/cable-hip-abduction_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "hip-abduction-machine": {
   "text": "Everkinetic 0156",
@@ -51,7 +56,11 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "air-bike": {
-  "text": "free-exercise-db Fan_Bike"
+  "text": "free-exercise-db Fan_Bike",
+  "bilder": [
+   "eigene/air-bike_1.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "cable-upright-row": {
   "text": "Everkinetic 0015",
@@ -255,7 +264,12 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "captains-chair-leg-raise": {
-  "text": "free-exercise-db Knee_Hip_Raise_On_Parallel_Bars"
+  "text": "free-exercise-db Knee_Hip_Raise_On_Parallel_Bars",
+  "bilder": [
+   "eigene/captains-chair-leg-raise_1.svg",
+   "eigene/captains-chair-leg-raise_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "leg-press": {
   "text": "Everkinetic 0127",
@@ -290,7 +304,12 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "single-leg-extension": {
-  "text": "free-exercise-db Single-Leg_Leg_Extension"
+  "text": "free-exercise-db Single-Leg_Leg_Extension",
+  "bilder": [
+   "eigene/single-leg-extension_1.svg",
+   "eigene/single-leg-extension_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "cable-biceps-curl": {
   "text": "Everkinetic 0212",
@@ -405,7 +424,12 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "box-jump": {
-  "text": "free-exercise-db Front_Box_Jump"
+  "text": "free-exercise-db Front_Box_Jump",
+  "bilder": [
+   "eigene/box-jump_1.svg",
+   "eigene/box-jump_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "wide-grip-pull-up": {
   "text": "Everkinetic 0091",
@@ -432,7 +456,12 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "bulgarian-split-squat": {
-  "text": "free-exercise-db Split_Squat_with_Dumbbells"
+  "text": "free-exercise-db Split_Squat_with_Dumbbells",
+  "bilder": [
+   "eigene/bulgarian-split-squat_1.svg",
+   "eigene/bulgarian-split-squat_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "smith-machine-bulgarian-split-squat": {
   "text": "free-exercise-db Smith_Single-Leg_Split_Squat",
@@ -451,7 +480,12 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "burpee": {
-  "text": "free-exercise-db Burpees"
+  "text": "free-exercise-db Burpees",
+  "bilder": [
+   "eigene/burpee_1.svg",
+   "eigene/burpee_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "pec-deck": {
   "text": "Everkinetic 0047",
@@ -552,7 +586,12 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "dead-bug": {
-  "text": "free-exercise-db Dead_Bug"
+  "text": "free-exercise-db Dead_Bug",
+  "bilder": [
+   "eigene/dead-bug_1.svg",
+   "eigene/dead-bug_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "machine-dips": {
   "text": "Everkinetic 0171",
@@ -761,7 +800,12 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "single-leg-glute-bridge": {
-  "text": "free-exercise-db Single_Leg_Glute_Bridge"
+  "text": "free-exercise-db Single_Leg_Glute_Bridge",
+  "bilder": [
+   "eigene/single-leg-glute-bridge_1.svg",
+   "eigene/single-leg-glute-bridge_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "kettlebell-single-leg-deadlift": {
   "text": "free-exercise-db Kettlebell_One-Legged_Deadlift",
@@ -843,10 +887,20 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "farmers-walk": {
-  "text": "free-exercise-db Farmers_Walk"
+  "text": "free-exercise-db Farmers_Walk",
+  "bilder": [
+   "eigene/farmers-walk_1.svg",
+   "eigene/farmers-walk_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "alternating-heel-touch": {
-  "text": "free-exercise-db Alternate_Heel_Touchers"
+  "text": "free-exercise-db Alternate_Heel_Touchers",
+  "bilder": [
+   "eigene/alternating-heel-touch_1.svg",
+   "eigene/alternating-heel-touch_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "flat-bench-cable-fly": {
   "text": "Everkinetic 0057",
@@ -1075,7 +1129,12 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "glute-ham-raise": {
-  "text": "free-exercise-db Glute_Ham_Raise"
+  "text": "free-exercise-db Glute_Ham_Raise",
+  "bilder": [
+   "eigene/glute-ham-raise_1.svg",
+   "eigene/glute-ham-raise_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "goblet-squat": {
   "text": "free-exercise-db Goblet_Squat",
@@ -1182,7 +1241,12 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "jumping-jack": {
-  "text": "free-exercise-db Jumping_Jacks"
+  "text": "free-exercise-db Jumping_Jacks",
+  "bilder": [
+   "eigene/jumping-jack_1.svg",
+   "eigene/jumping-jack_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "handstand-push-up": {
   "text": "free-exercise-db Handstand_Push-Ups",
@@ -1217,7 +1281,12 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "hip-thrust-machine": {
-  "text": "eigener Text"
+  "text": "eigener Text",
+  "bilder": [
+   "eigene/hip-thrust-machine_1.svg",
+   "eigene/hip-thrust-machine_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "machine-high-row": {
   "text": "free-exercise-db Leverage_High_Row"
@@ -1266,7 +1335,12 @@
   "text": "eigener Text"
  },
  "kettlebell-swing": {
-  "text": "eigener Text"
+  "text": "eigener Text",
+  "bilder": [
+   "eigene/kettlebell-swing_1.svg",
+   "eigene/kettlebell-swing_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "cable-glute-kickback": {
   "text": "Everkinetic 0112",
@@ -1398,7 +1472,12 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "bodyweight-squat": {
-  "text": "free-exercise-db Bodyweight_Squat"
+  "text": "free-exercise-db Bodyweight_Squat",
+  "bilder": [
+   "eigene/bodyweight-squat_1.svg",
+   "eigene/bodyweight-squat_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "barbell-box-squat": {
   "text": "Everkinetic 0133",
@@ -1559,7 +1638,12 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "incline-push-up": {
-  "text": "free-exercise-db Incline_Push-Up"
+  "text": "free-exercise-db Incline_Push-Up",
+  "bilder": [
+   "eigene/incline-push-up_1.svg",
+   "eigene/incline-push-up_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "exercise-ball-push-up": {
   "text": "Everkinetic 0076",
@@ -1570,10 +1654,20 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "monster-walk": {
-  "text": "free-exercise-db Monster_Walk"
+  "text": "free-exercise-db Monster_Walk",
+  "bilder": [
+   "eigene/monster-walk_1.svg",
+   "eigene/monster-walk_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "mountain-climber": {
-  "text": "free-exercise-db Mountain_Climbers"
+  "text": "free-exercise-db Mountain_Climbers",
+  "bilder": [
+   "eigene/mountain-climber_1.svg",
+   "eigene/mountain-climber_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "static-neck-side-flexion": {
   "text": "Everkinetic 0002",
@@ -1624,7 +1718,12 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "nordic-hamstring-curl": {
-  "text": "free-exercise-db Natural_Glute_Ham_Raise"
+  "text": "free-exercise-db Natural_Glute_Ham_Raise",
+  "bilder": [
+   "eigene/nordic-hamstring-curl_1.svg",
+   "eigene/nordic-hamstring-curl_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "pallof-press": {
   "text": "free-exercise-db Pallof_Press"
@@ -1645,22 +1744,41 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "power-clean": {
-  "text": "free-exercise-db Power_Clean"
+  "text": "free-exercise-db Power_Clean",
+  "bilder": [
+   "eigene/power-clean_1.svg",
+   "eigene/power-clean_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "one-arm-cable-lat-pull-around": {
   "text": "eigener Text"
  },
  "cable-pull-through": {
-  "text": "free-exercise-db Pull_Through"
+  "text": "free-exercise-db Pull_Through",
+  "bilder": [
+   "eigene/cable-pull-through_1.svg",
+   "eigene/cable-pull-through_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "push-press": {
   "text": "free-exercise-db Push_Press"
  },
  "rack-pull": {
-  "text": "free-exercise-db Rack_Pulls"
+  "text": "free-exercise-db Rack_Pulls",
+  "bilder": [
+   "eigene/rack-pull_1.svg",
+   "eigene/rack-pull_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "outdoor-cycling": {
-  "text": "eigener Text"
+  "text": "eigener Text",
+  "bilder": [
+   "everkinetic/src/images-ai/road-bike.ai.png"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "barbell-snatch": {
   "text": "free-exercise-db Snatch",
@@ -1744,7 +1862,12 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "reverse-hyperextension": {
-  "text": "free-exercise-db Reverse_Hyperextension"
+  "text": "free-exercise-db Reverse_Hyperextension",
+  "bilder": [
+   "eigene/reverse-hyperextension_1.svg",
+   "eigene/reverse-hyperextension_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "stability-ball-back-extension": {
   "text": "Everkinetic 0104",
@@ -1814,7 +1937,12 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "sled-push": {
-  "text": "free-exercise-db Sled_Push"
+  "text": "free-exercise-db Sled_Push",
+  "bilder": [
+   "eigene/sled-push_1.svg",
+   "eigene/sled-push_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "incline-dumbbell-curl": {
   "text": "Everkinetic 0230",
@@ -1916,7 +2044,11 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "swimming": {
-  "text": "eigener Text"
+  "text": "eigener Text",
+  "bilder": [
+   "eigene/swimming_1.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "machine-preacher-curl": {
   "text": "Everkinetic 0236",
@@ -2063,7 +2195,11 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "outdoor-walking": {
-  "text": "eigener Text"
+  "text": "eigener Text",
+  "bilder": [
+   "eigene/outdoor-walking_1.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "barbell-spider-curl": {
   "text": "Everkinetic 0245",
@@ -2097,10 +2233,19 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "jump-squat": {
-  "text": "free-exercise-db Freehand_Jump_Squat"
+  "text": "free-exercise-db Freehand_Jump_Squat",
+  "bilder": [
+   "eigene/jump-squat_1.svg",
+   "eigene/jump-squat_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "stairmaster-stepmill": {
-  "text": "free-exercise-db Step_Mill"
+  "text": "free-exercise-db Step_Mill",
+  "bilder": [
+   "eigene/stairmaster-stepmill_1.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "stair-stepper": {
   "text": "free-exercise-db Stairmaster",
@@ -2142,7 +2287,12 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "sumo-deadlift": {
-  "text": "free-exercise-db Sumo_Deadlift"
+  "text": "free-exercise-db Sumo_Deadlift",
+  "bilder": [
+   "eigene/sumo-deadlift_1.svg",
+   "eigene/sumo-deadlift_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "superman": {
   "text": "Everkinetic 0105",
@@ -2196,7 +2346,12 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "trap-bar-deadlift": {
-  "text": "free-exercise-db Trap_Bar_Deadlift"
+  "text": "free-exercise-db Trap_Bar_Deadlift",
+  "bilder": [
+   "eigene/trap-bar-deadlift_1.svg",
+   "eigene/trap-bar-deadlift_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "triceps-dips": {
   "text": "Everkinetic 0172",
@@ -2507,7 +2662,12 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "smith-machine-calf-raise": {
-  "text": "free-exercise-db Smith_Machine_Calf_Raise"
+  "text": "free-exercise-db Smith_Machine_Calf_Raise",
+  "bilder": [
+   "eigene/smith-machine-calf-raise_1.svg",
+   "eigene/smith-machine-calf-raise_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "band-calf-raise": {
   "text": "Everkinetic 0274",
@@ -2550,13 +2710,26 @@
   "bildlizenz": "CC BY-SA 4.0"
  },
  "standing-dumbbell-calf-raise": {
-  "text": "Everkinetic 0283"
+  "text": "Everkinetic 0283",
+  "bilder": [
+   "eigene/standing-dumbbell-calf-raise_1.svg",
+   "eigene/standing-dumbbell-calf-raise_2.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "hiking": {
-  "text": "eigener Text"
+  "text": "eigener Text",
+  "bilder": [
+   "eigene/hiking_1.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "wall-sit": {
-  "text": "eigener Text"
+  "text": "eigener Text",
+  "bilder": [
+   "eigene/wall-sit_1.svg"
+  ],
+  "bildlizenz": "CC BY-SA 4.0"
  },
  "kettlebell-windmill": {
   "text": "free-exercise-db Kettlebell_Windmill",

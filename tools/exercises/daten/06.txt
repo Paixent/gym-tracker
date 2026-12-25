@@ -1,4 +1,4 @@
-fed:Power_Clean | Power Clean | Power Clean | LH G p2 | BH GE BV > TZ RU SV WA | kein
+fed:Power_Clean | Power Clean | Power Clean | LH G p2 | BH GE BV > TZ RU SV WA | eigen:power-clean
 ~ Umsetzen; Umsetzen Langhantel; Powerclean; Standumsetzen; power cleans
 - Etwas weiter als schulterbreit stehen, Zehen leicht nach außen, in die Hocke gehen und die Stange etwas weiter als schulterbreit im Obergriff fassen. // Rücken flach, Brust oben, Schulterblätter zurück. // Die Stange durch kräftiges Strecken von Hüfte und Knien vom Boden heben und nah am Körper nach oben beschleunigen. // Den Körper unter die Stange bringen, sie auf den vorderen Schultern auffangen und aufrichten.
 
@@ -58,15 +58,15 @@ fed:Kettlebell_Windmill | Windmühle mit Kettlebell | Kettlebell Windmill | KB G
 ~ Windmill; Windmühle; Kettlebell Windmühle; windmill
 - Die Kettlebell zur Schulter bringen und mit gestrecktem Arm über den Kopf drücken. // Den Arm gestreckt halten, die Hüfte zur Seite des Gewichts schieben, die Füße 45 Grad davon weg drehen. // In der Hüfte zur Seite beugen, bis die freie Hand den Boden berührt, der Blick bleibt an der Kettlebell. // Kurz halten und langsam zurück in die Ausgangsposition.
 
-fed:Mountain_Climbers | Mountain Climbers | Mountain Climber | KG Z p1 | BA > BV SV BR | kein
+fed:Mountain_Climbers | Mountain Climbers | Mountain Climber | KG Z p1 | BA > BV SV BR | eigen:mountain-climber
 ~ Bergsteiger; Mountain Climber; Kletterer; mountain climbers
 - In die Liegestützposition gehen, das Gewicht auf Händen und Zehen. // Ein Bein nach vorn ziehen, bis das Knie etwa unter der Hüfte ist. // Die Beine explosiv wechseln, das gebeugte Bein strecken und das andere nach vorn ziehen. // 20 bis 30 Sekunden im Wechsel wiederholen.
 
-fed:Burpees | Burpees | Burpee | KG K p1 | BV BR > GE TRI SV BA | kein
+fed:Burpees | Burpees | Burpee | KG K p1 | BV BR > GE TRI SV BA | eigen:burpee
 ~ Burpee; Liegestützsprung; Liegestütz-Strecksprung; burpees
 - Aufrecht stehen, in die Hocke gehen und die Hände vor dem Körper auf den Boden setzen. // Die Füße nach hinten in die Liegestützposition springen und eine Liegestütze machen. // Die Füße wieder zu den Händen springen. // Explosiv nach oben springen, die Arme über dem Kopf, und weich landen.
 
-fed:Jumping_Jacks | Hampelmann | Jumping Jack | KG Z p1 | BV > WA SS | kein
+fed:Jumping_Jacks | Hampelmann | Jumping Jack | KG Z p1 | BV > WA SS | eigen:jumping-jack
 ~ Jumping Jacks; Hampelmänner; jumping jacks
 - Aufrecht stehen, Füße zusammen, Arme seitlich am Körper. // Die Füße zur Seite springen und gleichzeitig die Arme über den Kopf heben. // Zurück springen, die Arme wieder an die Seite, und weich auf den Fußballen landen. // In gleichmäßigem Tempo wiederholen.
 
@@ -74,7 +74,7 @@ fed:Battling_Ropes | Battle Ropes | Battle Ropes | SO Z p2 | SV SS > UA BA BR | 
 ~ Battle Rope; Battling Ropes; Schwungseile; Seilschwingen; Seile schlagen; battling ropes; battle rope
 - Vor das schwere, in der Mitte verankerte Seil stellen und in jede Hand ein Ende nehmen, die Arme seitlich am Körper. // Einen Arm so schnell wie möglich auf Schulterhöhe heben. // Beim Senken den anderen Arm heben. // Im Wechsel so schnell wie möglich weiter auf und ab schwingen.
 
-fed:Sled_Push | Schlittenschieben | Sled Push | SO S p2 | BV GE > BH WA BR TRI | kein
+fed:Sled_Push | Schlittenschieben | Sled Push | SO S p2 | BV GE > BH WA BR TRI | eigen:sled-push
 ~ Sled Push; Prowler; Gewichtsschlitten schieben; Schlitten; prowler push; sled push
 - Den Schlitten mit dem gewünschten Gewicht beladen. // Sich mit gestreckten Armen in den Schlitten lehnen und die Griffe fassen. // Den Schlitten so schnell wie möglich schieben und dabei Hüfte und Knie strecken.
 
@@ -110,11 +110,11 @@ fed:Stairmaster | Stepper | Stair Stepper | CA Z p2 | BV GE > BH WA | ai1:stair-
 ~ Stepper Gerät; Pedalstepper; Treppensteiger; Stairstepper; stair stepper; stepper machine
 - Auf den Stepper steigen und im Menü ein Programm oder den manuellen Modus wählen. // Die Pedale in gleichmäßigem Rhythmus nach unten drücken, aber nicht ganz bis zum Boden. // Die Griffe festhalten, um nicht zu fallen.
 
-fed:Step_Mill | Stairmaster | StairMaster StepMill | CA Z p1 | BV GE > BH WA | kein
+fed:Step_Mill | Stairmaster | StairMaster StepMill | CA Z p1 | BV GE > BH WA | eigen1:stairmaster-stepmill
 ~ Treppenlaufen; Treppenmaschine; Stepmill; Stair Climber; Treppengerät; stairmaster; stair climber; step mill
 - Auf die Treppe steigen und im Menü ein Programm oder den manuellen Modus wählen. // Die Stufen gehen und darauf achten, nicht zu stolpern. // Die Griffe festhalten, um nicht zu fallen.
 
-fed:Fan_Bike | Assault Bike | Air Bike | CA Z p2 | BV > BH WA SV BR | kein
+fed:Fan_Bike | Assault Bike | Air Bike | CA Z p2 | BV > BH WA SV BR | eigen1:air-bike
 ~ Air Bike; Airbike; Fan Bike; Luftwiderstandsrad; assault bike; fan bike; echo bike
 - Auf das Rad setzen und den Sattel so einstellen, dass die Knie bei ganz gestrecktem Pedal leicht gebeugt sind. // Die beweglichen Griffe fest fassen. // Mit den Armen drücken und ziehen und gleichzeitig treten. // Je schneller man arbeitet, desto größer wird der Widerstand.
 
@@ -134,15 +134,15 @@ own | Klimmzugmaschine mit Unterstützung | Assisted Pull-Up Machine | MA G p1 |
 ~ Klimmzüge mit Unterstützung; Klimmzugmaschine; assistierte Klimmzüge Maschine; Klimmzughilfe Maschine; assisted pull up; assisted chin up machine; gravitron
 - Das Gegengewicht einstellen: Je mehr Gewicht gewählt ist, desto mehr Unterstützung gibt die Maschine. // Die Griffe fassen und mit den Knien oder Füßen auf die Plattform gehen. // Den Körper hochziehen, bis das Kinn auf Höhe der Hände ist. // Langsam absenken, bis die Arme gestreckt sind.
 
-own | Kettlebell Swing | Kettlebell Swing | KB G p1 | GE BH > RU SV BA | kein
+own | Kettlebell Swing | Kettlebell Swing | KB G p1 | GE BH > RU SV BA | eigen:kettlebell-swing
 ~ Kettlebell Swings; Kettlebell Schwingen; Kugelhantel Schwingen; KB Swing; Swing; kettlebell swings; two hand kettlebell swing; russian swing
 - Schulterbreit stehen und die Kettlebell mit beiden Händen fassen. // Aus der Hüfte beugen und die Kettlebell zwischen den Beinen nach hinten schwingen. // Die Hüfte strecken, sodass die Kettlebell nach vorn bis etwa auf Brusthöhe schwingt. // Die Kettlebell zurückschwingen lassen und wieder aus der Hüfte beugen.
 
-own | Abduktion am Kabel | Cable Hip Abduction | KA G p2 1s | AB > GE | kein
+own | Abduktion am Kabel | Cable Hip Abduction | KA G p2 1s | AB > GE | eigen:cable-hip-abduction
 ~ Abduktoren am Kabel; Beinabspreizen Kabel; Abduktoren Kabelzug; cable abduction; standing cable hip abduction
 - Seitlich neben den tiefen Kabelzug stellen und die Fußschlaufe am äußeren Fußgelenk befestigen. // Am Gerät festhalten und auf dem inneren Bein stehen. // Das äußere Bein gestreckt zur Seite vom Körper wegführen. // Langsam zurück in die Ausgangsposition, danach das Bein wechseln.
 
-own | Hip-Thrust-Maschine | Hip Thrust Machine | MA G p1 | GE > BH | kein
+own | Hip-Thrust-Maschine | Hip Thrust Machine | MA G p1 | GE > BH | eigen:hip-thrust-machine
 ~ Hip Thrust Maschine; Glute Drive; Glute Bridge Maschine; Hüftstoß Maschine; glute drive machine; machine hip thrust
 - In die Maschine setzen, den oberen Rücken an das Polster legen und den Gurt oder das Polster über die Hüfte legen. // Die Füße hüftbreit auf die Platte stellen. // Die Hüfte nach oben strecken, bis Oberkörper und Oberschenkel auf einer Linie sind. // Langsam absenken.
 
@@ -150,6 +150,6 @@ own | Rumpfrotation an der Maschine | Torso Rotation Machine | MA G p2 1s | SB >
 ~ Rotationsmaschine; Rumpfdrehen Maschine; Torso Rotation; Seitliche Bauchmuskeln Maschine; rotary torso; torso rotation
 - Die Ausgangsstellung der Maschine zur Seite einstellen und die Polster fixieren. // Aufrecht sitzen oder knien und die Griffe fassen. // Den Rumpf gegen den Widerstand zur anderen Seite drehen. // Langsam zurück in die Ausgangsposition, nach dem Satz die Seite wechseln.
 
-own | Wandsitz | Wall Sit | KG Z p2 | BV > GE | kein
+own | Wandsitz | Wall Sit | KG Z p2 | BV > GE | eigen1:wall-sit
 ~ Wandsitzen; Wall Sit; Wandhocke; Wand sitzen; wall sits
 - Mit dem Rücken an eine Wand lehnen und die Füße ein Stück vor die Wand stellen. // Nach unten rutschen, bis Oberschenkel und Unterschenkel etwa im rechten Winkel sind. // Die Position halten.
