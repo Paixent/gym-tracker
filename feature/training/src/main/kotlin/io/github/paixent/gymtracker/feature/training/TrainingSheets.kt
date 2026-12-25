@@ -149,7 +149,7 @@ private fun FinishSheet(workout: Workout, onFinish: () -> Unit, onDiscard: () ->
             GymButton("Weiter", onClose, Modifier.weight(1f), accent = true, size = ButtonSize.SMALL)
         }
     }) {
-        Text("${plural(done, "Satz ist", "Sätze sind")} abgehakt, ${plural(open, "Satz ist", "Sätze sind")} noch offen.")
+        Text("${plural(done, "Satz ist", "Sätze sind")} abgehakt" + if (open > 0) ", ${plural(open, "Satz ist", "Sätze sind")} noch offen." else ".")
         if (done < needed) Muted("Erst ab $needed Sätzen zählt das Training als Besuch und bringt Coins.", Modifier.padding(top = 8.dp), Gym.type.body)
     }
 }

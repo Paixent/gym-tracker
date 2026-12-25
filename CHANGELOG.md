@@ -9,5 +9,14 @@ Die neueste Version steht oben. Der Abschnitt einer Version erscheint bei GitHub
     - Was vorher nicht klappte
 
 ## 0.1.0
+Die erste Version.
 ### Neu
-- Die App kann sich selbst über GitHub aktualisieren
+- Trainieren mit Sätzen, Wiederholungen, Gewicht und Pausenuhr
+- Eigene Pläne mit Splits, im Wechsel oder nach Wochentagen
+- 361 Übungen zum Suchen, die meisten mit Bild
+- Kalender, Kraftkurven, Kranktage und Erfolge
+- Supplements mit Erinnerung, direkt in der Benachrichtigung abhaken
+- Mein Gym: vom räudigen Keller zum eigenen Studio, mit Männchen und Musik
+- Karte aller Gyms, in denen du warst
+- Farben und Hintergrund frei wählbar
+- Updates holt sich die App selbst von GitHub

@@ -181,7 +181,7 @@ fun SummaryScreen(workoutId: Long, viewModel: SummaryViewModel = gymViewModel { 
             Text("${state.streak.visitsThisWeek} von ${state.streak.goalThisWeek}", style = Gym.type.number)
         }
         GoalBar(state.streak.visitsThisWeek, state.streak.goalThisWeek)
-        Muted("${plural(state.streak.weeks, "Woche", "Wochen")} in Folge geschafft", Modifier.padding(top = 8.dp))
+        if (state.streak.weeks > 0) Muted("${plural(state.streak.weeks, "Woche", "Wochen")} in Folge geschafft", Modifier.padding(top = 8.dp))
         state.next?.let { Muted(it.whenText(state.today), Modifier.padding(top = 20.dp).fillMaxWidth().lineAbove(Gym.colors.line).padding(top = 10.dp), Gym.type.body) }
     }
 }

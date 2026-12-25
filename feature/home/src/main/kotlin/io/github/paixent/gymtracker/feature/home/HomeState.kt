@@ -107,7 +107,7 @@ private fun HomeInput.card(dueDay: PlanDay?): TodayCard {
     if (running != null) return TodayCard.Running(running.title, running.doneSets, running.entries.sumOf { it.sets.size })
     val next = plan?.nextTraining(today, today)
     history.on(today).lastOrNull()?.let {
-        return TodayCard.Done(it, it.duration?.toMinutes()?.toInt() ?: 0, it.volumeKg(history.exercises), history.calendar.stateOf(today, today), next)
+        return TodayCard.Done(it, maxOf(1, it.duration?.toMinutes()?.toInt() ?: 0), it.volumeKg(history.exercises), history.calendar.stateOf(today, today), next)
     }
     if (plan == null) return TodayCard.NoPlan
     if (history.sickOn(today) != null) return TodayCard.Sick

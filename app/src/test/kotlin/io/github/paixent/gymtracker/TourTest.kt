@@ -1,12 +1,15 @@
 package io.github.paixent.gymtracker
 
 import android.os.Looper
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -89,6 +92,41 @@ open class TourTest {
             tap(tab)
             picture("00-$tab-leer")
         }
+    }
+
+    /** Was Denis am ersten Tag macht: Plan anlegen, Übung eintragen, trainieren, Zusammenfassung ansehen. */
+    @Test
+    fun `erster Tag`() {
+        start(demo = false)
+        tap("Plan anlegen")
+        tap("Torso / Limbs")
+        picture("30-plan-neu")
+        tap("Noch leer. Tipp hier und füg Übungen hinzu.")
+        waitFor("Übung hinzufügen")
+        tap("Übung hinzufügen")
+        waitFor("Name, Muskel oder")
+        picture("31-uebung-suchen")
+        compose.onNode(hasSetTextAction()).performTextInput("latzug")
+        waitFor("Latzug zur Brust")
+        picture("32-suche")
+        tap("Latzug zur Brust")
+        compose.waitForIdle()
+        picture("33-gewaehlt")
+        compose.onNodeWithContentDescription("Zurück").performClick()
+        tap("Heute")
+        tap("Ich bin im Gym")
+        waitFor("Satz 1 abhaken")
+        picture("35-erstes-training")
+        for (i in 1..3) tap("Satz $i abhaken")
+        picture("36-alle-saetze")
+        tap("Beenden")
+        picture("37-beenden")
+        if (compose.onAllNodesWithText("Weiter").fetchSemanticsNodes().isNotEmpty()) compose.onAllNodesWithText("Beenden").onLast().performClick()
+        waitFor("Fertig")
+        picture("38-zusammenfassung")
+        tap("Fertig")
+        waitFor("Ansehen")
+        picture("39-heute-danach")
     }
 
     @Test

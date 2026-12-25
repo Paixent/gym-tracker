@@ -111,7 +111,7 @@ fun dayDetails(
         DayWorkout(
             workout = workout,
             place = places.find { it.id == workout.placeId }?.name,
-            minutes = workout.duration?.toMinutes()?.toInt() ?: 0,
+            minutes = maxOf(1, workout.duration?.toMinutes()?.toInt() ?: 0),
             volumeKg = workout.volumeKg(history.exercises),
             records = brokenRecords(workout, history.workouts, history.exercises).map { history.exercises[it.exerciseId].name }.distinct(),
             visit = workout.isVisit(GameRules()),
