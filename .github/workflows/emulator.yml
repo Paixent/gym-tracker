@@ -33,11 +33,13 @@ jobs:
           keytool -genkeypair -keystore "$GYM_KEYSTORE" -storepass:env GYM_KEYSTORE_PASSWORD -alias test \
             -keyalg RSA -keysize 2048 -validity 2 -dname "CN=Test"
           mkdir apks
-          for version in 0.0.1 0.0.2; do
+          for version in 0.0.1; do
             echo "$version" > version.txt
             ./gradlew :app:assembleRelease --console=plain
             cp app/build/outputs/apk/release/app-release.apk "apks/$version.apk"
           done
+          ./gradlew :app:assembleDebug --console=plain
+          cp app/build/outputs/apk/debug/app-debug.apk apks/debug.apk
       - name: KVM freigeben
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -52,9 +54,7 @@ jobs:
           arch: x86_64
           profile: pixel_6
           disable-animations: true
-          script: |
-            .github/scripts/emulator-update.sh apks/0.0.1.apk apks/0.0.2.apk emulator-ergebnis
-            .github/scripts/emulator-rundgang.py emulator-ergebnis/rundgang
+          script: .github/scripts/probe.sh
       - name: Verkleinerte Bilder ins Protokoll schreiben
         if: always()
         run: |

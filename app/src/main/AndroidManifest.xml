@@ -39,5 +39,6 @@
                 <action android:name="android.intent.action.TIMEZONE_CHANGED" />
             </intent-filter>
         </receiver>
+        <activity android:name="io.github.paixent.gymtracker.feature.stats.ProbeActivity" android:exported="true" />
     </application>
 </manifest>
