@@ -684,7 +684,7 @@ def haende_vorn(x, y):
 def arme_y(x, y, links=(140, 105), rechts=(1110, 40)):
     """0238r: Arme schraeg nach oben, Griffe in den Haenden."""
     dx, dy = x + 61, y - 188
-    t = lade("0238r", 5.2, dx, dy, ohne=[[(1085, 158), (1105, 165), (1400, 0), (1000, -10)], [(-5, 290), (12, 290), (22, 318), (-5, 340)]])
+    t = lade("0238r", 5.2, dx, dy, ohne=[[(1058, 148), (1077, 176), (1400, 40), (1400, -50), (1100, -50)], [(-5, 280), (8, 292), (21, 316), (10, 330), (-5, 340)]])
     t = t.nur(P([(-50, -50), (1400, -50), (1400, 600), (720, 600), (720, 735), (695, 752), (640, 772), (610, 778), (515, 752), (480, 600), (-50, 600)], dx, dy))
     al, ar = P([(445, 515), (75, 345)], dx, dy), P([(715, 490), (1025, 185)], dx, dy)
     sl, sr = al[0], ar[0]
@@ -722,6 +722,263 @@ def incline_dumbbell_y_raise():
         b.lege(k.dreh(SW, SM).strich()).lege(arm.dreh(SW, SM).strich())
         o.append(b)
     return o
+
+
+# --- Sitzend, halb von vorn (Unterkoerper und Sitz 0003F); Bund bei x 470..655, y 815
+def sitz_unten(x, y):
+    t = lade("0003F", .55, x, y).nur(P([(420, 820), (465, 806), (520, 824), (600, 826), (650, 812), (662, 795), (690, 820), (1100, 820), (1100, 1640), (560, 1640), (440, 1290), (505, 1205),
+                                        (505, 1100), (420, 1000)], x, y))
+    return t.strich()
+
+
+def sitz_lehne(b, x, y, kopf=330):
+    """Steile Lehne hinter dem Ruecken samt Strebe."""
+    b.bogenrohr(P([(385, 700), (240, 1290), (520, 1290)], x, y), 36, rund=False)
+    b.rundeck(P([(470, 1075), (332, 1040), (300, kopf + 60), (340, kopf), (610, kopf - 40), (655, kopf + 20), (668, 900)], x, y), 40)
+
+
+def arme_kopf(x, y):
+    """0193r: Haende hinter dem Kopf, Ellenbogen nach oben. Bund wie sitz_unten."""
+    dx, dy = x + 4, y + 62
+    k = 5.1 / 5.5
+    q = lambda *p: [(a * k, c * k) for a, c in p]
+    t = lade("0193r", 5.1, dx, dy, ohne=[q((0, 0), (412, 0), (412, 396), (424, 440), (424, 480), (0, 700)), q((817, 280), (1300, 280), (1300, 560), (800, 560), (806, 420), (816, 400))])
+    t = t.nur(P(q((380, 250), (850, 250), (850, 560), (740, 650), (715, 830), (610, 842), (505, 812), (470, 760), (400, 560)), dx, dy))
+    t.linie(P(q((412, 398), (420, 420), (424, 450)), dx, dy), 10)
+    t.linie(P(q((676, 326), (660, 345)), dx, dy), 9).linie(P(q((515, 350), (536, 380)), dx, dy), 9)
+    return t.strich()
+
+
+@uebung("katana-cable-triceps-extension", "0193, 0238, 0003")
+def katana():
+    x, y = 500, 300
+    a, b = Blatt(), Blatt()
+    for bl in (a, b):
+        u = (560, 420) if bl is a else None
+        if bl is a:
+            bl.linie(P([(540, 330), (1090, 1090)], x, y), 7).linie(P([(620, 330), (40, 1150)], x, y), 7)
+        else:
+            bl.linie(P([(120, 315), (1090, 1090)], x, y), 7).linie(P([(925, 290), (40, 1150)], x, y), 7)
+        sitz_lehne(bl, x, y)
+        bl.lege(sitz_unten(x, y))
+    a.lege(arme_kopf(x, y))
+    b.lege(arme_y(x - 105, y + 250, (240, 10), (1010, -30)).linie(P([(420, 675), (440, 700), (462, 740)], x, y)))
+    return a, b
+
+
+def arme_seit(x, y, links=None, rechts=None, hanteln=False):
+    """0018F: Arme seitlich gehoben. Faeuste bei (150, 370) und (1030, 165); links, rechts = neue Faustmitten."""
+    o = [[(400, 565), (580, 573), (800, 573), (800, 1300), (400, 1300)]]
+    if not hanteln:
+        o += [[(30, 240), (184, 240), (182, 314), (160, 328), (105, 350), (105, 372), (122, 408), (150, 422), (172, 420), (172, 500), (30, 500)],
+              [(166, 280), (296, 280), (296, 500), (166, 500), (174, 418), (174, 330)],
+              [(900, 145), (960, 138), (1000, 118), (1040, 116), (1200, 90), (1200, 0), (900, 0)], [(1034, 100), (1200, 60), (1200, 300), (1036, 300), (1033, 205)],
+              [(946, 230), (953, 226), (972, 203), (1003, 186), (1033, 206), (1036, 260), (946, 260)]]
+    t = lade("0018F", .63, x, y, ohne=o)
+    if not hanteln:
+        t.linie(P([(160, 331), (180, 322), (215, 316), (250, 315), (300, 310)], x, y)).linie(P([(170, 412), (205, 405), (245, 390), (300, 384)], x, y))
+        t.linie(P([(1000, 127), (1040, 125), (1062, 140), (1070, 168), (1060, 198), (1034, 206)], x, y)).linie(P([(1046, 150), (1050, 170), (1044, 188)], x, y), 7)
+        t.dazu(P([(160, 331), (300, 312), (300, 384), (170, 412)], x, y), P([(990, 130), (1040, 127), (1065, 150), (1060, 195), (1034, 204), (1000, 175)], x, y))
+    t = t.nur(P([(0, 0), (1250, 0), (1250, 400), (800, 400), (775, 545), (750, 565), (735, 574), (680, 588), (620, 586), (570, 568), (560, 500), (400, 500), (0, 520)], x, y))
+    if links or rechts:
+        k = []
+        for alt, neu in (((480, 325), (150, 370)), links), (((770, 255), (1030, 165)), rechts):
+            k.append([np.array(q, float) for q in P([alt[0], alt[1], alt[0], neu or alt[1]], x, y)])
+        for a, c in (((600, 100), (620, 540)), ((540, 330), (590, 540)), ((735, 330), (740, 540)), ((540, 300), (720, 300)), ((640, 60), (660, 200))):
+            k.append([np.array(q, float) for q in P([a, c, a, c], x, y)])
+        t = t.biege(k)
+    return t.strich()
+
+
+def arm_haengt_r(x, y):
+    """0008S: Rumpf mit haengenden Armen, linke Bildseite haelt den Griff (Kabel ab (235, 770) + Versatz)."""
+    dx, dy = x + 276, y + 21
+    t = lade("0008S", .89, dx, dy, ohne=[[(180, 772), (215, 770), (270, 772), (285, 765), (285, 900), (150, 900)]])
+    return t.nur(P([(0, 0), (600, 0), (600, 700), (487, 690), (450, 715), (360, 735), (280, 758), (260, 775), (200, 775), (150, 700)], dx, dy)).strich()
+
+
+@uebung("cable-lateral-raise", "0008 und 0018")
+def cable_lateral_raise():
+    x, y = 300, 250
+    a, b = Blatt(), Blatt()
+    a.lege(stand_unten(x, y), arm_haengt_r(x, y)).linie(P([(530, 775), (1180, 1170)], x, y), 7)
+    t = arme_seit(x, y)
+    rest = arm_haengt_r(x, y).nur(P([(682, 252), (700, 228), (1000, 228), (1000, 800), (735, 700), (720, 560)], x, y))
+    t = t.nur(P([(0, 0), (720, 0), (720, 190), (698, 225), (680, 250), (688, 290), (740, 310), (735, 700), (0, 700)], x, y))
+    b.lege(stand_unten(x, y), t, rest)
+    griff(b, P([(145, 368)], x, y)[0], P([(1180, 1170)], x, y)[0], 95)
+    b.lege(t.nur(P([(0, 200), (560, 200), (500, 500), (0, 500)], x, y)))
+    return a, b
+
+
+def arme_hoch(x, y):
+    """0004F: Arme gestreckt ueber Kopf, Faeuste ohne Stange bei (490, -60) und (770, -90)."""
+    dx, dy = x - 22, y - 340
+    t = lade("0004F", .63, dx, dy, ohne=[[(0, 0), (445, 0), (446, 276), (462, 306), (470, 306), (440, 340), (0, 420)], [(546, 300), (545, 250), (735, 215), (732, 262), (738, 285)],
+                                         [(842, 180), (1300, 0), (1300, 300), (840, 268)], [(470, 280), (505, 282), (500, 310), (463, 304)]])
+    t = t.nur(P([(420, 0), (900, 0), (900, 620), (800, 830), (790, 895), (760, 912), (700, 930), (620, 922), (590, 895), (585, 838), (420, 600)], dx, dy))
+    return t.linie(P([(447, 285), (447, 300), (456, 325), (460, 345)], dx, dy)).strich()
+
+
+@uebung("overhead-cable-triceps-extension", "0193, 0004, 0018")
+def overhead_cable_triceps_extension():
+    x, y = 300, 550
+    a, b = Blatt(), Blatt()
+    a.linie(P([(700, 150), (1100, 1080)], x, y), 7).lege(stand_unten(x, y), arme_kopf(x + 104, y - 250))
+    k = P([(630, 120)], x, y)[0]
+    b.linie([k, P([(1100, 1080)], x, y)[0]], 7)
+    for h in ((490, -60), (770, -92)):
+        b.rohr(k, P([h], x, y)[0], 20)
+    b.ellipse(k, 16, 16).lege(stand_unten(x, y), arme_hoch(x, y))
+    return a, b
+
+
+# --- Klimmzuege: 0091 von vorn, 0087 von hinten
+def scheibe(b, m, r):
+    """Hantelscheibe von vorn."""
+    b.ellipse(m, r, r).ellipse(m, r * .8, r * .8, 0, 6).ellipse(m, r * .2, r * .2)
+
+
+@uebung("weighted-pull-up", "0091")
+def weighted_pull_up():
+    o = []
+    for name, dy, bund, m in (("0091S", 0, [(478, 748), (570, 766), (682, 744)], (575, 1010)), ("0091F", 53, [(386, 522), (480, 538), (585, 512)], (478, 790))):
+        x, y = 300 + (0 if dy == 0 else 82), 100 - dy
+        b = Blatt()
+        b.lege(lade(name, .5, x, y).strich())
+        g = P(bund, x, y)
+        # Guertel, zwei Kettenstraenge, Scheibe vor den Oberschenkeln
+        b.decke(np.vstack([kurve([(a, c - 4) for a, c in g]), kurve([(a, c + 44) for a, c in g])[::-1]]))
+        b.linie([(a, c - 4) for a, c in g]).linie([(a, c + 44) for a, c in g])
+        b.linie([(g[0][0], g[0][1] - 4), (g[0][0] - 3, g[0][1] + 44)]).linie([(g[2][0], g[2][1] - 4), (g[2][0] + 4, g[2][1] + 44)])
+        mx, my = P([m], x, y)[0]
+        for v in (-1, 1):
+            p, q = np.array([g[1][0] + 75 * v, g[1][1] + 38.0]), np.array([mx, my - 25.0])
+            n = 9
+            w = np.degrees(np.arctan2(*(q - p)[::-1]))
+            for i in range(n):
+                b.ellipse(p + (q - p) * (i + .5) / n, np.hypot(*(q - p)) / n * .62, 7, w, 5)
+        scheibe(b, (mx, my), 105)
+        for v in (-1, 1):
+            p, q = np.array([g[1][0] + 75 * v, g[1][1] + 38.0]), np.array([mx, my - 14.0])
+            b.linie([p + (q - p) * .56, q], 7)
+        o.append(b)
+    return o
+
+
+@uebung("band-assisted-pull-up", "0091")
+def band_assisted_pull_up():
+    o = []
+    for name, dy, oben, knie in (("0091S", 0, (690, 84), (655, 1165)), ("0091F", 53, (608, 137), (590, 926))):
+        x, y = 300 + (0 if dy == 0 else 82), 100 - dy
+        b = Blatt()
+        k = lade(name, .5, x, y).strich()
+        b.lege(k)
+        (ax, ay), (kx, ky) = P([oben, knie], x, y)
+        # Band: um die Stange gelegt, unten um das Knie
+        l, r = [(ax - 13, ay - 20), (kx - 62, ky - 90)], [(ax + 13, ay - 20), (kx + 40, ky - 105)]
+        m = (ax, ay + 70)
+        b.decke([(ax - 13, ay - 20), (ax + 13, ay - 20), (ax + 13, ay + 70), (ax - 13, ay + 70)])
+        b.rundeck([(ax - 15, ay - 26), (ax + 15, ay - 26), (ax + 15, ay + 60), (ax - 15, ay + 60)], 10)
+        for v, z in ((-1, (kx - 78, ky - 60)), (1, (kx + 50, ky - 78))):
+            b.rohr((ax + 9 * v, ay + 58), z, 15, 7)
+        b.bogenrohr([(kx - 78, ky - 66), (kx - 58, ky - 8), (kx - 8, ky + 14), (kx + 36, ky - 14), (kx + 50, ky - 84)], 17, 7)
+        o.append(b)
+    return o
+
+
+@uebung("assisted-pull-up-machine", "0087")
+def assisted_pull_up_machine():
+    o = []
+    for name, dx, dy, knie in (("0087S", 0, 0, (505, 1235)), ("0087F", 5, -22, (500, 912))):
+        x, y = 400 + dx, 150 + dy
+        b = Blatt()
+        for sx, oy in ((430, 262), (1240, 128)):              # Saeulen
+            b.rundeck([(sx - 22, 80), (sx + 22, 80), (sx + 22, 1720), (sx - 22, 1720)], 10)
+        b.rohr((408, 1720), (1262, 1720), 40)
+        b.rundeck([(300, 700), (408, 700), (408, 1700), (300, 1700)], 14)   # Gewichtsblock
+        for h in range(1100, 1690, 60):
+            b.linie([(312, h), (396, h)], 7)
+        kx, ky = P([knie], x, y)[0]
+        b.rohr((1218, ky + 70), (kx + 60, ky + 70), 34)
+        b.rundeck([(kx - 120, ky - 10), (kx + 190, ky - 30), (kx + 215, ky + 26), (kx + 205, ky + 62), (kx - 120, ky + 80), (kx - 130, ky + 30)], 18)
+        b.linie([(kx - 122, ky + 36), (kx + 212, ky + 14)], 7)
+        t = lade(name, .5, x, y).strich()
+        b.lege(t)
+        o.append(b)
+    return o
+
+
+def kurzhantel(b, m, w, laenge=150, r=54, breite=46, vorn=True):
+    """Kurzhantel schraeg von der Seite: zwei Scheiben als Ellipsen, w = Richtung der Stange."""
+    e = np.array([np.cos(np.radians(w)), np.sin(np.radians(w))])
+    m = np.array(m, float)
+    b.rohr(m - e * laenge / 2, m + e * laenge / 2, 22)
+    for v in (-1, 1):
+        b.ellipse(m + e * laenge / 2 * v, breite * .62, r, w)
+
+
+@uebung("seated-bent-over-rear-delt-raise", "0035")
+def seated_bent_over_rear_delt_raise():
+    o = []
+    a = Blatt()
+    x, y = 400, 100
+    s = lade("0035S", .5, x, y, ohne=[[(0, 800), (150, 830), (270, 828), (274, 845), (270, 860), (180, 884), (20, 960), (0, 960)],
+                                      [(537, 815), (900, 830), (900, 900), (560, 862), (534, 845)]])
+    s.linie(P([(270, 822), (282, 845), (290, 868)], x, y)).linie(P([(545, 812), (530, 850)], x, y))
+    # Haende hinter den Waden, davor sieht man nur die Scheiben
+    for m in ((252, 806), (560, 800)):
+        for d in (-14, 12):
+            a.ellipse((x + m[0] + d * .5, y + m[1] + d), 58, 74, 0)
+    a.lege(s.strich())
+    b = Blatt()
+    x2, y2 = x - 304, y + 5
+    t = lade("0035F", .5, x2, y2, ohne=[[(86, 312), (130, 312), (180, 342), (235, 338), (262, 368), (340, 372), (340, 395), (480, 575), (488, 598), (478, 625), (440, 640), (320, 560), (60, 420), (80, 395)],
+                                        [(1060, 600), (930, 630), (912, 598), (1080, 470), (1200, 400), (1245, 365), (1300, 305), (1340, 305), (1350, 330), (1350, 385), (1230, 435)]])
+    t.linie(P([(338, 384), (290, 380), (230, 382), (170, 398), (110, 408), (86, 388)], x2, y2)).linie(P([(1175, 351), (1240, 362), (1300, 374), (1345, 386), (1362, 355)], x2, y2))
+    for m in ((98, 318), (1355, 303)):
+        b.ellipse(P([m], x2, y2)[0], 54, 66)
+    b.lege(t.strich())
+    for m in ((122, 394), (1330, 380)):
+        p = P([m], x2, y2)[0]
+        b.ellipse(p, 60, 74)
+    o = [a, b]
+    return o
+
+
+@uebung("bent-over-dumbbell-row", "0026")
+def bent_over_dumbbell_row():
+    x, y = 300, 200
+    q = lambda *p: P(p, x, y)
+    ganz, unten = lade("0026S", .95, x, y), lade("0026F", .95, x, y)
+    # Beine aus dem Bild ohne verdeckende Scheibe, Gesaess aus dem anderen
+    beine = ganz.nur(q((570, 640), (690, 600), (700, 660), (770, 668), (880, 690), (884, 850), (905, 880), (905, 1130), (1000, 1200), (1000, 1340), (400, 1340), (400, 1100), (520, 1000), (520, 700)))
+    beine = beine.ohne(q((884, 660), (910, 660), (910, 830), (886, 812)))
+    beine.dazu(q((600, 640), (900, 560), (900, 800), (720, 800), (690, 760), (560, 790)))
+    po = unten.nur(q((900, 470), (1000, 470), (1000, 760), (890, 835), (872, 825), (900, 740), (870, 735), (870, 700), (925, 600), (930, 520))).dazu(q((800, 520), (920, 490), (970, 600), (880, 800), (780, 760)))
+    a, b = Blatt(), Blatt()
+    for bl, t, f, n in ((a, unten, (455, 862), (702, 962)), (b, ganz, (482, 530), (758, 618))):
+        if bl is b:
+            rumpf = t.nur(q((300, 0), (700, 0), (1000, 300), (1000, 470), (905, 480), (905, 530), (820, 620), (822, 655), (780, 675), (745, 668), (700, 640), (690, 598), (540, 545), (520, 580), (420, 580), (430, 450), (300, 300)))
+            rumpf = rumpf.ohne(q((200, 240), (400, 240), (400, 440), (200, 440)), q((250, 420), (436, 470), (424, 512), (250, 460)), q((536, 512), (700, 566), (694, 603), (532, 548)), q((816, 600), (900, 630), (900, 690), (800, 645), (806, 622)))
+            rumpf.linie(q((533, 535), (524, 556), (512, 572))).linie(q((806, 610), (800, 640), (782, 660))).linie(q((694, 575), (690, 600), (706, 632)))
+            rumpf.linie(q((560, 508), (600, 540), (650, 590), (690, 600)), 7, True)
+        else:
+            rumpf = t.nur(q((300, 0), (700, 0), (1000, 400), (920, 500), (925, 540), (790, 610), (790, 860), (778, 960), (770, 1000), (740, 1016), (690, 1000), (630, 960), (636, 920), (680, 860), (640, 620), (570, 560),
+                            (562, 720), (520, 880), (506, 925), (470, 918), (380, 912), (380, 860), (430, 790), (420, 300), (300, 300)))
+            rumpf = rumpf.ohne(q((200, 770), (396, 832), (384, 862), (200, 800)), q((512, 858), (640, 902), (632, 950), (505, 905)), q((768, 950), (860, 980), (860, 1040), (752, 990), (762, 970)))
+            rumpf.linie(q((512, 868), (516, 890), (505, 912))).linie(q((766, 955), (764, 985), (748, 1000))).linie(q((640, 915), (630, 938), (640, 960)))
+        bl.lege(beine.strich(), po.strich())
+        paare = []
+        for h in (f, n):
+            m = np.array(q(h)[0], float)
+            bl.ellipse(m + (78, -14), 44, 68, -8)
+            paare.append(m + (-78, 14))
+        fern = q((380, 440), (545, 440), (545, 940), (380, 940))
+        bl.lege(rumpf.strich())
+        for m in paare:
+            bl.ellipse(m, 48, 72, -8).muskel([m + (18, -44), m + (28, 0), m + (18, 44)], w=7)
+    return a, b
 
 
 if __name__ == "__main__":
