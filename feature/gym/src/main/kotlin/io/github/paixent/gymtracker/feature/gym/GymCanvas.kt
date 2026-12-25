@@ -10,6 +10,7 @@ import android.view.View
 import android.view.animation.AnimationUtils
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.viewinterop.AndroidView
@@ -138,7 +139,8 @@ internal fun GymCanvas(
     keeper: SceneKeeper, layout: GymLayout, style: RoomStyle, look: Look, accent: Int, training: Training?, music: Music?, mode: SceneMode, selectedId: Long?,
     modifier: Modifier, onEvent: (SceneEvent) -> Unit,
 ) {
-    AndroidView({ GymSceneView(it, keeper) }, modifier) {
+    // Herangezoomt ragt der Raum weit über die Ränder.
+    AndroidView({ GymSceneView(it, keeper) }, modifier.clipToBounds()) {
         keeper.onEvent = onEvent
         keeper.show(layout, style, look, accent, training, music, mode, selectedId)
         it.invalidate()

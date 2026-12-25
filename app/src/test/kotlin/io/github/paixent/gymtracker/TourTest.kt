@@ -1,6 +1,8 @@
 package io.github.paixent.gymtracker
 
 import android.os.Looper
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.test.doubleClick
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -10,6 +12,8 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.pinch
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -167,6 +171,10 @@ open class TourTest {
         tap("Mein Gym")
         waitFor("Laden")
         gymPicture("20-gym")
+        val gym = compose.onNodeWithContentDescription("Dein Gym mit", substring = true)
+        gym.performTouchInput { pinch(center - Offset(40f, 40f), center - Offset(300f, 400f), center + Offset(40f, 40f), center + Offset(300f, 400f)) }
+        gymPicture("20-gym-nah")
+        gym.performTouchInput { doubleClick() }
         tap("Laden")
         picture("21-laden")
         for ((page, name) in listOf("Geräte" to "geraete", "Musik" to "musik", "Fläche" to "flaeche", "Wände" to "waende")) {
