@@ -18,6 +18,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.yield
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -47,6 +48,10 @@ class TrainingSessionTest : DatabaseTest() {
     }
 
     private var job: Job? = null
+
+    /** Läuft vor dem Schließen der Datenbank, sonst scheitert die Session daran und reißt einen späteren Test mit. */
+    @After
+    fun stop() = runBlocking { job?.cancelAndJoin() ?: Unit }
 
     private suspend fun savedPlan(): Plan = RoomPlanRepository(db).save(
         Plan(
