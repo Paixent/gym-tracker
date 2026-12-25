@@ -312,6 +312,14 @@ class Blatt:
         return self
 
 
+def fertig(m):
+    """Haarfeine Reste und einzelne Kruemel entfernen."""
+    g = ndi.binary_opening(np.pad(m, 4), np.hypot(*np.mgrid[-2:3, -2:3]) < 2.3)[4:-4, 4:-4]
+    lab, n = ndi.label(g, np.ones((3, 3)))
+    f = ndi.sum_labels(g, lab, np.arange(n + 1))
+    return g & (f >= 110)[lab]
+
+
 def als_svg(maske, ziel, vorlagen):
     d = []
     f = lambda p: f"{p.x:.0f} {p.y:.0f}"
@@ -891,10 +899,371 @@ def reverse_hyper(n):
     return bl
 
 
+@uebung("hip-thrust-machine", "0098 und 0118")
+def hip_thrust_machine(n):
+    import hip_thrust_zeichnen as H
+
+    ring = [np.array([(r * np.cos(t), r * np.sin(t)) for t in np.linspace(0, 6.28, 40)]) for r in (6, 5)]
+    alt, H.scheiben = H.scheiben, lambda: [(ring, ring[0])] * 2       # Koerper des Hip Thrust, ohne Hantelscheiben
+    try:
+        m = H.zeichnen(H.START if n == 1 else 0)[::2, ::2]
+    finally:
+        H.scheiben = alt
+    bl = Blatt(1600, 1420)
+    bl.m[:m.shape[0], :m.shape[1]] = m
+    # Stange jenseits der fernen Hand entfernen, Oberschenkellinie schliessen
+    N = np.array((852.0, 777.0) if n == 1 else (852.0, 646.0))
+    F = N - (334, 117)
+    if n == 1:
+        bl.loesche([F + (-40, -30), F + (12, -40), F + (118, 0), F + (108, 60), F + (60, 45), F + (-12, 22)])
+        bl.linie([(500, 690), (540, 692), (580, 698), (612, 706), (650, 722)])
+    else:
+        bl.loesche([F + (-40, -40), F + (110, 0), F + (106, 54), F + (60, 50), F + (-40, 30)])
+    bl.v = ndi.binary_fill_holes(bl.m)
+    P = np.array((1430.0, 850.0))
+    # Polster ueber der Huefte
+    r = (N - F) / np.hypot(*(N - F))
+    q = np.array((-r[1], r[0]))
+    a, b = F + r * 195, N - r * 24
+    t = np.linspace(-90, 90, 20)
+    ende = [b + 0.42 * 50 * np.cos(np.radians(w)) * r + 50 * np.sin(np.radians(w)) * q for w in t]
+    kopf = [a - 0.42 * 50 * np.cos(np.radians(w)) * r - 50 * np.sin(np.radians(w)) * q for w in t]
+    bl.form(ende + kopf)
+    bl.ellipse(b, 21, 50, np.degrees(np.arctan2(r[1], r[0])))
+    bl.rohr([N - (10, 0), P], 34)
+    bl.male(faust_seite().setz((0, 78), N + (4, 0), 100 if n == 1 else 82, 0.8))
+    h = Blatt(1600, 1420)
+    h.form([(1405, 640), (1455, 640), (1455, 1190), (1405, 1190)])
+    h.form([(1000, 1190), (1500, 1190), (1500, 1230), (1000, 1230)])
+    h.form([(40, 1090), (420, 1060), (640, 1225), (180, 1275)])
+    h.form([(180, 1275), (640, 1225), (640, 1260), (180, 1310)])
+    h.form([(40, 1090), (180, 1275), (180, 1310), (40, 1125)])
+    h.form([(640, 1232), (1080, 1198), (1080, 1226), (640, 1260)])
+    bl.ellipse(P, 30)
+    return bl.hinter(h)
+
+
+# 0109 (Beckenheben) in Teile zerlegt: S = Huefte unten, F = Huefte oben
+BEIN_NAH = dict(
+    S=[(1048, 312), (1100, 222), (1200, 118), (1262, 76), (1340, 68), (1400, 110), (1452, 480), (1452, 555), (1560, 600), (1665, 600), (1665, 705),
+       (1340, 735), (1305, 690), (1326, 600), (1338, 580), (1318, 470), (1272, 350), (1262, 330), (1220, 458)],
+    F=[(1136, 170), (1220, 118), (1300, 92), (1340, 84), (1450, 80), (1480, 480), (1455, 575), (1560, 610), (1660, 610), (1660, 720), (1340, 750), (1305, 700),
+       (1322, 610), (1312, 480), (1290, 380), (1292, 300), (1240, 372)])
+BEIN_FERN = dict(
+    S=[[(978, 292), (1080, 140), (1200, 20), (1310, 66), (1280, 74), (1258, 78), (1196, 118), (1098, 222), (1052, 290), (1030, 300)],
+       [(1222, 410), (1262, 340), (1274, 360), (1318, 475), (1338, 580), (1324, 602), (1230, 640), (1200, 480)], [(1447, 470), (1550, 470), (1550, 575), (1454, 562)]],
+    F=[[(1106, 130), (1240, 30), (1370, 84), (1300, 92), (1220, 117), (1136, 164), (1124, 150)],
+       [(1240, 365), (1286, 300), (1286, 385), (1310, 480), (1318, 608), (1240, 660), (1200, 500), (1222, 380)], [(1445, 490), (1540, 490), (1540, 585), (1456, 576)]])
+HUEFTE_0109 = dict(S=(1080, 400), F=(1150, 290))
+KNIE_0109 = dict(S=(1330, 130), F=(1390, 150))
+ARM_0109 = [(362, 590), (400, 600), (470, 530), (560, 580), (640, 580), (745, 640), (1000, 650), (1240, 700), (1240, 800), (1130, 815), (780, 800), (430, 740), (370, 660)]
+
+
+def bein_0109(bild, huefte=0, knie=0, fuss=0):
+    """Zugewandtes Bein, um Huefte und Knie gedreht (Grad, gegen die Vorlage)."""
+    saum = dict(S=[(1052, 322), (1072, 306), (1160, 358), (1232, 440), (1205, 466), (1140, 392)],
+                F=[(1140, 192), (1157, 170), (1215, 262), (1250, 350), (1228, 380), (1190, 292)])[bild]
+    t = teil(f"ai:0109-{bild}", BEIN_NAH[bild], weg=BEIN_FERN[bild] + [saum, [(1200, 360), (1245, 222), (1320, 222), (1322, 262), (1290, 300), (1270, 345), (1225, 372)]] if bild == "S" else BEIN_FERN[bild] + [saum, [(1190, 300), (1300, 190), (1400, 190), (1402, 225), (1312, 312), (1302, 385), (1240, 372), (1236, 345), (1285, 290)]], voll=[BEIN_NAH[bild]])
+    return t.kette([((1400, 640), fuss, (0.8, 0.6), 60), (KNIE_0109[bild], knie, (0.96, 0.28), -0.5)]).setz(HUEFTE_0109[bild], HUEFTE_0109[bild], huefte)
+
+
+@uebung("single-leg-glute-bridge", "0109")
+def single_leg_bridge(n):
+    b = "S" if n == 1 else "F"
+    o = (40, 260)
+    bl = Blatt(1800, 1150, o)
+    hose = dict(S=[(880, 420), (1010, 292), (1052, 304), (1215, 450), (1050, 660), (900, 660)], F=[(870, 260), (1100, 130), (1230, 365), (930, 480)])[b]
+    bl.male(teil(f"ai:0109-{b}", weg=BEIN_FERN[b], voll=[BEIN_NAH[b], hose]))
+    if n == 1:
+        bl.linie([(1005, 290), (1030, 296), (1052, 304)])
+    k = Blatt(1800, 1150, o)
+    k.male((bein_0109("S", -52, -22) if n == 1 else bein_0109("F", -78, -12)).schieb(-45, -20))
+    return bl.hinter(k)
+
+
+@uebung("alternating-heel-touch", "0109")
+def heel_touch(n):
+    o = (40, 160)
+    bl = Blatt(1800, 1050, o)
+    um = [((880, 640), 17 * (n - 1), (-1, -0.1), 130)]
+    naeher = [((1400, 640), 0, (0.8, 0.6), 60), (KNIE_0109["S"], 24, (0.96, 0.28), -0.5), ((1080, 480), -13, (0.8, -0.6), 90)]
+    alles = teil("ai:0109-S", weg=[ARM_0109], neu=[[(372, 640), (400, 690), (500, 702), (700, 690), (905, 662), (1000, 672), (1060, 660)]]).kette(naeher).kette(um)
+    bl.male(alles)
+    s0 = np.array([[440.0, 640.0]])
+    s1 = Teil([s0], []).kette(um).L[0][0]
+    return bl.male(teil("ai:0109-S", ARM_0109, voll=[ARM_0109]).setz(s0[0], s1, 5 * (n - 1), 1 if n == 1 else 1.04))
+
+
+@uebung("dead-bug", "0109 und 0105")
+def dead_bug(n):
+    o = (40, 420)
+    bl = Blatt(1900, 1250, o)
+    huefte = lambda w, k: [((1400, 640), -8, (0.8, 0.6), 60), (KNIE_0109["S"], k, (0.96, 0.28), -0.5), ((1010, 520), w, (0.75, -0.65), 100)]
+    alles = teil("ai:0109-S", weg=[ARM_0109] + BEIN_FERN["S"], neu=[[(372, 640), (400, 690), (500, 702), (700, 690), (905, 662), (1000, 672), (1060, 662)],
+                                                                    [(1005, 290), (1030, 296), (1052, 304)]],
+                 voll=[BEIN_NAH["S"], [(880, 420), (1010, 292), (1052, 304), (1215, 450), (1200, 560), (1060, 660), (900, 660)]])
+    bl.male(alles.kette(huefte(-30, -50)))
+    bl.loesche([(1300, 590), (1360, 535), (1440, 480), (1450, 530), (1330, 640)])
+    oben = [(470, 545), (560, 592), (650, 588), (745, 640), (850, 642), (1000, 664)]
+    P = [(362, 590), (400, 600), (466, 536), (560, 580), (650, 576), (750, 628), (850, 630), (1010, 652)] + ARM_0109[7:]
+    arm = teil("ai:0109-S", P, weg=[[(480, 500), (560, 580), (640, 570), (745, 628), (990, 640), (990, 654), (745, 652), (640, 602), (560, 604), (490, 570)]], neu=[oben], voll=[P]).setz((455, 640), (470, 600), -92, 0.92)
+    bl.male(arm)
+    k = Blatt(1900, 1250, o)
+    k.male(arm.schieb(60, -40))
+    if n == 1:
+        k.male(bein_0109("S").kette(huefte(-30, -50)[1:]).schieb(-50, -25))
+    else:
+        # gestrecktes Bein: 0105 um 180 Grad gedreht (Bauchlage wird Rueckenlage)
+        k.male(teil("ai:0105-S", [(60, 350), (60, 280), (170, 200), (205, 140), (250, 143), (310, 180), (380, 190), (450, 178), (550, 218), (640, 192), (630, 345)],
+                    voll=[[(105, 330), (240, 150), (380, 195), (640, 200), (625, 325), (260, 255)]]).setz((640, 260), (1170, 560), 180, 1.2))
+    return bl.hinter(k)
+
+
+def stuetz(bild, w=0, um=(1600, 300), beine="nf"):
+    """0077 (Liegestuetz, F oben, S unten), um die Fuesse gedreht; beine: n = nahes, f = fernes Bein."""
+    return teil(f"ai:0077-{bild}").setz(um, um, w)
+
+
+@uebung("incline-push-up", "0077")
+def incline_push_up(n):
+    o = (190, 300)
+    bl = Blatt(2000, 1650, o)
+    bl.male(stuetz("F" if n == 1 else "S", 14))
+    k = Blatt(2000, 1650, o)
+    p, a, b, t = [np.array(q, float) for q in ((165, 132), (515, 661), (-300, 135), (0, 290))]
+    k.form([p, p + a, p + a + b, p + b])
+    k.form([p + b, p + a + b, p + a + b + t, p + b + t])
+    k.form([p + a, p + a + b, p + a + b + t, p + a + t])
+    return bl.hinter(k)
+
+
+# ------------------------------------------------------------- Mann von der Seite
+# Gliederfigur aus Teilen von 0109 (Kopf, Rumpf, Arm) und 0105 (Hose, Beine). Blick nach rechts.
+# Winkel in Grad gegen die Senkrechte, nach vorn positiv; Fuss: 0 = Sohle waagrecht, + = Zehen unten.
+TAILLE = np.array((165.0, 900.0))
+SCHULTER_M = np.array((60.0, 440.0))
+
+
+def _strecke(p):
+    """Oberschenkel der Bauchlage etwas laenger, dort ist er perspektivisch verkuerzt."""
+    x = p[:, 0]
+    return np.stack([np.where((x > 545) & (x < 760), 545 + (x - 545) * 1.32, np.where(x >= 760, x + 69, x)), p[:, 1]], -1)
+
+
+def m_bein(huefte, knie, fuss, kipp=0, fern=False):
+    P = [(652, 60), (890, 60), (905, 150), (885, 180), (890, 230), (915, 300), (900, 400), (60, 400), (60, 290), (165, 200), (205, 145), (250, 143), (290, 176), (330, 187),
+         (420, 181), (520, 214), (585, 214), (620, 192)]
+    weg = [[(600, 100), (730, 100), (770, 108), (770, 128), (735, 138), (735, 170), (712, 190), (636, 210), (630, 196), (600, 212)],
+           [(172, 308), (166, 322), (205, 318), (240, 290), (246, 268), (205, 286)]]
+    if huefte + kipp > 50:              # Hosenfalten wuerden sich in der Leiste stauen
+        weg += [[(655, 268), (860, 240), (895, 250), (890, 294), (850, 309), (655, 311)]]
+    if fern:
+        P = [(690, 60), (690, 400)] + P[7:]
+    neu = [[(618, 206), (650, 172), (700, 140), (772, 118)], [(150, 312), (175, 300), (215, 276), (245, 256)]]
+    t = teil("ai:0105-S", P, weg=weg, neu=neu, voll=[[(640, 180), (740, 125), (880, 150), (890, 300), (650, 320)]]).um(_strecke)
+    g = [((228, 215), fuss - 42 + knie, (-1, 0), 26), ((540, 262), huefte - knie, (-1, 0), 50), ((772, 225), -huefte - kipp, (-1, 0), 85)]
+    return t.kette(g).setz((964, 225), TAILLE, -90 + kipp, (1.12, 1.3))
+
+
+def m_arm(ober, unter, faust=False, kipp=0):
+    """Liste von Teilen: Arm mit offener Hand oder Faust."""
+    oben = [(470, 545), (560, 592), (650, 588), (745, 640), (850, 642), (1000, 664)]
+    P = [(362, 590), (400, 600), (466, 536), (560, 580), (650, 576), (750, 628), (850, 630), (1010, 652)]
+    weg = [[(480, 500), (560, 580), (640, 570), (745, 628), (990, 640), (990, 654), (745, 652), (640, 602), (560, 604), (490, 570)]]
+    kappe = [(398, 700), (380, 660), (385, 610), (420, 565), (470, 545)]        # Schulter hinten schliessen
+    Q = P[:0] + [(370, 700), (362, 640), (375, 585), (425, 545), (466, 530)] + P[3:]
+    if faust:
+        Q = Q[:-1] + [(1005, 650), (1005, 752), (780, 800), (430, 740)]
+        l = [teil("ai:0109-S", Q, weg=weg, neu=[oben, kappe], voll=[Q]), faust_seite().setz((0, 0), (1000, 702), -90, 1.02)]
+    else:
+        Q = Q + ARM_0109[7:-1]
+        l = [teil("ai:0109-S", Q, weg=weg, neu=[oben, kappe], voll=[Q])]
+    s = SCHULTER_M if not kipp else TAILLE + rot(SCHULTER_M - TAILLE, kipp)
+    return [t.kette([((745, 695), ober - unter, (1, 0.08), 45)]).setz((440, 640), s, 90 - ober) for t in l]
+
+
+def m_rumpf(kipp=0, kopf=0):
+    o = teil("ai:0109-S", [(0, 300), (889, 300), (889, 700), (0, 800)], weg=[ARM_0109], neu=[[(372, 640), (400, 690), (500, 704), (700, 676), (900, 648)]],
+             zu=[[(884, 400), (884, 700)]])
+    if kopf:
+        o = o.kette([((365, 540), kopf, (-1, 0), 40)])
+    return o.setz((700, 700), (0, 700), 90).setz(TAILLE, TAILLE, kipp)
+
+
+def mann(bl, kipp=0, bein=(0, 0, 0), arm=(0, 0), bein2=None, arm2=None, faust=False, kopf=0, ort=(0, 0), versatz=(42, -22), hinten=None, w=1.0):
+    """Zeichnet die Figur auf bl. bein2, arm2 = abgewandte Seite. hinten(blatt) malt Geraet zwischen die Glieder."""
+    ort = np.array(ort, float)
+    m = lambda t, v=(0, 0): t.setz(TAILLE, TAILLE + ort + np.array(v, float), 0, w)
+    if arm2:
+        for t in m_arm(*arm2, faust, kipp):
+            bl.male(m(t, (55, -8)))
+    if bein2:
+        bl.male(m(m_bein(*bein2, kipp, True), versatz))
+    if hinten:
+        hinten(bl)
+    bl.male(m(m_rumpf(kipp, kopf)))
+    bl.male(m(m_bein(*bein, kipp)))
+    for t in m_arm(*arm, faust, kipp):
+        bl.male(m(t))
+    return bl
+
+
+@uebung("wall-sit", "0109 und 0105", 1)
+def wall_sit(n):
+    o = (300, 100)
+    bl = mann(Blatt(1500, 1900, o), 0, (90, 0, 0), (4, 4), (90, 0, 0))
+    k = Blatt(1500, 1900, o)
+    k.linie([(-58, 0), (-58, 1475)]).linie([(-58, 1475), (900, 1475)])
+    return bl.hinter(k)
+
+
+@uebung("captains-chair-leg-raise", "0109, 0105 und 0118")
+def captains_chair(n):
+    o = (450, 40)
+    b = (0, 0, 35) if n == 1 else (86, 84, -50)
+    bl = mann(Blatt(1800, 2200, o), 0, b, (6, 90), b, faust=True)
+    bl.rohr([(-60, 853), (-60, 1010), (-200, 1010)], 26)
+    bl.form([(-70, 835), (330, 835), (330, 890), (-70, 890)])
+    k = Blatt(1800, 2200, o)
+    k.rohr([(385, 870), (385, 640)], 30)
+    k.rohr([(300, 862), (400, 862)], 26)
+    k.form([(-105, 420), (-45, 420), (-45, 1180), (-105, 1180)])
+    k.form([(-190, 330), (-140, 330), (-140, 2060), (-190, 2060)])
+    for y in (560, 1010):
+        k.rohr([(-140, y), (-105, y)], 30)
+    k.form([(-330, 2060), (480, 2060), (480, 2100), (-330, 2100)])
+    return bl.hinter(k)
+
+
+@uebung("mountain-climber", "0077 und 0105")
+def mountain_climber(n):
+    o = (40, 60)
+    bl = Blatt(1850, 1150, o)
+    fern = [[(1060, 40), (1230, 40), (1500, 40), (1560, 60), (1590, 100), (1600, 126), (1520, 146), (1400, 158), (1330, 168), (1250, 168), (1172, 164), (1120, 140)],
+            [(1440, 235), (1505, 240), (1500, 300), (1530, 330), (1540, 370), (1500, 380), (1440, 330)]]
+    bl.male(teil("ai:0077-F", weg=fern if n == 2 else []))
+    if n == 2:
+        k = Blatt(1850, 1150, o)
+        k.male(m_bein(28, -72, 30, 80).setz(TAILLE, (900, 215), 0, 1.0, True))
+        k.loesche([(-40, -60), (1800, -60), (1800, 170), (1190, 175), (1190, 330), (900, 330), (-40, 330)])
+        bl.hinter(k)
+    return bl
+
+
+@uebung("burpee", "0077, 0109 und 0105")
+def burpee(n):
+    if n == 1:
+        return Blatt(1850, 2600, (40, 1560)).male(teil("ai:0077-F"))
+    bl = Blatt(1850, 2600, (700, 600))
+    mann(bl, 0, (4, -12, 50), (188, 184), (-6, -30, 45), (178, 176))
+    for x in (60, 170, 280):
+        bl.linie([(x, 1880), (x, 1950)], 7)
+    return bl
+
+
+def quader(bl, x0, x1, oben, unten, d=(90, -60)):
+    d = np.array(d, float)
+    e = [np.array(q, float) for q in ((x0, oben), (x1, oben), (x1, unten), (x0, unten))]
+    bl.form([e[0], e[1], e[1] + d, e[0] + d])
+    bl.form([e[1], e[1] + d, e[2] + d, e[2]])
+    bl.form(e)
+
+
+@uebung("box-jump", "0109 und 0105")
+def box_jump(n):
+    o = (400, 500)
+    bl = Blatt(2300, 2200, o)
+    if n == 1:
+        mann(bl, 38, (72, -28, 0), (-42, -30), (72, -28, 0), (-36, -22))
+    else:
+        mann(bl, 30, (62, -26, 0), (72, 88), (62, -26, 0), (80, 96), ort=(640, -520))
+    k = Blatt(2300, 2200, o)
+    quader(k, 640, 1160, 1030, 1510)
+    return bl.hinter(k)
+
+
+@uebung("sled-push", "0109, 0105 und 0118")
+def sled_push(n):
+    o = (700, 0)
+    bl = Blatt(2700, 1900, o)
+    a, b = (-16, -58, 42), (56, -8, 0)
+    if n == 2:
+        a, b = b, a
+    mann(bl, 52, a, (84, 84), b, (84, 84), faust=True, kopf=-18)
+    k = Blatt(2700, 1900, o)
+    k.rohr([(1168, 520), (1168, 1600)], 30)
+    k.rohr([(1215, 505), (1215, 1590)], 30)
+    k.ellipse((1500, 1420), 26, 170, 0)
+    for i in range(4):
+        y = 1560 - 44 * i
+        k.form([(1330, y - 40), (1690, y - 40), (1690, y), (1330, y)])
+    k.rohr([(1510, 1388), (1510, 1270)], 30)
+    k.rohr([(1168, 1130), (1420, 1575)], 26)
+    k.form([(1060, 1570), (1760, 1570), (1850, 1500), (1870, 1520), (1780, 1625), (1060, 1625)])
+    return bl.hinter(k)
+
+
+@uebung("air-bike", "0109, 0105 und 0118", 1)
+def air_bike(n):
+    o = (300, 0)
+    bl = Blatt(1700, 2000, o)
+    mann(bl, 12, (78, 6, 0), (38, 82), (40, -14, 10), (60, 88), faust=True)
+    k = Blatt(1700, 2000, o)
+    kurbel = np.array((440.0, 1628.0))
+    k.form([(330, 1665), (530, 1665), (530, 1690), (330, 1690)])
+    k.rohr([kurbel, (420, 1672)], 24)
+    k.rohr([kurbel, (520, 1575)], 24)
+    k.form([(410, 1548), (620, 1548), (620, 1574), (410, 1574)])
+    k.rohr([(682, 600), (670, 1000), (720, 1420)], 28)
+    k.ellipse((716, 1415), 26)
+    k.ellipse(kurbel, 66)
+    k.ellipse(kurbel, 20, strich=7)
+    # Windrad mit Gitter
+    m = np.array((930.0, 1400.0))
+    r = Blatt(1700, 2000, o)
+    r.ellipse(m, 270)
+    r.ellipse(m, 236, strich=7)
+    r.ellipse(m, 52)
+    for w in range(0, 360, 30):
+        e = np.array((np.cos(np.radians(w)), np.sin(np.radians(w))))
+        r.linie([m + 52 * e, m + 236 * e], 7)
+    k.hinter(r)
+    k.rohr([(140, 1240), (170, 1640), (560, 1690), (930, 1690)], 40)
+    k.form([(-20, 1212), (30, 1200), (230, 1205), (310, 1222), (300, 1246), (180, 1262), (0, 1262)])
+    k.rohr([(806, 490), (800, 1000), (880, 1160)], 28)
+    k.rohr([(930, 1160), (930, 860)], 34)
+    k.form([(880, 700), (1010, 740), (980, 880), (850, 840)])
+    for x in (60, 900):
+        k.rohr([(x + 60, 1690 if x > 500 else 1640), (x + 60, 1790)], 34)
+        k.form([(x - 60, 1790), (x + 180, 1790), (x + 180, 1830), (x - 60, 1830)])
+    return bl.hinter(k)
+
+
+@uebung("stairmaster-stepmill", "0109, 0105 und 0118", 1)
+def stairmaster(n):
+    o = (350, 0)
+    bl = Blatt(1700, 2150, o)
+    mann(bl, 10, (66, -8, 0), (30, 75), (-4, -14, 0), (40, 80), faust=True)
+    k = Blatt(1700, 2150, o)
+    d = np.array((70.0, -45.0))
+    xs, ys = [790, 505, 220, -65, -350 + 60], [1360, 1560, 1760, 1960]
+    k.rohr([(612, 640), (612, 850), (700, 950), (840, 960)], 28)
+    k.rohr([(724, 580), (724, 790), (840, 880)], 28)
+    k.form([(700, 330), (880, 380), (850, 560), (670, 510)])
+    k.form([(716, 362), (850, 400), (832, 508), (698, 472)], 7)
+    for i, y in enumerate(ys[:3]):
+        p, q = np.array((xs[i + 1], y), float), np.array((xs[i], y), float)
+        k.form([p, q, q + d, p + d])
+        k.form([p, q, q + (0, 200), p + (0, 200)])
+    k.form([(790, 560), (860, 560), (990, 1360), (990, 1960), (790, 1960)])
+    k.form([(-65, 1960), (1040, 1960), (1040, 2010), (-65, 2010)])
+    return bl.hinter(k)
+
+
 if __name__ == "__main__":
     os.makedirs(EIGEN, exist_ok=True)
     for i in sys.argv[1:] or UEBUNGEN:
         f, quellen, n = UEBUNGEN[i]
         for k in range(1, n + 1):
-            als_svg(f(k).m, os.path.join(EIGEN, f"{i}_{k}.svg"), quellen)
+            als_svg(fertig(f(k).m), os.path.join(EIGEN, f"{i}_{k}.svg"), quellen)
         print(i)
