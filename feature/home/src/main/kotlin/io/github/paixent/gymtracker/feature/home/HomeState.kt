@@ -1,6 +1,7 @@
 package io.github.paixent.gymtracker.feature.home
 
 import io.github.paixent.gymtracker.core.data.History
+import io.github.paixent.gymtracker.core.model.ActivitySums
 import io.github.paixent.gymtracker.core.model.DayState
 import io.github.paixent.gymtracker.core.model.DueIntake
 import io.github.paixent.gymtracker.core.model.Exercise
@@ -20,6 +21,7 @@ import io.github.paixent.gymtracker.core.model.formatDay
 import io.github.paixent.gymtracker.core.model.intakesOn
 import io.github.paixent.gymtracker.core.model.nextTraining
 import io.github.paixent.gymtracker.core.model.shortDayName
+import io.github.paixent.gymtracker.core.model.sums
 import io.github.paixent.gymtracker.core.model.trainingDays
 import io.github.paixent.gymtracker.core.model.volumeKg
 import io.github.paixent.gymtracker.core.model.weekStart
@@ -52,6 +54,9 @@ data class HomeState(
     val takenAt: Map<IntakeKey, Instant>,
     val hasSupplements: Boolean,
     val streak: Streak,
+    /** Läufe und Ähnliches seit Montag. */
+    val cardio: ActivitySums,
+    val hasCardio: Boolean,
 )
 
 /** Alles, woraus [homeState] die Seite berechnet. */
@@ -82,6 +87,8 @@ fun homeState(input: HomeInput): HomeState = with(input) {
         takenAt = logs.filter { it.taken }.associate { it.key to it.loggedAt },
         hasSupplements = supplements.any { it.endDate == null || today < it.endDate },
         streak = history.streak(today),
+        cardio = history.activities.filter { it.date(history.zone) in today.weekStart()..today }.sums(),
+        hasCardio = history.activities.isNotEmpty(),
     )
 }
 
@@ -91,11 +98,12 @@ private fun HomeInput.weekCells(): List<WeekCell> {
         val date = monday.plusDays(i.toLong())
         val state = history.calendar.stateOf(date, today)
         val due = if (date >= today) plan?.dueOn(date, today) else null
-        val open = state == DayState.REST && date == today || state == DayState.FUTURE
+        val open = (state == DayState.REST || state == DayState.ACTIVE) && date == today || state == DayState.FUTURE
         val text = if (open && due != null) due.day?.let { shortDayName(it.name) } ?: "Pause" else null
         val spoken = when {
             text != null -> due?.day?.name ?: "Pause"
             state == DayState.SICK -> "krank"
+            state == DayState.ACTIVE -> "Ausdauer"
             state == DayState.REST || state == DayState.FUTURE -> "kein Training"
             else -> "Training"
         }

@@ -42,6 +42,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
@@ -55,6 +56,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.paixent.gymtracker.core.data.Rest
 import io.github.paixent.gymtracker.core.model.Exercise
+import io.github.paixent.gymtracker.core.model.Raise
 import io.github.paixent.gymtracker.core.model.SetField
 import io.github.paixent.gymtracker.core.model.SetKind
 import io.github.paixent.gymtracker.core.model.Workout
@@ -62,7 +64,10 @@ import io.github.paixent.gymtracker.core.model.WorkoutEntry
 import io.github.paixent.gymtracker.core.model.WorkoutSet
 import io.github.paixent.gymtracker.core.model.fields
 import io.github.paixent.gymtracker.core.model.formatTimer
+import io.github.paixent.gymtracker.core.model.formatWeight
+import io.github.paixent.gymtracker.core.model.partners
 import io.github.paixent.gymtracker.core.model.previousSets
+import io.github.paixent.gymtracker.core.model.suggestedRaise
 import io.github.paixent.gymtracker.core.model.text
 import io.github.paixent.gymtracker.core.ui.ButtonSize
 import io.github.paixent.gymtracker.core.ui.CheckButton
@@ -90,8 +95,8 @@ import io.github.paixent.gymtracker.core.ui.frame
 import io.github.paixent.gymtracker.core.ui.gymViewModel
 import io.github.paixent.gymtracker.core.ui.lineAbove
 import io.github.paixent.gymtracker.core.ui.lineBelow
-import io.github.paixent.gymtracker.core.ui.outline
 import io.github.paixent.gymtracker.core.ui.name
+import io.github.paixent.gymtracker.core.ui.outline
 import io.github.paixent.gymtracker.core.ui.rememberNow
 import io.github.paixent.gymtracker.core.ui.rememberRestCountdown
 import io.github.paixent.gymtracker.core.ui.screenPadding
@@ -202,8 +207,13 @@ private fun ExerciseStrip(workout: Workout, open: Int, exercises: Map<String, Ex
             val exercise = exercises[entry.exerciseId]
             val done = entry.sets.count { it.done }
             val complete = done == entry.sets.size && done > 0
+            val linked = entry.supersetGroup != null && workout.entries.getOrNull(i + 1)?.supersetGroup == entry.supersetGroup
             Column(
-                Modifier.width(StripItem).tap(shrinkTo = 0.94f) { onOpen(i) }.semantics(mergeDescendants = true) {
+                Modifier.drawBehind {
+                    // Ein Steg zur nächsten Übung im Supersatz.
+                    val thick = 4.dp.toPx()
+                    if (linked) drawRect(colors.accentEdge, Offset(size.width - 1.dp.toPx(), StripItem.toPx() / 2 - thick / 2), Size(StripGap.toPx() + 2.dp.toPx(), thick))
+                }.width(StripItem).tap(shrinkTo = 0.94f) { onOpen(i) }.semantics(mergeDescendants = true) {
                     contentDescription = "${exercise.name}, $done von ${entry.sets.size} Sätzen"
                     if (i == open) stateDescription = "offen"
                 },
@@ -260,6 +270,10 @@ private fun ExercisePage(workout: Workout, index: Int, entry: WorkoutEntry, info
             IconButton(GymIcon.MEHR, "Mehr zu dieser Übung", { viewModel.sheet = TrainingSheet.More }, Modifier.offset(12.dp, (-8).dp))
         }
         Muted(goalText(entry, info))
+        val partners = remember(workout.entries, index, info.exercises) { partnerNames(workout, index, info.exercises) }
+        if (partners.isNotEmpty()) Text("Supersatz mit $partners", Modifier.padding(top = 2.dp), Gym.type.small, Gym.colors.accentText)
+        val raise = remember(entry, info) { info.raiseFor(entry) }
+        if (raise != null) RaiseHint(raise) { viewModel.raise(raise) }
         if (entry.note.isNotEmpty()) Text(entry.note, Modifier.padding(top = 4.dp), Gym.type.small, Gym.colors.accentText)
         Column(
             Modifier.graphicsLayer {
@@ -288,6 +302,23 @@ private fun ExercisePage(workout: Workout, index: Int, entry: WorkoutEntry, info
             Icon(GymIcon.PLUS, size = 20.dp, color = Gym.colors.muted)
             Text("Satz", style = Gym.type.label, color = Gym.colors.muted)
         }
+    }
+}
+
+/** Mit welchen Übungen die an [index] einen Supersatz bildet, sonst leer. */
+internal fun partnerNames(workout: Workout, index: Int, exercises: Map<String, Exercise>): String =
+    workout.entries.partners(index).joinToString(" und ") { exercises[workout.entries[it].exerciseId].name }
+
+internal fun TrainingInfo.raiseFor(entry: WorkoutEntry): Raise? =
+    exercises[entry.exerciseId]?.let { exercise -> suggestedRaise(entry, planDay?.exercises?.find { it.exerciseId == entry.exerciseId }, last[entry.exerciseId].orEmpty(), exercise) }
+
+/** Beim letzten Mal war alles geschafft, also darf es mehr sein. */
+@Composable
+private fun RaiseHint(raise: Raise, onRaise: () -> Unit) {
+    val colors = Gym.colors
+    Row(Modifier.padding(top = 10.dp).fillMaxWidth().frame(colors.surface, colors.line).padding(start = 14.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text("Letztes Mal alles geschafft. Heute ${formatWeight(raise.toKg)} kg?", Modifier.weight(1f).padding(vertical = 8.dp), Gym.type.small)
+        TextButton("Übernehmen", onRaise, spoken = "${formatWeight(raise.toKg)} Kilogramm mit ${raise.reps} Wiederholungen übernehmen")
     }
 }
 
@@ -434,7 +465,7 @@ private fun RestRow(rest: Rest?, viewModel: TrainingViewModel) {
 
 /** Minus, große Zahl zum direkten Eingeben, Plus. */
 @Composable
-private fun ValueSetter(field: SetField, value: String, of: Any, onStep: (Int) -> Unit, onEnter: () -> Unit, modifier: Modifier) {
+internal fun ValueSetter(field: SetField, value: String, of: Any, onStep: (Int) -> Unit, onEnter: () -> Unit, modifier: Modifier) {
     val scope = rememberCoroutineScope()
     val nudge = remember(of) { Animatable(0f) }
     val step = { direction: Int ->

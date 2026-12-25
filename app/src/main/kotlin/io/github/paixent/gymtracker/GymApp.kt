@@ -24,8 +24,10 @@ class GymApp : Application() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     val data by lazy { DataContainer(this) }
 
+    val health by lazy { HealthSync(this, data, visible, scope) }
+
     val services by lazy {
-        AppServices(data, DayWatcher(this).today, MusicWatcher(this).playing, PlaceFinder(data, LocationReader(this))::find, scope)
+        AppServices(data, DayWatcher(this).today, MusicWatcher(this).playing, PlaceFinder(data, LocationReader(this))::find, health, scope)
     }
 
     val bookkeeper by lazy { Bookkeeper(data, services.today, scope) }
@@ -53,6 +55,7 @@ class GymApp : Application() {
         bookkeeper.start()
         restReminder.start()
         supplementReminder.start()
+        health.start()
     }
 }
 

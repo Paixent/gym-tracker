@@ -57,11 +57,16 @@ import io.github.paixent.gymtracker.feature.settings.LookScreen
 import io.github.paixent.gymtracker.feature.settings.SettingsScreen
 import io.github.paixent.gymtracker.feature.stats.AchievementSheet
 import io.github.paixent.gymtracker.feature.stats.AchievementsScreen
+import io.github.paixent.gymtracker.feature.stats.BodyScreen
+import io.github.paixent.gymtracker.feature.stats.CardioScreen
+import io.github.paixent.gymtracker.feature.stats.CardioSheet
+import io.github.paixent.gymtracker.feature.stats.HealthLinkScreen
 import io.github.paixent.gymtracker.feature.stats.HistoryScreen
 import io.github.paixent.gymtracker.feature.stats.MusclesScreen
 import io.github.paixent.gymtracker.feature.stats.PlacesScreen
 import io.github.paixent.gymtracker.feature.stats.StrengthScreen
 import io.github.paixent.gymtracker.feature.supplements.SupplementsScreen
+import io.github.paixent.gymtracker.feature.training.EditWorkoutScreen
 import io.github.paixent.gymtracker.feature.training.SummaryScreen
 import io.github.paixent.gymtracker.feature.training.TrainingScreen
 
@@ -133,10 +138,14 @@ private fun Page(app: GymApp, navigator: Navigator, route: Route) {
                 Route.Exercises -> ExerciseListScreen()
                 Route.Training -> TrainingScreen()
                 is Route.Summary -> SummaryScreen(route.workoutId)
+                is Route.EditWorkout -> EditWorkoutScreen(route.workoutId)
                 Route.Strength -> StrengthScreen()
                 Route.Muscles -> MusclesScreen()
                 Route.Achievements -> AchievementsScreen()
                 Route.Places -> PlacesScreen(face = rememberFigureImage())
+                Route.Cardio -> CardioScreen()
+                Route.HealthLink -> HealthLinkScreen()
+                Route.Body -> BodyScreen()
                 Route.Supplements -> SupplementsScreen()
                 Route.Settings -> SettingsScreen(BuildConfig.VERSION_NAME, app.updates)
                 Route.Look -> LookScreen()
@@ -161,6 +170,7 @@ fun Overlays(navigator: Navigator) {
             when (overlay) {
                 is Overlay.Day -> DaySheet(overlay.epochDay, close)
                 is Overlay.Sick -> SickSheet(overlay.epochDay, overlay.id, close)
+                is Overlay.Cardio -> CardioSheet(overlay.epochDay, overlay.id, close)
                 is Overlay.ExerciseDetail -> ExerciseDetailSheet(overlay.exerciseId, close)
                 is Overlay.PickExercise -> PickExerciseSheet(overlay.target, close)
                 is Overlay.Achievement -> AchievementSheet(overlay.id, close)

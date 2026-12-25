@@ -62,10 +62,15 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun follow(intent: Intent) {
-        if (intent.action == OPEN_TRAINING) wanted.value = Route.Training
+        when (intent.action) {
+            OPEN_TRAINING -> wanted.value = Route.Training
+            // Aus Health Connect heraus: „Warum braucht die App das?“
+            ACTION_SHOW_PERMISSIONS_RATIONALE, Intent.ACTION_VIEW_PERMISSION_USAGE -> wanted.value = Route.HealthLink
+        }
     }
 
     companion object {
+        private const val ACTION_SHOW_PERMISSIONS_RATIONALE = "androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE"
         const val OPEN_TRAINING = "training"
     }
 }

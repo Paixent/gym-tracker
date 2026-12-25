@@ -6,35 +6,45 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.paixent.gymtracker.core.data.Rest
+import io.github.paixent.gymtracker.core.model.AppSettings
 import io.github.paixent.gymtracker.core.model.Exercise
 import io.github.paixent.gymtracker.core.model.GameRules
 import io.github.paixent.gymtracker.core.model.KnownGym
 import io.github.paixent.gymtracker.core.model.Place
 import io.github.paixent.gymtracker.core.model.Plan
 import io.github.paixent.gymtracker.core.model.PlanDay
+import io.github.paixent.gymtracker.core.model.Raise
 import io.github.paixent.gymtracker.core.model.SetField
 import io.github.paixent.gymtracker.core.model.SetKind
 import io.github.paixent.gymtracker.core.model.Workout
 import io.github.paixent.gymtracker.core.model.WorkoutEntry
 import io.github.paixent.gymtracker.core.model.WorkoutSet
 import io.github.paixent.gymtracker.core.model.addSet
+import io.github.paixent.gymtracker.core.model.addWarmUp
+import io.github.paixent.gymtracker.core.model.barFor
 import io.github.paixent.gymtracker.core.model.brokenRecords
 import io.github.paixent.gymtracker.core.model.changeKind
 import io.github.paixent.gymtracker.core.model.changeNote
 import io.github.paixent.gymtracker.core.model.changeRestSeconds
 import io.github.paixent.gymtracker.core.model.day
 import io.github.paixent.gymtracker.core.model.moveEntry
+import io.github.paixent.gymtracker.core.model.nextInSuperset
+import io.github.paixent.gymtracker.core.model.raise
 import io.github.paixent.gymtracker.core.model.removeEntry
 import io.github.paixent.gymtracker.core.model.removeSet
 import io.github.paixent.gymtracker.core.model.setValue
+import io.github.paixent.gymtracker.core.model.superset
 import io.github.paixent.gymtracker.core.model.text
 import io.github.paixent.gymtracker.core.model.tickSet
+import io.github.paixent.gymtracker.core.model.unlink
 import io.github.paixent.gymtracker.core.model.untickSet
 import io.github.paixent.gymtracker.core.model.visitedPlaces
+import io.github.paixent.gymtracker.core.model.withBar
 import io.github.paixent.gymtracker.core.ui.AppServices
 import io.github.paixent.gymtracker.core.ui.FoundPlace
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -49,6 +59,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.time.Duration
 import java.time.Instant
+import kotlin.math.abs
 
 /** Stelle eines Satzes im laufenden Training. */
 data class SetPosition(val entry: Int, val set: Int)
@@ -64,6 +75,7 @@ class TrainingInfo(
     val planDay: PlanDay? = null,
     val places: List<Place> = emptyList(),
     val locate: Boolean = true,
+    val settings: AppSettings = AppSettings(),
 )
 
 sealed interface TrainingSheet {
@@ -72,6 +84,8 @@ sealed interface TrainingSheet {
     data object More : TrainingSheet
     data object Note : TrainingSheet
     data object Order : TrainingSheet
+    data object Superset : TrainingSheet
+    data class Plates(val set: Int) : TrainingSheet
     data object Finish : TrainingSheet
     data object ChoosePlace : TrainingSheet
     data object NewPlace : TrainingSheet
@@ -102,12 +116,12 @@ class TrainingViewModel(private val services: AppServices) : ViewModel() {
         data.history.filterNotNull(),
         session.workout,
         last,
-        combine(data.plans.observeActive(), data.places.observeAll(), data.settings.settings.map { it.locateGym }, ::Triple),
-    ) { history, workout, last, (plan: Plan?, places, locate) ->
+        combine(data.plans.observeActive(), data.places.observeAll(), data.settings.settings, ::Triple),
+    ) { history, workout, last, (plan: Plan?, places, settings) ->
         val records = if (workout == null) emptySet() else
             brokenRecords(workout, history.workouts, history.exercises).mapTo(HashSet()) { SetPosition(it.entryIndex, it.setIndex) }
         val visited = visitedPlaces(history.workouts, places, history.zone).map { it.place }
-        TrainingInfo(history.exercises, last, records, plan?.day(workout?.planDayId), (visited + places).distinctBy { it.id }, locate)
+        TrainingInfo(history.exercises, last, records, plan?.day(workout?.planDayId), (visited + places).distinctBy { it.id }, settings.locateGym, settings)
     }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), TrainingInfo())
 
     private fun exercise(entry: Int): Exercise? = workout.value?.entries?.getOrNull(entry)?.let { info.value.exercises[it.exerciseId] }
@@ -120,11 +134,22 @@ class TrainingViewModel(private val services: AppServices) : ViewModel() {
         selected = null
         if (now.done) return session.edit { it.untickSet(entry, set) }
         session.edit { it.tickSet(entry, set, Instant.now()) }
+        followSuperset(entry)
         viewModelScope.launch(Dispatchers.Default) {
             val history = data.history.value ?: return@launch
             val workout = workout.value ?: return@launch
             brokenRecords(workout, history.workouts, history.exercises).find { it.entryIndex == entry && it.setIndex == set }
                 ?.let { _messages.send("Neuer Rekord: ${it.set.text(history.exercises[it.exerciseId]?.tracking)}") }
+        }
+    }
+
+    /** Im Supersatz geht es gleich mit der nächsten Übung weiter, aber erst, wenn man den Haken gesehen hat. */
+    private fun followSuperset(entry: Int) {
+        if (workout.value?.nextInSuperset(entry) == null) return
+        viewModelScope.launch {
+            delay(SHOW_TICK_MILLIS)
+            // Inzwischen kann der Haken wieder weg oder eine andere Übung offen sein.
+            if (entryIndex.value == entry && selected == null) workout.value?.nextInSuperset(entry)?.let(::openEntry)
         }
     }
 
@@ -166,6 +191,33 @@ class TrainingViewModel(private val services: AppServices) : ViewModel() {
     fun changeRestSeconds(step: Int) {
         val entry = entryIndex.value
         session.edit { it.changeRestSeconds(entry, it.entries[entry].restSeconds + step * 15) }
+    }
+
+    /** Verbindet die offene Übung mit der an [other]. Sie bleibt offen, auch wenn sie dabei ihre Stelle wechselt. */
+    fun superset(other: Int) {
+        val open = entryIndex.value
+        val before = workout.value?.entries?.getOrNull(open) ?: return
+        selected = null
+        session.edit { it.superset(open, other) }
+        val entries = workout.value?.entries.orEmpty()
+        val now = entries.indices.filter { entries[it].exerciseId == before.exerciseId && entries[it].sets == before.sets }.minByOrNull { abs(it - open) }
+        if (now != null) session.openEntry(now)
+    }
+
+    fun unlink() = session.edit { it.unlink(entryIndex.value) }
+
+    fun addWarmUp() {
+        val exercise = exercise(entryIndex.value) ?: return
+        selected = null
+        session.edit { it.addWarmUp(entryIndex.value, exercise) }
+    }
+
+    fun raise(raise: Raise) = session.edit { it.raise(entryIndex.value, raise) }
+
+    /** Ein Tipp ändert die Stange um 2,5 kg. */
+    fun changeBar(step: Int) {
+        val exercise = exercise(entryIndex.value) ?: return
+        viewModelScope.launch { data.settings.update { it.withBar(exercise, it.barFor(exercise) + step * 2.5) } }
     }
 
     fun setNote(note: String) = session.edit { it.changeNote(entryIndex.value, note.trim()) }
@@ -251,6 +303,8 @@ class TrainingViewModel(private val services: AppServices) : ViewModel() {
         }
     }
 }
+
+private const val SHOW_TICK_MILLIS = 420L
 
 /** Der erste offene Satz, -1, wenn alle geschafft sind. */
 internal val WorkoutEntry.firstOpen: Int get() = sets.indexOfFirst { !it.done }

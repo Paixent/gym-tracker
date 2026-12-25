@@ -142,7 +142,7 @@ open class TourTest {
         picture("02-plan")
         tap("Verlauf")
         picture("03-verlauf")
-        for ((card, name) in listOf("Kraft" to "kraft", "Muskeln" to "muskeln", "Erfolge" to "erfolge", "Meine Gyms" to "gyms")) {
+        for ((card, name) in listOf("Kraft" to "kraft", "Muskeln" to "muskeln", "Ausdauer" to "ausdauer", "Körpergewicht" to "gewicht", "Erfolge" to "erfolge", "Meine Gyms" to "gyms")) {
             tap(card)
             picture("03-$name")
             compose.onNodeWithContentDescription("Zurück").performClick()
@@ -163,6 +163,41 @@ open class TourTest {
         compose.onNodeWithContentDescription("Zurück").performClick()
         tap("Datensicherung")
         picture("08-sicherung")
+    }
+
+    @Test
+    fun `Ausdauer und alte Trainings`() {
+        start(demo = true)
+        tap("Verlauf")
+        tap("Ausdauer")
+        waitFor("Kilometer pro Woche")
+        tap("Eintragen")
+        picture("40-lauf-eintragen")
+        back()
+        tap("Strava verbinden")
+        waitFor("Gut zu wissen")
+        picture("41-strava")
+        compose.onNodeWithContentDescription("Zurück").performClick()
+        compose.onNodeWithContentDescription("Zurück").performClick()
+        tap("Körpergewicht")
+        tap("Eintragen")
+        picture("42-gewicht-eintragen")
+        back()
+        compose.onNodeWithContentDescription("Zurück").performClick()
+        compose.onAllNodesWithText("Torso")[0].performScrollTo().performClick()
+        waitFor("Training ändern")
+        picture("43-tag")
+        tap("Training ändern")
+        waitFor("Satz ergänzen")
+        picture("44-training-aendern")
+        compose.onAllNodesWithText("kg ×", substring = true)[0].performClick()
+        waitFor("Fertig")
+        picture("45-satz-aendern")
+    }
+
+    private fun back() {
+        scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+        compose.waitForIdle()
     }
 
     @Test
@@ -200,6 +235,19 @@ open class TourTest {
         tap("Ich bin im Gym")
         waitFor("Satz")
         picture("10-training")
+        compose.onNodeWithContentDescription("Mehr zu dieser Übung").performClick()
+        waitFor("Scheiben ausrechnen")
+        picture("14-mehr")
+        tap("Scheiben ausrechnen")
+        picture("15-scheiben")
+        back()
+        compose.onNodeWithContentDescription("Latzug", substring = true).performClick()
+        waitFor("Übernehmen")
+        picture("16-steigern")
+        compose.onNodeWithContentDescription("Seitheben", substring = true).performScrollTo().performClick()
+        waitFor("Supersatz mit")
+        picture("17-supersatz")
+        compose.onNodeWithContentDescription("Bankdrücken", substring = true).performScrollTo().performClick()
         tap("Satz 1 abhaken")
         picture("11-pause")
         compose.onNodeWithContentDescription("Training kleiner machen").performClick()

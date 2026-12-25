@@ -14,6 +14,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import io.github.paixent.gymtracker.core.data.History
+import io.github.paixent.gymtracker.core.model.Activity
 import io.github.paixent.gymtracker.core.model.DayState
 import io.github.paixent.gymtracker.core.model.Due
 import io.github.paixent.gymtracker.core.model.DueIntake
@@ -36,12 +37,15 @@ import io.github.paixent.gymtracker.core.model.formatTime
 import io.github.paixent.gymtracker.core.model.intakesOn
 import io.github.paixent.gymtracker.core.model.isVisit
 import io.github.paixent.gymtracker.core.model.plural
+import io.github.paixent.gymtracker.core.model.textDe
 import io.github.paixent.gymtracker.core.model.trainingDays
 import io.github.paixent.gymtracker.core.model.volumeKg
 import io.github.paixent.gymtracker.core.model.weekdayName
 import io.github.paixent.gymtracker.core.ui.AppServices
+import io.github.paixent.gymtracker.core.ui.ButtonPair
 import io.github.paixent.gymtracker.core.ui.ButtonSize
 import io.github.paixent.gymtracker.core.ui.CheckButton
+import io.github.paixent.gymtracker.core.ui.ExerciseThumb
 import io.github.paixent.gymtracker.core.ui.Figure
 import io.github.paixent.gymtracker.core.ui.Figures
 import io.github.paixent.gymtracker.core.ui.Gym
@@ -52,6 +56,7 @@ import io.github.paixent.gymtracker.core.ui.LocalNavigator
 import io.github.paixent.gymtracker.core.ui.Muted
 import io.github.paixent.gymtracker.core.ui.Overlay
 import io.github.paixent.gymtracker.core.ui.PlateCell
+import io.github.paixent.gymtracker.core.ui.Route
 import io.github.paixent.gymtracker.core.ui.RowList
 import io.github.paixent.gymtracker.core.ui.Section
 import io.github.paixent.gymtracker.core.ui.Text
@@ -86,6 +91,7 @@ class DayDetails(
     val today: LocalDate,
     val state: DayState,
     val workouts: List<DayWorkout>,
+    val activities: List<Activity>,
     val sick: SickPeriod?,
     /** Was laut Plan ansteht, nur für heute und später. */
     val due: Due?,
@@ -117,6 +123,7 @@ fun dayDetails(
             visit = workout.isVisit(GameRules()),
         )
     },
+    activities = history.activitiesOn(date),
     sick = history.sickOn(date),
     due = if (date >= today) plan?.dueOn(date, today) else null,
     intakes = if (date > today) emptyList() else
@@ -169,14 +176,26 @@ private fun DayContent(day: DayDetails, onTake: (DueIntake) -> Unit) {
             "${formatDay(sick.from)} bis ${formatDay(sick.to)}" + if (note.isEmpty()) "" else ", $note"
         RowList { ListRow("Krank", text, onTap = { navigator.show(Overlay.Sick(sick.from.toEpochDay(), sick.id)) }) }
     }
-    if (day.workouts.isEmpty() && day.sick == null) {
-        if (day.date > day.today) Planned(day) else {
-            Muted(
-                if (day.date == day.today) "Heute hast du noch nicht trainiert." else "Kein Training an diesem Tag.",
-                Modifier.padding(top = 6.dp, bottom = 16.dp),
-                Gym.type.body,
-            )
-            GymButton("Krank eintragen", { navigator.show(Overlay.Sick(day.date.toEpochDay())) }, size = ButtonSize.SMALL)
+    if (day.activities.isNotEmpty()) RowList {
+        for (activity in day.activities) ListRow(
+            activity.kind.nameDe,
+            activity.textDe + if (activity.note.isEmpty()) "" else "\n${activity.note}",
+            onTap = { navigator.show(Overlay.Cardio(day.date.toEpochDay(), activity.id)) },
+            leading = { ExerciseThumb(day.exercises[activity.kind.exerciseId], 48.dp, background = Gym.colors.surfaceHigh) },
+        )
+    }
+    val empty = day.workouts.isEmpty() && day.sick == null
+    if (day.date > day.today) {
+        if (empty) Planned(day)
+    } else {
+        if (empty && day.activities.isEmpty()) Muted(
+            if (day.date == day.today) "Heute hast du noch nicht trainiert." else "Kein Training an diesem Tag.",
+            Modifier.padding(top = 6.dp),
+            Gym.type.body,
+        )
+        ButtonPair(Modifier.padding(top = 16.dp)) {
+            GymButton("Lauf eintragen", { navigator.show(Overlay.Cardio(day.date.toEpochDay())) }, Modifier.weight(1f), size = ButtonSize.SMALL)
+            if (empty) GymButton("Krank eintragen", { navigator.show(Overlay.Sick(day.date.toEpochDay())) }, Modifier.weight(1f), size = ButtonSize.SMALL)
         }
     }
     if (day.intakes.isNotEmpty()) Section("Supplements") {
@@ -193,6 +212,7 @@ private fun DayContent(day: DayDetails, onTake: (DueIntake) -> Unit) {
 
 @Composable
 private fun WorkoutOfDay(item: DayWorkout, day: DayDetails) {
+    val navigator = LocalNavigator.current
     val level = when (day.state) {
         DayState.HARD -> "Schweres"
         DayState.MEDIUM -> "Mittleres"
@@ -214,7 +234,10 @@ private fun WorkoutOfDay(item: DayWorkout, day: DayDetails) {
         Modifier.padding(bottom = 14.dp),
     )
     if (item.records.isNotEmpty()) Text("Rekord bei ${item.records.joinToString(", ")}", Modifier.padding(bottom = 10.dp), Gym.type.small, Gym.colors.accentText)
-    WorkoutList(item.workout, day.exercises, Modifier.padding(bottom = 8.dp))
+    WorkoutList(item.workout, day.exercises)
+    RowList(Modifier.padding(bottom = 8.dp)) {
+        ListRow("Training ändern", "Zahlen verbessern oder alles löschen", onTap = { navigator.open(Route.EditWorkout(item.workout.id)) })
+    }
 }
 
 @Composable

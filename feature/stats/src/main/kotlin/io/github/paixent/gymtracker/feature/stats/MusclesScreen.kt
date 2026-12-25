@@ -144,7 +144,8 @@ fun MusclesScreen(viewModel: MusclesViewModel = gymViewModel { MusclesViewModel(
         }
         Section("Pro Woche") {
             Segmented(listOf(Bars.BESUCHE to "Besuche", Bars.MENGE to "Menge"), state.choice.bars, { bars -> viewModel.choose { it.copy(bars = bars) } })
-            WeekBars(state.weeks, state.goal, state.choice.bars)
+            if (state.choice.bars == Bars.BESUCHE) WeekBars(state.weeks, "Besuche", { "${it.toInt()}" }, state.goal)
+            else WeekBars(state.weeks, "Trainingsmenge", { formatDecimal(it / 1000) + " t" })
         }
         Section("Zahlen") {
             RowList { for ((name, value) in state.facts) ListRow(name, minHeight = 52.dp) { Text(value, style = Gym.type.number) } }
@@ -190,28 +191,27 @@ private fun Modifier.shareOfWidth(share: Float): Modifier = layout { measurable,
     layout(placeable.width, placeable.height) { placeable.place(0, 0) }
 }
 
+/** Zwölf Wochen als Säulen. Mit [goal] steht an jeder die Zahl und eine Linie zeigt das Ziel, sonst nur an der höchsten und der letzten. */
 @Composable
-private fun WeekBars(weeks: List<WeekBar>, goal: Int, bars: Bars) {
+internal fun WeekBars(weeks: List<WeekBar>, name: String, label: (Double) -> String, goal: Int? = null) {
     val colors = Gym.colors
     val measurer = rememberTextMeasurer(32)
     val quiet = Gym.type.tiny.copy(color = colors.muted)
     val strong = Gym.type.tiny.copy(color = colors.text, fontWeight = FontWeight.SemiBold)
-    val visits = bars == Bars.BESUCHE
     val most = weeks.maxOf { it.value }
-    val top = maxOf(1.0, if (visits) maxOf(most, goal.toDouble()) else most)
-    fun label(value: Double) = if (visits) "${value.toInt()}" else formatDecimal(value / 1000) + " t"
-    val spoken = (if (visits) "Besuche" else "Trainingsmenge") + " pro Woche, letzte zwölf Wochen: " + weeks.joinToString(", ") { label(it.value) }
+    val top = maxOf(1.0, maxOf(most, goal?.toDouble() ?: 0.0))
+    val spoken = "$name pro Woche, letzte zwölf Wochen: " + weeks.joinToString(", ") { label(it.value) }
     Spacer(
         Modifier.fillMaxWidth().padding(top = 8.dp).height(168.dp).semantics { contentDescription = spoken }.drawWithCache {
             val floor = size.height - 28.dp.toPx()
             val full = floor - 26.dp.toPx()
             val goalText = measurer.measure("Ziel $goal", quiet)
             // Rechts bleibt Platz für das Ziel, damit es auf keiner Zahl steht.
-            val right = if (visits) size.width - goalText.size.width - 6.dp.toPx() else size.width
+            val right = if (goal != null) size.width - goalText.size.width - 6.dp.toPx() else size.width
             val step = right / weeks.size
             val gap = 3.dp.toPx()
             val values = weeks.mapIndexed { i, week ->
-                val shown = if (visits) week.value > 0 else i == weeks.lastIndex || week.value == most && most > 0
+                val shown = if (goal != null) week.value > 0 else i == weeks.lastIndex || week.value == most && most > 0
                 if (shown) measurer.measure(label(week.value), strong) else null
             }
             val months = weeks.mapIndexedNotNull { i, week ->
@@ -227,7 +227,7 @@ private fun WeekBars(weeks: List<WeekBar>, goal: Int, bars: Bars) {
                     drawRect(if (i == weeks.lastIndex) colors.accentEdge else colors.level2, Offset(x, floor - height), Size(width, height))
                 }
                 drawLine(colors.steel, Offset(0f, floor), Offset(right, floor), 2.dp.toPx())
-                if (visits) {
+                if (goal != null) {
                     val y = floor - (goal / top * full).toFloat()
                     drawLine(colors.line, Offset(0f, y), Offset(right, y), 2.dp.toPx())
                     drawText(goalText, topLeft = Offset(size.width - goalText.size.width, y - goalText.size.height / 2f))

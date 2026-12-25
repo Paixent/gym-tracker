@@ -1,6 +1,7 @@
 package io.github.paixent.gymtracker.feature.plan
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -22,6 +23,7 @@ import io.github.paixent.gymtracker.core.model.Tracking
 import io.github.paixent.gymtracker.core.model.day
 import io.github.paixent.gymtracker.core.model.formatDecimal
 import io.github.paixent.gymtracker.core.model.formatTimer
+import io.github.paixent.gymtracker.core.model.partners
 import io.github.paixent.gymtracker.core.ui.BackHeader
 import io.github.paixent.gymtracker.core.ui.ButtonPair
 import io.github.paixent.gymtracker.core.ui.ButtonSize
@@ -42,6 +44,7 @@ import io.github.paixent.gymtracker.core.ui.RowList
 import io.github.paixent.gymtracker.core.ui.Screen
 import io.github.paixent.gymtracker.core.ui.Section
 import io.github.paixent.gymtracker.core.ui.Stepper
+import io.github.paixent.gymtracker.core.ui.Text
 import io.github.paixent.gymtracker.core.ui.TitleAndSub
 import io.github.paixent.gymtracker.core.ui.gymViewModel
 import io.github.paixent.gymtracker.core.ui.name
@@ -55,6 +58,7 @@ fun PlanDayScreen(planId: Long, dayId: Long, viewModel: PlanViewModel = gymViewM
     val plan = state?.plans?.find { it.id == planId }
     val day = plan?.day(dayId)
     var editing by rememberSaveable { mutableStateOf<Long?>(null) }
+    var linking by rememberSaveable { mutableStateOf(false) }
     var deleting by rememberSaveable { mutableStateOf(false) }
 
     Screen(foot = {
@@ -72,10 +76,14 @@ fun PlanDayScreen(planId: Long, dayId: Long, viewModel: PlanViewModel = gymViewM
         if (plan.days.size > 1) GymButton("Tag löschen", { deleting = true }, Modifier.padding(top = 24.dp), size = ButtonSize.SMALL)
     }
     val planned = day?.exercises?.find { it.id == editing }
-    if (planned != null) PlanExerciseSheet(
+    if (planned != null && linking) SupersetSheet(planned, day, state.exercises, { viewModel.superset(planId, dayId, planned.id, it) }) { linking = false; editing = null }
+    else if (planned != null) PlanExerciseSheet(
         planned,
         state.exercises[planned.exerciseId],
         onEdit = { viewModel.editExercise(planId, dayId, planned.id, it) },
+        partners = partnerNames(day, day.exercises.indexOf(planned), state.exercises),
+        onLink = if (day.exercises.size > 1) ({ linking = true }) else null,
+        onUnlink = { viewModel.unlink(planId, dayId, planned.id) },
         onRemove = { viewModel.removeExercise(planId, dayId, planned.id) },
         onClose = { editing = null },
     )
@@ -102,9 +110,32 @@ private fun ExerciseRows(day: PlanDay, exercises: Map<String, Exercise>, onEdit:
                 Alignment.CenterVertically,
             ) {
                 ExerciseThumb(exercise, 48.dp)
-                TitleAndSub(exercise.name, planned.targetText(exercise?.tracking), Modifier.weight(1f))
+                Column(Modifier.weight(1f)) {
+                    TitleAndSub(exercise.name, planned.targetText(exercise?.tracking))
+                    val partners = partnerNames(day, i, exercises)
+                    if (partners.isNotEmpty()) Text("Supersatz mit $partners", style = Gym.type.small, color = Gym.colors.accentText)
+                }
             }
             if (i > 0) IconButton(GymIcon.HOCH, "${exercise.name} nach oben schieben", { onUp(i) }, size = 22.dp, color = Gym.colors.muted)
+        }
+    }
+}
+
+/** Mit welchen Übungen die an [index] einen Supersatz bildet, sonst leer. */
+private fun partnerNames(day: PlanDay, index: Int, exercises: Map<String, Exercise>): String =
+    day.exercises.partners(index).joinToString(" und ") { exercises[day.exercises[it].exerciseId].name }
+
+@Composable
+private fun SupersetSheet(planned: PlanExercise, day: PlanDay, exercises: Map<String, Exercise>, onChoose: (Long) -> Unit, onClose: () -> Unit) {
+    val partners = day.exercises.partners(day.exercises.indexOf(planned))
+    GymSheet(onClose, "Supersatz", "Womit wechselt ${exercises[planned.exerciseId].name} sich ab? Pause ist erst nach beiden.") {
+        RowList {
+            day.exercises.forEachIndexed { i, other ->
+                if (other.id != planned.id && i !in partners) ListRow(
+                    exercises[other.exerciseId].name, onTap = { onChoose(other.id); onClose() }, arrow = false,
+                    leading = { ExerciseThumb(exercises[other.exerciseId], 48.dp, background = Gym.colors.surfaceHigh) },
+                )
+            }
         }
     }
 }
@@ -130,7 +161,17 @@ internal fun PlanExercise.stepSeconds(step: Int) = copy(seconds = ((seconds ?: D
 internal fun PlanExercise.stepMeters(step: Int) = copy(meters = ((meters ?: DEFAULT_METERS) + step * 100).coerceIn(100, 50_000))
 
 @Composable
-private fun PlanExerciseSheet(planned: PlanExercise, exercise: Exercise?, onEdit: ((PlanExercise) -> PlanExercise) -> Unit, onRemove: () -> Unit, onClose: () -> Unit) {
+private fun PlanExerciseSheet(
+    planned: PlanExercise,
+    exercise: Exercise?,
+    onEdit: ((PlanExercise) -> PlanExercise) -> Unit,
+    /** Namen aus demselben Supersatz, leer ohne. */
+    partners: String,
+    onLink: (() -> Unit)?,
+    onUnlink: () -> Unit,
+    onRemove: () -> Unit,
+    onClose: () -> Unit,
+) {
     var note by rememberSaveable(planned.id) { mutableStateOf(planned.note) }
     GymSheet(
         onClose,
@@ -153,6 +194,8 @@ private fun PlanExerciseSheet(planned: PlanExercise, exercise: Exercise?, onEdit
                 }
             }
             ListRow("Pause") { Stepper(formatTimer(Duration.ofSeconds(planned.restSeconds.toLong())), "Pause", { step -> onEdit { it.stepRest(step) } }, wide = true) }
+            if (partners.isNotEmpty()) ListRow("Supersatz auflösen", "Mit $partners", onTap = onUnlink, arrow = false)
+            else if (onLink != null) ListRow("Supersatz", "Mit einer anderen Übung abwechseln", onTap = onLink)
         }
         GymField(
             note, { text -> note = text; onEdit { it.copy(note = text) } }, "Notiz", Modifier.padding(top = 16.dp),

@@ -13,7 +13,7 @@ internal fun PlanExercise.inGroup(group: Int?) = if (supersetGroup == group) thi
 
 // ---------------------------------------------------------------- Training
 
-/** Macht aus zwei Übungen einen Supersatz. Die zweite rückt dafür direkt hinter die erste oder deren Supersatz. */
+/** Macht aus zwei Übungen einen Supersatz. Die zweite rückt dafür direkt hinter die erste oder deren Supersatz. Gehört nur die zweite schon zu einem, kommt die erste dort dazu. */
 fun Workout.superset(first: Int, second: Int): Workout = copy(entries = entries.joined(first, second, WorkoutEntry::inGroup))
 
 /** Löst die Übung aus ihrem Supersatz. */
@@ -53,6 +53,8 @@ fun List<Groupable>.partners(index: Int): List<Int> {
 
 private fun <T : Groupable> List<T>.joined(first: Int, second: Int, inGroup: T.(Int?) -> T): List<T> {
     if (first !in indices || second !in indices || first == second) return this
+    // Hat nur die zweite schon einen Supersatz, kommt die erste dort dazu.
+    if (this[first].supersetGroup == null && this[second].supersetGroup != null) return joined(second, first, inGroup)
     val group = this[first].supersetGroup ?: freeGroup()
     if (this[second].supersetGroup == group) return this
     val moved = this[second].inGroup(group)

@@ -50,6 +50,7 @@ import java.time.Instant
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.merge
 
 /** Bis hierhin wächst die Schrift mit der Einstellung des Handys mit. */
 private const val MAX_FONT_SCALE = 1.3f
@@ -69,7 +70,11 @@ fun AppFrame(app: GymApp, design: DesignControl, wanted: MutableState<Route?>) {
             Watch(app, navigator)
             AskToNotify(app)
             LaunchedEffect(wanted.value) {
-                if (wanted.value == Route.Training) openTraining(app, navigator)
+                when (val route = wanted.value) {
+                    null -> Unit
+                    Route.Training -> openTraining(app, navigator)
+                    else -> navigator.open(route)
+                }
                 wanted.value = null
             }
             Box(Modifier.fillMaxSize().background(Gym.colors.bg)) {
@@ -131,7 +136,7 @@ private fun Watch(app: GymApp, navigator: Navigator) {
                 if (navigator.pushed.lastOrNull() == Route.Training) navigator.go(Tab.HEUTE)
                 navigator.toast("Dein letztes Training ist von selbst beendet, deine Sätze sind gespeichert")
             }
-            app.bookkeeper.messages.collect {
+            merge(app.bookkeeper.messages, app.health.messages).collect {
                 navigator.toast(it)
                 // Der nächste Hinweis soll diesen nicht gleich verdrängen.
                 delay(TOAST_MILLIS)

@@ -18,8 +18,8 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
 import io.github.paixent.gymtracker.core.model.DayState
 
-/** Zeichen für einen Tag im Kalender: Hantelscheiben von vorne. Größe und Farbe zeigen beide, wie schwer es war. */
-enum class Plate(internal val radius: Float) { LEICHT(10f), MITTEL(14f), SCHWER(18f), RUHETAG(2f), KRANK(10f) }
+/** Zeichen für einen Tag im Kalender: Hantelscheiben von vorne. Größe und Farbe zeigen beide, wie schwer es war. [AKTIV] ist eine Laufbahn von oben. */
+enum class Plate(internal val radius: Float) { LEICHT(10f), MITTEL(14f), SCHWER(18f), RUHETAG(2f), KRANK(10f), AKTIV(11f) }
 
 /** Null für Tage, die noch kommen. */
 fun DayState.toPlate(): Plate? = when (this) {
@@ -27,6 +27,7 @@ fun DayState.toPlate(): Plate? = when (this) {
     DayState.MEDIUM -> Plate.MITTEL
     DayState.HARD -> Plate.SCHWER
     DayState.REST -> Plate.RUHETAG
+    DayState.ACTIVE -> Plate.AKTIV
     DayState.SICK -> Plate.KRANK
     DayState.FUTURE -> null
 }
@@ -54,6 +55,10 @@ fun DrawScope.drawPlate(plate: Plate, colors: GymColors, center: Offset, scale: 
             val arm = 4.5f * unit
             drawLine(colors.muted, center.copy(y = center.y - arm), center.copy(y = center.y + arm), 1.75f * unit, StrokeCap.Round)
             drawLine(colors.muted, center.copy(x = center.x - arm), center.copy(x = center.x + arm), 1.75f * unit, StrokeCap.Round)
+        }
+        Plate.AKTIV -> {
+            val track = Size(20 * unit, 12.5f * unit)
+            drawRoundRect(colors.level2, Offset(center.x - track.width / 2, center.y - track.height / 2), track, CornerRadius(track.height / 2), Stroke(3 * unit))
         }
         else -> {
             val color = if (plate == Plate.LEICHT) colors.level1 else if (plate == Plate.MITTEL) colors.level2 else colors.level3

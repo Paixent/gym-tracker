@@ -43,6 +43,12 @@ sealed interface Route : NavKey {
     @Serializable data object Achievements : Route
     @Serializable data object Places : Route
 
+    /** Ein beendetes Training verbessern. */
+    @Serializable data class EditWorkout(val workoutId: Long) : Route
+    @Serializable data object Cardio : Route
+    @Serializable data object HealthLink : Route
+    @Serializable data object Body : Route
+
     @Serializable data object Supplements : Route
     @Serializable data object Settings : Route
     @Serializable data object Look : Route
@@ -59,6 +65,8 @@ sealed interface Overlay {
 
     /** Ohne [id] ein neuer Eintrag ab [epochDay]. */
     @Serializable data class Sick(val epochDay: Long, val id: Long? = null) : Overlay
+    /** Ohne [id] ein neuer Eintrag für [epochDay]. */
+    @Serializable data class Cardio(val epochDay: Long, val id: Long? = null) : Overlay
     @Serializable data class ExerciseDetail(val exerciseId: String) : Overlay
     @Serializable data class PickExercise(val target: PickTarget) : Overlay
     @Serializable data class Achievement(val id: String) : Overlay

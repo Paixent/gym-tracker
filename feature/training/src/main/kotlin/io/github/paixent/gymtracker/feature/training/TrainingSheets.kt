@@ -29,11 +29,16 @@ import io.github.paixent.gymtracker.core.model.SetField
 import io.github.paixent.gymtracker.core.model.SetKind
 import io.github.paixent.gymtracker.core.model.Workout
 import io.github.paixent.gymtracker.core.model.WorkoutEntry
+import io.github.paixent.gymtracker.core.model.barFor
+import io.github.paixent.gymtracker.core.model.canWarmUp
 import io.github.paixent.gymtracker.core.model.formatTimer
 import io.github.paixent.gymtracker.core.model.plural
+import io.github.paixent.gymtracker.core.model.usesBar
+import io.github.paixent.gymtracker.core.model.warmUpSets
 import io.github.paixent.gymtracker.core.ui.ButtonPair
 import io.github.paixent.gymtracker.core.ui.ButtonSize
 import io.github.paixent.gymtracker.core.ui.ChoiceRow
+import io.github.paixent.gymtracker.core.ui.ExerciseThumb
 import io.github.paixent.gymtracker.core.ui.Gym
 import io.github.paixent.gymtracker.core.ui.GymButton
 import io.github.paixent.gymtracker.core.ui.GymField
@@ -73,7 +78,16 @@ internal fun TrainingSheets(workout: Workout, index: Int, info: TrainingInfo, vi
         TrainingSheet.NewPlace -> NewPlaceSheet(viewModel, close)
         TrainingSheet.Order -> OrderSheet(workout, index, info, viewModel, onAdd, close)
         TrainingSheet.Note -> if (entry != null) NoteSheet(entry, info.exercises[entry.exerciseId].name, viewModel::setNote, close)
-        TrainingSheet.More -> if (entry != null) MoreSheet(entry, index, info, viewModel, close)
+        TrainingSheet.More -> if (entry != null) MoreSheet(workout, entry, index, info, viewModel, close)
+        TrainingSheet.Superset -> if (entry != null) SupersetSheet(workout, index, info, viewModel::superset, close)
+        is TrainingSheet.Plates -> {
+            val exercise = entry?.let { info.exercises[it.exerciseId] }
+            val set = entry?.sets?.getOrNull(sheet.set)
+            if (exercise != null && set != null) PlatesSheet(
+                set.weightKg ?: 0.0, info.settings.barFor(exercise),
+                { viewModel.step(sheet.set, SetField.GEWICHT, it) }, viewModel::changeBar, close,
+            )
+        }
         is TrainingSheet.Kind -> entry?.sets?.getOrNull(sheet.set)?.let { set ->
             GymSheet(close, "Satz ${sheet.set + 1}") {
                 RowList {
@@ -86,22 +100,49 @@ internal fun TrainingSheets(workout: Workout, index: Int, info: TrainingInfo, vi
             }
         }
         is TrainingSheet.Number -> entry?.sets?.getOrNull(sheet.set)?.let { set ->
-            NumberSheet(sheet.field, sheet.field.textOf(set), { viewModel.enter(sheet.set, sheet.field, it) }, close)
+            val exercise = info.exercises[entry.exerciseId]?.takeIf { it.usesBar && sheet.field == SetField.GEWICHT }
+            NumberSheet(
+                sheet.field, sheet.field.textOf(set), { viewModel.enter(sheet.set, sheet.field, it) },
+                about = if (exercise == null) null else { kg -> plateText(kg, info.settings.barFor(exercise)) },
+                onClose = close,
+            )
         }
     }
 }
 
 @Composable
-private fun MoreSheet(entry: WorkoutEntry, index: Int, info: TrainingInfo, viewModel: TrainingViewModel, onClose: () -> Unit) {
+private fun MoreSheet(workout: Workout, entry: WorkoutEntry, index: Int, info: TrainingInfo, viewModel: TrainingViewModel, onClose: () -> Unit) {
     val navigator = LocalNavigator.current
-    GymSheet(onClose, info.exercises[entry.exerciseId].name) {
+    val exercise = info.exercises[entry.exerciseId]
+    val partners = partnerNames(workout, index, info.exercises)
+    GymSheet(onClose, exercise.name) {
         RowList {
             ListRow("Anleitung und Verlauf", onTap = { onClose(); navigator.show(Overlay.ExerciseDetail(entry.exerciseId)) })
             ListRow("Pause nach dem Satz") { Stepper(formatTimer(Duration.ofSeconds(entry.restSeconds.toLong())), "Pause", viewModel::changeRestSeconds, wide = true) }
+            if (partners.isNotEmpty()) ListRow("Supersatz auflösen", "Mit $partners", onTap = { onClose(); viewModel.unlink() }, arrow = false)
+            else if (workout.entries.size > 1) ListRow("Supersatz", "Mit einer anderen Übung abwechseln", onTap = { viewModel.sheet = TrainingSheet.Superset })
+            if (exercise != null && entry.canWarmUp && warmUpSets(entry.sets.first().weightKg ?: 0.0, exercise).isNotEmpty())
+                ListRow("Aufwärmsätze einfügen", "Leichtere Sätze vor dem ersten", onTap = { onClose(); viewModel.addWarmUp() }, arrow = false)
+            if (exercise?.usesBar == true && entry.sets.isNotEmpty()) ListRow("Scheiben ausrechnen", "Was auf jede Seite der Stange kommt", onTap = {
+                viewModel.sheet = TrainingSheet.Plates(viewModel.selected ?: entry.firstOpen.coerceAtLeast(0))
+            })
             ListRow(if (entry.note.isEmpty()) "Notiz schreiben" else "Notiz ändern", onTap = { viewModel.sheet = TrainingSheet.Note })
             ListRow("Gegen eine andere tauschen", onTap = { onClose(); navigator.show(Overlay.PickExercise(PickTarget.ReplaceInTraining(index))) })
             ListRow("Reihenfolge ändern", onTap = { viewModel.sheet = TrainingSheet.Order })
             if (entry.sets.none { it.done }) ListRow("Aus dem Training nehmen", onTap = { onClose(); viewModel.removeEntry(index) })
+        }
+    }
+}
+
+@Composable
+private fun SupersetSheet(workout: Workout, index: Int, info: TrainingInfo, onChoose: (Int) -> Unit, onClose: () -> Unit) {
+    val name = info.exercises[workout.entries[index].exerciseId].name
+    GymSheet(onClose, "Supersatz", "Womit wechselt $name sich ab? Pause ist erst nach beiden.") {
+        RowList {
+            workout.entries.forEachIndexed { i, other ->
+                val exercise = info.exercises[other.exerciseId]
+                if (i != index) ListRow(exercise.name, onTap = { onClose(); onChoose(i) }, arrow = false, leading = { ExerciseThumb(exercise, 48.dp, background = Gym.colors.surfaceHigh) })
+            }
         }
     }
 }
@@ -127,7 +168,7 @@ private fun OrderSheet(workout: Workout, index: Int, info: TrainingInfo, viewMod
                 val done = entry.sets.count { it.done }
                 PlainRow {
                     Box(Modifier.weight(1f).tap(shrinkTo = 0.985f) { onClose(); viewModel.openEntry(i) }.heightIn(min = 48.dp), contentAlignment = Alignment.CenterStart) {
-                        TitleAndSub(name, "$done von ${plural(entry.sets.size, "Satz", "Sätzen")}", titleColor = if (i == index) Gym.colors.accentText else Gym.colors.text)
+                        TitleAndSub(name, (if (entry.supersetGroup != null) "Supersatz, " else "") + "$done von ${plural(entry.sets.size, "Satz", "Sätzen")}", titleColor = if (i == index) Gym.colors.accentText else Gym.colors.text)
                     }
                     if (i > 0) IconButton(GymIcon.HOCH, "$name nach oben schieben", { viewModel.moveUp(i) })
                     if (done == 0) IconButton(GymIcon.EIMER, "$name aus diesem Training nehmen", { viewModel.removeEntry(i) })
@@ -207,8 +248,9 @@ internal fun typed(text: String, key: Char): String = when (key) {
 internal fun parseTyped(text: String): Double? = text.replace(',', '.').toDoubleOrNull()
 
 /** Eigene Tasten statt Tastatur: groß genug für verschwitzte Finger und sofort da. */
+/** [about] erklärt die Zahl, während man tippt. */
 @Composable
-private fun NumberSheet(field: SetField, old: String, onEnter: (Double) -> Unit, onClose: () -> Unit) {
+internal fun NumberSheet(field: SetField, old: String, onEnter: (Double) -> Unit, about: ((Double) -> String)? = null, onClose: () -> Unit) {
     var text by rememberSaveable { mutableStateOf("") }
     val colors = Gym.colors
     GymSheet(onClose, field.nameDe, foot = {
@@ -222,6 +264,7 @@ private fun NumberSheet(field: SetField, old: String, onEnter: (Double) -> Unit,
             TextAlign.Center,
             1,
         )
+        if (about != null) Muted((parseTyped(text) ?: parseTyped(old))?.let(about).orEmpty(), Modifier.fillMaxWidth().padding(bottom = 10.dp), align = TextAlign.Center, maxLines = 1)
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             for (row in listOf("123", "456", "789")) KeyRow { for (digit in row) Key(digit.toString()) { text = typed(text, digit) } }
             KeyRow {

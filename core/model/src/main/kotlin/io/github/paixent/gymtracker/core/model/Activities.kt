@@ -4,6 +4,7 @@ import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
+import kotlin.math.abs
 
 enum class ActivityKind(
     val nameDe: String,
@@ -86,7 +87,16 @@ fun newActivities(found: List<Activity>, known: List<Activity>): List<Activity> 
 
 const val STRAVA = "Strava"
 
+private const val TYPED_WITHIN_HOURS = 12L
+private const val TYPED_DISTANCE_SHARE = 0.1
+
 private fun Activity.isSameAs(other: Activity): Boolean {
+    if (externalId == null && kind == other.kind) {
+        // Von Hand gibt es keine Uhrzeit, der Eintrag steht dann auf Mittag. Tag und Strecke müssen passen.
+        val mine = meters ?: 0
+        val near = Duration.between(startedAt, other.startedAt).abs() <= Duration.ofHours(TYPED_WITHIN_HOURS)
+        if (near && mine > 0 && abs(mine - (other.meters ?: 0)) <= mine * TYPED_DISTANCE_SHARE) return true
+    }
     val start = maxOf(startedAt, other.startedAt)
     val end = minOf(endedAt, other.endedAt)
     if (end <= start) return false

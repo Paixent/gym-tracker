@@ -12,8 +12,12 @@ import io.github.paixent.gymtracker.core.model.PlanMode
 import io.github.paixent.gymtracker.core.model.PlanTemplate
 import io.github.paixent.gymtracker.core.model.cycleAt
 import io.github.paixent.gymtracker.core.model.editCycle
+import io.github.paixent.gymtracker.core.model.moveExercise
 import io.github.paixent.gymtracker.core.model.removeDay
+import io.github.paixent.gymtracker.core.model.removeExercise
 import io.github.paixent.gymtracker.core.model.shiftTo
+import io.github.paixent.gymtracker.core.model.superset
+import io.github.paixent.gymtracker.core.model.unlink
 import io.github.paixent.gymtracker.core.ui.AppServices
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -99,12 +103,16 @@ class PlanViewModel(private val services: AppServices) : ViewModel() {
 
     fun renameDay(planId: Long, dayId: Long, name: String) = editDay(planId, dayId) { it.copy(name = name) }
 
-    fun moveExerciseUp(planId: Long, dayId: Long, index: Int) = editDay(planId, dayId) { day ->
-        if (index in 1..day.exercises.lastIndex) day.copy(exercises = day.exercises.swapped(index - 1, index)) else day
-    }
+    fun moveExerciseUp(planId: Long, dayId: Long, index: Int) = editDay(planId, dayId) { it.moveExercise(index, index - 1) }
 
     fun removeExercise(planId: Long, dayId: Long, exerciseRow: Long) =
-        editDay(planId, dayId) { day -> day.copy(exercises = day.exercises.filter { it.id != exerciseRow }) }
+        editDay(planId, dayId) { day -> day.removeExercise(day.exercises.indexOfFirst { it.id == exerciseRow }) }
+
+    fun superset(planId: Long, dayId: Long, first: Long, second: Long) = editDay(planId, dayId) { day ->
+        day.superset(day.exercises.indexOfFirst { it.id == first }, day.exercises.indexOfFirst { it.id == second })
+    }
+
+    fun unlink(planId: Long, dayId: Long, exerciseRow: Long) = editDay(planId, dayId) { day -> day.unlink(day.exercises.indexOfFirst { it.id == exerciseRow }) }
 
     fun editExercise(planId: Long, dayId: Long, exerciseRow: Long, change: (PlanExercise) -> PlanExercise) =
         editDay(planId, dayId) { day -> day.copy(exercises = day.exercises.map { if (it.id == exerciseRow) change(it) else it }) }

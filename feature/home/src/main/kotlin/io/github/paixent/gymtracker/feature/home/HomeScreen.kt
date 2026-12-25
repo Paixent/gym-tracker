@@ -31,6 +31,7 @@ import io.github.paixent.gymtracker.core.model.PlanDay
 import io.github.paixent.gymtracker.core.model.PlanExercise
 import io.github.paixent.gymtracker.core.model.PlanMode
 import io.github.paixent.gymtracker.core.model.WEEKDAYS_SHORT
+import io.github.paixent.gymtracker.core.model.formatDistance
 import io.github.paixent.gymtracker.core.model.formatTime
 import io.github.paixent.gymtracker.core.model.formatVolume
 import io.github.paixent.gymtracker.core.model.plural
@@ -91,6 +92,7 @@ fun HomeScreen(viewModel: HomeViewModel = gymViewModel { HomeViewModel(it) }) {
             onHealthy = viewModel::healthyAgain,
         )
         Supplements(state, viewModel::take)
+        LinkRow("Ausdauer", cardioText(state)) { navigator.open(Route.Cardio) }
         ThisWeek(state)
     }
     if (choosing) ChooseDaySheet(
@@ -217,6 +219,24 @@ private fun QuietButton(icon: GymIcon, label: String, onTap: () -> Unit, modifie
     }
 }
 
+/** Überschrift, die weiterführt, rechts der Stand. */
+@Composable
+private fun LinkRow(title: String, status: String, onTap: () -> Unit) {
+    Row(Modifier.fillMaxWidth().padding(top = 28.dp).tap(shrinkTo = 0.985f, onTap = onTap).heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
+        SectionTitle(title)
+        Muted(status, Modifier.weight(1f).padding(start = 12.dp), align = TextAlign.End, maxLines = 1)
+        Icon(GymIcon.RECHTS, Modifier.padding(start = 4.dp).offset(x = 4.dp), 20.dp, color = Gym.colors.steel)
+    }
+}
+
+/** „12,4 km diese Woche“ */
+internal fun cardioText(state: HomeState): String = when {
+    !state.hasCardio -> "Eintragen"
+    state.cardio.count == 0 -> "Diese Woche nichts"
+    state.cardio.meters > 0 -> "${formatDistance(state.cardio.meters)} diese Woche"
+    else -> "${state.cardio.count} mal diese Woche"
+}
+
 @Composable
 private fun Supplements(state: HomeState, onTake: (DueIntake) -> Unit) {
     val navigator = LocalNavigator.current
@@ -226,11 +246,7 @@ private fun Supplements(state: HomeState, onTake: (DueIntake) -> Unit) {
         state.intakes.all { it.status == IntakeStatus.GENOMMEN } -> "Alles genommen"
         else -> "${state.intakes.count { it.status == IntakeStatus.GENOMMEN }} von ${state.intakes.size} genommen"
     }
-    Row(Modifier.fillMaxWidth().padding(top = 28.dp).tap(shrinkTo = 0.985f, onTap = open).heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
-        SectionTitle("Supplements")
-        Muted(status, Modifier.weight(1f).padding(start = 12.dp), align = TextAlign.End, maxLines = 1)
-        Icon(GymIcon.RECHTS, Modifier.padding(start = 4.dp).offset(x = 4.dp), 20.dp, color = Gym.colors.steel)
-    }
+    LinkRow("Supplements", status, open)
     if (state.shownIntakes.isNotEmpty()) RowList {
         for (intake in state.shownIntakes) {
             val taken = intake.status == IntakeStatus.GENOMMEN

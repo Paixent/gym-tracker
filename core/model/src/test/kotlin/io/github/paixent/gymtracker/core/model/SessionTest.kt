@@ -273,6 +273,7 @@ class SessionTest {
     fun `a partner leaves its old superset and moves next to the new one`() {
         assertEquals("bench1 run1 squat pull-up plank", five.superset(0, 4).order())
         assertEquals("bench1 squat1 pull-up1 plank run", five.superset(0, 1).superset(2, 3).superset(1, 2).order())
+        assertEquals("Eine dritte kommt dazu", "bench1 squat1 plank1 pull-up run", five.superset(0, 1).superset(3, 0).order())
     }
 
     @Test

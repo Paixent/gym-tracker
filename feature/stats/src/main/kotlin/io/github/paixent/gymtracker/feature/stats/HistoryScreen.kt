@@ -142,6 +142,10 @@ fun HistoryScreen(viewModel: HistoryViewModel = gymViewModel { HistoryViewModel(
             Tile(GymIcon.HANTEL, "Muskeln", "Sätze und Menge") { navigator.open(Route.Muscles) }
         }
         Tiles(Modifier.padding(top = 10.dp)) {
+            Tile(GymIcon.SCHUH, "Ausdauer", "Läufe und Radtouren") { navigator.open(Route.Cardio) }
+            Tile(GymIcon.WAAGE, "Körpergewicht", "Werte und Kurve") { navigator.open(Route.Body) }
+        }
+        Tiles(Modifier.padding(top = 10.dp)) {
             Tile(GymIcon.ORDEN, "Erfolge", "${state.earned} von ${state.achievements}") { navigator.open(Route.Achievements) }
             Tile(GymIcon.ORT, "Meine Gyms", if (state.gyms == 0) "Noch keins" else plural(state.gyms, "Gym", "Gyms")) { navigator.open(Route.Places) }
         }
@@ -253,6 +257,7 @@ private fun spoken(day: CalendarDay, today: LocalDate): String {
         DayState.LIGHT -> "leichtes Training"
         DayState.MEDIUM -> "mittleres Training"
         DayState.HARD -> "schweres Training"
+        DayState.ACTIVE -> "Ausdauer"
         DayState.SICK -> "krank"
         DayState.REST, DayState.FUTURE -> "kein Training"
     }
@@ -273,6 +278,7 @@ private val LEGEND = listOf(
     Triple(Plate.LEICHT, 0.7f, "Leicht"),
     Triple(Plate.MITTEL, 0.7f, "Mittel"),
     Triple(Plate.SCHWER, 0.6f, "Schwer"),
+    Triple(Plate.AKTIV, 0.75f, "Ausdauer"),
     Triple(Plate.KRANK, 0.8f, "Krank"),
 )
 

@@ -1,17 +1,22 @@
 package io.github.paixent.gymtracker
 
 import io.github.paixent.gymtracker.core.data.DataContainer
+import io.github.paixent.gymtracker.core.model.Activity
+import io.github.paixent.gymtracker.core.model.ActivityKind
+import io.github.paixent.gymtracker.core.model.BodyWeight
 import io.github.paixent.gymtracker.core.model.IntakeKey
 import io.github.paixent.gymtracker.core.model.IntakeLog
 import io.github.paixent.gymtracker.core.model.Place
 import io.github.paixent.gymtracker.core.model.Plan
 import io.github.paixent.gymtracker.core.model.PlanDay
 import io.github.paixent.gymtracker.core.model.PlanExercise
+import io.github.paixent.gymtracker.core.model.STRAVA
 import io.github.paixent.gymtracker.core.model.SickPeriod
 import io.github.paixent.gymtracker.core.model.Supplement
 import io.github.paixent.gymtracker.core.model.Workout
 import io.github.paixent.gymtracker.core.model.WorkoutEntry
 import io.github.paixent.gymtracker.core.model.WorkoutSet
+import io.github.paixent.gymtracker.core.model.superset
 import kotlinx.coroutines.flow.first
 import java.time.LocalDate
 import java.time.LocalTime
@@ -39,6 +44,7 @@ private val LIMBS = listOf(
 
 private fun day(id: Long, name: String, moves: List<Move>) =
     PlanDay(id, name, moves.map { PlanExercise(exerciseId = it.id, sets = it.sets, repsMin = it.reps.first, repsMax = it.reps.last, restSeconds = it.rest) })
+        .run { if (name == "Torso") superset(4, 5) else this }
 
 /** Ein halbes Jahr Torso, Limbs, Pause wie in der Simulation. */
 suspend fun DataContainer.fillWithDemo(today: LocalDate) {
@@ -68,7 +74,7 @@ suspend fun DataContainer.fillWithDemo(today: LocalDate) {
                 entries = moves.map { move ->
                     WorkoutEntry(exerciseId = move.id, restSeconds = move.rest, sets = List(move.sets) { i ->
                         val weight = Math.round((move.from + (move.to - move.from) * share) / 2.5) * 2.5
-                        WorkoutSet(weightKg = weight, reps = (move.reps.last - i).coerceAtLeast(move.reps.first), doneAt = start.plusSeconds(60 * minute++))
+                        WorkoutSet(weightKg = weight, reps = if (offset > 150 && move.id == "wide-grip-lat-pulldown") move.reps.last else (move.reps.last - i).coerceAtLeast(move.reps.first), doneAt = start.plusSeconds(60 * minute++))
                     })
                 },
             ),
@@ -79,6 +85,18 @@ suspend fun DataContainer.fillWithDemo(today: LocalDate) {
     for (offset in 1L..60) if (offset % 9 != 0L) {
         val date = today.minusDays(offset)
         supplements.log(IntakeLog(IntakeKey(creatine.id, date, LocalTime.of(8, 0)), true, date.atTime(8, 3).atZone(zone).toInstant()))
+    }
+    for (offset in 0L..170 step 5) {
+        val date = today.minusDays(offset)
+        val far = 4200 + random.nextInt(5000)
+        val strava = offset % 10 == 0L
+        activities.save(
+            Activity(
+                kind = if (offset % 25 == 5L) ActivityKind.RADFAHREN else ActivityKind.LAUFEN, startedAt = date.atTime(7, 15).atZone(zone).toInstant(),
+                seconds = far * (330 + random.nextInt(40)) / 1000, meters = far, externalId = if (strava) "lauf$offset" else null, source = if (strava) STRAVA else null,
+            ),
+        )
+        bodyWeights.save(BodyWeight(date, Math.round((78.0 + offset * 0.018 + random.nextFloat()) * 10) / 10.0))
     }
     // Sonst verdeckt der Hinweis auf die Erfolge jedes Bild.
     finished.first { list -> list != null && list.size > 90 }

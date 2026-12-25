@@ -77,6 +77,9 @@ fun SettingsScreen(version: String, updates: UpdateManager?, viewModel: Settings
                 SwitchRow("Musik mitspielen", "Hörst du Musik, spielt die Anlage in deinem Gym sichtbar mit.", settings.musicInGym) { on -> viewModel.change { it.copy(musicInGym = on) } }
             }
         }
+        Section("Ausdauer") {
+            RowList { ListRow("Strava verbinden", if (settings.healthSync) "Eingeschaltet, neue Läufe kommen von selbst" else "Holt Läufe und Radtouren von selbst", onTap = { navigator.open(Route.HealthLink) }) }
+        }
         Section("App") {
             RowList {
                 ListRow("Datensicherung", if (settings.backupFolder == null) "Noch nicht eingerichtet" else "Nach jedem Training", onTap = { navigator.open(Route.Backup) })

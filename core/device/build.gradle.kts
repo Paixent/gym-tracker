@@ -1,3 +1,7 @@
 plugins { id("gym.android.library") }
 
-dependencies { implementation(libs.core.ktx) }
+dependencies {
+    api(project(":core:model"))
+    implementation(libs.core.ktx)
+    api(libs.health.connect)
+}

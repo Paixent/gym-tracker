@@ -35,6 +35,12 @@ val PlateLoad.textDe: String
 val Exercise.usesBar: Boolean
     get() = tracking == Tracking.GEWICHT_WDH && (equipment == Equipment.LANGHANTEL || equipment == Equipment.SZ_STANGE || equipment == Equipment.SMITH)
 
+/** So schwer ist die leere Stange bei dieser Übung. */
+fun AppSettings.barFor(exercise: Exercise): Double = if (exercise.equipment == Equipment.SZ_STANGE) curlBarKg else barKg
+
+fun AppSettings.withBar(exercise: Exercise, kg: Double): AppSettings =
+    kg.coerceIn(0.0, 50.0).let { if (exercise.equipment == Equipment.SZ_STANGE) copy(curlBarKg = it) else copy(barKg = it) }
+
 // ---------------------------------------------------------------- Aufwärmen
 
 private val WARM_UP = listOf(0.4 to 10, 0.6 to 6, 0.8 to 3)

@@ -41,6 +41,10 @@ class ActivitiesTest {
         assertEquals(listOf(strava), newActivities(listOf(samsung, strava), emptyList()))
         val typed = run()
         assertEquals(emptyList<Activity>(), newActivities(listOf(strava), listOf(typed)))
+        val noon = run(start = "2026-12-24T12:00", meters = 5200)
+        assertEquals("Von Hand am selben Tag mit fast gleicher Strecke", emptyList<Activity>(), newActivities(listOf(strava), listOf(noon)))
+        assertEquals(listOf(strava), newActivities(listOf(strava), listOf(noon.copy(meters = 9000))))
+        assertEquals(listOf(strava), newActivities(listOf(strava), listOf(run(start = "2026-12-23T12:00"))))
     }
 
     @Test

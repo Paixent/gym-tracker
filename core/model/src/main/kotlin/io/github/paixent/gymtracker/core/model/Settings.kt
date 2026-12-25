@@ -52,6 +52,8 @@ data class AppSettings(
     val healthWalks: Boolean = false,
     /** Gewicht der leeren Stange für den Scheibenrechner. */
     val barKg: Double = 20.0,
+    /** Dasselbe für die SZ-Stange. */
+    val curlBarKg: Double = 10.0,
     val updateCheckEnabled: Boolean = true,
     val showFrameMeter: Boolean = false,
 )
