@@ -11,9 +11,11 @@ import androidx.health.connect.client.HealthConnectClient
 import androidx.health.connect.client.PermissionController
 import androidx.health.connect.client.permission.HealthPermission
 import androidx.health.connect.client.records.DistanceRecord
+import androidx.health.connect.client.records.ExerciseSegment
 import androidx.health.connect.client.records.ExerciseSessionRecord
+import androidx.health.connect.client.records.Record
 import androidx.health.connect.client.records.TotalCaloriesBurnedRecord
-import androidx.health.connect.client.request.AggregateRequest
+import androidx.health.connect.client.records.metadata.DataOrigin
 import androidx.health.connect.client.request.ReadRecordsRequest
 import androidx.health.connect.client.time.TimeRangeFilter
 import io.github.paixent.gymtracker.core.model.Activity
@@ -22,8 +24,11 @@ import io.github.paixent.gymtracker.core.model.STRAVA
 import java.io.IOException
 import java.time.Duration
 import java.time.Instant
+import kotlin.reflect.KClass
 
 private const val PROVIDER = "com.google.android.apps.healthdata"
+
+private val PAUSES = setOf(ExerciseSegment.EXERCISE_SEGMENT_TYPE_PAUSE, ExerciseSegment.EXERCISE_SEGMENT_TYPE_REST)
 
 /**
  * Liest Läufe, Radtouren und Ähnliches aus Health Connect. Dort legen Strava, Samsung Health und andere Apps sie ab. Es
@@ -51,34 +56,40 @@ class HealthReader(context: Context) {
         val granted = granted()
         if (exercise !in granted) return null
         return guarded {
-            val found = ArrayList<Activity>()
-            var page: String? = null
-            do {
-                val answer = client.readRecords(ReadRecordsRequest(ExerciseSessionRecord::class, TimeRangeFilter.between(from, to), pageToken = page))
-                for (session in answer.records) session.toActivity(granted)?.let(found::add)
-                page = answer.pageToken
-            } while (page != null)
-            found
+            readAll(ExerciseSessionRecord::class, TimeRangeFilter.between(from, to)).mapNotNull { it.toActivity(granted) }
         }
     }
 
+    private suspend fun <T : Record> readAll(type: KClass<T>, time: TimeRangeFilter, from: Set<DataOrigin> = emptySet()): List<T> {
+        val found = ArrayList<T>()
+        var page: String? = null
+        do {
+            val answer = client.readRecords(ReadRecordsRequest(type, time, from, pageToken = page))
+            found += answer.records
+            page = answer.pageToken
+        } while (page != null)
+        return found
+    }
+
+    /** Was dieselbe App während [session] aufgezeichnet hat. */
+    private suspend fun <T : Record> readDuring(session: ExerciseSessionRecord, type: KClass<T>): List<T> =
+        readAll(type, TimeRangeFilter.between(session.startTime, session.endTime), setOf(session.metadata.dataOrigin))
+
     private suspend fun ExerciseSessionRecord.toActivity(granted: Set<String>): Activity? {
         val kind = kindOf(exerciseType) ?: return null
-        val metrics = buildSet {
-            add(ExerciseSessionRecord.EXERCISE_DURATION_TOTAL)
-            if (distance in granted) add(DistanceRecord.DISTANCE_TOTAL)
-            if (calories in granted) add(TotalCaloriesBurnedRecord.ENERGY_TOTAL)
-        }
-        val sums = client.aggregate(AggregateRequest(metrics, TimeRangeFilter.between(startTime, endTime), setOf(metadata.dataOrigin)))
+        val paused = segments.filter { it.segmentType in PAUSES }.sumOf { Duration.between(it.startTime, it.endTime).seconds }
         val whole = Duration.between(startTime, endTime).seconds
-        val moving = sums[ExerciseSessionRecord.EXERCISE_DURATION_TOTAL]?.seconds?.takeIf { it in 1..whole } ?: whole
+        val moving = (whole - paused).takeIf { it > 0 } ?: whole
         if (moving <= 0) return null
+        // Selbst zusammengezählt: Die Summen von Health Connect lassen Apps weg, die in seiner Rangliste fehlen.
+        val meters = if (distance in granted) readDuring(this, DistanceRecord::class).sumOf { it.distance.inMeters } else 0.0
+        val burned = if (calories in granted) readDuring(this, TotalCaloriesBurnedRecord::class).sumOf { it.energy.inKilocalories } else 0.0
         return Activity(
             kind = kind,
             startedAt = startTime,
             seconds = moving.toInt(),
-            meters = sums[DistanceRecord.DISTANCE_TOTAL]?.inMeters?.let { Math.round(it).toInt() }?.takeIf { it > 0 },
-            calories = sums[TotalCaloriesBurnedRecord.ENERGY_TOTAL]?.inKilocalories?.let { Math.round(it).toInt() }?.takeIf { it > 0 },
+            meters = Math.round(meters).toInt().takeIf { it > 0 },
+            calories = Math.round(burned).toInt().takeIf { it > 0 },
             note = title.orEmpty().trim(),
             externalId = metadata.id,
             source = appName(metadata.dataOrigin.packageName),
