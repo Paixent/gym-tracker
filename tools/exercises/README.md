@@ -34,6 +34,7 @@ python3 kontaktbogen.py       # Bilderbögen zum Ansehen in pruefung/
 | `bilder.py` | Zeichnung laden, Start und Ende ausrichten, zuschneiden, einfärben |
 | `quellen.json` | je Übung: Herkunft des Textes und der verwendeten Zeichnungen |
 | `hip_thrust_zeichnen.py` | erzeugt die Hip-Thrust-Zeichnung in `quellen/eigene/` |
+| `zeichnen_a.py` | setzt 36 weitere Zeichnungen aus Everkinetic-Teilen zusammen, Vorlagen je Übung in `@uebung(...)` und als Kommentar im SVG |
 
 Die `id` einer Übung entsteht aus dem englischen Namen. Wer `nameEn` ändert, ändert die `id` und trennt damit gespeicherte Trainings von der Übung.
 
@@ -52,7 +53,7 @@ Die `id` einer Übung entsteht aus dem englischen Namen. Wer `nameEn` ändert, �
 
 **Eigene Texte:** 17 Übungen, in `exercises.json` mit `"source": "OWN"`.
 
-**Änderungen an den Zeichnungen:** weiße Flächen und Krümel entfernt, Linien weiß eingefärbt und vereinheitlicht, Start- und Endbild ausgerichtet und zugeschnitten, Reihenfolge an die Anleitung angepasst. Der Hip Thrust ist aus Teilen der Zeichnungen 0026 und 0098 zusammengesetzt und ergänzt.
+**Änderungen an den Zeichnungen:** weiße Flächen und Krümel entfernt, Linien weiß eingefärbt und vereinheitlicht, Start- und Endbild ausgerichtet und zugeschnitten, Reihenfolge an die Anleitung angepasst. Der Hip Thrust ist aus Teilen der Zeichnungen 0026 und 0098 zusammengesetzt und ergänzt. 36 weitere Übungen sind mit `zeichnen_a.py` aus Teilen anderer Zeichnungen zusammengesetzt, Geräte, Kabel und Bänder neu gezeichnet.
 
 **Änderungen an den Texten:** ins Deutsche übersetzt und gekürzt, Muskelgruppen verfeinert, offensichtliche Fehler der Vorlage ausgelassen oder berichtigt.
 

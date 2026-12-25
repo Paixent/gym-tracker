@@ -70,7 +70,7 @@ fed:Jumping_Jacks | Hampelmann | Jumping Jack | KG Z p1 | BV > WA SS | kein
 ~ Jumping Jacks; Hampelmänner; jumping jacks
 - Aufrecht stehen, Füße zusammen, Arme seitlich am Körper. // Die Füße zur Seite springen und gleichzeitig die Arme über den Kopf heben. // Zurück springen, die Arme wieder an die Seite, und weich auf den Fußballen landen. // In gleichmäßigem Tempo wiederholen.
 
-fed:Battling_Ropes | Battle Ropes | Battle Ropes | SO Z p2 | SV SS > UA BA BR | kein
+fed:Battling_Ropes | Battle Ropes | Battle Ropes | SO Z p2 | SV SS > UA BA BR | eigen:battle-ropes
 ~ Battle Rope; Battling Ropes; Schwungseile; Seilschwingen; Seile schlagen; battling ropes; battle rope
 - Vor das schwere, in der Mitte verankerte Seil stellen und in jede Hand ein Ende nehmen, die Arme seitlich am Körper. // Einen Arm so schnell wie möglich auf Schulterhöhe heben. // Beim Senken den anderen Arm heben. // Im Wechsel so schnell wie möglich weiter auf und ab schwingen.
 
@@ -126,11 +126,11 @@ own | Spinning | Indoor Cycling | CA Z p2 | BV > BH GE WA | ai1:spinning
 ~ Indoor Cycling; Spinningrad; Spinning Rad; Speedbike; Spinbike; spin bike; spinning bike
 - Sattel und Lenker auf die Körpergröße einstellen und die Füße in den Pedalen sichern. // Gleichmäßig treten. // Den Widerstand am Rad verändern, um die Belastung anzupassen.
 
-own | Seitheben an der Maschine | Machine Lateral Raise | MA G p1 | SS > TZ | kein
+own | Seitheben an der Maschine | Machine Lateral Raise | MA G p1 | SS > TZ | eigen:machine-lateral-raise
 ~ Seitheben Maschine; Seithebemaschine; Schultermaschine seitlich; lateral raise machine; side raise machine
 - Den Sitz so einstellen, dass die Schultern auf Höhe der Drehachse sind. // Die Oberarme oder Unterarme an die Polster legen. // Die Arme gegen die Polster zur Seite heben, bis sie auf Schulterhöhe sind. // Langsam zurück in die Ausgangsposition.
 
-own | Klimmzugmaschine mit Unterstützung | Assisted Pull-Up Machine | MA G p1 | LAT > BI RO | kein
+own | Klimmzugmaschine mit Unterstützung | Assisted Pull-Up Machine | MA G p1 | LAT > BI RO | eigen:assisted-pull-up-machine
 ~ Klimmzüge mit Unterstützung; Klimmzugmaschine; assistierte Klimmzüge Maschine; Klimmzughilfe Maschine; assisted pull up; assisted chin up machine; gravitron
 - Das Gegengewicht einstellen: Je mehr Gewicht gewählt ist, desto mehr Unterstützung gibt die Maschine. // Die Griffe fassen und mit den Knien oder Füßen auf die Plattform gehen. // Den Körper hochziehen, bis das Kinn auf Höhe der Hände ist. // Langsam absenken, bis die Arme gestreckt sind.
 
@@ -146,7 +146,7 @@ own | Hip-Thrust-Maschine | Hip Thrust Machine | MA G p1 | GE > BH | kein
 ~ Hip Thrust Maschine; Glute Drive; Glute Bridge Maschine; Hüftstoß Maschine; glute drive machine; machine hip thrust
 - In die Maschine setzen, den oberen Rücken an das Polster legen und den Gurt oder das Polster über die Hüfte legen. // Die Füße hüftbreit auf die Platte stellen. // Die Hüfte nach oben strecken, bis Oberkörper und Oberschenkel auf einer Linie sind. // Langsam absenken.
 
-own | Rumpfrotation an der Maschine | Torso Rotation Machine | MA G p2 1s | SB > BA | kein
+own | Rumpfrotation an der Maschine | Torso Rotation Machine | MA G p2 1s | SB > BA | eigen:torso-rotation-machine
 ~ Rotationsmaschine; Rumpfdrehen Maschine; Torso Rotation; Seitliche Bauchmuskeln Maschine; rotary torso; torso rotation
 - Die Ausgangsstellung der Maschine zur Seite einstellen und die Polster fixieren. // Aufrecht sitzen oder knien und die Griffe fassen. // Den Rumpf gegen den Widerstand zur anderen Seite drehen. // Langsam zurück in die Ausgangsposition, nach dem Satz die Seite wechseln.
 
