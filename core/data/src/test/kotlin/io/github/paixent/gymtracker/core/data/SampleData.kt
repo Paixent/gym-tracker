@@ -7,6 +7,7 @@ import io.github.paixent.gymtracker.core.data.repository.DataStoreSettingsReposi
 import io.github.paixent.gymtracker.core.data.repository.JsonBackupRepository
 import io.github.paixent.gymtracker.core.data.repository.PhotoFolder
 import io.github.paixent.gymtracker.core.data.repository.RoomAchievementRepository
+import io.github.paixent.gymtracker.core.data.repository.RoomActivityRepository
 import io.github.paixent.gymtracker.core.data.repository.RoomBodyWeightRepository
 import io.github.paixent.gymtracker.core.data.repository.RoomCoinRepository
 import io.github.paixent.gymtracker.core.data.repository.RoomExerciseRepository
@@ -17,6 +18,8 @@ import io.github.paixent.gymtracker.core.data.repository.RoomSickRepository
 import io.github.paixent.gymtracker.core.data.repository.RoomSupplementRepository
 import io.github.paixent.gymtracker.core.data.repository.RoomWeeklyGoalRepository
 import io.github.paixent.gymtracker.core.data.repository.RoomWorkoutRepository
+import io.github.paixent.gymtracker.core.model.Activity
+import io.github.paixent.gymtracker.core.model.ActivityKind
 import io.github.paixent.gymtracker.core.model.AppBackground
 import io.github.paixent.gymtracker.core.model.AppDesign
 import io.github.paixent.gymtracker.core.model.BodyWeight
@@ -76,6 +79,7 @@ internal class Phone(context: Application, val directory: File) {
     val workouts: WorkoutRepository = RoomWorkoutRepository(db)
     val sick: SickRepository = RoomSickRepository(db)
     val bodyWeights: BodyWeightRepository = RoomBodyWeightRepository(db)
+    val activities: ActivityRepository = RoomActivityRepository(db)
     val supplements: SupplementRepository = RoomSupplementRepository(db)
     val weeklyGoals: WeeklyGoalRepository = goals
     val settings = DataStoreSettingsRepository(directory, lazyOf(goals), CoroutineScope(Dispatchers.IO + job)) { today }
@@ -101,6 +105,7 @@ internal class Phone(context: Application, val directory: File) {
         workouts.history(limit = 100).workouts,
         sick.observeAll().first(),
         bodyWeights.observeAll().first(),
+        activities.observeAll().first(),
         supplements.observeAll().first(),
         supplements.observeLogs(LocalDate.of(2000, 1, 1), LocalDate.of(2100, 1, 1)).first(),
         supplements.observeSnoozed().first(),
@@ -161,6 +166,9 @@ internal class Phone(context: Application, val directory: File) {
         workouts.start(Workout(title = "Läuft", startedAt = now, entries = listOf(WorkoutEntry(exerciseId = "squat", sets = listOf(WorkoutSet(reps = 5))))))
         sick.save(SickPeriod(from = today.minusDays(40), to = today.minusDays(35), note = "Grippe"))
         bodyWeights.save(BodyWeight(today, 81.4))
+        activities.save(Activity(kind = ActivityKind.RADFAHREN, startedAt = now, seconds = 3600, meters = 20_000, calories = 500, note = "Feldweg"))
+        activities.import(listOf(Activity(kind = ActivityKind.LAUFEN, startedAt = now.minusSeconds(90_000), seconds = 1800, meters = 5000, externalId = "x1", source = "Strava")))
+            .forEach { activities.delete(it.id) }
         val magnesium = supplements.save(
             Supplement(
                 name = "Magnesium", amount = "2 Kapseln", times = listOf(LocalTime.of(21, 30), LocalTime.of(8, 0)),
@@ -191,6 +199,9 @@ internal class Phone(context: Application, val directory: File) {
                 setupDone = true,
                 musicInGym = false,
                 locateGym = false,
+                healthSync = true,
+                healthWalks = true,
+                barKg = 15.0,
             )
         }
     }

@@ -28,9 +28,9 @@ data class WorkoutEntry(
     val exerciseId: String,
     val sets: List<WorkoutSet> = emptyList(),
     val restSeconds: Int = 120,
-    val supersetGroup: Int? = null,
+    override val supersetGroup: Int? = null,
     val note: String = "",
-)
+) : Groupable
 
 /** Ein Training. [endedAt] ist null, solange es läuft; es gibt höchstens ein laufendes. */
 data class Workout(

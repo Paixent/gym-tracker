@@ -9,6 +9,7 @@ import io.github.paixent.gymtracker.core.data.repository.DataStoreSettingsReposi
 import io.github.paixent.gymtracker.core.data.repository.JsonBackupRepository
 import io.github.paixent.gymtracker.core.data.repository.PhotoFolder
 import io.github.paixent.gymtracker.core.data.repository.RoomAchievementRepository
+import io.github.paixent.gymtracker.core.data.repository.RoomActivityRepository
 import io.github.paixent.gymtracker.core.data.repository.RoomBodyWeightRepository
 import io.github.paixent.gymtracker.core.data.repository.RoomCoinRepository
 import io.github.paixent.gymtracker.core.data.repository.RoomExerciseRepository
@@ -57,6 +58,7 @@ class DataContainer(context: Context) {
     val weeklyGoals: WeeklyGoalRepository get() = goals
     val sick: SickRepository by lazy { RoomSickRepository(database) }
     val bodyWeights: BodyWeightRepository by lazy { RoomBodyWeightRepository(database) }
+    val activities: ActivityRepository by lazy { RoomActivityRepository(database) }
     val supplements: SupplementRepository by lazy { RoomSupplementRepository(database) }
     val coins: CoinRepository by lazy {
         RoomCoinRepository(database, workouts, exercises, sick, goals) { settings.settings.first().weeklyGoal }
@@ -77,11 +79,11 @@ class DataContainer(context: Context) {
     /** Alle Übungen nach Id, auch gelöschte eigene, die noch in Trainings vorkommen. Null, bis sie da sind. */
     val exerciseMap: StateFlow<Map<String, Exercise>?> by lazy { exercises.observeMap().stateIn(scope, SharingStarted.Eagerly, null) }
 
-    /** Trainings, Übungen und Kranktage zusammen, für Kalender, Serie und Statistik. Null, bis alles da ist. */
+    /** Trainings, Läufe, Übungen und Kranktage zusammen, für Kalender, Serie und Statistik. Null, bis alles da ist. */
     val history: StateFlow<History?> by lazy {
         val goalFor = combine(goals.observeAll(), settings.settings.map { it.weeklyGoal }.distinctUntilChanged(), ::WeeklyGoals)
-        combine(finished.filterNotNull(), exerciseMap.filterNotNull(), sick.observeAll(), goalFor) { workouts, exercises, sick, goalFor ->
-            History(workouts, exercises, sick, goalFor, ZoneId.systemDefault())
+        combine(finished.filterNotNull(), exerciseMap.filterNotNull(), sick.observeAll(), goalFor, activities.observeAll()) { workouts, exercises, sick, goalFor, activities ->
+            History(workouts, exercises, sick, goalFor, ZoneId.systemDefault(), activities = activities)
         }.stateIn(scope, SharingStarted.Eagerly, null)
     }
 

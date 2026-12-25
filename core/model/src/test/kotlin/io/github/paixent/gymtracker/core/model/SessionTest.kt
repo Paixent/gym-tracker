@@ -135,7 +135,7 @@ class SessionTest {
         assertEquals(workout, workout.moveEntry(0, 4))
         assertEquals(workout, workout.moveEntry(3, 0))
         assertEquals(workout, workout.removeEntry(2))
-        assertEquals(workout, workout.linkWithNext(0))
+        assertEquals(workout, workout.superset(0, 1))
         assertEquals(workout, workout.replaceExercise(2, SQUAT, emptyMap()))
     }
 
@@ -264,26 +264,54 @@ class SessionTest {
 
     @Test
     fun `linking connects an exercise with the next one`() {
-        assertEquals("bench1 squat1 pull-up plank run", five.linkWithNext(0).order())
-        assertEquals("bench1 squat1 pull-up1 plank run", five.linkWithNext(0).linkWithNext(1).order())
-        assertEquals("bench1 squat1 pull-up plank2 run2", five.linkWithNext(0).linkWithNext(3).order())
+        assertEquals("bench1 squat1 pull-up plank run", five.superset(0, 1).order())
+        assertEquals("bench1 squat1 pull-up1 plank run", five.superset(0, 1).superset(1, 2).order())
+        assertEquals("bench1 squat1 pull-up plank2 run2", five.superset(0, 1).superset(3, 4).order())
     }
 
     @Test
-    fun `linking two supersets makes one`() {
-        assertEquals("bench1 squat1 pull-up1 plank1 run", five.linkWithNext(0).linkWithNext(2).linkWithNext(1).order())
+    fun `a partner leaves its old superset and moves next to the new one`() {
+        assertEquals("bench1 run1 squat pull-up plank", five.superset(0, 4).order())
+        assertEquals("bench1 squat1 pull-up1 plank run", five.superset(0, 1).superset(2, 3).superset(1, 2).order())
+    }
+
+    @Test
+    fun `after a set the next one in the round follows, then the first again`() {
+        val linked = start(plan(BENCH, sets = 2), plan(SQUAT, sets = 2), plan(PULL_UP, sets = 1), plan(PLANK)).superset(0, 1).superset(0, 2)
+        val one = linked.tickSet(0, 0, now)
+        assertEquals(1, one.nextInSuperset(0))
+        val two = one.tickSet(1, 0, now)
+        assertEquals(2, two.nextInSuperset(1))
+        val three = two.tickSet(2, 0, now)
+        assertEquals(0, three.nextInSuperset(2))
+        val four = three.tickSet(0, 1, now)
+        assertEquals(1, four.nextInSuperset(0))
+        assertNull(four.tickSet(1, 1, now).nextInSuperset(1))
+        assertNull(linked.nextInSuperset(3))
+    }
+
+    @Test
+    fun `plans follow the same rules`() {
+        val day = PlanDay(name = "Tag", exercises = listOf(plan(BENCH), plan(SQUAT), plan(PULL_UP)))
+        fun PlanDay.order() = exercises.joinToString(" ") { it.exerciseId + (it.supersetGroup ?: "") }
+        val linked = day.superset(0, 2)
+        assertEquals("bench1 pull-up1 squat", linked.order())
+        assertEquals(listOf(1), linked.exercises.partners(0))
+        assertEquals("pull-up1 bench1 squat", linked.moveExercise(1, 0).order())
+        assertEquals("bench squat", linked.removeExercise(1).order())
+        assertEquals("bench pull-up squat", linked.unlink(1).order())
     }
 
     @Test
     fun `a superset needs two exercises`() {
-        val linked = five.linkWithNext(0)
+        val linked = five.superset(0, 1)
         assertEquals("bench squat pull-up plank run", linked.unlink(0).order())
         assertEquals("squat pull-up plank run", linked.removeEntry(0).order())
     }
 
     @Test
     fun `unlinking in the middle leaves two separate supersets`() {
-        val all = (0..3).fold(five) { workout, i -> workout.linkWithNext(i) }
+        val all = (0..3).fold(five) { workout, i -> workout.superset(i, i + 1) }
         val groups = all.unlink(2).entries.map { it.supersetGroup }
         assertEquals(groups[0], groups[1])
         assertNull(groups[2])
@@ -293,14 +321,14 @@ class SessionTest {
 
     @Test
     fun `moving an exercise out of a superset removes the link`() {
-        assertEquals("squat1 pull-up1 plank bench run", five.linkWithNext(0).linkWithNext(1).moveEntry(0, 3).order())
-        assertEquals("squat pull-up bench plank run", five.linkWithNext(0).moveEntry(0, 2).order())
+        assertEquals("squat1 pull-up1 plank bench run", five.superset(0, 1).superset(1, 2).moveEntry(0, 3).order())
+        assertEquals("squat pull-up bench plank run", five.superset(0, 1).moveEntry(0, 2).order())
     }
 
     @Test
     fun `moving within a superset keeps the link and moving into it joins`() {
-        assertEquals("squat1 bench1 pull-up plank run", five.linkWithNext(0).moveEntry(0, 1).order())
-        assertEquals("bench1 run1 squat1 pull-up plank", five.linkWithNext(0).moveEntry(4, 1).order())
+        assertEquals("squat1 bench1 pull-up plank run", five.superset(0, 1).moveEntry(0, 1).order())
+        assertEquals("bench1 run1 squat1 pull-up plank", five.superset(0, 1).moveEntry(4, 1).order())
     }
 
     // Pausenuhr

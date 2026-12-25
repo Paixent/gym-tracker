@@ -139,7 +139,7 @@ fun Workout.addExercise(exercise: Exercise, lastSets: Map<String, List<WorkoutSe
 }
 
 fun Workout.removeEntry(entryIndex: Int): Workout =
-    if (entryIndex in entries.indices) copy(entries = entries.filterIndexed { i, _ -> i != entryIndex }.withCleanSupersets()) else this
+    if (entryIndex in entries.indices) copy(entries = entries.filterIndexed { i, _ -> i != entryIndex }.withCleanGroups(WorkoutEntry::inGroup)) else this
 
 /**
  * Tauscht die Übung. Schon abgehakte Sätze gehören weiter zur alten Übung, sie bleibt dann mit ihnen stehen und die neue
@@ -157,16 +157,8 @@ fun Workout.replaceExercise(entryIndex: Int, exercise: Exercise, lastSets: Map<S
 }
 
 /** Verschiebt eine Übung an die Position [to]. Landet sie mitten in einem Supersatz, gehört sie dazu. */
-fun Workout.moveEntry(from: Int, to: Int): Workout {
-    if (from !in entries.indices || to !in entries.indices || from == to) return this
-    val list = entries.toMutableList()
-    val entry = list.removeAt(from)
-    val before = list.getOrNull(to - 1)?.supersetGroup
-    val after = list.getOrNull(to)?.supersetGroup
-    val group = if (before != null && before == after) before else entry.supersetGroup.takeIf { it == before || it == after }
-    list.add(to, entry.copy(supersetGroup = group))
-    return copy(entries = list.withCleanSupersets())
-}
+fun Workout.moveEntry(from: Int, to: Int): Workout =
+    if (from !in entries.indices || to !in entries.indices || from == to) this else copy(entries = entries.movedInGroups(from, to, WorkoutEntry::inGroup))
 
 /** Pause nach jedem Satz dieser Übung. */
 fun Workout.changeRestSeconds(entryIndex: Int, seconds: Int): Workout =
@@ -176,45 +168,6 @@ private const val MIN_REST_SECONDS = 15
 private const val MAX_REST_SECONDS = 600
 
 fun Workout.changeNote(entryIndex: Int, note: String): Workout = updateEntry(entryIndex) { it.copy(note = note) }
-
-// ---------------------------------------------------------------- Supersätze
-
-fun Workout.linkWithNext(entryIndex: Int): Workout {
-    val first = entries.getOrNull(entryIndex) ?: return this
-    val second = entries.getOrNull(entryIndex + 1) ?: return this
-    val group = first.supersetGroup ?: second.supersetGroup ?: entries.freeGroup()
-    return copy(
-        entries = entries.mapIndexed { i, entry ->
-            val joins = i == entryIndex || i == entryIndex + 1 || entry.supersetGroup != null && entry.supersetGroup == second.supersetGroup
-            if (joins) entry.copy(supersetGroup = group) else entry
-        },
-    )
-}
-
-/** Löst die Übung aus ihrem Supersatz. */
-fun Workout.unlink(entryIndex: Int): Workout {
-    val changed = updateEntry(entryIndex) { it.copy(supersetGroup = null) }
-    return changed.copy(entries = changed.entries.withCleanSupersets())
-}
-
-private fun List<WorkoutEntry>.freeGroup(): Int = (maxOfOrNull { it.supersetGroup ?: 0 } ?: 0) + 1
-
-/** Ein Supersatz sind mindestens zwei Übungen direkt nacheinander. Zerfällt einer, bekommt der hintere Teil eine neue Zahl. */
-private fun List<WorkoutEntry>.withCleanSupersets(): List<WorkoutEntry> {
-    val result = ArrayList<WorkoutEntry>(size)
-    val used = HashSet<Int>()
-    var free = freeGroup()
-    var start = 0
-    while (start < size) {
-        val group = this[start].supersetGroup
-        var end = start + 1
-        while (group != null && end < size && this[end].supersetGroup == group) end++
-        val kept = if (group == null || end - start < 2) null else if (used.add(group)) group else free++
-        for (i in start until end) result += if (this[i].supersetGroup == kept) this[i] else this[i].copy(supersetGroup = kept)
-        start = end
-    }
-    return result
-}
 
 // ---------------------------------------------------------------- Pausenuhr und Ende
 
@@ -276,7 +229,7 @@ fun Workout.isForgotten(now: Instant, lastInputAt: Instant = lastTickAt): Boolea
 fun Workout.finish(now: Instant): Workout {
     if (!running) return this
     val done = entries.map { entry -> entry.copy(sets = entry.sets.filter { it.done }) }.filter { it.sets.isNotEmpty() }
-    return copy(endedAt = maxOf(now, lastTickAt), entries = done.withCleanSupersets())
+    return copy(endedAt = maxOf(now, lastTickAt), entries = done.withCleanGroups(WorkoutEntry::inGroup))
 }
 
 // ---------------------------------------------------------------- Helfer

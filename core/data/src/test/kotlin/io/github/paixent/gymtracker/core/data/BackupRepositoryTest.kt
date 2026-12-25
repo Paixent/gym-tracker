@@ -181,7 +181,7 @@ class BackupRepositoryTest {
             phone.refuses(content.toByteArray(), BackupException.Reason.NOT_A_BACKUP, why)
         }
         phone.refuses(zip("urlaub.jpg" to byteArrayOf(1)), BackupException.Reason.NOT_A_BACKUP, "Fremdes Zip")
-        phone.refuses(file.edit { it + ("backupVersion" to JsonPrimitive(2)) }, BackupException.Reason.NEWER_VERSION, "Neuere Sicherung")
+        phone.refuses(file.edit { it + ("backupVersion" to JsonPrimitive(3)) }, BackupException.Reason.NEWER_VERSION, "Neuere Sicherung")
         phone.refuses(
             """{"backupVersion":99,"ganz":"anders"}""".toByteArray(),
             BackupException.Reason.NEWER_VERSION,

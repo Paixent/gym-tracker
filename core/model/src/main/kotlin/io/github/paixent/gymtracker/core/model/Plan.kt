@@ -41,9 +41,9 @@ data class PlanExercise(
     val repsMax: Int = 12,
     val restSeconds: Int = 120,
     /** Übungen mit derselben Zahl bilden einen Supersatz. */
-    val supersetGroup: Int? = null,
+    override val supersetGroup: Int? = null,
     val note: String = "",
     /** Geplante Dauer oder Strecke je Satz, statt der Wiederholungen bei Übungen, die danach zählen. */
     val seconds: Int? = null,
     val meters: Int? = null,
-)
+) : Groupable

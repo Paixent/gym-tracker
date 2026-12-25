@@ -3,6 +3,7 @@
 package io.github.paixent.gymtracker.core.data.backup
 
 import io.github.paixent.gymtracker.core.data.db.AchievementRow
+import io.github.paixent.gymtracker.core.data.db.ActivityRow
 import io.github.paixent.gymtracker.core.data.db.BodyWeightRow
 import io.github.paixent.gymtracker.core.data.db.CoinEntryRow
 import io.github.paixent.gymtracker.core.data.db.ExerciseRow
@@ -44,7 +45,7 @@ internal class BackupFile(
     val tables: BackupTables,
 ) {
     companion object {
-        const val VERSION = 1
+        const val VERSION = 2
     }
 }
 
@@ -70,6 +71,8 @@ internal data class BackupTables(
     val gymState: GymStateRow?,
     val achievements: List<AchievementRow>,
     val weeklyGoals: List<WeeklyGoalRow>,
+    /** Seit Version 2 der Sicherung. */
+    val activities: List<ActivityRow> = emptyList(),
 )
 
 /** Wirft [IllegalArgumentException] beim ersten Widerspruch, den die Datenbank ablehnen oder die App falsch rechnen würde. */
@@ -127,6 +130,10 @@ internal fun BackupTables.validate() {
     requireUnique("gymState", gymState?.renovated.orEmpty()) { it }
     requireUnique("achievements", achievements) { it.id }
     requireUnique("weeklyGoals", weeklyGoals) { it.fromWeek }
+
+    requireIds("activities", activities) { it.id }
+    require(activities.all { it.seconds > 0 && (it.meters ?: 0) >= 0 && (it.calories ?: 0) >= 0 }) { "activities: unmöglicher Wert" }
+    requireUnique("activities", activities.filter { it.externalId != null }) { it.externalId }
 }
 
 /** Fotos heißen wie von PhotoFolder vergeben. Ein Pfad darin könnte sonst andere Dateien der App überschreiben. */

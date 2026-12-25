@@ -1,5 +1,6 @@
 package io.github.paixent.gymtracker.core.data
 
+import io.github.paixent.gymtracker.core.model.Activity
 import io.github.paixent.gymtracker.core.model.Exercise
 import io.github.paixent.gymtracker.core.model.GameRules
 import io.github.paixent.gymtracker.core.model.SickPeriod
@@ -21,12 +22,18 @@ class History(
     val goalFor: (weekStart: LocalDate) -> Int,
     val zone: ZoneId,
     private val rules: GameRules = GameRules(),
+    /** Läufe und Ähnliches, das älteste zuerst. */
+    val activities: List<Activity> = emptyList(),
 ) {
-    val calendar: TrainingCalendar by lazy { TrainingCalendar(workouts, sick, exercises, zone, rules) }
+    val calendar: TrainingCalendar by lazy { TrainingCalendar(workouts, sick, exercises, zone, rules, activities) }
     val visitDays: List<LocalDate> by lazy { visitDays(workouts, zone, rules) }
     private val byDay: Map<LocalDate, List<Workout>> by lazy { workouts.groupBy { it.date(zone) } }
 
+    private val activitiesByDay: Map<LocalDate, List<Activity>> by lazy { activities.groupBy { it.date(zone) } }
+
     fun on(date: LocalDate): List<Workout> = byDay[date].orEmpty()
+
+    fun activitiesOn(date: LocalDate): List<Activity> = activitiesByDay[date].orEmpty()
 
     fun sickOn(date: LocalDate): SickPeriod? = sick.find { date in it }
 

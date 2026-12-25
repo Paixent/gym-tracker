@@ -46,6 +46,12 @@ data class AppSettings(
     val locateGym: Boolean = true,
     /** Ordner für die Sicherung, als Text einer content-URI. */
     val backupFolder: String? = null,
+    /** Läufe und Ähnliches von selbst aus Health Connect holen. */
+    val healthSync: Boolean = false,
+    /** Dabei auch Spaziergänge mitnehmen, die viele Handys von selbst aufzeichnen. */
+    val healthWalks: Boolean = false,
+    /** Gewicht der leeren Stange für den Scheibenrechner. */
+    val barKg: Double = 20.0,
     val updateCheckEnabled: Boolean = true,
     val showFrameMeter: Boolean = false,
 )

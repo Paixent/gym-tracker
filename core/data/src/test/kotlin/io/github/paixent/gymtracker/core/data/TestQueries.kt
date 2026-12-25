@@ -8,6 +8,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.plus
 import kotlinx.coroutines.test.TestScope
@@ -33,8 +35,15 @@ internal class Observed<T>(private val values: Channel<T>) {
         withContext(Dispatchers.Default) { withTimeoutOrNull(millis) { values.receive() } != null }
 }
 
+/** Laufende Beobachter. Die Datenbank darf erst schließen, wenn sie wirklich zu Ende sind. */
+internal val observers = java.util.concurrent.ConcurrentLinkedQueue<Job>()
+
+internal suspend fun stopObservers() {
+    while (true) (observers.poll() ?: return).cancelAndJoin()
+}
+
 internal fun <T> TestScope.observe(flow: Flow<T>): Observed<T> {
     val values = Channel<T>(Channel.UNLIMITED)
-    (backgroundScope + Dispatchers.Default).launch { flow.collect(values::send) }
+    observers += (backgroundScope + Dispatchers.Default).launch { flow.collect(values::send) }
     return Observed(values)
 }

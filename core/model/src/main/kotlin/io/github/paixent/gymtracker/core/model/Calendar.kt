@@ -4,7 +4,8 @@ import java.time.LocalDate
 import java.time.YearMonth
 import java.time.ZoneId
 
-enum class DayState { REST, LIGHT, MEDIUM, HARD, SICK, FUTURE }
+/** [ACTIVE] ist ein Tag ohne Training im Gym, aber mit einem Lauf oder Ähnlichem. */
+enum class DayState { REST, ACTIVE, LIGHT, MEDIUM, HARD, SICK, FUTURE }
 
 /** [inMonth] ist false bei Tagen des Nachbarmonats, die nur die erste oder letzte Woche auffüllen. */
 data class CalendarDay(val date: LocalDate, val state: DayState, val inMonth: Boolean)
@@ -35,8 +36,10 @@ class TrainingCalendar(
     private val exercises: Map<String, Exercise>,
     zone: ZoneId,
     private val rules: GameRules = GameRules(),
+    activities: List<Activity> = emptyList(),
 ) {
     private val byDay: Map<LocalDate, List<Workout>> = workouts.filter { it.doneSets > 0 }.groupBy { it.date(zone) }
+    private val activeDays: Set<LocalDate> = activities.mapTo(HashSet()) { it.date(zone) }
 
     fun month(month: YearMonth, today: LocalDate): CalendarMonth {
         val weeks = ArrayList<List<CalendarDay>>(6)
@@ -55,6 +58,7 @@ class TrainingCalendar(
         val workouts = byDay[date]
         return when {
             workouts != null -> intensity(date, workouts)
+            date in activeDays -> DayState.ACTIVE
             sickPeriods.any { date in it } -> DayState.SICK
             date > today -> DayState.FUTURE
             else -> DayState.REST

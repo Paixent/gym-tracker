@@ -195,6 +195,7 @@ internal class JsonBackupRepository(
         gymState = dao.gymState(),
         achievements = dao.achievements(),
         weeklyGoals = dao.weeklyGoals(),
+        activities = dao.activities(),
     )
 
     private suspend fun writeTables(tables: BackupTables) {
@@ -222,6 +223,7 @@ internal class JsonBackupRepository(
         tables.gymState?.let { dao.insertGymState(it) }
         dao.insertAchievements(tables.achievements)
         dao.insertWeeklyGoals(tables.weeklyGoals)
+        dao.insertActivities(tables.activities)
     }
 
     private companion object {
@@ -235,7 +237,7 @@ internal class JsonBackupRepository(
         /** Kinder vor Eltern, sonst löscht SQLite jede Kindzeile einzeln über den Fremdschlüssel. */
         val TABLES = listOf(
             "workout_sets", "workout_entries", "workouts", "places", "plan_exercises", "plan_days", "plans", "exercises", "sick_periods",
-            "body_weights", "intake_logs", "intake_snoozes", "supplements", "coin_entries", "gym_items", "gym_state",
+            "body_weights", "activities", "intake_logs", "intake_snoozes", "supplements", "coin_entries", "gym_items", "gym_state",
             "achievements", "weekly_goals",
         )
 

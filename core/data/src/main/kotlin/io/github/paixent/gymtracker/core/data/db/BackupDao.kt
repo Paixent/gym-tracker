@@ -37,6 +37,9 @@ internal interface BackupDao {
     @Query("SELECT * FROM body_weights ORDER BY date")
     suspend fun bodyWeights(): List<BodyWeightRow>
 
+    @Query("SELECT * FROM activities ORDER BY id")
+    suspend fun activities(): List<ActivityRow>
+
     @Query("SELECT * FROM supplements ORDER BY id")
     suspend fun supplements(): List<SupplementRow>
 
@@ -94,6 +97,9 @@ internal interface BackupDao {
 
     @Insert
     suspend fun insertBodyWeights(rows: List<BodyWeightRow>)
+
+    @Insert
+    suspend fun insertActivities(rows: List<ActivityRow>)
 
     @Insert
     suspend fun insertSupplements(rows: List<SupplementRow>)

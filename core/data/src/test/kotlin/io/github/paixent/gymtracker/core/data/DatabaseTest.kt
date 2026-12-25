@@ -16,6 +16,7 @@ import io.github.paixent.gymtracker.core.data.repository.RoomWeeklyGoalRepositor
 import io.github.paixent.gymtracker.core.data.repository.RoomWorkoutRepository
 import io.github.paixent.gymtracker.core.model.GymStyle
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Before
 import org.junit.Rule
@@ -38,7 +39,10 @@ abstract class DatabaseTest {
     }
 
     @After
-    fun closeDatabase() = db.close()
+    fun closeDatabase() {
+        runBlocking { stopObservers() }
+        db.close()
+    }
 
     internal fun exerciseRepository() = RoomExerciseRepository(db, BundledExercises(context.assets), PhotoFolder(File(folder.root, "photos")))
 

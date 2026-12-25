@@ -1,6 +1,7 @@
 package io.github.paixent.gymtracker.core.data.db
 
 import android.content.Context
+import androidx.room3.AutoMigration
 import androidx.room3.ColumnTypeConverters
 import androidx.room3.Database
 import androidx.room3.Room
@@ -13,7 +14,8 @@ import kotlinx.coroutines.Dispatchers
  * oder einen `@ColumnInfo(defaultValue)` haben. In die Sicherung kommen sie über BackupFile.
  */
 @Database(
-    version = 1,
+    version = 2,
+    autoMigrations = [AutoMigration(from = 1, to = 2)],
     entities = [
         ExerciseRow::class,
         PlanRow::class,
@@ -26,6 +28,7 @@ import kotlinx.coroutines.Dispatchers
         HistoryRevisionRow::class,
         SickPeriodRow::class,
         BodyWeightRow::class,
+        ActivityRow::class,
         SupplementRow::class,
         IntakeLogRow::class,
         IntakeSnoozeRow::class,
@@ -44,6 +47,7 @@ internal abstract class GymDatabase : RoomDatabase() {
     abstract fun workoutDao(): WorkoutDao
     abstract fun sickDao(): SickDao
     abstract fun bodyWeightDao(): BodyWeightDao
+    abstract fun activityDao(): ActivityDao
     abstract fun supplementDao(): SupplementDao
     abstract fun coinDao(): CoinDao
     abstract fun gymDao(): GymDao
