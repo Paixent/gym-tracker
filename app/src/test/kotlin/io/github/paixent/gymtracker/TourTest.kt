@@ -70,10 +70,11 @@ class TourTest {
         compose.onRoot().captureRoboImage("build/tour/$name.png")
     }
 
-    /** Die Bilder der Szene entstehen im Hintergrund. */
-    private fun waitForGym() = repeat(20) {
-        Thread.sleep(150)
-        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(50))
+    /** Die Bilder der Szene entstehen erst beim ersten Zeichnen und im Hintergrund. */
+    private fun gymPicture(name: String) = repeat(4) {
+        picture(name)
+        Thread.sleep(700)
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(100))
     }
 
     @Test
@@ -124,8 +125,7 @@ class TourTest {
         start(demo = true)
         tap("Mein Gym")
         waitFor("Laden")
-        waitForGym()
-        picture("20-gym")
+        gymPicture("20-gym")
         tap("Laden")
         picture("21-laden")
         for ((page, name) in listOf("Geräte" to "geraete", "Musik" to "musik", "Fläche" to "flaeche", "Wände" to "waende")) {
@@ -135,7 +135,7 @@ class TourTest {
         tap("Geräte")
         compose.onNodeWithContentDescription("Matte für 100 Coins kaufen").performClick()
         waitFor("Verkaufen")
-        picture("23-umbauen")
+        gymPicture("23-umbauen")
         tap("Verkaufen")
         waitFor("Verkaufen?")
         picture("24-verkaufen")
@@ -155,5 +155,7 @@ class TourTest {
         picture("11-pause")
         compose.onNodeWithContentDescription("Training kleiner machen").performClick()
         picture("12-training-klein")
+        tap("Mein Gym")
+        gymPicture("13-gym-training")
     }
 }
