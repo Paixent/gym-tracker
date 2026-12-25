@@ -58,6 +58,7 @@ import io.github.paixent.gymtracker.core.ui.GymSheet
 import io.github.paixent.gymtracker.core.ui.IconButton
 import io.github.paixent.gymtracker.core.ui.LocalNavigator
 import io.github.paixent.gymtracker.core.ui.Muted
+import io.github.paixent.gymtracker.core.ui.Panel
 import io.github.paixent.gymtracker.core.ui.PlainRow
 import io.github.paixent.gymtracker.core.ui.RowList
 import io.github.paixent.gymtracker.core.ui.Screen
@@ -88,7 +89,7 @@ fun SupplementsScreen(viewModel: SupplementsViewModel = gymViewModel { Supplemen
             Muted("Trag ein, was du nimmst. Die App erinnert dich und zeigt, was du vergessen hast.", Modifier.fillMaxWidth().padding(vertical = 28.dp, horizontal = 12.dp), Gym.type.body, TextAlign.Center)
             return@Screen
         }
-        SectionTitle("Heute", Modifier.padding(top = 12.dp, bottom = 8.dp))
+        SectionTitle("Heute", Modifier.padding(top = 12.dp, bottom = Gym.shapes.sectionGap))
         RowList { for (row in state.rows) TodayRow(row, viewModel) }
         if (state.chosen != null) Overview(state, viewModel)
     }
@@ -113,7 +114,7 @@ private fun Overview(state: SupplementsState, viewModel: SupplementsViewModel) {
     val chosen = state.chosen ?: return
     val navigator = LocalNavigator.current
     if (state.supplements.size > 1) Chips(state.supplements.map { it.id to it.name }, chosen.id, viewModel::choose, Modifier.padding(top = 22.dp))
-    Row(Modifier.fillMaxWidth().padding(top = if (state.supplements.size > 1) 8.dp else 28.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().padding(top = if (state.supplements.size > 1) 8.dp else Gym.shapes.sectionTop), verticalAlignment = Alignment.CenterVertically) {
         SectionTitle("${chosen.name} im ${if (state.month.year == state.today.year) state.month.nameDe else formatMonth(state.month)}", Modifier.weight(1f))
         Row(Modifier.offset(x = 12.dp)) {
             IconButton(GymIcon.LINKS, "Voriger Monat", { viewModel.move(-1) }, color = if (state.canGoBack) Gym.colors.text else Gym.colors.lineStrong)
@@ -122,24 +123,26 @@ private fun Overview(state: SupplementsState, viewModel: SupplementsViewModel) {
     }
     val days = state.taken + state.missed
     Muted("${state.taken} von $days ${if (days == 1) "Tag" else "Tagen"} genommen, ${state.missed} vergessen")
-    Row(Modifier.padding(top = 8.dp).height(24.dp)) {
-        for (name in WEEKDAYS_SHORT) Text(name, Modifier.weight(1f), Gym.type.tinyStrong, Gym.colors.muted, TextAlign.Center)
-    }
-    val before = state.month.atDay(1).dayOfWeek.value - 1
-    for (week in (List<SupplementDay?>(before) { null } + state.days).chunked(7)) Row {
-        for (i in 0 until 7) {
-            val day = week.getOrNull(i)
-            if (day == null) Spacer(Modifier.weight(1f)) else DayCell(day, Modifier.weight(1f)) {
-                viewModel.toggleDay(chosen, day.date) { taken ->
-                    navigator.toast("${formatDay(day.date)}: ${if (taken) "genommen" else if (day.date < state.today) "vergessen" else "offen"}")
+    Panel(Modifier.padding(top = Gym.shapes.panelGap)) {
+        Row(Modifier.padding(top = 8.dp).height(24.dp)) {
+            for (name in WEEKDAYS_SHORT) Text(name, Modifier.weight(1f), Gym.type.tinyStrong, Gym.colors.muted, TextAlign.Center)
+        }
+        val before = state.month.atDay(1).dayOfWeek.value - 1
+        for (week in (List<SupplementDay?>(before) { null } + state.days).chunked(7)) Row {
+            for (i in 0 until 7) {
+                val day = week.getOrNull(i)
+                if (day == null) Spacer(Modifier.weight(1f)) else DayCell(day, Modifier.weight(1f)) {
+                    viewModel.toggleDay(chosen, day.date) { taken ->
+                        navigator.toast("${formatDay(day.date)}: ${if (taken) "genommen" else if (day.date < state.today) "vergessen" else "offen"}")
+                    }
                 }
             }
         }
-    }
-    Row(Modifier.padding(top = 6.dp), Arrangement.spacedBy(24.dp), Alignment.CenterVertically) {
-        for ((look, name) in listOf(Capsule.GENOMMEN to "Genommen", Capsule.VERGESSEN to "Vergessen")) Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            CapsuleMark(look, 0.7f)
-            Muted(name)
+        Row(Modifier.padding(top = 6.dp), Arrangement.spacedBy(24.dp), Alignment.CenterVertically) {
+            for ((look, name) in listOf(Capsule.GENOMMEN to "Genommen", Capsule.VERGESSEN to "Vergessen")) Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                CapsuleMark(look, 0.7f)
+                Muted(name)
+            }
         }
     }
 }
@@ -258,7 +261,7 @@ private fun Weekdays(chosen: Set<DayOfWeek>, onToggle: (DayOfWeek) -> Unit) {
             val on = day in chosen
             Box(
                 Modifier.weight(1f).tap { onToggle(day) }.semantics { contentDescription = "${weekdayName(day.value - 1)}, ${if (on) "an" else "aus"}" }
-                    .padding(vertical = 4.dp).frame(if (on) colors.accent else colors.surfaceHigh, if (on) colors.accentEdge else colors.line).heightIn(min = 40.dp),
+                    .padding(vertical = 4.dp).frame(if (on) colors.accent else colors.surfaceHigh, if (on) colors.accentEdge else colors.edge).heightIn(min = 40.dp),
                 contentAlignment = Alignment.Center,
             ) { Text(WEEKDAYS_SHORT[day.value - 1], style = Gym.type.smallStrong, color = if (on) colors.onAccent else colors.text) }
         }

@@ -34,11 +34,14 @@ private val SOURCES = listOf(
         "Copyright 2024 Foursquare Labs, Inc. All rights reserved. Apache License, Version 2.0, beide Texte stehen unten.",
         "Die Liste wurde für diese App auf Gyms in Deutschland, Österreich und der Schweiz gekürzt und umgewandelt.",
     ),
-    "Schrift" to listOf("Barlow und Barlow Condensed, SIL Open Font License 1.1."),
+    "Schrift" to listOf(
+        "Barlow und Barlow Condensed im klassischen Stil, SIL Open Font License 1.1.",
+        "Inter im schlichten Stil, SIL Open Font License 1.1. Für diese App auf die nötigen Zeichen gekürzt.",
+    ),
     "Technik" to listOf("Kotlin, Jetpack Compose und die AndroidX-Bibliotheken, Apache License 2.0."),
 )
 
-private val TEXTS = listOf("Foursquare Notice" to "foursquare-notice", "Apache License 2.0" to "apache-2.0")
+private val TEXTS = listOf("Foursquare Notice" to "foursquare-notice", "Apache License 2.0" to "apache-2.0", "Schrift Barlow" to "Barlow", "Schrift Inter" to "Inter")
 
 @Composable
 fun LicensesScreen() = Screen {

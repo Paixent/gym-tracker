@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -46,6 +47,7 @@ import io.github.paixent.gymtracker.core.ui.IconButton
 import io.github.paixent.gymtracker.core.ui.ListRow
 import io.github.paixent.gymtracker.core.ui.LocalNavigator
 import io.github.paixent.gymtracker.core.ui.Muted
+import io.github.paixent.gymtracker.core.ui.Panel
 import io.github.paixent.gymtracker.core.ui.PlainRow
 import io.github.paixent.gymtracker.core.ui.RowList
 import io.github.paixent.gymtracker.core.ui.Screen
@@ -89,7 +91,7 @@ fun RhythmScreen(viewModel: PlanViewModel = gymViewModel { PlanViewModel(it) }) 
                 )
             }
         }
-        Section("So sieht es aus") { Preview(plan, state.today) }
+        Section("So sieht es aus") { Panel { Preview(plan, state.today) } }
     }
     val index = weekday
     if (index != null && plan != null) WeekdaySheet(plan, index, { viewModel.setWeekday(plan.id, index, it) }) { weekday = null }
@@ -105,9 +107,13 @@ private fun Cycle(plan: Plan, today: LocalDate, viewModel: PlanViewModel) {
             val name = plan.day(id)?.name ?: "Pause"
             PlainRow {
                 Muted("${i + 1}", Modifier.width(24.dp), Gym.type.body)
-                Text(name, Modifier.weight(1f), Gym.type.item, if (id == null) colors.muted else Color.Unspecified)
-                if (i == now) Text("heute", Modifier.frame(colors.accent, corner = 12.dp).padding(horizontal = 10.dp, vertical = 3.dp), Gym.type.tinyStrong, colors.onAccent)
-                else TextButton("Heute", { viewModel.startTodayAt(plan.id, i) }, spoken = "$name soll heute dran sein", style = Gym.type.smallStrong)
+                val label = @Composable { modifier: Modifier -> Text(name, modifier, Gym.type.item, if (id == null) colors.muted else Color.Unspecified) }
+                val start = @Composable {
+                    if (i == now) Text("heute", Modifier.frame(colors.accent, corner = 12.dp).padding(horizontal = 10.dp, vertical = 3.dp), Gym.type.tinyStrong, colors.onAccent)
+                    else TextButton("Heute", { viewModel.startTodayAt(plan.id, i) }, if (Gym.shapes.stacked) Modifier.offset(x = (-10).dp) else Modifier, spoken = "$name soll heute dran sein", style = Gym.type.smallStrong)
+                }
+                if (Gym.shapes.stacked) Column(Modifier.weight(1f).padding(vertical = 10.dp)) { label(Modifier); start() }
+                else { label(Modifier.weight(1f)); start() }
                 if (i > 0) IconButton(GymIcon.HOCH, "Nach oben schieben", { viewModel.moveStepUp(plan.id, i) }, size = 22.dp, color = colors.muted)
                 else Spacer(Modifier.size(48.dp))
                 IconButton(GymIcon.KREUZ, "Aus dem Rhythmus nehmen", {
@@ -125,7 +131,7 @@ private fun Cycle(plan: Plan, today: LocalDate, viewModel: PlanViewModel) {
 @Composable
 private fun AddStep(name: String, onTap: () -> Unit) {
     Row(
-        Modifier.tap(onTap = onTap).frame(Color.Transparent, Gym.colors.line).heightIn(min = 48.dp).padding(start = 10.dp, end = 14.dp),
+        Modifier.tap(onTap = onTap).frame(Gym.colors.chip, Gym.colors.edge).heightIn(min = 48.dp).padding(start = 10.dp, end = 14.dp),
         Arrangement.spacedBy(6.dp),
         Alignment.CenterVertically,
     ) {
@@ -151,7 +157,7 @@ private fun Preview(plan: Plan, today: LocalDate) {
                     val day = due[week * 7 + weekday]
                     Column(
                         Modifier.weight(1f)
-                            .frame(if (day == null) Color.Transparent else colors.surfaceHigh, if (date == today) colors.accentEdge else Color.Unspecified, 8.dp, if (date == today) 1.5.dp else 1.dp)
+                            .frame(if (day == null) Color.Transparent else colors.surfaceHigh, if (date == today) colors.accentEdge else Color.Unspecified, width = if (date == today) 1.5.dp else 1.dp)
                             .heightIn(min = 48.dp).padding(top = 4.dp)
                             .clearAndSetSemantics { contentDescription = "${formatDayWithWeekday(date)}: ${if (date < today) "vorbei" else day?.name ?: "Pause"}" },
                         horizontalAlignment = Alignment.CenterHorizontally,

@@ -9,7 +9,7 @@ Vorlage ist die klickbare Simulation in [`simulation/`](../simulation/README.md)
 - Jede Eingabe wird sofort gespeichert. Nach Drehen, Prozessende und Neustart ist alles noch da.
 - Tippflächen mindestens 48 dp. Schrift skaliert mit der Einstellung des Handys, bis 1,3-fach bricht nichts. Jedes Symbol ohne Text hat eine Beschreibung für TalkBack. Ist „Animationen entfernen“ an, fallen Bewegungen weg.
 - Rechnen gehört nach `core:model` (reines Kotlin, mit Tests), Speichern nach `core:data`, Anzeigen nach `feature:*`. Ein Feature kennt kein anderes, gewechselt wird über `Navigator`.
-- Farben nur über `Gym.colors`, Schrift nur über `Gym.type`, Bausteine aus `core:ui`. Fehlt ein Baustein, kommt er dorthin.
+- Farben nur über `Gym.colors`, Schrift nur über `Gym.type`, Ecken und Abstände, die vom Stil abhängen, nur über `Gym.shapes`, Bausteine aus `core:ui`. Fehlt ein Baustein, kommt er dorthin.
 - Erst der fehlschlagende Test, dann der Code. Bildschirme bekommen Tests mit Robolectric und Bilder mit Roborazzi (`src/test/snapshots/`), die man neben die Simulation legt.
 - Keine neue Bibliothek außer den hier genannten.
 
@@ -80,9 +80,11 @@ data class KnownGym(val directoryId: String, val name: String, val lat: Double, 
 
 ### Oberfläche (`core:ui`)
 
-- `GymTheme(design) { }`, `Gym.colors`, `Gym.type`, `LocalData: DataContainer`, `LocalNavigator: Navigator`, `gymViewModel { data -> MyViewModel(data) }`.
+- `GymTheme(design) { }`, `Gym.colors`, `Gym.type`, `Gym.shapes`, `LocalData: DataContainer`, `LocalNavigator: Navigator`, `gymViewModel { data -> MyViewModel(data) }`.
 - `sealed interface Route : NavKey`, `Navigator.open(route)`, `back()`, `tab(Tab)`, `toast(text)`. Alle Ziele stehen in `core:ui`, damit jedes Feature sie öffnen kann.
 - Blätter von unten über `GymSheet(onClose)`.
+- Es gibt zwei Stile, Klassisch und Schlicht (`AppStyle`). Bildschirme fragen nie danach. Sie nehmen `Card` und `Panel` für Flächen, `RowList` mit `ListRow`, `PlainRow` oder `ChoiceRow` für Listen, `Modifier.lazyRow(first, last)` für Zeilen einer LazyColumn, `rowLine()` für Trennlinien, `stage()` für Gezeichnetes und `frame()` ohne eigene Ecke für Tasten. Rahmen kommen aus `Gym.colors.edge`, im schlichten Stil ist das kein Rahmen.
+- Neue Bildschirme immer in beiden Stilen ansehen (`PlainLightTourTest`, `PlainDarkTourTest`, `PlainSmallTourTest`).
 
 ### Gym (`core:gymengine`)
 

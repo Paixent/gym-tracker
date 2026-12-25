@@ -54,8 +54,7 @@ import io.github.paixent.gymtracker.core.ui.Text
 import io.github.paixent.gymtracker.core.ui.TextButton
 import io.github.paixent.gymtracker.core.ui.frame
 import io.github.paixent.gymtracker.core.ui.gymViewModel
-import io.github.paixent.gymtracker.core.ui.lineAbove
-import io.github.paixent.gymtracker.core.ui.lineBelow
+import io.github.paixent.gymtracker.core.ui.stage
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -103,7 +102,7 @@ fun PlacesScreen(face: ImageBitmap?, viewModel: PlacesViewModel = gymViewModel {
     val screenHeight = LocalWindowInfo.current.containerDpSize.height
     Column(Modifier.fillMaxSize()) {
         BackHeader("Meine Gyms", Modifier.padding(start = Gym.side, end = Gym.side, top = if (Gym.compact) 12.dp else 16.dp, bottom = 4.dp))
-        Box(Modifier.weight(1f).fillMaxWidth().lineAbove(colors.line).lineBelow(colors.line).padding(vertical = 1.dp)) {
+        Box(Modifier.weight(1f).fillMaxWidth().stage(lines = true)) {
             GymMap(state, selected, face, map, Modifier.fillMaxSize().semantics { contentDescription = "Karte mit $count" }) { selected = it }
             Column(Modifier.align(Alignment.BottomEnd).padding(end = 12.dp, bottom = 34.dp), Arrangement.spacedBy(8.dp)) {
                 StepButton(GymIcon.PLUS, "Näher heran", { map.zoom(closer = true) })

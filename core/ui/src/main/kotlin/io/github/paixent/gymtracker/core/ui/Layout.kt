@@ -37,7 +37,7 @@ fun Modifier.bleed(by: Dp): Modifier = layout { measurable, constraints ->
 /** Abstände im Inneren eines Bildschirms, auch für Listen mit LazyColumn. */
 @Composable
 fun screenPadding(): PaddingValues =
-    if (Gym.compact) PaddingValues(18.dp, 16.dp, 18.dp, 20.dp) else PaddingValues(20.dp, 20.dp, 20.dp, 24.dp)
+    if (Gym.compact) PaddingValues(Gym.side, 16.dp, Gym.side, 20.dp) else PaddingValues(Gym.side, 20.dp, Gym.side, 24.dp)
 
 /** Bildschirm, der als Ganzes scrollt. [foot] bleibt unten stehen. */
 @Composable
@@ -57,7 +57,7 @@ fun Screen(
 @Composable
 fun Foot(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     Column(
-        modifier.fillMaxWidth().padding(if (Gym.compact) PaddingValues(18.dp, 8.dp, 18.dp, 10.dp) else PaddingValues(20.dp, 12.dp, 20.dp, 14.dp)),
+        modifier.fillMaxWidth().padding(if (Gym.compact) PaddingValues(Gym.side, 8.dp, Gym.side, 10.dp) else PaddingValues(Gym.side, 12.dp, Gym.side, 14.dp)),
         content = content,
     )
 }
@@ -87,8 +87,8 @@ fun ScreenTitle(text: String, modifier: Modifier = Modifier) = Text(text, modifi
 /** Abschnitt mit Abstand nach oben. */
 @Composable
 fun Section(title: String, modifier: Modifier = Modifier, aside: String? = null, content: @Composable ColumnScope.() -> Unit) {
-    Column(modifier.fillMaxWidth().padding(top = 28.dp)) {
-        SplitRow(Modifier.padding(bottom = 8.dp)) {
+    Column(modifier.fillMaxWidth().padding(top = Gym.shapes.sectionTop)) {
+        SplitRow(Modifier.padding(bottom = Gym.shapes.sectionGap)) {
             SectionTitle(title)
             if (aside != null) Muted(aside)
         }
@@ -98,13 +98,25 @@ fun Section(title: String, modifier: Modifier = Modifier, aside: String? = null,
 
 /** Abgesetzte Fläche für das Wichtigste auf einem Bildschirm. */
 @Composable
-fun Card(modifier: Modifier = Modifier, onTap: (() -> Unit)? = null, padding: Dp = 16.dp, content: @Composable ColumnScope.() -> Unit) {
+fun Card(modifier: Modifier = Modifier, onTap: (() -> Unit)? = null, padding: Dp = Gym.shapes.cardPadding, content: @Composable ColumnScope.() -> Unit) {
     val colors = Gym.colors
     Column(
         modifier.fillMaxWidth().then(if (onTap == null) Modifier else Modifier.tap(shrinkTo = 0.985f, onTap = onTap))
-            .frame(colors.surface, colors.line, 12.dp).padding(padding),
-        content = content,
-    )
+            .frame(colors.surface, colors.edge, Gym.shapes.card).padding(padding),
+    ) { OnGround(colors.surface) { content() } }
+}
+
+/**
+ * Hinterlegt lose Inhalte wie einen Kalender oder Graphen im schlichten Stil mit einer Karte. Klassisch stehen sie frei
+ * auf dem Grund.
+ */
+@Composable
+fun Panel(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+    val colors = Gym.colors
+    val shapes = Gym.shapes
+    Column(modifier.fillMaxWidth().then(if (shapes.grouped) Modifier.frame(colors.surface, corner = shapes.card).padding(shapes.rowSide) else Modifier)) {
+        OnGround(colors.surface) { content() }
+    }
 }
 
 /** Titel links, etwas Kleines rechts. */
@@ -114,18 +126,17 @@ fun SplitRow(modifier: Modifier = Modifier, content: @Composable RowScope.() -> 
 
 // ---------------------------------------------------------------- Zeilen
 
-/** Schließt eine Liste aus [ListRow] mit einer Linie ab. */
+/** Liste aus [ListRow]. Klassisch schließt sie mit einer Linie ab, außer ohne [closed], im schlichten Stil ist sie eine gefüllte Gruppe. */
 @Composable
-fun RowList(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) =
-    Column(modifier.fillMaxWidth().lineBelow(Gym.colors.line), content = content)
+fun RowList(modifier: Modifier = Modifier, closed: Boolean = true, content: @Composable ColumnScope.() -> Unit) =
+    Column(modifier.fillMaxWidth().groupGround(closed)) { OnGround(Gym.colors.surface) { content() } }
 
 /** Leere Zeile mit Linie darüber, für alles, was [ListRow] nicht kann. */
 @Composable
-fun PlainRow(modifier: Modifier = Modifier, onTap: (() -> Unit)? = null, minHeight: Dp = 64.dp, content: @Composable RowScope.() -> Unit) {
-    val line = Gym.colors.line
+fun PlainRow(modifier: Modifier = Modifier, onTap: (() -> Unit)? = null, minHeight: Dp = Gym.shapes.rowHeight, content: @Composable RowScope.() -> Unit) {
     Row(
-        modifier.fillMaxWidth().lineAbove(line).then(if (onTap == null) Modifier else Modifier.tap(shrinkTo = 0.985f, onTap = onTap))
-            .heightIn(min = minHeight).padding(vertical = 8.dp),
+        modifier.fillMaxWidth().rowLine().then(if (onTap == null) Modifier else Modifier.tap(shrinkTo = 0.985f, onTap = onTap))
+            .heightIn(min = minHeight).padding(horizontal = Gym.shapes.rowSide, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
         content = content,
@@ -141,7 +152,7 @@ fun ListRow(
     onTap: (() -> Unit)? = null,
     arrow: Boolean = onTap != null,
     titleColor: Color = Color.Unspecified,
-    minHeight: Dp = 64.dp,
+    minHeight: Dp = Gym.shapes.rowHeight,
     leading: (@Composable RowScope.() -> Unit)? = null,
     trailing: (@Composable RowScope.() -> Unit)? = null,
 ) = PlainRow(modifier, onTap, minHeight) {
@@ -162,6 +173,6 @@ fun TitleAndSub(title: String, sub: String?, modifier: Modifier = Modifier, titl
 /** Zeile zum Auswählen mit Haken an der gewählten. */
 @Composable
 fun ChoiceRow(title: String, chosen: Boolean, onTap: () -> Unit, sub: String? = null, leading: (@Composable RowScope.() -> Unit)? = null) =
-    ListRow(title, sub, onTap = onTap, arrow = false, minHeight = 58.dp, leading = leading) {
+    ListRow(title, sub, onTap = onTap, arrow = false, minHeight = Gym.shapes.choiceHeight, leading = leading) {
         Box { if (chosen) Icon(GymIcon.HAKEN, size = 26.dp, color = Gym.colors.accentText, label = "ausgewählt") }
     }

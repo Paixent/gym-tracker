@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.github.paixent.gymtracker.core.model.AppStyle
 import io.github.paixent.gymtracker.core.model.FigureBody
 import io.github.paixent.gymtracker.core.model.FigureLook
 import io.github.paixent.gymtracker.core.model.TrouserLength
@@ -48,7 +49,7 @@ fun SettingsScreen(version: String, updates: UpdateManager?, viewModel: Settings
         BackHeader("Einstellungen")
         val settings = state?.settings ?: return@Screen
         RowList(Modifier.padding(top = 8.dp)) {
-            ListRow("Aussehen", "${colorName(settings.design.color)}, ${settings.design.background.nameDe}", onTap = { navigator.open(Route.Look) }) {
+            ListRow("Aussehen", settings.design.run { (if (style == AppStyle.KLASSISCH) "" else "${style.nameDe}, ") + "${colorName(color)}, ${background.nameDe}" }, onTap = { navigator.open(Route.Look) }) {
                 Spacer(Modifier.size(24.dp).frame(Color(settings.design.color or OPAQUE), Gym.colors.lineStrong, 12.dp))
             }
             ListRow("Dein Männchen", settings.figure.textDe, onTap = { navigator.open(Route.Figure) })

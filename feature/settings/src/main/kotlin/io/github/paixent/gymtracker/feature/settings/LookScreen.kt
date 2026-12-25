@@ -1,7 +1,7 @@
 package io.github.paixent.gymtracker.feature.settings
 
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -37,8 +38,10 @@ import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
@@ -46,12 +49,14 @@ import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import io.github.paixent.gymtracker.core.model.AppBackground
 import io.github.paixent.gymtracker.core.model.AppDesign
+import io.github.paixent.gymtracker.core.model.AppStyle
 import io.github.paixent.gymtracker.core.model.ColorMix
 import io.github.paixent.gymtracker.core.model.GymStyle
 import io.github.paixent.gymtracker.core.model.Renovation
@@ -65,6 +70,7 @@ import io.github.paixent.gymtracker.core.ui.GymButton
 import io.github.paixent.gymtracker.core.ui.GymColors
 import io.github.paixent.gymtracker.core.ui.GymField
 import io.github.paixent.gymtracker.core.ui.GymIcon
+import io.github.paixent.gymtracker.core.ui.GymTheme
 import io.github.paixent.gymtracker.core.ui.Icon
 import io.github.paixent.gymtracker.core.ui.LocalDesign
 import io.github.paixent.gymtracker.core.ui.LocalNavigator
@@ -80,12 +86,12 @@ import io.github.paixent.gymtracker.core.ui.drawPlate
 import io.github.paixent.gymtracker.core.ui.frame
 import io.github.paixent.gymtracker.core.ui.gymViewModel
 import io.github.paixent.gymtracker.core.ui.toCompose
+import java.util.Locale
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import java.util.Locale
 
 internal const val OPAQUE = 0xFF000000.toInt()
 
@@ -94,7 +100,13 @@ private val COLORS = listOf(
     "Rost" to 0x74391F, "Senf" to 0x6E5A1C, "Knochen" to 0xC9C6AE,
 )
 
-internal fun colorName(color: Int): String = COLORS.find { it.second == color }?.first ?: "Eigene Farbe"
+/** Kräftigere Farben. Im schlichten Stil steht die Farbe nur auf kleinen Stellen und darf dort leuchten. */
+private val BRIGHT_COLORS = listOf(
+    "Blatt" to 0x3E8E4E, "Türkis" to 0x178A8A, "Himmel" to 0x2F74D0, "Lila" to 0x7A5CC8,
+    "Beere" to 0xB8437A, "Koralle" to 0xD0503C, "Orange" to 0xC9762B,
+)
+
+internal fun colorName(color: Int): String = (COLORS + BRIGHT_COLORS).find { it.second == color }?.first ?: "Eigene Farbe"
 
 internal val AppBackground.nameDe: String
     get() = when (this) {
@@ -103,11 +115,24 @@ internal val AppBackground.nameDe: String
         AppBackground.HELL -> "Hell"
     }
 
-private val PRESETS = listOf(
+internal val AppStyle.nameDe: String
+    get() = when (this) {
+        AppStyle.KLASSISCH -> "Klassisch"
+        AppStyle.SCHLICHT -> "Schlicht"
+    }
+
+private val CLASSIC_PRESETS = listOf(
     "Schwarz-Grün" to AppDesign(0x364F29, AppBackground.DUNKEL),
     "Schwarz-Blau" to AppDesign(0x29414F, AppBackground.DUNKEL),
     "Schwarz-Rot" to AppDesign(0x572018, AppBackground.DUNKEL),
     "Hell" to AppDesign(0x364F29, AppBackground.HELL),
+)
+
+private val PLAIN_PRESETS = listOf(
+    "Papier" to AppDesign(0x3E8E4E, AppBackground.HELL, AppStyle.SCHLICHT),
+    "Wolke" to AppDesign(0x2F74D0, AppBackground.HELL, AppStyle.SCHLICHT),
+    "Schiefer" to AppDesign(0x3E8E4E, AppBackground.DUNKEL, AppStyle.SCHLICHT),
+    "Nacht" to AppDesign(0xC9762B, AppBackground.SCHWARZ, AppStyle.SCHLICHT),
 )
 
 class LookViewModel(services: AppServices) : ViewModel() {
@@ -129,18 +154,29 @@ fun LookScreen(viewModel: LookViewModel = gymViewModel { LookViewModel(it) }) {
     val navigator = LocalNavigator.current
     val design = control.design
     val state = viewModel.state.collectAsStateWithLifecycle().value
-    val own = COLORS.none { it.second == design.color }
+    val own = (COLORS + BRIGHT_COLORS).none { it.second == design.color }
     var mixing by rememberSaveable { mutableStateOf(own) }
     Screen {
         BackHeader("Aussehen")
         Column(Modifier.padding(top = 12.dp)) {
-            SectionTitle("Fertige Designs", Modifier.padding(bottom = 8.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                for ((name, preset) in PRESETS) Choice(name, preset == design, { control.change(preset) }, 124) { colors -> preview(colors) }.invoke(this, preset)
+            SectionTitle("Stil", Modifier.padding(bottom = Gym.shapes.sectionGap))
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                for (style in AppStyle.entries) StylePreview(design.copy(style = style), style == design.style) { control.change(control.design.copy(style = style)) }
+            }
+            Muted(
+                if (design.style == AppStyle.KLASSISCH) "Feine Linien und deine Farbe auf jeder Haupttaste." else "Ruhige Flächen ohne Rahmen, deine Farbe nur dort, wo es zählt.",
+                Modifier.padding(top = 10.dp),
+            )
+        }
+        Section("Fertige Designs") {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                for (presets in listOf(CLASSIC_PRESETS, PLAIN_PRESETS)) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    for ((name, preset) in presets) Choice(name, preset == design, { control.change(preset) }, 112) { colors -> preview(colors, preset.style) }.invoke(this, preset)
+                }
             }
         }
         Section("Farbe", aside = colorName(design.color)) {
-            Swatches(COLORS, design.color) { color ->
+            for (colors in listOf(COLORS, BRIGHT_COLORS)) Swatches(colors, design.color) { color ->
                 mixing = false
                 control.change(design.copy(color = color))
             }
@@ -151,7 +187,7 @@ fun LookScreen(viewModel: LookViewModel = gymViewModel { LookViewModel(it) }) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 for (background in AppBackground.entries) {
                     val look = design.copy(background = background)
-                    Choice(background.nameDe, background == design.background, { control.change(look) }, 88) { colors -> smallPreview(colors) }.invoke(this, look)
+                    Choice(background.nameDe, background == design.background, { control.change(look) }, 88) { colors -> smallPreview(colors, look.style) }.invoke(this, look)
                 }
             }
         }
@@ -182,38 +218,106 @@ private fun RowScope.PictureChoice(name: String, chosen: Boolean, onTap: () -> U
     Column(Modifier.weight(1f).selectable(chosen, null, null, role = Role.RadioButton, onClick = onTap)) {
         Spacer(
             Modifier.fillMaxWidth().height(height.dp)
-                .frame(colors.surface, if (chosen) colors.accentLine else colors.line, width = if (chosen) 2.dp else 1.dp)
+                .frame(colors.surface, if (chosen) colors.accentLine else colors.edge, width = if (chosen) 2.dp else 1.dp)
                 .padding(5.dp).drawBehind { clipRect { draw() } },
         )
         Text(name, Modifier.fillMaxWidth().padding(top = 5.dp), Gym.type.tinyStrong, if (chosen) colors.text else colors.muted, TextAlign.Center)
     }
 }
 
-private fun DrawScope.bar(color: Color, y: Float, share: Float, height: Float) =
-    drawRoundRect(color, Offset(7.dp.toPx(), y.dp.toPx()), Size((size.width - 14.dp.toPx()) * share, height.dp.toPx()), CornerRadius(2.dp.toPx()))
+private fun DrawScope.bar(color: Color, y: Float, share: Float, height: Float, inset: Float = 7f) =
+    drawRoundRect(color, Offset(inset.dp.toPx(), y.dp.toPx()), Size((size.width - 2 * inset.dp.toPx()) * share, height.dp.toPx()), CornerRadius(minOf(height / 2, 4f).dp.toPx()))
 
-private fun DrawScope.ground(colors: GymColors) = drawRoundRect(colors.bg, cornerRadius = CornerRadius(5.dp.toPx()))
+private fun DrawScope.ground(colors: GymColors, plain: Boolean) = drawRoundRect(colors.bg, cornerRadius = CornerRadius((if (plain) 8 else 5).dp.toPx()))
 
-private fun DrawScope.preview(colors: GymColors) {
-    ground(colors)
-    bar(colors.text, 8f, 0.7f, 9f)
-    var x = 7.dp.toPx()
-    for (plate in listOf(Plate.SCHWER to 18f, Plate.MITTEL to 14f, Plate.LEICHT to 10f)) {
-        val radius = plate.second * 0.4f * density
-        drawPlate(plate.first, colors, Offset(x + radius, 34.dp.toPx()), 0.4f)
-        x += 2 * radius + 3.dp.toPx()
-    }
-    bar(colors.accentLine, 51f, 0.8f, 4f)
-    bar(colors.steel, 60f, 1f, 3f)
-    bar(colors.steel, 67f, 0.6f, 3f)
-    bar(colors.accent, 79f, 1f, 18f)
+/** Karte über fast die ganze Breite, klassisch mit Rand. */
+private fun DrawScope.card(colors: GymColors, y: Float, height: Float, corner: Float) {
+    val topLeft = Offset(6.dp.toPx(), y.dp.toPx())
+    val area = Size(size.width - 12.dp.toPx(), height.dp.toPx())
+    drawRoundRect(colors.surface, topLeft, area, CornerRadius(corner.dp.toPx()))
+    if (colors.edge != Color.Unspecified) drawRoundRect(colors.edge, topLeft, area, CornerRadius(corner.dp.toPx()), Stroke(1.dp.toPx()))
 }
 
-private fun DrawScope.smallPreview(colors: GymColors) {
-    ground(colors)
-    bar(colors.text, 8f, 0.55f, 8f)
-    bar(colors.accentLine, 25f, 0.8f, 4f)
-    bar(colors.steel, 35f, 0.64f, 3f)
+private fun DrawScope.plates(colors: GymColors, x: Float, y: Float) {
+    var at = x.dp.toPx()
+    val scale = minOf(0.4f, (size.width / density - 2 * x - 6) / 84)
+    for (plate in listOf(Plate.SCHWER to 18f, Plate.MITTEL to 14f, Plate.LEICHT to 10f)) {
+        val radius = plate.second * scale * density
+        drawPlate(plate.first, colors, Offset(at + radius, y.dp.toPx()), scale)
+        at += 2 * radius + 3.dp.toPx()
+    }
+}
+
+private fun DrawScope.preview(colors: GymColors, style: AppStyle) {
+    if (style == AppStyle.SCHLICHT) {
+        ground(colors, plain = true)
+        bar(colors.text, 8f, 0.6f, 7f, 8f)
+        card(colors, 21f, 48f, 7f)
+        plates(colors.copy(bg = colors.surface), 11f, 34f)
+        bar(colors.accentLine, 48f, 0.8f, 4f, 11f)
+        bar(colors.steel, 57f, 0.6f, 3f, 11f)
+        card(colors.copy(surface = colors.button), 76f, 17f, 6f)
+        return
+    }
+    ground(colors, plain = false)
+    bar(colors.text, 8f, 0.7f, 8f)
+    plates(colors, 7f, 32f)
+    bar(colors.accentLine, 46f, 0.8f, 4f)
+    bar(colors.steel, 55f, 1f, 3f)
+    bar(colors.steel, 62f, 0.6f, 3f)
+    bar(colors.accent, 76f, 1f, 17f)
+}
+
+private fun DrawScope.smallPreview(colors: GymColors, style: AppStyle) {
+    val plain = style == AppStyle.SCHLICHT
+    ground(colors, plain)
+    if (plain) card(colors, 6f, 40f, 7f)
+    val inset = if (plain) 12f else 7f
+    bar(colors.text, if (plain) 13f else 8f, 0.55f, 7f, inset)
+    bar(colors.accentLine, if (plain) 27f else 25f, 0.8f, 4f, inset)
+    bar(colors.steel, if (plain) 36f else 35f, 0.64f, 3f, inset)
+}
+
+/** Ein kleiner Ausschnitt der App im echten Theme, also mit Schrift und Formen des Stils. */
+@Composable
+private fun RowScope.StylePreview(design: AppDesign, chosen: Boolean, onTap: () -> Unit) {
+    val outside = Gym.colors
+    val shapes = Gym.shapes
+    Column(Modifier.weight(1f).selectable(chosen, null, null, role = Role.RadioButton, onClick = onTap)) {
+        Box(
+            Modifier.fillMaxWidth().frame(outside.surface, if (chosen) outside.accentLine else outside.edge, shapes.card, if (chosen) 2.dp else 1.dp)
+                .padding(5.dp).clearAndSetSemantics { },
+        ) { GymTheme(design) { StyleSample() } }
+        Text(design.style.nameDe, Modifier.fillMaxWidth().padding(top = 8.dp), Gym.type.label, if (chosen) outside.text else outside.muted, TextAlign.Center)
+    }
+}
+
+@Composable
+private fun StyleSample() {
+    val colors = Gym.colors
+    val shapes = Gym.shapes
+    // Die Vorschau zeigt Formen, sie muss nicht mit der Schrift des Handys wachsen.
+    CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density)) {
+        Column(Modifier.fillMaxWidth().frame(colors.bg, corner = shapes.card - 4.dp).padding(10.dp), Arrangement.spacedBy(8.dp)) {
+            Text("Heute", style = Gym.type.section, maxLines = 1)
+            Column(Modifier.fillMaxWidth().frame(colors.surface, colors.edge, shapes.card * 0.6f).padding(9.dp), Arrangement.spacedBy(7.dp)) {
+                SplitRow {
+                    Text("Torso", style = Gym.type.smallStrong, maxLines = 1)
+                    Spacer(Modifier.size(15.dp).drawBehind { drawPlate(Plate.MITTEL, if (shapes.grouped) colors.copy(bg = colors.surface) else colors, center, 0.5f) })
+                }
+                Spacer(
+                    Modifier.fillMaxWidth().height(5.dp).drawBehind {
+                        val round = CornerRadius(size.height / 2)
+                        drawRoundRect(colors.surfaceHigh, cornerRadius = round)
+                        drawRoundRect(colors.accentLine, size = Size(size.width * 0.65f, size.height), cornerRadius = round)
+                    },
+                )
+            }
+            Box(Modifier.fillMaxWidth().height(28.dp).frame(colors.button, colors.buttonEdge, shapes.control * 0.7f), Alignment.Center) {
+                Text("Los", style = Gym.type.tinyStrong, color = colors.onButton, maxLines = 1)
+            }
+        }
+    }
 }
 
 // ---------------------------------------------------------------- Räume, gezeichnet auf 171 × 86

@@ -43,6 +43,7 @@ import io.github.paixent.gymtracker.core.ui.ListRow
 import io.github.paixent.gymtracker.core.ui.LocalNavigator
 import io.github.paixent.gymtracker.core.ui.Muted
 import io.github.paixent.gymtracker.core.ui.Overlay
+import io.github.paixent.gymtracker.core.ui.Panel
 import io.github.paixent.gymtracker.core.ui.RowList
 import io.github.paixent.gymtracker.core.ui.Screen
 import io.github.paixent.gymtracker.core.ui.Section
@@ -51,6 +52,9 @@ import io.github.paixent.gymtracker.core.ui.Text
 import io.github.paixent.gymtracker.core.ui.gymViewModel
 import io.github.paixent.gymtracker.core.ui.name
 import io.github.paixent.gymtracker.core.ui.tap
+import java.time.LocalDate
+import java.time.YearMonth
+import kotlin.math.abs
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -61,9 +65,6 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
-import java.time.LocalDate
-import java.time.YearMonth
-import kotlin.math.abs
 
 enum class Span(val label: String) {
     MONAT("1 M"),
@@ -162,7 +163,7 @@ fun StrengthScreen(viewModel: StrengthViewModel = gymViewModel { StrengthViewMod
             Text(state.chosen.name, Modifier.weight(1f, fill = false), Gym.type.item)
             Icon(GymIcon.RUNTER, size = 22.dp)
         }
-        key(state.chosen.id, state.metric, state.span) { Progress(state) }
+        Panel(Modifier.padding(bottom = Gym.shapes.panelGap)) { key(state.chosen.id, state.metric, state.span) { Progress(state) } }
         Segmented(Span.entries.map { it to it.label }, state.span, { span -> viewModel.choose { it.copy(span = span) } })
         if (state.metrics.size > 1) Segmented(state.metrics.map { it to it.nameDe }, state.metric, { metric -> viewModel.choose { it.copy(metric = metric) } }, Modifier.padding(top = 8.dp))
         if (records.isNotEmpty()) Section("Letzte Rekorde") {

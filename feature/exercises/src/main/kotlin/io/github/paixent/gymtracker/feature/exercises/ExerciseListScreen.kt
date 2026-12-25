@@ -13,6 +13,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
@@ -60,7 +61,7 @@ import io.github.paixent.gymtracker.core.ui.StepButton
 import io.github.paixent.gymtracker.core.ui.Text
 import io.github.paixent.gymtracker.core.ui.TitleAndSub
 import io.github.paixent.gymtracker.core.ui.gymViewModel
-import io.github.paixent.gymtracker.core.ui.lineAbove
+import io.github.paixent.gymtracker.core.ui.lazyRow
 import io.github.paixent.gymtracker.core.ui.name
 import io.github.paixent.gymtracker.core.ui.screenPadding
 import io.github.paixent.gymtracker.core.ui.tap
@@ -174,14 +175,14 @@ private fun LazyListScope.hits(results: ExerciseResults, onGear: () -> Unit, onT
             }
         }
     }
-    items(results.hits, { it.id }, { "übung" }) { exercise ->
-        Row(Modifier.fillMaxWidth().lineAbove(Gym.colors.line).heightIn(min = 92.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
+    itemsIndexed(results.hits, { _, it -> it.id }, { _, _ -> "übung" }) { i, exercise ->
+        Row(Modifier.fillMaxWidth().lazyRow(i == 0, i == results.hits.lastIndex).padding(horizontal = Gym.shapes.rowSide).heightIn(min = 92.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
             Row(
-                Modifier.weight(1f).tap(shrinkTo = 0.985f) { onTap(exercise) }.heightIn(min = 90.dp),
+                Modifier.weight(1f).tap(shrinkTo = 0.985f) { onTap(exercise) }.heightIn(min = 90.dp).padding(vertical = Gym.shapes.rowAir),
                 Arrangement.spacedBy(14.dp),
                 Alignment.CenterVertically,
             ) {
-                ExerciseThumb(exercise, 74.dp, background = if (trailing == null) Gym.colors.surfaceHigh else Gym.colors.surface)
+                ExerciseThumb(exercise, 74.dp, background = if (trailing == null) Gym.colors.surfaceHigh else Gym.colors.tile)
                 TitleAndSub(exercise.nameDe, exercise.subtitleDe, Modifier.weight(1f))
             }
             trailing?.invoke(exercise, exercise.id in results.inPlan)

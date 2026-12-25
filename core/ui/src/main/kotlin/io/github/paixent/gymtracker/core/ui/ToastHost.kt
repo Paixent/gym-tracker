@@ -36,7 +36,7 @@ fun ToastHost(navigator: Navigator, modifier: Modifier = Modifier) {
             toast.text,
             Modifier
                 .graphicsLayer { alpha = shown.value; translationY = (shown.value - 1) * 16.dp.toPx() }
-                .frame(Gym.colors.text)
+                .frame(Gym.colors.text, corner = Gym.shapes.toast)
                 .padding(horizontal = 16.dp, vertical = 12.dp)
                 .semantics { liveRegion = LiveRegionMode.Polite },
             Gym.type.label,

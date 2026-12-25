@@ -28,6 +28,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -38,13 +39,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
@@ -138,6 +140,9 @@ fun SheetHost(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
 @Composable
 private fun SheetLayer(sheet: Sheet, onGone: () -> Unit) {
     val colors = Gym.colors
+    val shapes = Gym.shapes
+    // Klassisch hat das Blatt auf jedem Handy denselben Rand.
+    val side = if (shapes.grouped) Gym.side else 20.dp
     val scope = rememberCoroutineScope()
     val density = LocalDensity.current.density
     // 1 = ganz unten außerhalb, 0 = offen.
@@ -186,10 +191,11 @@ private fun SheetLayer(sheet: Sheet, onGone: () -> Unit) {
                 .then(if (sheet.fill) Modifier.fillMaxHeight(0.92f) else Modifier.heightIn(max = tallest))
                 .onSizeChanged { height = it.height.toFloat().coerceAtLeast(1f) }
                 .graphicsLayer { translationY = away.value * size.height + dragged + back.value * 0.08f * size.height }
-                .clip(SheetShape)
+                .clip(RoundedCornerShape(topStart = shapes.sheet, topEnd = shapes.sheet))
                 .drawBehind {
-                    drawRect(colors.surface)
-                    drawRect(colors.lineStrong, size = size.copy(height = 1.dp.toPx()))
+                    drawRect(colors.sheet)
+                    if (!shapes.grouped) drawRect(colors.lineStrong, size = size.copy(height = 1.dp.toPx()))
+                    else drawRoundRect(colors.lineStrong, Offset((size.width - 36.dp.toPx()) / 2, 7.dp.toPx()), Size(36.dp.toPx(), 4.dp.toPx()), CornerRadius(2.dp.toPx()))
                 }
                 // Tippen auf das Blatt darf es nicht schließen.
                 .pointerInput(Unit) { detectTapGestures { } }
@@ -200,31 +206,30 @@ private fun SheetLayer(sheet: Sheet, onGone: () -> Unit) {
         ) {
             val drag = rememberDraggableState { dragged = (dragged + it).coerceAtLeast(0f) }
             Row(
-                Modifier.fillMaxWidth().draggable(drag, Orientation.Vertical, onDragStopped = { release(it) }).padding(start = 20.dp, top = 14.dp, end = 8.dp),
+                Modifier.fillMaxWidth().draggable(drag, Orientation.Vertical, onDragStopped = { release(it) }).padding(start = side, top = if (shapes.grouped) 20.dp else 14.dp, end = 8.dp),
             ) {
                 Column(Modifier.weight(1f).padding(top = 8.dp)) {
                     Text(sheet.title, Modifier.semantics { heading() }, Gym.type.sheetTitle)
                     sheet.sub?.let { Muted(it) }
                 }
-                IconButton(GymIcon.KREUZ, "Schließen", { sheet.onClose() })
+                if (shapes.grouped) IconButton(GymIcon.KREUZ, "Schließen", { sheet.onClose() }, Modifier.drawBehind { drawCircle(colors.surfaceHigh, 15.dp.toPx()) }, 18.dp, colors.muted)
+                else IconButton(GymIcon.KREUZ, "Schließen", { sheet.onClose() })
             }
             val pull = remember(sheet) { PullDown({ dragged }, { dragged = it }, ::release) }
             val foot = sheet.foot
             Column(
                 Modifier.weight(1f, fill = sheet.fill).fillMaxWidth().nestedScroll(pull)
                     .then(if (sheet.scroll) Modifier.verticalScroll(rememberScrollState()) else Modifier)
-                    .padding(start = 20.dp, top = 8.dp, end = 20.dp)
+                    .padding(start = side, top = if (shapes.grouped) 12.dp else 8.dp, end = side)
                     .then(if (foot == null && sheet.scroll) Modifier.navigationBarsPadding() else Modifier)
                     .padding(bottom = if (sheet.scroll) 20.dp else 0.dp),
-            ) { sheet.content(this) }
+            ) { OnGround(colors.sheet) { sheet.content(this) } }
             if (foot != null) {
-                Column(Modifier.fillMaxWidth().lineAbove(colors.line).padding(20.dp, 12.dp, 20.dp, 14.dp).navigationBarsPadding()) { foot() }
+                Column(Modifier.fillMaxWidth().lineAbove(colors.line).padding(side, 12.dp, side, 14.dp).navigationBarsPadding()) { foot() }
             }
         }
     }
 }
-
-private val SheetShape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp)
 
 /** Zieht das Blatt herunter, sobald sein Inhalt schon ganz oben ist. */
 private class PullDown(private val get: () -> Float, private val set: (Float) -> Unit, private val release: (Float) -> Unit) : NestedScrollConnection {

@@ -30,11 +30,14 @@ import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.node.CompositionLocalConsumerModifierNode
 import androidx.compose.ui.node.DelegatableNode
 import androidx.compose.ui.node.DrawModifierNode
+import androidx.compose.ui.node.ModifierNodeElement
 import androidx.compose.ui.node.currentValueOf
 import androidx.compose.ui.node.invalidateDraw
+import androidx.compose.ui.platform.InspectorInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.takeOrElse
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -124,7 +127,7 @@ private class PressNode(private val source: InteractionSource, private val shrin
                 currentValueOf(LocalFocusColor),
                 topLeft = Offset(-width, -width),
                 size = Size(size.width + 2 * width, size.height + 2 * width),
-                cornerRadius = CornerRadius(8.dp.toPx() + width),
+                cornerRadius = CornerRadius(currentValueOf(LocalShapes).control.toPx() + width),
                 style = Stroke(width),
             )
         }
@@ -133,17 +136,36 @@ private class PressNode(private val source: InteractionSource, private val shrin
 
 // ---------------------------------------------------------------- Flächen
 
-val CornerSize = 8.dp
+/**
+ * Fläche mit feiner Linie innen am Rand, die Grundform fast aller Felder. Ohne [corner] gilt die Rundung des Stils, ohne
+ * [line] gibt es keinen Rand.
+ */
+fun Modifier.frame(fill: Color, line: Color = Color.Unspecified, corner: Dp = Dp.Unspecified, width: Dp = 1.dp): Modifier = this then FrameElement(fill, line, corner, width)
 
-/** Fläche mit feiner Linie innen am Rand, die Grundform fast aller Felder. */
-fun Modifier.frame(fill: Color, line: Color = Color.Unspecified, corner: Dp = CornerSize, width: Dp = 1.dp): Modifier = drawBehind {
-    val radius = corner.toPx()
-    if (fill.alpha > 0f) drawRoundRect(fill, cornerRadius = CornerRadius(radius))
-    if (line != Color.Unspecified) drawOutline(line, radius, width.toPx())
+private data class FrameElement(val fill: Color, val line: Color, val corner: Dp, val width: Dp) : ModifierNodeElement<FrameNode>() {
+    override fun create() = FrameNode(this)
+
+    override fun update(node: FrameNode) {
+        node.look = this
+        node.invalidateDraw()
+    }
+
+    override fun InspectorInfo.inspectableProperties() {
+        name = "frame"
+    }
+}
+
+private class FrameNode(var look: FrameElement) : Modifier.Node(), DrawModifierNode, CompositionLocalConsumerModifierNode {
+    override fun ContentDrawScope.draw() {
+        val radius = look.corner.takeOrElse { currentValueOf(LocalShapes).control }.toPx()
+        if (look.fill.alpha > 0f) drawRoundRect(look.fill, cornerRadius = CornerRadius(radius))
+        if (look.line != Color.Unspecified) drawOutline(look.line, radius, look.width.toPx())
+        drawContent()
+    }
 }
 
 /** Linie innen am Rand, die über dem Inhalt liegt. */
-fun Modifier.outline(line: Color, corner: Dp = CornerSize, width: Dp = 1.dp): Modifier = drawWithContent {
+fun Modifier.outline(line: Color, corner: Dp, width: Dp = 1.dp): Modifier = if (line == Color.Unspecified) this else drawWithContent {
     drawContent()
     drawOutline(line, corner.toPx(), width.toPx())
 }

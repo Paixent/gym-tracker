@@ -133,7 +133,7 @@ private fun Rhythm(plan: Plan, today: LocalDate) {
                 val day = plan.day(id)
                 val ink = if (i == now) colors.onAccent else if (day == null) colors.muted else colors.text
                 Column(
-                    Modifier.weight(1f).frame(if (i == now) colors.accent else Color.Transparent, corner = 8.dp).padding(top = 4.dp, bottom = 6.dp),
+                    Modifier.weight(1f).frame(if (i == now) colors.accent else Color.Transparent).padding(top = 4.dp, bottom = 6.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Text(WEEKDAYS_SHORT[i], style = Gym.type.tiny, color = if (i == now) ink else colors.muted)
@@ -150,7 +150,7 @@ private fun Rhythm(plan: Plan, today: LocalDate) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
                     day?.name ?: "Pause",
-                    Modifier.frame(if (i == now) colors.accent else Color.Transparent, if (i == now) Color.Unspecified else colors.lineStrong, 16.dp).padding(horizontal = 12.dp, vertical = 6.dp),
+                    Modifier.frame(if (i == now) colors.accent else colors.chip, if (i == now) Color.Unspecified else colors.edgeStrong, 16.dp).padding(horizontal = 12.dp, vertical = 6.dp),
                     Gym.type.smallStrong,
                     if (i == now) colors.onAccent else if (day == null) colors.muted else colors.text,
                 )

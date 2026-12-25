@@ -1,5 +1,6 @@
 package io.github.paixent.gymtracker
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -10,7 +11,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.background
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -51,10 +51,10 @@ fun BottomBar(app: GymApp, navigator: Navigator, current: Tab) {
                     Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
                     Alignment.CenterHorizontally,
                 ) {
-                    Box(Modifier.size(54.dp, 30.dp).frame(if (chosen) colors.accentDim else Color.Transparent, corner = 15.dp), Alignment.Center) {
+                    Box(Modifier.size(54.dp, 30.dp).frame(if (chosen) colors.tabMark else Color.Transparent, corner = 15.dp), Alignment.Center) {
                         Icon(tab.icon, stroke = 1.9f, color = if (chosen) colors.accentText else colors.muted)
                     }
-                    Text(tab.label, style = if (chosen) Gym.type.nav.copy(fontWeight = FontWeight.SemiBold) else Gym.type.nav, color = if (chosen) colors.text else colors.muted, maxLines = 1)
+                    Text(tab.label, style = if (chosen) Gym.type.nav.copy(fontWeight = FontWeight.SemiBold) else Gym.type.nav, color = if (chosen) colors.tabLabel else colors.muted, maxLines = 1)
                 }
             }
         }

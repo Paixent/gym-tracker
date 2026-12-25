@@ -28,6 +28,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
 import io.github.paixent.gymtracker.core.model.AppBackground
 import io.github.paixent.gymtracker.core.model.AppDesign
+import io.github.paixent.gymtracker.core.model.AppStyle
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -83,6 +84,18 @@ class BausteineTest {
     fun `Bausteine hell und in Rot`() {
         gallery(AppDesign(0x572018, AppBackground.HELL))
         compose.onRoot().captureRoboImage("src/test/snapshots/bausteine-hell-rot.png")
+    }
+
+    @Test
+    fun `Bausteine schlicht und hell`() {
+        gallery(AppDesign(0x2F6FD0, AppBackground.HELL, AppStyle.SCHLICHT))
+        compose.onRoot().captureRoboImage("src/test/snapshots/bausteine-schlicht-hell.png")
+    }
+
+    @Test
+    fun `Bausteine schlicht in Moosgrün auf Schwarz`() {
+        gallery(AppDesign(background = AppBackground.SCHWARZ, style = AppStyle.SCHLICHT))
+        compose.onRoot().captureRoboImage("src/test/snapshots/bausteine-schlicht-schwarz.png")
     }
 
     @Test

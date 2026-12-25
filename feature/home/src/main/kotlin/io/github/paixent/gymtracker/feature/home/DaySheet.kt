@@ -57,9 +57,11 @@ import io.github.paixent.gymtracker.core.ui.Section
 import io.github.paixent.gymtracker.core.ui.Text
 import io.github.paixent.gymtracker.core.ui.WorkoutList
 import io.github.paixent.gymtracker.core.ui.gymViewModel
-import io.github.paixent.gymtracker.core.ui.lineAbove
 import io.github.paixent.gymtracker.core.ui.name
+import io.github.paixent.gymtracker.core.ui.rowLine
 import io.github.paixent.gymtracker.core.ui.toPlate
+import java.time.Instant
+import java.time.LocalDate
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -68,8 +70,6 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import java.time.Instant
-import java.time.LocalDate
 
 class DayWorkout(
     val workout: Workout,
@@ -230,6 +230,8 @@ private fun Planned(day: DayDetails) {
         Modifier.padding(top = 2.dp, bottom = 8.dp),
         Gym.type.body,
     )
-    for (exercise in planned?.exercises.orEmpty())
-        Text(day.exercises[exercise.exerciseId].name, Modifier.fillMaxWidth().lineAbove(Gym.colors.line).padding(vertical = 9.dp))
+    RowList(closed = false) {
+        for (exercise in planned?.exercises.orEmpty())
+            Text(day.exercises[exercise.exerciseId].name, Modifier.fillMaxWidth().rowLine().padding(horizontal = Gym.shapes.rowSide, vertical = 9.dp))
+    }
 }
