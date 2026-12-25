@@ -51,12 +51,23 @@ def tap(label, exact=True, wait=12):
             time.sleep(1.2)
             return True
         time.sleep(0.5)
-    problems.append(f"„{label}“ war nicht zu finden")
+    problems.append(f"„{label}“ war nicht zu finden, zu sehen war: {texts()[:25]}")
+    picture(f"fehlt-{len(problems)}")
     return False
 
 
 def picture(name):
     (results / f"{name}.png").write_bytes(adb("exec-out", "screencap", "-p"))
+
+
+def texts():
+    return [n.get("text") or n.get("content-desc") for n in nodes() if n.get("text") or n.get("content-desc")]
+
+
+def open_notifications(name):
+    shell("cmd statusbar expand-notifications")
+    time.sleep(2)
+    picture(name)
 
 
 def check_running(where):
@@ -110,33 +121,95 @@ check_running("Mein Gym")
 
 tap("Heute")
 tap("Ohne Plan trainieren")
-time.sleep(4)
-picture("08-training")
-if find("Bankdrücken") is None:
-    tap("Übung", exact=False)
-    time.sleep(1)
-    picture("09-uebungen")
+time.sleep(8)
+picture("08-gym-erkannt")
+seen = texts()
+hint = next((i for i, t in enumerate(seen) if t.startswith("Hier in der Nähe gibt es")), None)
+if hint is None:
+    problems.append(f"Kein Gym in der Nähe erkannt: {seen[:25]}")
+    if "Später" in seen:
+        tap("Später")
+else:
+    tap(seen[hint + 1])
+tap("Übung hinzufügen")
+time.sleep(1)
+picture("09-uebungen")
 tap("Bankdrücken")
 time.sleep(1)
 picture("10-uebung")
+
+# Pause läuft, App ist zu: danach muss Bescheid kommen.
 tap("Satz 1 abhaken")
 picture("11-pause")
-shell("cmd statusbar expand-notifications")
-time.sleep(2)
-picture("12-benachrichtigungen")
-shell("cmd statusbar collapse")
-time.sleep(1)
 tap("Training kleiner machen")
 tap("Mein Gym")
-time.sleep(5)
-picture("13-gym-mit-maennchen")
+time.sleep(6)
+picture("12-gym-mit-maennchen")
 shell(f"dumpsys gfxinfo {PACKAGE} reset")
 time.sleep(10)
 (results / "bilder-pro-sekunde.txt").write_text(shell(f"dumpsys gfxinfo {PACKAGE}"))
-picture("14-gym-spaeter")
+picture("13-gym-spaeter")
 check_running("Training")
-
+shell("input keyevent HOME")
 (results / "alarme.txt").write_text("\n".join(l for l in shell("dumpsys alarm").splitlines() if PACKAGE in l))
+time.sleep(100)
+open_notifications("14-pause-vorbei")
+if not any("ause" in t for t in texts()):
+    problems.append(f"Keine Nachricht nach der Pause: {texts()[:25]}")
+shell("cmd statusbar collapse")
+
+start()
+time.sleep(2)
+picture("15-zurueck")
+if find("Zum Training") is None and find("Satz 2 abhaken") is None:
+    tap("Heute")
+if find("Zum Training") is not None:
+    tap("Zum Training")
+tap("Satz 2 abhaken")
+tap("Beenden")
+time.sleep(1)
+if find("Schon fertig?") is not None:
+    everything = [n for n in nodes() if n.get("text") == "Beenden"]
+    left, top, right, bottom = map(int, re.findall(r"\d+", everything[-1].get("bounds")))
+    shell(f"input tap {(left + right) // 2} {(top + bottom) // 2}")
+    time.sleep(2)
+picture("16-zusammenfassung")
+tap("Fertig")
+tap("Verlauf")
+tap("Meine Gyms")
+time.sleep(12)
+picture("17-karte-mit-gym")
+tap("Zurück")
+check_running("Karte mit Gym")
+
+# Supplement anlegen, Uhr kurz vor die Einnahme stellen, in der Nachricht abhaken.
+tap("Heute")
+tap("Supplements")
+tap("Hinzufügen")
+picture("18-supplement-neu")
+tap("Kreatin")
+tap("Speichern")
+time.sleep(1)
+picture("19-supplements")
+shell("input keyevent HOME")
+shell("settings put global auto_time 0")
+shell("date $(date -d @$(( $(date +%s) + 86400 )) +%m%d0759.40)")
+time.sleep(40)
+open_notifications("20-supplement-erinnerung")
+if find("Genommen") is None:
+    node = find("Kreatin", exact=False)
+    if node is not None:
+        left, top, right, bottom = map(int, re.findall(r"\d+", node.get("bounds")))
+        shell(f"input swipe {(left + right) // 2} {top} {(left + right) // 2} {top + 500} 300")
+        time.sleep(1)
+if tap("Genommen"):
+    time.sleep(2)
+shell("cmd statusbar collapse")
+start()
+time.sleep(3)
+picture("21-genommen")
+check_running("Supplement")
+
 for problem in problems:
     print(f"::error::{problem}")
 sys.exit(bool(problems))

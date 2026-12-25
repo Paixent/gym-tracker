@@ -55,6 +55,11 @@ jobs:
           script: |
             .github/scripts/emulator-update.sh apks/0.0.1.apk apks/0.0.2.apk emulator-ergebnis
             .github/scripts/emulator-rundgang.py emulator-ergebnis/rundgang
+      - name: Verkleinerte Bilder ins Protokoll schreiben
+        if: always()
+        run: |
+          pip install --quiet --break-system-packages pillow
+          .github/scripts/bilder-ins-protokoll.py emulator-ergebnis
       - name: Bilder und Protokoll aufheben
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
