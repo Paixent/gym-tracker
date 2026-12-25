@@ -15,6 +15,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.LineHeightStyle
@@ -91,9 +92,12 @@ private fun style(size: Int, line: Int, weight: FontWeight = FontWeight.Normal, 
     // Gleich breite Ziffern, damit Uhren und Zähler nicht zappeln.
     fontFeatureSettings = "tnum",
     lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+    // Lange Wörter trennt Android nach deutschen Regeln, egal in welcher Sprache das Handy läuft.
+    hyphens = Hyphens.Auto,
+    localeList = LocaleList("de"),
 )
 
-private fun TextStyle.breaking() = copy(hyphens = Hyphens.Auto, lineBreak = LineBreak.Heading)
+private fun TextStyle.breaking() = copy(lineBreak = LineBreak.Heading)
 
 @Immutable
 object GymType {

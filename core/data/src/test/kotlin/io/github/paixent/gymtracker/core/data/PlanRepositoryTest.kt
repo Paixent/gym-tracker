@@ -7,6 +7,8 @@ import io.github.paixent.gymtracker.core.model.PlanDay
 import io.github.paixent.gymtracker.core.model.PlanExercise
 import io.github.paixent.gymtracker.core.model.PlanTemplate
 import io.github.paixent.gymtracker.core.model.dueOn
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -246,5 +248,25 @@ class PlanRepositoryTest : DatabaseTest() {
         assertEquals(copy, plans.observe(copy.id).first())
         assertEquals(copy.days.map { it.id } + null, copy.cycle)
         assertEquals(original, plans.observe(original.id).first())
+    }
+
+    @Test
+    fun `gleichzeitige Aenderungen ueberschreiben sich nicht`() = runTest {
+        val saved = plans.save(twoDayPlan())
+        val day = saved.days[1]
+
+        List(20) { i -> async { plans.update(saved.id) { plan -> plan.copy(days = plan.days.map { if (it.id == day.id) it.copy(exercises = it.exercises + PlanExercise(exerciseId = "neu-$i")) else it }) } } }.awaitAll()
+
+        val exercises = plans.observe(saved.id).first()!!.days[1].exercises.map { it.exerciseId }
+        assertEquals(21, exercises.size)
+        assertEquals(List(20) { "neu-$it" }.toSet() + "squat", exercises.toSet())
+    }
+
+    @Test
+    fun `ein geloeschter Plan laesst sich nicht mehr aendern`() = runTest {
+        val saved = plans.save(twoDayPlan())
+        plans.delete(saved.id)
+        assertNull(plans.update(saved.id) { it.copy(name = "Neu") })
+        assertEquals(emptyList<Plan>(), plans.observeAll().first())
     }
 }

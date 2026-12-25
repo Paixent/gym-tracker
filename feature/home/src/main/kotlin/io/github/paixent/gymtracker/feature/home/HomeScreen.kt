@@ -21,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.paixent.gymtracker.core.model.DueIntake
@@ -226,8 +227,8 @@ private fun Supplements(state: HomeState, onTake: (DueIntake) -> Unit) {
         else -> "${state.intakes.count { it.status == IntakeStatus.GENOMMEN }} von ${state.intakes.size} genommen"
     }
     Row(Modifier.fillMaxWidth().padding(top = 28.dp).tap(shrinkTo = 0.985f, onTap = open).heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
-        SectionTitle("Supplements", Modifier.weight(1f))
-        Muted(status)
+        SectionTitle("Supplements")
+        Muted(status, Modifier.weight(1f).padding(start = 12.dp), align = TextAlign.End, maxLines = 1)
         Icon(GymIcon.RECHTS, Modifier.padding(start = 4.dp).offset(x = 4.dp), 20.dp, color = Gym.colors.steel)
     }
     if (state.shownIntakes.isNotEmpty()) RowList {

@@ -205,7 +205,10 @@ private fun WeekBars(weeks: List<WeekBar>, goal: Int, bars: Bars) {
         Modifier.fillMaxWidth().padding(top = 8.dp).height(168.dp).semantics { contentDescription = spoken }.drawWithCache {
             val floor = size.height - 28.dp.toPx()
             val full = floor - 26.dp.toPx()
-            val step = size.width / weeks.size
+            val goalText = measurer.measure("Ziel $goal", quiet)
+            // Rechts bleibt Platz für das Ziel, damit es auf keiner Zahl steht.
+            val right = if (visits) size.width - goalText.size.width - 6.dp.toPx() else size.width
+            val step = right / weeks.size
             val gap = 3.dp.toPx()
             val values = weeks.mapIndexed { i, week ->
                 val shown = if (visits) week.value > 0 else i == weeks.lastIndex || week.value == most && most > 0
@@ -215,7 +218,6 @@ private fun WeekBars(weeks: List<WeekBar>, goal: Int, bars: Bars) {
                 val month = YearMonth.from(week.monday)
                 if (i > 0 && YearMonth.from(weeks[i - 1].monday) == month) null else i to measurer.measure(month.shortNameDe, quiet)
             }.let { all -> if (all.size > 1 && all[1].first == 1) all.drop(1) else all }
-            val goalText = measurer.measure("Ziel $goal", quiet)
             onDrawBehind {
                 weeks.forEachIndexed { i, week ->
                     val x = i * step + gap
@@ -224,15 +226,15 @@ private fun WeekBars(weeks: List<WeekBar>, goal: Int, bars: Bars) {
                     val height = (week.value / top * full).toFloat()
                     drawRect(if (i == weeks.lastIndex) colors.accentEdge else colors.level2, Offset(x, floor - height), Size(width, height))
                 }
-                drawLine(colors.steel, Offset(0f, floor), Offset(size.width, floor), 2.dp.toPx())
+                drawLine(colors.steel, Offset(0f, floor), Offset(right, floor), 2.dp.toPx())
                 if (visits) {
                     val y = floor - (goal / top * full).toFloat()
-                    drawLine(colors.line, Offset(0f, y), Offset(size.width, y), 2.dp.toPx())
-                    drawText(goalText, topLeft = Offset(size.width - goalText.size.width, y - goalText.size.height - 2.dp.toPx()))
+                    drawLine(colors.line, Offset(0f, y), Offset(right, y), 2.dp.toPx())
+                    drawText(goalText, topLeft = Offset(size.width - goalText.size.width, y - goalText.size.height / 2f))
                 }
                 values.forEachIndexed { i, text ->
                     if (text == null) return@forEachIndexed
-                    val x = (i * step + step / 2 - text.size.width / 2f).coerceIn(0f, size.width - text.size.width)
+                    val x = (i * step + step / 2 - text.size.width / 2f).coerceIn(0f, right - text.size.width)
                     drawText(text, topLeft = Offset(x, floor - (weeks[i].value / top * full).toFloat() - text.size.height - 1.dp.toPx()))
                 }
                 for ((i, text) in months) drawText(text, topLeft = Offset(i * step + gap, floor + 7.dp.toPx()))

@@ -19,12 +19,15 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
 import java.time.Duration
 import java.time.LocalDate
 
 /** Geht mit Beispieldaten durch die echte App und legt von jedem Bildschirm ein Bild ab. */
 @RunWith(AndroidJUnit4::class)
-class TourTest {
+open class TourTest {
+    protected open val folder = "build/tour"
+
     @get:Rule
     val compose = createEmptyComposeRule()
 
@@ -67,7 +70,7 @@ class TourTest {
         compose.waitForIdle()
         Thread.sleep(400)
         compose.waitForIdle()
-        compose.onRoot().captureRoboImage("build/tour/$name.png")
+        compose.onRoot().captureRoboImage("$folder/$name.png")
     }
 
     /** Die Bilder der Szene entstehen erst beim ersten Zeichnen und im Hintergrund. */
@@ -158,4 +161,10 @@ class TourTest {
         tap("Mein Gym")
         gymPicture("13-gym-training")
     }
+}
+
+/** Dasselbe auf einem schmalen Handy mit großer Schrift. */
+@Config(qualifiers = "w320dp-h640dp-xhdpi", fontScale = 1.3f)
+class SmallTourTest : TourTest() {
+    override val folder = "build/tour-klein"
 }

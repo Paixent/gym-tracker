@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -260,7 +261,7 @@ private fun spoken(day: CalendarDay, today: LocalDate): String {
 
 @Composable
 private fun Legend() {
-    Row(Modifier.padding(top = 8.dp).heightIn(min = 28.dp), Arrangement.spacedBy(18.dp), Alignment.CenterVertically) {
+    FlowRow(Modifier.padding(top = 8.dp).heightIn(min = 28.dp), Arrangement.spacedBy(18.dp), Arrangement.spacedBy(4.dp), Alignment.CenterVertically) {
         for ((plate, scale, name) in LEGEND) Row(horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
             PlateMark(plate, scale = scale)
             Muted(name, style = Gym.type.tiny)

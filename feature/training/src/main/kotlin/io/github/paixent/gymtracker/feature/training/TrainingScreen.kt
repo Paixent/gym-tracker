@@ -422,8 +422,8 @@ private fun RestRow(rest: Rest?, viewModel: TrainingViewModel) {
     val text = countdown.text ?: return
     Column(Modifier.offset(y = (-4).dp).padding(bottom = 8.dp)) {
         Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(2.dp), Alignment.CenterVertically) {
-            Muted("Pause")
-            Text(text, Modifier.weight(1f).padding(start = 10.dp), Gym.type.number(28, 36))
+            Muted("Pause", maxLines = 1)
+            FittedText(text, Modifier.weight(1f).padding(start = 10.dp), Gym.type.number(28, 36))
             TextButton("−15", { viewModel.changeRest(-15) }, spoken = "15 Sekunden kürzer")
             TextButton("+15", { viewModel.changeRest(15) }, spoken = "15 Sekunden länger")
             TextButton("Weiter", viewModel::skipRest, Modifier.offset(x = 10.dp))
