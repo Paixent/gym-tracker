@@ -8,6 +8,17 @@ Die neueste Version steht oben. Der Abschnitt einer Version erscheint bei GitHub
     ### Behoben
     - Was vorher nicht klappte
 
+## 0.2.0
+### Neu
+- Schlichtes Design als zweite Möglichkeit, umschalten unter Einstellungen, Aussehen
+- Jede der 370 Übungen hat jetzt ein Bild, neun Übungen sind neu dabei
+- Supersätze, im Training und im Plan
+- Läufe, Radtouren und mehr eintragen oder von selbst aus Strava holen
+- Körpergewicht mit Kurve
+- Scheiben ausrechnen, Aufwärmsätze einfügen, Vorschlag für mehr Gewicht
+- Alte Trainings ändern oder löschen
+- Eigene Fotos für selbst angelegte Übungen
+
 ## 0.1.0
 Die erste Version.
 ### Neu

@@ -22,6 +22,7 @@ import kotlinx.coroutines.withContext
 private val SOURCES = listOf(
     "Übungen" to listOf(
         "Die Übungszeichnungen stammen von Everkinetic und stehen unter der Lizenz CC BY-SA. Sie wurden eingefärbt und zugeschnitten. github.com/everkinetic/data",
+        "Fehlende Zeichnungen sind für diese App im selben Stil entstanden, zum Teil aus Stücken der Everkinetic-Bilder. Sie stehen unter der Lizenz CC BY-SA 4.0.",
         "Ein Teil der Übungsdaten kommt aus der Free Exercise DB (Unlicense).",
         "Geräte, Räume und Männchen sind eigens für diese App gezeichnet.",
     ),

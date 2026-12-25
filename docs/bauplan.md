@@ -93,6 +93,16 @@ data class KnownGym(val directoryId: String, val name: String, val lat: Double, 
 
 - `org.maplibre.gl:android-sdk:13.8.1` mit Kacheln von OpenFreeMap, eigener Stil in den Farben der App, Nennung immer sichtbar. Ohne Netz bleibt die Liste der Gyms nutzbar.
 
+### Ausdauer und Strava
+
+- Läufe sind `Activity`, keine `Workout`s. Sie stehen im Kalender mit eigenem Zeichen, zählen aber nicht als Besuch und bringen keine Coins.
+- Strava kommt über Health Connect (`HealthReader` in `core:device`, `HealthSync` in `app`), weil die Schnittstelle von Strava seit Juni 2026 ein bezahltes Abo verlangt. Gelesen werden die letzten 30 Tage, nur Training, Strecke und Kalorien.
+- `newActivities` entscheidet, was neu ist: Strava gewinnt gegen denselben Lauf aus einer anderen App, ein Eintrag von Hand mit gleichem Tag und fast gleicher Strecke bleibt, Gelöschtes kommt nicht wieder.
+
+### Supersätze
+
+- Übungen direkt nacheinander mit derselben `supersetGroup`. Nur über `superset`, `unlink`, `moveEntry` und `removeEntry` ändern, die halten die Gruppen sauber.
+
 ## Reihenfolge
 
 1. Kern (Pläne, Erfolge, Renovierung, Orte, Gerätedienste), Gym-Zeichner und `core:ui` mit App-Rahmen gleichzeitig.
