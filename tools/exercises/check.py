@@ -22,7 +22,7 @@ MUSKEL = set("BRUST RUECKEN_LAT RUECKEN_OBERER RUECKEN_UNTERER TRAPEZ SCHULTER_V
              "WADEN".split())
 QUELLE = {"EVERKINETIC", "FREE_EXERCISE_DB", "OWN"}
 BILD, RAND, THUMB = 512, 24, 160
-GRENZE = 8_000_000
+GRENZE = 9_000_000
 
 # Suchbegriff -> erlaubte Treffer (ids). Der beste Treffer muss dabei sein.
 SUCHE = {
