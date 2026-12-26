@@ -58,7 +58,7 @@ class ExerciseRepositoryTest : DatabaseTest() {
         val bench = all.single { it.id == "barbell-bench-press" }
         assertEquals(Equipment.LANGHANTEL, bench.equipment)
         assertTrue(Muscle.BRUST in bench.primary)
-        assertNull("Übungen ohne Zeichnung sind erlaubt", all.single { it.id == "cable-hip-abduction" }.images)
+        assertEquals("Jede Übung braucht eine Zeichnung", emptyList<String>(), all.filter { it.images == null }.map { it.id })
     }
 
     @Test

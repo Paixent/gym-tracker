@@ -235,7 +235,7 @@ private fun WorkoutOfDay(item: DayWorkout, day: DayDetails) {
     )
     if (item.records.isNotEmpty()) Text("Rekord bei ${item.records.joinToString(", ")}", Modifier.padding(bottom = 10.dp), Gym.type.small, Gym.colors.accentText)
     WorkoutList(item.workout, day.exercises)
-    RowList(Modifier.padding(bottom = 8.dp)) {
+    RowList(Modifier.padding(top = Gym.shapes.panelGap, bottom = 8.dp)) {
         ListRow("Training ändern", "Zahlen verbessern oder alles löschen", onTap = { navigator.open(Route.EditWorkout(item.workout.id)) })
     }
 }
