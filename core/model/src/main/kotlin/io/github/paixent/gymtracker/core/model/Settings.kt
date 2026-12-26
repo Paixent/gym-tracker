@@ -4,8 +4,11 @@ import kotlinx.serialization.Serializable
 
 enum class AppBackground { DUNKEL, SCHWARZ, HELL }
 
+/** Klassisch: feine Linien, die Farbe überall leicht dabei. Schlicht: ruhige, neutrale Flächen ohne Rahmen, die Farbe nur als Akzent. */
+enum class AppStyle { KLASSISCH, SCHLICHT }
+
 /**
- * Aussehen der App: eine frei wählbare Farbe und ein Hintergrund. Alle übrigen Farben werden daraus berechnet.
+ * Aussehen der App: ein Stil, eine frei wählbare Farbe und ein Hintergrund. Alle übrigen Farben werden daraus berechnet.
  *
  * [color] ist 0xRRGGBB, voreingestellt ist Moosgrün.
  */
@@ -13,6 +16,7 @@ enum class AppBackground { DUNKEL, SCHWARZ, HELL }
 data class AppDesign(
     val color: Int = 0x364F29,
     val background: AppBackground = AppBackground.DUNKEL,
+    val style: AppStyle = AppStyle.KLASSISCH,
 )
 
 enum class FigureBody { MANN, FRAU }

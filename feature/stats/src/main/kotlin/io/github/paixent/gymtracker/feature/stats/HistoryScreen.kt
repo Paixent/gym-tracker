@@ -6,8 +6,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -59,6 +59,7 @@ import io.github.paixent.gymtracker.core.ui.ListRow
 import io.github.paixent.gymtracker.core.ui.LocalNavigator
 import io.github.paixent.gymtracker.core.ui.Muted
 import io.github.paixent.gymtracker.core.ui.Overlay
+import io.github.paixent.gymtracker.core.ui.Panel
 import io.github.paixent.gymtracker.core.ui.Plate
 import io.github.paixent.gymtracker.core.ui.PlateCell
 import io.github.paixent.gymtracker.core.ui.PlateMark
@@ -76,6 +77,8 @@ import io.github.paixent.gymtracker.core.ui.drawPlate
 import io.github.paixent.gymtracker.core.ui.gymViewModel
 import io.github.paixent.gymtracker.core.ui.tap
 import io.github.paixent.gymtracker.core.ui.toPlate
+import java.time.LocalDate
+import java.time.YearMonth
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -87,8 +90,6 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
-import java.time.LocalDate
-import java.time.YearMonth
 
 private const val FIRST_RECENT = 5
 private const val MORE_RECENT = 15
@@ -127,8 +128,10 @@ fun HistoryScreen(viewModel: HistoryViewModel = gymViewModel { HistoryViewModel(
             IconButton(GymIcon.LINKS, "Voriger Monat", { viewModel.move(-1) }, color = if (state.canGoBack) Gym.colors.text else Gym.colors.lineStrong)
             IconButton(GymIcon.RECHTS, "Nächster Monat", { viewModel.move(1) }, color = if (state.canGoForward) Gym.colors.text else Gym.colors.lineStrong)
         }
-        Calendar(state.month, state.today) { navigator.show(Overlay.Day(it.toEpochDay())) }
-        Legend()
+        Panel {
+            Calendar(state.month, state.today) { navigator.show(Overlay.Day(it.toEpochDay())) }
+            Legend()
+        }
         Figures(
             listOf(
                 Figure("${state.visits}", if (state.visits == 1) "Besuch" else "Besuche"),

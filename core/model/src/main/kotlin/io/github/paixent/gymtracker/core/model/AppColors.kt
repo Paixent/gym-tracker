@@ -38,6 +38,32 @@ data class AppColors(
     val level2: Int,
     val level3: Int,
     val danger: Int,
+    /** Haupttaste mit ihrer Schrift und ihrem Rand. */
+    val button: Int = accent,
+    val onButton: Int = onAccent,
+    val buttonEdge: Int? = accentEdge,
+    /** Das gewählte Feld in einer Reihe von Möglichkeiten und die Schrift darauf. */
+    val thumb: Int = accent,
+    val onThumb: Int = onAccent,
+    /** Fläche hinter so einer Reihe. */
+    val track: Int = surface,
+    /** Ränder um Karten, Tasten und Felder. Null heißt: kein Rand. */
+    val edge: Int? = line,
+    val edgeStrong: Int? = lineStrong,
+    /** Kleine Felder, die man wählen kann, ohne Füllung im klassischen Stil. */
+    val chip: Int? = null,
+    /** Hinter kleinen Bildern in einer Liste. */
+    val tile: Int = surface,
+    /** Grund eines Blattes und die Felder und Bilder darauf. */
+    val sheet: Int = surface,
+    val onSheet: Int = bg,
+    /** Schalter, der aus ist, und sein Knopf, aus und an. */
+    val switchOff: Int = surfaceHigh,
+    val knob: Int = muted,
+    val knobOn: Int = onAccent,
+    /** Hinter dem Symbol des offenen Bereichs unten. */
+    val tabMark: Int? = accentDim,
+    val tabLabel: Int = text,
 )
 
 /** Helligkeit und größte Sättigung einer Rolle. */
@@ -86,8 +112,127 @@ private val LIGHT = Base(
     text = Tone(0.230, 0.012),
 )
 
+/** Neutrale Flächen für den schlichten Stil, hell mit einem Hauch Wärme. Sie hängen nicht von der gewählten Farbe ab. */
+private const val PLAIN_HUE = 85.0
+private val PLAIN_DARK = Base(
+    bg = Tone(0.202, 0.002),
+    surface = Tone(0.250, 0.002),
+    surfaceHigh = Tone(0.305, 0.003),
+    line = Tone(0.325, 0.003),
+    lineStrong = Tone(0.430, 0.003),
+    steel = Tone(0.570, 0.004),
+    muted = Tone(0.730, 0.004),
+    text = Tone(0.955, 0.002),
+)
+private val PLAIN_BLACK = Base(
+    bg = Tone(0.0, 0.0),
+    surface = Tone(0.222, 0.002),
+    surfaceHigh = Tone(0.285, 0.003),
+    line = Tone(0.305, 0.003),
+    lineStrong = Tone(0.410, 0.003),
+    steel = Tone(0.560, 0.004),
+    muted = Tone(0.720, 0.004),
+    text = PLAIN_DARK.text,
+)
+private val PLAIN_LIGHT = Base(
+    bg = Tone(0.965, 0.003),
+    surface = Tone(1.0, 0.0),
+    surfaceHigh = Tone(0.932, 0.004),
+    line = Tone(0.915, 0.004),
+    lineStrong = Tone(0.830, 0.005),
+    steel = Tone(0.640, 0.006),
+    muted = Tone(0.500, 0.007),
+    text = Tone(0.225, 0.006),
+)
+
+/** Farben des gewählten Stils. */
+fun AppDesign.colors(): AppColors = when (style) {
+    AppStyle.KLASSISCH -> classicColors()
+    AppStyle.SCHLICHT -> plainColors()
+}
+
+private fun AppDesign.plainColors(): AppColors {
+    val chosen = color and 0xFFFFFF
+    val seed = toLch(chosen)
+    val dark = background != AppBackground.HELL
+    val base = when (background) {
+        AppBackground.DUNKEL -> PLAIN_DARK
+        AppBackground.SCHWARZ -> PLAIN_BLACK
+        AppBackground.HELL -> PLAIN_LIGHT
+    }
+    val direction = if (dark) 1 else -1
+
+    fun Tone.color() = toRgb(lightness, chroma, PLAIN_HUE)
+    val bg = base.bg.color()
+    val surface = base.surface.color()
+    val surfaceHigh = base.surfaceHigh.color()
+    val text = base.text.color()
+    val grounds = intArrayOf(bg, surface, surfaceHigh)
+
+    // Der Akzent steht nur auf kleinen Stellen und hat keinen Rand, deshalb muss er sich allein abheben. Auf Dunkel darf er kräftiger werden.
+    // Auf Hell wird die Füllung so tief, dass weiße Haken und Schrift darauf lesbar sind.
+    val chroma = if (dark && seed.chroma >= 0.012) min(0.3, seed.chroma * 1.25) else seed.chroma
+    val visible = grounds.all { contrast(chosen, it) >= 3.0 }
+    val accentLine = if (visible) chosen else push(seed.lightness, chroma, seed.hue, grounds, 3.0, direction).color
+    val accentLightness = toLch(accentLine).lightness
+    val accent = if (dark || contrast(WHITE, accentLine) >= 4.5) accentLine else push(accentLightness, chroma, seed.hue, intArrayOf(WHITE), 4.5, direction).color
+    var onAccent = if (contrast(WHITE, accent) >= 4.5) WHITE else PLAIN_INK_DARK
+    if (contrast(onAccent, accent) < 4.5) onAccent = if (contrast(WHITE, accent) >= contrast(0, accent)) WHITE else 0
+
+    val accentText = push(accentLightness, chroma, seed.hue, grounds, 4.5, direction).color
+    val lowest = if (dark) 0.37 else 0.86
+    val clash = seed.chroma > 0.05 && hueDistance(seed.hue, 28.0) < 38
+    val danger = if (clash) {
+        push(if (dark) 0.76 else 0.42, if (dark) 0.13 else 0.09, 82.0, grounds, 4.5, direction)
+    } else {
+        push(if (dark) 0.68 else 0.52, 0.18, 27.0, grounds, 4.5, direction)
+    }
+
+    return AppColors(
+        bg = bg,
+        surface = surface,
+        surfaceHigh = surfaceHigh,
+        line = base.line.color(),
+        lineStrong = base.lineStrong.color(),
+        steel = base.steel.color(),
+        muted = base.muted.color(),
+        text = text,
+        accent = accent,
+        onAccent = onAccent,
+        accentEdge = accentLine,
+        accentLine = accentLine,
+        accentText = accentText,
+        accentDim = toRgb(if (dark) 0.33 else 0.94, min(0.04, seed.chroma * 0.6), seed.hue),
+        level1 = toRgb(lowest, min(chroma, 0.11) * 0.75, seed.hue),
+        level2 = toRgb(lowest + (accentLightness - lowest) * 0.5, min(chroma, 0.16) * 0.88, seed.hue),
+        level3 = accentLine,
+        danger = danger.color,
+        button = text,
+        onButton = if (dark) PLAIN_INK_DARK else PLAIN_INK_LIGHT,
+        buttonEdge = null,
+        thumb = if (dark) base.lineStrong.color() else WHITE,
+        onThumb = text,
+        track = surfaceHigh,
+        edge = null,
+        edgeStrong = null,
+        chip = surfaceHigh,
+        tile = surfaceHigh,
+        // Auf Schwarz sähe man sonst nicht, wo das Blatt anfängt.
+        sheet = if (background == AppBackground.SCHWARZ) Tone(0.165, 0.002).color() else bg,
+        onSheet = surface,
+        switchOff = base.lineStrong.color(),
+        knob = if (dark) text else WHITE,
+        knobOn = if (contrast(WHITE, accent) >= 2.5) WHITE else onAccent,
+        tabMark = null,
+        tabLabel = accentText,
+    )
+}
+
+private const val PLAIN_INK_LIGHT = 0xFAFAF9
+private const val PLAIN_INK_DARK = 0x1B1A19
+
 /** Übertragen aus derive() der Simulation (js/theme.js); beide liefern dieselben Farben. */
-fun AppDesign.colors(): AppColors {
+private fun AppDesign.classicColors(): AppColors {
     val chosen = color and 0xFFFFFF
     val seed = toLch(chosen)
     val dark = background != AppBackground.HELL

@@ -16,13 +16,12 @@ import io.github.paixent.gymtracker.core.model.text
 /** Ein beendetes Training als Liste: je Übung die geschafften Sätze. */
 @Composable
 fun WorkoutList(workout: Workout, exercises: Map<String, Exercise>, modifier: Modifier = Modifier) {
-    val line = Gym.colors.line
-    Column(modifier.fillMaxWidth()) {
+    RowList(modifier, closed = false) {
         for (entry in workout.entries) {
             val done = entry.sets.filter { it.done }
             if (done.isEmpty()) continue
             val exercise = exercises[entry.exerciseId]
-            Column(Modifier.fillMaxWidth().lineAbove(line).padding(vertical = 9.dp).semantics(mergeDescendants = true) {}) {
+            Column(Modifier.fillMaxWidth().rowLine().padding(horizontal = Gym.shapes.rowSide, vertical = 9.dp).semantics(mergeDescendants = true) {}) {
                 Text(exercise.name, style = Gym.type.item)
                 Muted(done.joinToString(", ") { it.text(exercise?.tracking) })
                 if (entry.note.isNotEmpty()) Text(entry.note, style = Gym.type.small)

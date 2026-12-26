@@ -10,22 +10,13 @@ import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.Font
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.intl.LocaleList
-import androidx.compose.ui.text.style.Hyphens
-import androidx.compose.ui.text.style.LineBreak
-import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import io.github.paixent.gymtracker.core.model.AppColors
 import io.github.paixent.gymtracker.core.model.AppDesign
+import io.github.paixent.gymtracker.core.model.AppStyle
 import io.github.paixent.gymtracker.core.model.colors
 
 /** [AppColors] als Farben für Compose. */
@@ -49,6 +40,24 @@ data class GymColors(
     val level2: Color,
     val level3: Color,
     val danger: Color,
+    val button: Color,
+    val onButton: Color,
+    val buttonEdge: Color,
+    val thumb: Color,
+    val onThumb: Color,
+    val track: Color,
+    /** Ränder. [Color.Unspecified] im schlichten Stil, [frame] zeichnet dann keinen. */
+    val edge: Color,
+    val edgeStrong: Color,
+    val chip: Color,
+    val tile: Color,
+    val sheet: Color,
+    val onSheet: Color,
+    val switchOff: Color,
+    val knob: Color,
+    val knobOn: Color,
+    val tabMark: Color,
+    val tabLabel: Color,
 )
 
 private fun rgb(color: Int) = Color(color or 0xFF000000.toInt())
@@ -72,62 +81,24 @@ fun AppColors.toCompose() = GymColors(
     level2 = rgb(level2),
     level3 = rgb(level3),
     danger = rgb(danger),
+    button = rgb(button),
+    onButton = rgb(onButton),
+    buttonEdge = buttonEdge?.let(::rgb) ?: Color.Unspecified,
+    thumb = rgb(thumb),
+    onThumb = rgb(onThumb),
+    track = rgb(track),
+    edge = edge?.let(::rgb) ?: Color.Unspecified,
+    edgeStrong = edgeStrong?.let(::rgb) ?: Color.Unspecified,
+    chip = chip?.let(::rgb) ?: Color.Transparent,
+    tile = rgb(tile),
+    sheet = rgb(sheet),
+    onSheet = rgb(onSheet),
+    switchOff = rgb(switchOff),
+    knob = rgb(knob),
+    knobOn = rgb(knobOn),
+    tabMark = tabMark?.let(::rgb) ?: Color.Transparent,
+    tabLabel = rgb(tabLabel),
 )
-
-private val Barlow = FontFamily(
-    Font(R.font.barlow_regular, FontWeight.Normal),
-    Font(R.font.barlow_medium, FontWeight.Medium),
-    Font(R.font.barlow_semibold, FontWeight.SemiBold),
-)
-
-/** Schmale Schrift für große Zahlen. */
-private val BarlowCondensed = FontFamily(Font(R.font.barlow_condensed_semibold, FontWeight.SemiBold))
-
-private fun style(size: Int, line: Int, weight: FontWeight = FontWeight.Normal, family: FontFamily = Barlow, spacing: TextUnit = TextUnit.Unspecified) = TextStyle(
-    fontFamily = family,
-    fontWeight = weight,
-    fontSize = size.sp,
-    lineHeight = line.sp,
-    letterSpacing = spacing,
-    // Gleich breite Ziffern, damit Uhren und Zähler nicht zappeln.
-    fontFeatureSettings = "tnum",
-    lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
-    // Lange Wörter trennt Android nach deutschen Regeln, egal in welcher Sprache das Handy läuft.
-    hyphens = Hyphens.Auto,
-    localeList = LocaleList("de"),
-)
-
-private fun TextStyle.breaking() = copy(lineBreak = LineBreak.Heading)
-
-@Immutable
-object GymType {
-    /** Titel eines Bildschirms. */
-    val title = style(28, 34, FontWeight.SemiBold, spacing = (-0.005).em).breaking()
-    val sheetTitle = style(22, 28, FontWeight.SemiBold).breaking()
-
-    /** Größte Zeile auf einer Karte. */
-    val hero = style(26, 32, FontWeight.SemiBold).breaking()
-
-    /** Überschrift eines Abschnitts. */
-    val section = style(17, 24, FontWeight.SemiBold)
-
-    /** Titel einer Zeile. */
-    val item = style(16, 22, FontWeight.SemiBold).breaking()
-    val body = style(16, 22)
-    val small = style(14, 20)
-    val smallStrong = style(14, 20, FontWeight.Medium)
-    val tiny = style(13, 18)
-    val tinyStrong = style(13, 18, FontWeight.Medium)
-    val nav = style(12, 16, FontWeight.Medium)
-    val label = style(15, 20, FontWeight.Medium)
-    val button = style(16, 22, FontWeight.SemiBold)
-    val buttonLarge = style(17, 22, FontWeight.SemiBold)
-
-    /** Zahlen in der schmalen Schrift. */
-    val number = style(25, 30, FontWeight.SemiBold, BarlowCondensed)
-
-    fun number(size: Int, line: Int = size + 8) = style(size, line, FontWeight.SemiBold, BarlowCondensed)
-}
 
 private val LocalColors = compositionLocalOf<GymColors> { error("GymTheme fehlt") }
 
@@ -138,33 +109,52 @@ internal val LocalFocusColor = compositionLocalOf<Color> { error("GymTheme fehlt
 
 private val LocalCompact = staticCompositionLocalOf { false }
 
+private val LocalType = staticCompositionLocalOf { ClassicType }
+
+/** Dynamisch, weil [frame] die Formen erst beim Zeichnen liest. */
+internal val LocalShapes = compositionLocalOf { ClassicShapes }
+
 object Gym {
     val colors: GymColors @Composable @ReadOnlyComposable get() = LocalColors.current
-    val type: GymType get() = GymType
+    val type: GymType @Composable @ReadOnlyComposable get() = LocalType.current
+    val shapes: GymShapes @Composable @ReadOnlyComposable get() = LocalShapes.current
 
     /** Handys mit wenig Höhe bekommen etwas kleinere Tasten und Abstände. */
     val compact: Boolean @Composable @ReadOnlyComposable get() = LocalCompact.current
 
     /** Abstand zum linken und rechten Rand. */
-    val side: Dp @Composable @ReadOnlyComposable get() = if (LocalCompact.current) 18.dp else 20.dp
+    val side: Dp @Composable @ReadOnlyComposable get() = LocalShapes.current.run { if (LocalCompact.current) sideCompact else side }
 }
 
 private val COMPACT_HEIGHT = 800.dp
 
+/** Breite, geteilt durch die Vergrößerung der Schrift. */
+private val NARROW_WIDTH = 300.dp
+
 @Composable
 fun GymTheme(design: AppDesign = AppDesign(), content: @Composable () -> Unit) {
     val colors = remember(design) { design.colors().toCompose() }
-    GymTheme(colors, content)
-}
-
-@Composable
-fun GymTheme(colors: GymColors, content: @Composable () -> Unit) {
+    val plain = design.style == AppStyle.SCHLICHT
+    val narrow = LocalWindowInfo.current.containerDpSize.width / LocalDensity.current.fontScale < NARROW_WIDTH
     CompositionLocalProvider(
         LocalColors provides colors,
+        LocalShapes provides if (!plain) ClassicShapes else if (narrow) PlainShapesNarrow else PlainShapes,
+        LocalType provides if (!plain) ClassicType else if (narrow) PlainTypeNarrow else PlainType,
         LocalInk provides colors.text,
         LocalFocusColor provides colors.accentLine,
         LocalCompact provides (LocalWindowInfo.current.containerDpSize.height <= COMPACT_HEIGHT),
         LocalTextSelectionColors provides remember(colors) { TextSelectionColors(colors.accentLine, colors.accentLine.copy(alpha = 0.4f)) },
         content = content,
     )
+}
+
+/**
+ * Für alles auf einer Karte oder in einer Gruppe: Im schlichten Stil ist dort die Karte der Hintergrund, etwa für die
+ * Löcher der Hantelscheiben. Klassisch bleibt [GymColors.bg], wie es ist.
+ */
+@Composable
+internal fun OnGround(ground: Color, content: @Composable () -> Unit) {
+    val colors = LocalColors.current
+    val here = if (LocalShapes.current.grouped) remember(colors, ground) { colors.copy(bg = ground) } else colors
+    CompositionLocalProvider(LocalColors provides here, content = content)
 }

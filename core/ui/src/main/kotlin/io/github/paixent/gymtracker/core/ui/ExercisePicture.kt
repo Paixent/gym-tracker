@@ -60,11 +60,11 @@ object ExerciseImages {
 
 /** Kleines Bild auf einer abgesetzten Fläche, ohne Bild eine Hantel. */
 @Composable
-fun ExerciseThumb(exercise: Exercise?, size: Dp, modifier: Modifier = Modifier, background: Color = Gym.colors.surface) {
-    Box(modifier.size(size).frame(background, corner = if (size > 56.dp) 8.dp else 6.dp), contentAlignment = Alignment.Center) {
+fun ExerciseThumb(exercise: Exercise?, size: Dp, modifier: Modifier = Modifier, background: Color = Gym.colors.tile) {
+    Box(modifier.size(size).frame(background, corner = if (size > 56.dp) Gym.shapes.pictureLarge else Gym.shapes.picture), contentAlignment = Alignment.Center) {
         val photo = exercise?.photoPath
         when {
-            photo != null -> Photo(photo, Modifier.fillMaxSize().clip(RoundedCornerShape(6.dp)), ContentScale.Crop, 320)
+            photo != null -> Photo(photo, Modifier.fillMaxSize().clip(RoundedCornerShape(Gym.shapes.picture)), ContentScale.Crop, 320)
             exercise?.images != null -> Drawing("thumb/${exercise.id}.webp", Modifier.size(size * 0.9f))
             else -> Icon(GymIcon.HANTEL, size = 24.dp, color = Gym.colors.text)
         }

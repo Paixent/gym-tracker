@@ -3,21 +3,30 @@ package io.github.paixent.gymtracker
 import android.os.Looper
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.doubleClick
+import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onLast
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.pinch
+import androidx.compose.ui.test.swipeDown
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
+import io.github.paixent.gymtracker.core.model.AppBackground
+import io.github.paixent.gymtracker.core.model.AppDesign
+import io.github.paixent.gymtracker.core.model.AppStyle
+import java.time.Duration
+import java.time.LocalDate
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -27,13 +36,15 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
-import java.time.Duration
-import java.time.LocalDate
 
 /** Geht mit Beispieldaten durch die echte App und legt von jedem Bildschirm ein Bild ab. */
 @RunWith(AndroidJUnit4::class)
 open class TourTest {
     protected open val folder = "build/tour"
+    protected open val design = AppDesign()
+
+    /** Fertiges Design auf hellem Grund im selben Stil. */
+    protected open val light = "Hell"
 
     @get:Rule
     val compose = createEmptyComposeRule()
@@ -43,6 +54,7 @@ open class TourTest {
 
     private fun start(demo: Boolean) {
         runBlocking {
+            app.data.settings.update { it.copy(design = design) }
             if (demo) app.data.fillWithDemo(LocalDate.now())
             app.data.history.filterNotNull().first()
         }
@@ -69,6 +81,17 @@ open class TourTest {
         val node = compose.onAllNodesWithText(text)[0]
         val scrolled = runCatching { node.performScrollTo() }
         if (scrolled.isFailure) compose.waitForIdle()
+        node.performClick()
+        compose.waitForIdle()
+    }
+
+    /** Tippt auf ein Symbol, auch wenn die Seite gerade weiter unten steht. */
+    private fun press(description: String) {
+        val node = compose.onNodeWithContentDescription(description)
+        repeat(4) {
+            if (!node.isDisplayed()) compose.onAllNodes(hasScrollAction())[0].performTouchInput { swipeDown() }
+            compose.waitForIdle()
+        }
         node.performClick()
         compose.waitForIdle()
     }
@@ -116,7 +139,7 @@ open class TourTest {
         tap("Latzug zur Brust")
         compose.waitForIdle()
         picture("33-gewaehlt")
-        compose.onNodeWithContentDescription("Zurück").performClick()
+        press("Zurück")
         tap("Heute")
         tap("Ich bin im Gym")
         waitFor("Satz 1 abhaken")
@@ -145,22 +168,22 @@ open class TourTest {
         for ((card, name) in listOf("Kraft" to "kraft", "Muskeln" to "muskeln", "Läufe und Radtouren" to "ausdauer", "Körpergewicht" to "gewicht", "Erfolge" to "erfolge", "Meine Gyms" to "gyms")) {
             tap(card)
             picture("03-$name")
-            compose.onNodeWithContentDescription("Zurück").performClick()
+            press("Zurück")
         }
         tap("Heute")
-        compose.onNodeWithContentDescription("Einstellungen").performClick()
+        press("Einstellungen")
         waitFor("Wochenziel")
         picture("04-einstellungen")
         tap("Dein Männchen")
         picture("04-maennchen")
-        compose.onNodeWithContentDescription("Zurück").performClick()
+        press("Zurück")
         tap("Aussehen")
         picture("05-aussehen")
         tap("Eigene Farbe")
         picture("06-farbmischer")
-        tap("Hell")
+        tap(light)
         picture("07-hell")
-        compose.onNodeWithContentDescription("Zurück").performClick()
+        press("Zurück")
         tap("Datensicherung")
         picture("08-sicherung")
     }
@@ -172,28 +195,28 @@ open class TourTest {
         tap("Läufe und Radtouren")
         waitFor("Kilometer pro Woche")
         tap("Eintragen")
-        picture("40-lauf-eintragen")
+        picture("60-lauf-eintragen")
         back()
         tap("Strava verbinden")
         waitFor("Gut zu wissen")
-        picture("41-strava")
+        picture("61-strava")
         back()
         waitFor("Kilometer pro Woche")
         back()
         tap("Körpergewicht")
         tap("Eintragen")
-        picture("42-gewicht-eintragen")
+        picture("62-gewicht-eintragen")
         back()
         compose.onNodeWithContentDescription("Zurück").performClick()
         compose.onAllNodesWithText("Torso")[0].performScrollTo().performClick()
         waitFor("Training ändern")
-        picture("43-tag")
+        picture("63-tag")
         tap("Training ändern")
         waitFor("Satz ergänzen")
-        picture("44-training-aendern")
+        picture("64-training-aendern")
         compose.onAllNodesWithText(" × ", substring = true)[0].performClick()
         waitFor("Fertig")
-        picture("45-satz-aendern")
+        picture("65-satz-aendern")
     }
 
     private fun back() {
@@ -231,6 +254,71 @@ open class TourTest {
     }
 
     @Test
+    fun `Listen und Blätter`() {
+        start(demo = true)
+        waitFor("Torso")
+        tap("Anderer Tag")
+        picture("40-anderer-tag")
+        press("Schließen")
+        tap("Krank")
+        picture("41-krank")
+        press("Schließen")
+        tap("Supplements")
+        waitFor("Hinzufügen")
+        picture("42-supplements")
+        compose.onNodeWithContentDescription("Kreatin bearbeiten").performClick()
+        picture("43-supplement")
+        press("Schließen")
+        press("Zurück")
+        tap("Plan")
+        tap("Rhythmus")
+        waitFor("Im Wechsel")
+        picture("44-rhythmus")
+        press("Zurück")
+        compose.waitForIdle()
+        compose.onAllNodesWithText("Torso").onLast().performClick()
+        waitFor("Trainingstag")
+        picture("45-trainingstag")
+        compose.onNodeWithContentDescription("Bankdrücken einstellen").performScrollTo().performClick()
+        picture("46-uebung-im-plan")
+        press("Schließen")
+        press("Zurück")
+        compose.waitForIdle()
+        compose.onNodeWithContentDescription("Alle Übungen").performClick()
+        waitFor("Name, Muskel oder")
+        picture("47-uebungen")
+        compose.onNode(hasSetTextAction()).performTextInput("bankdrücken")
+        tap("Bankdrücken")
+        waitFor("So geht es")
+        picture("48-anleitung")
+        press("Schließen")
+        press("Zurück")
+        tap("Verlauf")
+        tap("Limbs")
+        waitFor("kg bewegt")
+        picture("49-tag")
+        press("Schließen")
+        tap("Heute")
+        press("Einstellungen")
+        tap("Quellen")
+        picture("50-quellen")
+    }
+
+    @Test
+    fun `Blätter im Training`() {
+        start(demo = true)
+        tap("Ich bin im Gym")
+        waitFor("Satz")
+        compose.onNodeWithContentDescription("Mehr zu dieser Übung").performClick()
+        picture("51-mehr")
+        tap("Reihenfolge ändern")
+        picture("52-reihenfolge")
+        press("Schließen")
+        compose.onAllNodesWithContentDescription("direkt eingeben", substring = true)[0].performClick()
+        picture("53-zahl")
+    }
+
+    @Test
     fun `Training`() {
         start(demo = true)
         tap("Ich bin im Gym")
@@ -256,6 +344,26 @@ open class TourTest {
         tap("Mein Gym")
         gymPicture("13-gym-training")
     }
+}
+
+/** Dasselbe im schlichten Stil. */
+class PlainLightTourTest : TourTest() {
+    override val folder = "build/tour-schlicht-hell"
+    override val design = AppDesign(0x3E8E4E, AppBackground.HELL, AppStyle.SCHLICHT)
+    override val light = "Wolke"
+}
+
+class PlainDarkTourTest : TourTest() {
+    override val folder = "build/tour-schlicht-dunkel"
+    override val design = AppDesign(0x3E8E4E, AppBackground.DUNKEL, AppStyle.SCHLICHT)
+    override val light = "Papier"
+}
+
+@Config(qualifiers = "w320dp-h640dp-xhdpi", fontScale = 1.3f)
+class PlainSmallTourTest : TourTest() {
+    override val folder = "build/tour-schlicht-klein"
+    override val design = AppDesign(0x2F74D0, AppBackground.HELL, AppStyle.SCHLICHT)
+    override val light = "Papier"
 }
 
 /** Dasselbe auf einem schmalen Handy mit großer Schrift. */

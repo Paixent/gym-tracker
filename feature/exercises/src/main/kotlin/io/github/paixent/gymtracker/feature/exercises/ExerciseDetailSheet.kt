@@ -52,12 +52,14 @@ import io.github.paixent.gymtracker.core.ui.GymButton
 import io.github.paixent.gymtracker.core.ui.GymSheet
 import io.github.paixent.gymtracker.core.ui.LineChart
 import io.github.paixent.gymtracker.core.ui.Muted
+import io.github.paixent.gymtracker.core.ui.Panel
 import io.github.paixent.gymtracker.core.ui.Photo
 import io.github.paixent.gymtracker.core.ui.Section
 import io.github.paixent.gymtracker.core.ui.SplitRow
 import io.github.paixent.gymtracker.core.ui.Text
 import io.github.paixent.gymtracker.core.ui.frame
 import io.github.paixent.gymtracker.core.ui.gymViewModel
+import java.time.LocalDate
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -65,7 +67,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
-import java.time.LocalDate
 
 class ExerciseDetails(
     val exercise: Exercise,
@@ -127,24 +128,28 @@ private fun Details(state: ExerciseDetails) {
     val images = exercise.images
     if (photo != null) Photo(photo, Modifier.fillMaxWidth().height(260.dp), ContentScale.Fit)
     else if (images != null) MovingPicture(images)
-    Fact("Trainiert", exercise.primary.joinToString(", ") { it.nameDe }, strong = true)
-    if (exercise.secondary.isNotEmpty()) Fact("Hilft mit", exercise.secondary.joinToString(", ") { it.nameDe })
+    Panel {
+        Fact("Trainiert", exercise.primary.joinToString(", ") { it.nameDe }, strong = true)
+        if (exercise.secondary.isNotEmpty()) Fact("Hilft mit", exercise.secondary.joinToString(", ") { it.nameDe })
+    }
     state.last?.let { (date, set) ->
         Section("Dein Verlauf") {
-            SplitRow {
-                Muted("Letztes Mal, ${formatDay(date)}", style = Gym.type.body)
-                Text(set.textWithUnit(exercise.tracking), style = Gym.type.number)
-            }
-            state.oneRepMaxKg?.let {
+            Panel {
                 SplitRow {
-                    Muted("Geschätztes Maximum", style = Gym.type.body)
-                    Text("${formatDecimal(it)} kg", style = Gym.type.number)
+                    Muted("Letztes Mal, ${formatDay(date)}", style = Gym.type.body)
+                    Text(set.textWithUnit(exercise.tracking), style = Gym.type.number)
                 }
+                state.oneRepMaxKg?.let {
+                    SplitRow {
+                        Muted("Geschätztes Maximum", style = Gym.type.body)
+                        Text("${formatDecimal(it)} kg", style = Gym.type.number)
+                    }
+                }
+                if (state.progress.size > 2) LineChart(
+                    state.progress, state.history.sick, state.progress.first().date, state.today, state.metric.unit,
+                    "${state.metric.about} im Verlauf", Modifier.padding(top = 10.dp), 170.dp,
+                )
             }
-            if (state.progress.size > 2) LineChart(
-                state.progress, state.history.sick, state.progress.first().date, state.today, state.metric.unit,
-                "${state.metric.about} im Verlauf", Modifier.padding(top = 10.dp), 170.dp,
-            )
         }
     }
     if (exercise.stepsDe.isNotEmpty()) Section("So geht es") {
@@ -155,7 +160,7 @@ private fun Details(state: ExerciseDetails) {
             }
         }
     }
-    if (exercise.source == "EVERKINETIC") Muted("Zeichnung: Everkinetic, CC BY-SA", Modifier.padding(top = 14.dp))
+    if (exercise.images != null) Muted("Zeichnung nach Everkinetic, CC BY-SA", Modifier.padding(top = 14.dp))
 }
 
 @Composable
@@ -177,7 +182,7 @@ private fun MovingPicture(images: ExerciseImages) {
         label = "Blende",
     )
     Box(
-        Modifier.fillMaxWidth().padding(bottom = 14.dp).height(260.dp).frame(Gym.colors.bg, corner = 12.dp).semantics { contentDescription = "Zeichnung der Übung, Anfang und Ende" },
+        Modifier.fillMaxWidth().padding(bottom = 14.dp).height(260.dp).frame(Gym.colors.onSheet, corner = Gym.shapes.card).semantics { contentDescription = "Zeichnung der Übung, Anfang und Ende" },
         contentAlignment = Alignment.Center,
     ) {
         Drawing("img/${images.start}", Modifier.size(250.dp).graphicsLayer { alpha = 1f - (blend?.value ?: 0f) })

@@ -5,6 +5,7 @@ import io.github.paixent.gymtracker.core.data.repository.RoomWeeklyGoalRepositor
 import io.github.paixent.gymtracker.core.model.AppBackground
 import io.github.paixent.gymtracker.core.model.AppDesign
 import io.github.paixent.gymtracker.core.model.AppSettings
+import io.github.paixent.gymtracker.core.model.AppStyle
 import io.github.paixent.gymtracker.core.model.FigureBody
 import io.github.paixent.gymtracker.core.model.FigureLook
 import io.github.paixent.gymtracker.core.model.GoalChange
@@ -45,7 +46,7 @@ class SettingsRepositoryTest : DatabaseTest() {
     fun stop() = runBlocking { job.cancelAndJoin() }
 
     private val everythingChanged = AppSettings(
-        design = AppDesign(0xB3261E, AppBackground.HELL),
+        design = AppDesign(0xB3261E, AppBackground.HELL, AppStyle.SCHLICHT),
         gymStyle = GymStyle.CLEAN,
         figure = FigureLook(FigureBody.FRAU, 0xFFFFFF, TrouserLength.KURZ, 0x000000),
         weeklyGoal = 5,
@@ -124,6 +125,33 @@ class SettingsRepositoryTest : DatabaseTest() {
         settings.update { it.copy(design = AppDesign(0x0000AB, AppBackground.SCHWARZ)) }
         assertEquals(AppDesign(0x0000AB, AppBackground.SCHWARZ), settings.startDesign())
         assertEquals(AppDesign(0x0000AB, AppBackground.SCHWARZ), restarted().startDesign())
+    }
+
+    @Test
+    fun `der Stil ist nach einem Neustart sofort da`() = runTest {
+        val design = AppDesign(0x0000AB, AppBackground.HELL, AppStyle.SCHLICHT)
+        settings.update { it.copy(design = design) }
+        assertEquals(design, restarted().startDesign())
+    }
+
+    @Test
+    fun `die Kopie von früher ohne Stil bleibt lesbar`() {
+        File(files, "start-design").writeText("0000AB SCHWARZ")
+        assertEquals(AppDesign(0x0000AB, AppBackground.SCHWARZ, AppStyle.KLASSISCH), settings.startDesign())
+        File(files, "start-design").writeText("0000AB SCHWARZ BAROCK")
+        assertEquals(AppDesign(0x0000AB, AppBackground.SCHWARZ), settings.startDesign())
+    }
+
+    @Test
+    fun `Einstellungen von früher ohne Stil bleiben klassisch`() {
+        assertEquals(
+            AppSettings(design = AppDesign(0x0000AB, AppBackground.HELL, AppStyle.KLASSISCH)),
+            decodeSettings("""{"design":{"color":171,"background":"HELL"}}"""),
+        )
+        assertEquals(
+            AppSettings(design = AppDesign(0x0000AB, AppBackground.HELL)),
+            decodeSettings("""{"design":{"color":171,"background":"HELL","style":"BAROCK"}}"""),
+        )
     }
 
     @Test

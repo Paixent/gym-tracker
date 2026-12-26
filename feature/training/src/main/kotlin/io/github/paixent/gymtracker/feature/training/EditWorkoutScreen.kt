@@ -149,7 +149,7 @@ fun EditWorkoutScreen(workoutId: Long, viewModel: EditWorkoutViewModel = gymView
                 TextButton("Satz ergänzen", { viewModel.addSet(e) }, Modifier.offset(x = (-10).dp))
             }
         }
-        GymButton("Training löschen", { deleting = true }, Modifier.padding(top = 28.dp), size = ButtonSize.SMALL)
+        GymButton("Training löschen", { deleting = true }, Modifier.padding(top = Gym.shapes.sectionTop), size = ButtonSize.SMALL)
     }
     val now = editing
     val entry = workout?.entries?.getOrNull(now?.entry ?: -1)

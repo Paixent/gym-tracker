@@ -60,7 +60,8 @@ import io.github.paixent.gymtracker.core.ui.Text
 import io.github.paixent.gymtracker.core.ui.bleed
 import io.github.paixent.gymtracker.core.ui.frame
 import io.github.paixent.gymtracker.core.ui.gymViewModel
-import io.github.paixent.gymtracker.core.ui.lineAbove
+import io.github.paixent.gymtracker.core.ui.stage
+import io.github.paixent.gymtracker.core.ui.stageLine
 import io.github.paixent.gymtracker.core.ui.tap
 
 @Composable
@@ -107,7 +108,7 @@ fun GymScreen(viewModel: GymViewModel = gymViewModel { GymViewModel(it) }) {
 
     Column(Modifier.fillMaxSize()) {
         Header(state, if (building) "Umbauen" else state.status(station)) { coins = true }
-        Box(Modifier.weight(1f).fillMaxWidth()) {
+        Box(Modifier.weight(1f).fillMaxWidth().stage()) {
             val accent = Gym.colors.accentLine.toArgb() and 0xFFFFFF
             GymCanvas(
                 viewModel.scene, state.layout, state.style.toRoomStyle(), remember(state.figure, accent) { state.figure.toLook(accent) }, accent, remember(state.running) { state.running?.toTraining() },
@@ -124,7 +125,7 @@ fun GymScreen(viewModel: GymViewModel = gymViewModel { GymViewModel(it) }) {
             }
             if (music && !building) MusicNote(state.speaker, Modifier.align(Alignment.BottomCenter)) { openShop(ShopPage.MUSIC) }
         }
-        Column(Modifier.fillMaxWidth().background(Gym.colors.bg).lineAbove(Gym.colors.line).padding(start = Gym.side, end = Gym.side, top = if (Gym.compact) 10.dp else 12.dp, bottom = if (Gym.compact) 12.dp else 14.dp)) {
+        Column(Modifier.fillMaxWidth().background(Gym.colors.bg).stageLine().padding(start = Gym.side, end = Gym.side, top = if (Gym.compact) 10.dp else 12.dp, bottom = if (Gym.compact) 12.dp else 14.dp)) {
             if (building) BuildPanel(state, chosen, viewModel, { selected = it }, { selling = true }) {
                 building = false
                 selected = null
@@ -201,7 +202,7 @@ private fun MusicNote(speaker: OwnedItem?, modifier: Modifier, onTap: () -> Unit
     val text = if (speaker == null) "Musik läuft, aber hier steht noch keine Box"
     else "${speaker.item.nameAt(speaker.level)} ${if (speaker.level == 3) "spielen" else "spielt"} mit"
     Row(
-        modifier.padding(horizontal = 16.dp).padding(bottom = 10.dp).tap(onTap = onTap).frame(Gym.colors.surfaceHigh, Gym.colors.lineStrong, 24.dp)
+        modifier.padding(horizontal = 16.dp).padding(bottom = 10.dp).tap(onTap = onTap).frame(Gym.colors.surfaceHigh, Gym.colors.edgeStrong, 24.dp)
             .heightIn(min = 48.dp).padding(start = 10.dp, end = 14.dp),
         Arrangement.spacedBy(8.dp), Alignment.CenterVertically,
     ) {
@@ -239,7 +240,7 @@ private fun BuildPanel(state: GymScreenState, chosen: OwnedItem?, viewModel: Gym
             val on = owned.id == chosen?.id
             Column(
                 Modifier.tap { onSelect(owned.id) }.semantics { selected = on }
-                    .frame(colors.surface, if (on) colors.accentLine else colors.line, width = if (on) 2.dp else 1.dp)
+                    .frame(colors.surface, if (on) colors.accentLine else colors.edge, width = if (on) 2.dp else 1.dp)
                     .heightIn(min = 56.dp).padding(horizontal = 14.dp, vertical = 6.dp),
                 Arrangement.Center,
             ) {

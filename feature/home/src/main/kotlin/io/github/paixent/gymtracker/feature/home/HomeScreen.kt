@@ -51,6 +51,7 @@ import io.github.paixent.gymtracker.core.ui.ListRow
 import io.github.paixent.gymtracker.core.ui.LocalNavigator
 import io.github.paixent.gymtracker.core.ui.Muted
 import io.github.paixent.gymtracker.core.ui.Overlay
+import io.github.paixent.gymtracker.core.ui.Panel
 import io.github.paixent.gymtracker.core.ui.PlateCell
 import io.github.paixent.gymtracker.core.ui.PlateMark
 import io.github.paixent.gymtracker.core.ui.Route
@@ -110,7 +111,7 @@ private fun WeekStrip(week: List<WeekCell>, onTap: (WeekCell) -> Unit) {
         week.forEachIndexed { i, cell ->
             Column(
                 Modifier.weight(1f).tap(shrinkTo = 0.92f) { onTap(cell) }.clearAndSetSemantics { contentDescription = cell.spoken }
-                    .then(if (cell.today) Modifier.frame(colors.surfaceHigh, corner = 10.dp) else Modifier)
+                    .then(if (cell.today) Modifier.frame(colors.surfaceHigh, corner = Gym.shapes.row) else Modifier)
                     .heightIn(min = 76.dp).padding(top = 6.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
@@ -222,7 +223,7 @@ private fun QuietButton(icon: GymIcon, label: String, onTap: () -> Unit, modifie
 /** Überschrift, die weiterführt, rechts der Stand. */
 @Composable
 private fun LinkRow(title: String, status: String, onTap: () -> Unit) {
-    Row(Modifier.fillMaxWidth().padding(top = 28.dp).tap(shrinkTo = 0.985f, onTap = onTap).heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().padding(top = Gym.shapes.sectionTop).tap(shrinkTo = 0.985f, onTap = onTap).heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
         SectionTitle(title)
         Muted(status, Modifier.weight(1f).padding(start = 12.dp), align = TextAlign.End, maxLines = 1)
         Icon(GymIcon.RECHTS, Modifier.padding(start = 4.dp).offset(x = 4.dp), 20.dp, color = Gym.colors.steel)
@@ -263,13 +264,15 @@ private fun Supplements(state: HomeState, onTake: (DueIntake) -> Unit) {
 
 @Composable
 private fun ThisWeek(state: HomeState) {
-    Column(Modifier.padding(top = 28.dp)) {
-        SplitRow(Modifier.padding(bottom = 8.dp).semantics(mergeDescendants = true) {}) {
+    Column(Modifier.padding(top = Gym.shapes.sectionTop)) {
+        SplitRow(Modifier.padding(bottom = Gym.shapes.sectionGap).semantics(mergeDescendants = true) {}) {
             SectionTitle("Diese Woche")
             Muted("${state.streak.visitsThisWeek} von ${plural(state.streak.goalThisWeek, "Besuch", "Besuchen")}")
         }
-        GoalBar(state.streak.visitsThisWeek, state.streak.goalThisWeek)
-        if (state.streak.weeks > 0) Muted("${plural(state.streak.weeks, "Woche", "Wochen")} in Folge geschafft", Modifier.padding(top = 8.dp))
+        Panel {
+            GoalBar(state.streak.visitsThisWeek, state.streak.goalThisWeek)
+            if (state.streak.weeks > 0) Muted("${plural(state.streak.weeks, "Woche", "Wochen")} in Folge geschafft", Modifier.padding(top = 8.dp))
+        }
     }
 }
 

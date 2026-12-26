@@ -48,6 +48,7 @@ import io.github.paixent.gymtracker.core.ui.BackHeader
 import io.github.paixent.gymtracker.core.ui.Ease
 import io.github.paixent.gymtracker.core.ui.Gym
 import io.github.paixent.gymtracker.core.ui.ListRow
+import io.github.paixent.gymtracker.core.ui.Panel
 import io.github.paixent.gymtracker.core.ui.RowList
 import io.github.paixent.gymtracker.core.ui.Screen
 import io.github.paixent.gymtracker.core.ui.Section
@@ -55,6 +56,8 @@ import io.github.paixent.gymtracker.core.ui.Segmented
 import io.github.paixent.gymtracker.core.ui.Text
 import io.github.paixent.gymtracker.core.ui.gymViewModel
 import io.github.paixent.gymtracker.core.ui.hatch
+import java.time.LocalDate
+import java.time.YearMonth
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -64,8 +67,6 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
-import java.time.LocalDate
-import java.time.YearMonth
 
 enum class Bars { BESUCHE, MENGE }
 
@@ -140,12 +141,14 @@ fun MusclesScreen(viewModel: MusclesViewModel = gymViewModel { MusclesViewModel(
         }
         Section("Sätze pro Muskelgruppe", Modifier.layoutUp()) {
             Segmented(listOf(false to "Diese Woche", true to "Schnitt 4 Wochen"), state.choice.lastFourWeeks, { four -> viewModel.choose { it.copy(lastFourWeeks = four) } }, Modifier.padding(bottom = 10.dp))
-            MuscleBars(state.muscles)
+            Panel { MuscleBars(state.muscles) }
         }
         Section("Pro Woche") {
             Segmented(listOf(Bars.BESUCHE to "Besuche", Bars.MENGE to "Menge"), state.choice.bars, { bars -> viewModel.choose { it.copy(bars = bars) } })
-            if (state.choice.bars == Bars.BESUCHE) WeekBars(state.weeks, "Besuche", { "${it.toInt()}" }, state.goal)
-            else WeekBars(state.weeks, "Trainingsmenge", { formatDecimal(it / 1000) + " t" })
+            Panel(Modifier.padding(top = Gym.shapes.panelGap)) {
+                if (state.choice.bars == Bars.BESUCHE) WeekBars(state.weeks, "Besuche", { "${it.toInt()}" }, state.goal)
+                else WeekBars(state.weeks, "Trainingsmenge", { formatDecimal(it / 1000) + " t" })
+            }
         }
         Section("Zahlen") {
             RowList { for ((name, value) in state.facts) ListRow(name, minHeight = 52.dp) { Text(value, style = Gym.type.number) } }

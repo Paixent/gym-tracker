@@ -12,6 +12,7 @@ import io.github.paixent.gymtracker.core.data.encodeSettings
 import io.github.paixent.gymtracker.core.model.AppBackground
 import io.github.paixent.gymtracker.core.model.AppDesign
 import io.github.paixent.gymtracker.core.model.AppSettings
+import io.github.paixent.gymtracker.core.model.AppStyle
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -40,7 +41,7 @@ internal class DataStoreSettingsRepository(
         )
     }
 
-    /** Kopie des Aussehens als eine Zeile Text, etwa „364F29 DUNKEL“. */
+    /** Kopie des Aussehens als eine Zeile Text, etwa „364F29 DUNKEL KLASSISCH“. Früher fehlte der Stil. */
     private val startDesignFile = File(directory, "start-design")
 
     override val settings: Flow<AppSettings> by lazy {
@@ -77,8 +78,8 @@ internal class DataStoreSettingsRepository(
     }
 
     override fun startDesign(): AppDesign = try {
-        val (color, background) = startDesignFile.readText().split(' ')
-        AppDesign(color.toInt(16), AppBackground.valueOf(background))
+        val parts = startDesignFile.readText().split(' ')
+        AppDesign(parts[0].toInt(16), AppBackground.valueOf(parts[1]), AppStyle.entries.find { it.name == parts.getOrNull(2) } ?: AppStyle.KLASSISCH)
     } catch (_: IOException) {
         AppDesign()
     } catch (_: IllegalArgumentException) {
@@ -91,7 +92,7 @@ internal class DataStoreSettingsRepository(
 
     @Synchronized
     private fun copyDesign(design: AppDesign) {
-        val text = "%06X %s".format(design.color, design.background)
+        val text = "%06X %s %s".format(design.color, design.background, design.style)
         try {
             if (startDesignFile.exists() && startDesignFile.readText() == text) return
             val temporary = File(startDesignFile.path + ".tmp")

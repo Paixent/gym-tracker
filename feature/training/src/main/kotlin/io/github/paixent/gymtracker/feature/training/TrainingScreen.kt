@@ -44,7 +44,6 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -101,9 +100,9 @@ import io.github.paixent.gymtracker.core.ui.rememberNow
 import io.github.paixent.gymtracker.core.ui.rememberRestCountdown
 import io.github.paixent.gymtracker.core.ui.screenPadding
 import io.github.paixent.gymtracker.core.ui.tap
-import kotlinx.coroutines.launch
 import java.time.Duration
 import java.time.Instant
+import kotlinx.coroutines.launch
 
 @Composable
 fun TrainingScreen(viewModel: TrainingViewModel = gymViewModel { TrainingViewModel(it) }) {
@@ -221,7 +220,8 @@ private fun ExerciseStrip(workout: Workout, open: Int, exercises: Map<String, Ex
                 Box {
                     ExerciseThumb(
                         exercise, StripItem,
-                        Modifier.graphicsLayer { alpha = if (i == open) 1f else 0.7f }.outline(if (i == open) colors.accentEdge else colors.line, 6.dp, if (i == open) 2.dp else 1.dp),
+                        Modifier.graphicsLayer { alpha = if (i == open) 1f else 0.7f }.outline(if (i == open) colors.accentEdge else colors.edge, Gym.shapes.picture, if (i == open) 2.dp else 1.dp),
+                        colors.surface,
                     )
                     if (complete) Box(
                         Modifier.align(Alignment.BottomEnd).offset(2.dp, 2.dp).size(20.dp).frame(colors.accent, colors.bg, 10.dp, 2.dp),
@@ -238,7 +238,7 @@ private fun ExerciseStrip(workout: Workout, open: Int, exercises: Map<String, Ex
             }
         }
         Box(
-            Modifier.size(StripItem).tap(shrinkTo = 0.94f, onTap = onAdd).semantics { contentDescription = "Übung hinzufügen" }.frame(colors.surface, colors.line, 6.dp),
+            Modifier.size(StripItem).tap(shrinkTo = 0.94f, onTap = onAdd).semantics { contentDescription = "Übung hinzufügen" }.frame(colors.surface, colors.edge, Gym.shapes.picture),
             contentAlignment = Alignment.Center,
         ) { Icon(GymIcon.PLUS, color = colors.muted) }
     }
@@ -360,6 +360,7 @@ private fun SetRow(
 ) {
     val colors = Gym.colors
     val height = if (Gym.compact) 50.dp else 52.dp
+    val corner = Gym.shapes.row
     val flash = remember { Animatable(0f) }
     val bump = remember { Animatable(0f) }
     var done by remember { mutableStateOf(set.done) }
@@ -374,10 +375,10 @@ private fun SetRow(
     val ink = if (set.done || current) colors.text else colors.muted
     TableRow(
         Modifier.graphicsLayer { translationY = bump.value.dp.toPx() }
-            .then(if (current) Modifier.frame(colors.surface, colors.lineStrong, 10.dp) else Modifier)
+            .then(if (current) Modifier.frame(colors.surface, colors.edgeStrong, corner) else Modifier)
             .drawWithContent {
                 drawContent()
-                if (flash.value > 0f) drawRoundRect(colors.accentEdge, cornerRadius = CornerRadius(10.dp.toPx()), alpha = flash.value)
+                if (flash.value > 0f) drawRoundRect(colors.accentEdge, cornerRadius = CornerRadius(corner.toPx()), alpha = flash.value)
             }
             .height(height),
     ) {

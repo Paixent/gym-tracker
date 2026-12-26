@@ -7,10 +7,13 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -44,14 +47,13 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 enum class ButtonSize { MAIN, NORMAL, SMALL }
 
-/** Taste mit Text. [accent] füllt sie mit der gewählten Farbe, davon gibt es höchstens eine je Bereich. */
+/** Taste mit Text. [accent] hebt sie als Haupttaste hervor, davon gibt es höchstens eine je Bereich. */
 @Composable
 fun GymButton(
     label: String,
@@ -64,7 +66,7 @@ fun GymButton(
     trailing: (@Composable RowScope.() -> Unit)? = null,
 ) {
     val colors = Gym.colors
-    val ink = if (!enabled) colors.steel else if (accent) colors.onAccent else colors.text
+    val ink = if (!enabled) colors.steel else if (accent) colors.onButton else colors.text
     val compact = Gym.compact
     val height = when (size) {
         ButtonSize.MAIN -> if (compact) 52.dp else 56.dp
@@ -76,7 +78,7 @@ fun GymButton(
             modifier
                 .fillMaxWidth()
                 .tap(enabled = enabled, onTap = onTap)
-                .frame(if (accent && enabled) colors.accent else colors.surfaceHigh, if (accent && enabled) colors.accentEdge else colors.line)
+                .frame(if (accent && enabled) colors.button else colors.surfaceHigh, if (accent && enabled) colors.buttonEdge else colors.edge)
                 .heightIn(min = height)
                 .padding(horizontal = 8.dp, vertical = 6.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
@@ -107,7 +109,7 @@ fun IconButton(icon: GymIcon, label: String, onTap: () -> Unit, modifier: Modifi
 fun StepButton(icon: GymIcon, label: String, onStep: () -> Unit, modifier: Modifier = Modifier) {
     val colors = Gym.colors
     Box(
-        modifier.size(48.dp).tapOrHold(onStep).semantics { contentDescription = label }.frame(colors.surfaceHigh, colors.line),
+        modifier.size(48.dp).tapOrHold(onStep).semantics { contentDescription = label }.frame(colors.surfaceHigh, colors.edge, Gym.shapes.stepper),
         contentAlignment = Alignment.Center,
     ) { Icon(icon, size = 22.dp) }
 }
@@ -119,7 +121,7 @@ fun Stepper(value: String, label: String, onStep: (Int) -> Unit, modifier: Modif
         StepButton(GymIcon.MINUS, "$label weniger", { onStep(-1) })
         Text(
             value,
-            Modifier.widthIn(min = if (wide) 74.dp else 56.dp).padding(horizontal = 4.dp),
+            Modifier.widthIn(min = if (wide) 74.dp else Gym.shapes.stepperValue).padding(horizontal = 4.dp),
             if (wide) Gym.type.number(24, 36) else Gym.type.number(28, 36),
             align = TextAlign.Center,
         )
@@ -131,6 +133,7 @@ fun Stepper(value: String, label: String, onStep: (Int) -> Unit, modifier: Modif
 @Composable
 fun CheckButton(checked: Boolean, label: String, onChange: (Boolean) -> Unit, modifier: Modifier = Modifier) {
     val colors = Gym.colors
+    val framed = !Gym.shapes.grouped
     val haptic = LocalHapticFeedback.current
     val scale = remember { Animatable(1f) }
     val drawn = remember { Animatable(if (checked) 1f else 0f) }
@@ -171,7 +174,7 @@ fun CheckButton(checked: Boolean, label: String, onChange: (Boolean) -> Unit, mo
                 val pen = Stroke(2.75f * unit)
                 onDrawBehind {
                     if (checked) drawCircle(colors.accent, radius)
-                    drawCircle(if (checked) colors.accentEdge else colors.steel, radius - edge / 2, style = Stroke(edge))
+                    if (!checked || framed) drawCircle(if (checked) colors.accentEdge else colors.steel, radius - edge / 2, style = Stroke(edge))
                     if (checked) {
                         part.rewind()
                         measure.getSegment(0f, measure.length * drawn.value, part)
@@ -193,10 +196,10 @@ fun Toggle(on: Boolean, label: String, onChange: (Boolean) -> Unit, modifier: Mo
     ) {
         Spacer(
             Modifier.size(48.dp, 28.dp)
-                .frame(if (on) colors.accent else colors.surfaceHigh, if (on) colors.accentEdge else colors.lineStrong, 14.dp)
+                .frame(if (on) colors.accent else colors.switchOff, if (on && colors.edgeStrong != Color.Unspecified) colors.accentEdge else colors.edgeStrong, 14.dp)
                 .drawBehind {
                     drawCircle(
-                        if (on) colors.onAccent else colors.muted,
+                        if (on) colors.knobOn else colors.knob,
                         10.dp.toPx(),
                         Offset(14.dp.toPx() + 20.dp.toPx() * position.value, size.height / 2),
                     )
@@ -209,16 +212,19 @@ fun Toggle(on: Boolean, label: String, onChange: (Boolean) -> Unit, modifier: Mo
 @Composable
 fun <T> Segmented(options: List<Pair<T, String>>, value: T, onChange: (T) -> Unit, modifier: Modifier = Modifier) {
     val colors = Gym.colors
-    Row(modifier.fillMaxWidth().selectableGroup().frame(colors.surface, colors.line).padding(horizontal = 3.dp)) {
+    val corner = Gym.shapes.segment
+    // Bricht ein Text um, sind im schlichten Stil trotzdem alle Felder gleich hoch.
+    val even = Gym.shapes.grouped
+    Row(modifier.fillMaxWidth().then(if (even) Modifier.height(IntrinsicSize.Min) else Modifier).selectableGroup().frame(colors.track, colors.edge).padding(horizontal = 3.dp)) {
         for ((option, label) in options) {
             val chosen = option == value
             Box(
-                Modifier.weight(1f)
+                Modifier.weight(1f).then(if (even) Modifier.fillMaxHeight() else Modifier)
                     .selectable(chosen, null, null, role = Role.RadioButton) { if (!chosen) onChange(option) }
                     .drawBehind {
                         if (chosen) {
                             val gap = 3.dp.toPx()
-                            drawRoundRect(colors.accent, Offset(0f, gap), Size(size.width, size.height - 2 * gap), CornerRadius(6.dp.toPx()))
+                            drawRoundRect(colors.thumb, Offset(0f, gap), Size(size.width, size.height - 2 * gap), CornerRadius(corner.toPx()))
                         }
                     }
                     .heightIn(min = 50.dp)
@@ -227,16 +233,14 @@ fun <T> Segmented(options: List<Pair<T, String>>, value: T, onChange: (T) -> Uni
             ) {
                 Text(
                     label,
-                    style = if (chosen) SelectedLabel else Gym.type.label,
-                    color = if (chosen) colors.onAccent else colors.muted,
+                    style = if (chosen) Gym.type.labelStrong else Gym.type.label,
+                    color = if (chosen) colors.onThumb else colors.muted,
                     align = TextAlign.Center,
                 )
             }
         }
     }
 }
-
-private val SelectedLabel = GymType.label.copy(fontWeight = FontWeight.SemiBold)
 
 /** Filter in einer Reihe, die man zur Seite schieben kann. Reicht bis an die Ränder des Bildschirms. */
 @Composable
@@ -252,11 +256,11 @@ fun <T> Chips(options: List<Pair<T, String>>, value: T, onChange: (T) -> Unit, m
             Box(
                 Modifier.selectable(chosen, null, null, role = Role.RadioButton) { onChange(option) }
                     .padding(vertical = 6.dp)
-                    .frame(if (chosen) colors.accent else Color.Transparent, if (chosen) colors.accentEdge else colors.line, 18.dp)
+                    .frame(if (chosen) colors.button else colors.chip, if (chosen) colors.buttonEdge else colors.edge, 18.dp)
                     .heightIn(min = 36.dp)
                     .padding(horizontal = 14.dp),
                 contentAlignment = Alignment.Center,
-            ) { Text(label, style = Gym.type.label, color = if (chosen) colors.onAccent else colors.text, maxLines = 1) }
+            ) { Text(label, style = Gym.type.label, color = if (chosen) colors.onButton else colors.text, maxLines = 1) }
         }
     }
 }

@@ -41,6 +41,7 @@ import io.github.paixent.gymtracker.core.ui.LineChart
 import io.github.paixent.gymtracker.core.ui.ListRow
 import io.github.paixent.gymtracker.core.ui.LocalNavigator
 import io.github.paixent.gymtracker.core.ui.Muted
+import io.github.paixent.gymtracker.core.ui.Panel
 import io.github.paixent.gymtracker.core.ui.RowList
 import io.github.paixent.gymtracker.core.ui.Screen
 import io.github.paixent.gymtracker.core.ui.Section
@@ -143,7 +144,7 @@ fun BodyScreen(viewModel: BodyViewModel = gymViewModel { BodyViewModel(it) }) {
             Empty("Trag dein Gewicht ein, dann siehst du hier, wie es sich verändert. Bei Klimmzügen und Dips rechnet die App es mit.")
             return@Screen
         }
-        Progress(state)
+        Panel(Modifier.padding(bottom = Gym.shapes.panelGap)) { Progress(state) }
         Segmented(Span.entries.map { it to it.label }, state.span, viewModel::show)
         Section("Einträge") {
             RowList {

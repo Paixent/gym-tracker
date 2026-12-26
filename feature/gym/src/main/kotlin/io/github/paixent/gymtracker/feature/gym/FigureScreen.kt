@@ -59,7 +59,7 @@ fun FigureScreen(viewModel: FigureViewModel = gymViewModel { FigureViewModel(it)
         BackHeader("Dein Männchen")
         if (look == null) return@Screen
         Row(Modifier.padding(top = 14.dp), Arrangement.spacedBy(16.dp)) {
-            FigurePreview(remember(look, accent) { look.toLook(accent) }, Modifier.size(124.dp, 176.dp).frame(Gym.colors.surface, Gym.colors.line))
+            FigurePreview(remember(look, accent) { look.toLook(accent) }, Modifier.size(124.dp, 176.dp).frame(Gym.colors.surface, Gym.colors.edge, Gym.shapes.figure))
             Column(Modifier.weight(1f)) {
                 Segmented(listOf(FigureBody.MANN to "Mann", FigureBody.FRAU to "Frau"), look.body, { body -> viewModel.change { it.copy(body = body) } })
                 Text("Hose", Modifier.padding(top = 14.dp, bottom = 4.dp), Gym.type.item)

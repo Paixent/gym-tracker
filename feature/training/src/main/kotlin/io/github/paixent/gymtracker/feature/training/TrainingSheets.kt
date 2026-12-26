@@ -284,7 +284,7 @@ private fun KeyRow(content: @Composable RowScope.() -> Unit) = Row(Modifier.fill
 private fun RowScope.Key(label: String, spoken: String = label, icon: GymIcon? = null, onTap: () -> Unit) {
     val colors = Gym.colors
     Box(
-        Modifier.weight(1f).tap(shrinkTo = 0.95f, onTap = onTap).semantics { contentDescription = spoken }.frame(colors.surfaceHigh, colors.line).height(58.dp),
+        Modifier.weight(1f).tap(shrinkTo = 0.95f, onTap = onTap).semantics { contentDescription = spoken }.frame(colors.surfaceHigh, colors.edge).height(58.dp),
         contentAlignment = Alignment.Center,
     ) { if (icon == null) Text(label, style = Gym.type.number) else Icon(icon, size = 28.dp) }
 }

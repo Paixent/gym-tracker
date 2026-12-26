@@ -69,7 +69,7 @@ fun GymField(
         Row(
             Modifier
                 .fillMaxWidth()
-                .frame(if (onSheet) colors.bg else colors.surface, if (focused) colors.accentLine else colors.lineStrong, width = if (focused) 2.dp else 1.dp)
+                .frame(if (onSheet) colors.onSheet else colors.surface, if (focused) colors.accentLine else colors.edgeStrong, width = if (focused) 2.dp else 1.dp)
                 .heightIn(min = 48.dp)
                 .padding(horizontal = 14.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp),

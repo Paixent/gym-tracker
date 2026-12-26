@@ -54,6 +54,7 @@ import io.github.paixent.gymtracker.core.ui.LocalNavigator
 import io.github.paixent.gymtracker.core.ui.LocalServices
 import io.github.paixent.gymtracker.core.ui.Muted
 import io.github.paixent.gymtracker.core.ui.Overlay
+import io.github.paixent.gymtracker.core.ui.Panel
 import io.github.paixent.gymtracker.core.ui.Route
 import io.github.paixent.gymtracker.core.ui.RowList
 import io.github.paixent.gymtracker.core.ui.Screen
@@ -165,7 +166,7 @@ fun CardioScreen(viewModel: CardioViewModel = gymViewModel { CardioViewModel(it)
                     Figure("${state.month.count}", "mal unterwegs"),
                 ),
             )
-            if (state.weeks.any { it.value > 0 }) Section("Kilometer pro Woche") { WeekBars(state.weeks, "Kilometer", ::formatDecimal) }
+            if (state.weeks.any { it.value > 0 }) Section("Kilometer pro Woche") { Panel { WeekBars(state.weeks, "Kilometer", ::formatDecimal) } }
             if (state.bests.isNotEmpty()) Section("Bestwerte" + if (state.kind == null && state.kinds.size > 1) ", ${state.kinds.first().nameDe}" else "") {
                 RowList { for ((name, value, date) in state.bests) ListRow(name, formatDay(date), minHeight = 58.dp) { Text(value, style = Gym.type.number(22, 28)) } }
             }
