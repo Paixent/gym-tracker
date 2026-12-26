@@ -3,15 +3,19 @@ name: Release
 on:
   push:
     tags: ['v*.*.*']
+  # Von Hand unter Actions > Release > Run workflow. Der Tag entsteht dann aus version.txt.
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: release-${{ github.ref }}
+  group: release
 
 jobs:
   testen:
+    # Von Hand nur vom Hauptzweig, damit keine halbfertige Version hinausgeht.
+    if: github.event_name == 'push' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -61,7 +65,10 @@ jobs:
           GYM_KEYSTORE_PASSWORD: ${{ secrets.GYM_KEYSTORE_PASSWORD }}
           GYM_KEY_ALIAS: ${{ secrets.GYM_KEY_ALIAS }}
           GYM_KEY_PASSWORD: ${{ secrets.GYM_KEY_PASSWORD }}
-        run: .github/scripts/release-pruefen.sh "$GITHUB_REF_NAME" "$RUNNER_TEMP/neuigkeiten.md"
+        run: |
+          tag=$GITHUB_REF_NAME
+          [[ $GITHUB_EVENT_NAME == push ]] || tag="v$(tr -d '[:space:]' < version.txt)"
+          .github/scripts/release-pruefen.sh "$tag" "$RUNNER_TEMP/neuigkeiten.md"
       - name: Unterschriebene App bauen
         env:
           GYM_KEYSTORE_BASE64: ${{ secrets.GYM_KEYSTORE_BASE64 }}
@@ -87,6 +94,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.pruefung.outputs.version }}
         run: |
-          gh release create "$GITHUB_REF_NAME" "$RUNNER_TEMP/gym-tracker-$VERSION.apk" \
-            --repo "$GITHUB_REPOSITORY" --verify-tag --latest \
+          # Gibt es die Version schon, bricht GitHub hier ab.
+          gh release create "v$VERSION" "$RUNNER_TEMP/gym-tracker-$VERSION.apk" \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest \
             --title "Gym-Tracker $VERSION" --notes-file "$RUNNER_TEMP/neuigkeiten.md"

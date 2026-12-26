@@ -28,7 +28,7 @@ Jede Version ist mit demselben Schlüssel unterschrieben. Android nimmt Updates 
 1. `version.txt` erhöhen, zum Beispiel auf `1.2.0`. Jede Stelle geht bis 999.
 2. In `CHANGELOG.md` oben einen Abschnitt `## 1.2.0` schreiben. Er erscheint in der App als „Das ist neu“.
 3. Beides nach `main` bringen und warten, bis **Prüfen** grün ist. Vor größeren Änderungen an den Daten auch **App im Emulator** von Hand starten (Reiter Actions).
-4. Tag setzen: `git tag v1.2.0 && git push origin v1.2.0`
+4. Unter **Actions > Release > Run workflow** starten, der Tag entsteht dabei aus `version.txt`. Oder den Tag selbst setzen: `git tag v1.2.0 && git push origin v1.2.0`
 
 Der Ablauf **Release** testet, baut, prüft die Unterschrift und veröffentlicht `gym-tracker-1.2.0.apk`. Passt etwas nicht zusammen, bricht er vorher mit einer Meldung ab. Die App findet die Version spätestens am nächsten Tag oder sofort über „Suchen“.
 
