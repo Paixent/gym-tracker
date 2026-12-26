@@ -80,6 +80,12 @@ jobs:
           trap 'rm -f "$GYM_KEYSTORE"' EXIT
           (umask 077 && base64 --decode <<< "$GYM_KEYSTORE_BASE64" > "$GYM_KEYSTORE") ||
             { echo "::error::GYM_KEYSTORE_BASE64 ist kein gültiges Base64."; exit 1; }
+          # Beim Einfügen auf der Seite von GitHub rutscht leicht ein Zeilenende mit hinein.
+          for name in GYM_KEYSTORE_PASSWORD GYM_KEY_ALIAS GYM_KEY_PASSWORD; do
+            export "$name=$(tr -d '[:space:]' <<< "${!name}")"
+          done
+          keytool -list -keystore "$GYM_KEYSTORE" -storepass:env GYM_KEYSTORE_PASSWORD -alias "$GYM_KEY_ALIAS" > /dev/null ||
+            { echo "::error::GYM_KEYSTORE_PASSWORD oder GYM_KEY_ALIAS passt nicht zum Schlüssel."; exit 1; }
           # Der Konfigurationscache würde die Passwörter auf der Platte ablegen.
           ./gradlew :app:assembleRelease --no-configuration-cache --console=plain
       - name: Unterschrift und Paket prüfen
