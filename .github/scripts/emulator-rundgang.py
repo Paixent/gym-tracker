@@ -223,7 +223,8 @@ time.sleep(3)
 picture("21-genommen")
 check_running("Supplement")
 
-# Ein Lauf von Hand, dann die Verbindung zu Health Connect bis zur Frage von Android.
+# Bis zur Frage von Android, dann mit Erlaubnis noch einmal. Vorher steht noch die Seite mit den Supplements offen.
+tap("Zurück")
 tap("Verlauf")
 tap("Läufe und Radtouren")
 tap("Strava verbinden")
@@ -252,6 +253,24 @@ picture("25-ausdauer")
 if find("5,2 km", exact=False) is None:
     problems.append(f"Der Lauf aus Health Connect fehlt: {texts()[:40]}")
 check_running("Abgleich")
+
+# Der andere Stil, mitten im Betrieb gewechselt.
+tap("Zurück")
+tap("Heute")
+tap("Einstellungen")
+tap("Aussehen", exact=False)
+tap("Papier")
+time.sleep(1)
+picture("26-schlicht-aussehen")
+tap("Zurück")
+tap("Zurück")
+time.sleep(1)
+picture("27-schlicht-heute")
+tap("Verlauf")
+picture("28-schlicht-verlauf")
+tap("Mein Gym")
+picture("29-schlicht-gym")
+check_running("Schlichter Stil")
 
 for problem in problems:
     print(f"::error::{problem}")
